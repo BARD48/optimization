@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/velopt-core", "crates/velopt", "crates/velopt-python"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/BARD48/optimization"
+# Edition 2024 and PyO3 0.30 both need this version; nothing here needs a later one.
+rust-version = "1.85"
+
+[workspace.dependencies]
+velopt-core = { path = "crates/velopt-core", version = "0.1.0" }
+velopt = { path = "crates/velopt", version = "0.1.0" }
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "warn"
+
+[profile.release]
+# "unwind" and not "abort": the Python binding contains a panic and hands the call back to Python.
+panic = "unwind"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

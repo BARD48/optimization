@@ -1,0 +1,93 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "velopt"
+dynamic = ["version"]
+description = "A modular Python and Rust toolkit for high-performance computing, memory efficiency, data processing and reusable system optimization."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["performance", "optimization", "memory", "concurrency", "benchmark"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Rust",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+# The core has no dependencies: every technique that needs one names its extra in catalog.toml.
+dependencies = []
+
+[project.optional-dependencies]
+imaging = ["pillow>=11"]
+documents = ["pypdfium2>=5", "pillow>=11"]
+vectors = ["numpy>=2"]
+database = ["psycopg[binary]>=3.2", "psycopg-pool>=3.2"]
+all = ["pillow>=11", "pypdfium2>=5", "numpy>=2", "psycopg[binary]>=3.2", "psycopg-pool>=3.2"]
+
+[project.scripts]
+velopt = "velopt.cli:main"
+
+[project.urls]
+Repository = "https://github.com/BARD48/optimization"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.9", "mypy>=1.14", "build>=1.2", "hatchling>=1.27"]
+
+[tool.hatch.version]
+path = "src/velopt/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/velopt"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"catalog.toml" = "velopt/catalog.toml"
+
+# Adds velopt._native when VELOPT_BUILD_NATIVE=1; otherwise the wheel is pure Python.
+[tool.hatch.build.targets.wheel.hooks.custom]
+path = "scripts/build_native.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/native", "/tests", "/experiments", "/examples", "/docs", "/scripts", "/benchmarks",
+           "/catalog.toml", "/CATALOG.md", "/README.md", "/CONTRIBUTING.md", "/LICENSE"]
+exclude = ["/benchmarks/results"]
+
+[tool.pytest.ini_options]
+addopts = "-q --import-mode=importlib --strict-markers"
+faulthandler_timeout = 120  # a test that hangs shows where, instead of nothing
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+markers = [
+    "postgres: needs a real, disposable PostgreSQL server (set VELOPT_TEST_DSN; see scripts/postgres.py)",
+    "slow: takes more than a few seconds; left out of the quick run with -m 'not slow'",
+]
+filterwarnings = ["error::ResourceWarning", "error::pytest.PytestUnraisableExceptionWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "."]
+extend-exclude = ["native/target"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "PIE", "RET", "RUF", "ASYNC"]
+ignore = ["RUF001", "RUF002", "RUF003", "SIM108", "ASYNC109", "ASYNC110"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/velopt"]
+mypy_path = "src"
+disallow_untyped_defs = true
+no_implicit_optional = true
+warn_unused_ignores = false
+warn_redundant_casts = true
+ignore_missing_imports = true

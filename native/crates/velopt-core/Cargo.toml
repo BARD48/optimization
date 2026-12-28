@@ -1,0 +1,18 @@
+[package]
+name = "velopt-core"
+description = "The algorithms behind Velopt: selective JSON, vectors to text, fixed decimals, word scans and PNG."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["json", "png", "performance", "vectors"]
+categories = ["algorithms"]
+
+[dependencies]
+# zlib-rs is a deflate written in Rust: no C compiler and no system library is needed.
+flate2 = { version = "~1.1.11", default-features = false, features = ["zlib-rs", "runtime_detection"] }
+
+[lints]
+workspace = true

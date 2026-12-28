@@ -1,0 +1,57 @@
+# Started by hand: long tests and the full benchmarks. Nothing here blocks a change.
+name: Heavy
+
+on:
+  workflow_dispatch:
+    inputs:
+      benchmarks:
+        description: Run every benchmark on every data set
+        type: boolean
+        default: true
+      rounds:
+        description: Mirrored rounds of each benchmark
+        type: string
+        default: "5"
+
+permissions:
+  contents: read
+
+jobs:
+  slow-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade "pip>=25.1"
+      - run: python -m pip install -e ".[all]" --group dev
+      - run: python -m pytest -m "slow and not postgres"
+
+  benchmarks:
+    if: ${{ inputs.benchmarks }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 300
+    env:
+      ROUNDS: ${{ inputs.rounds }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: rustup toolchain install stable --profile minimal
+      - run: rustup default stable
+      # From the checkout, because experiments are not part of the installed package.
+      - run: python -m pip install -e ".[all]" hatchling
+      - run: python scripts/build_native.py
+      - shell: bash
+        run: python benchmarks/runner/run_all.py --rounds "$ROUNDS" --output results
+      - uses: actions/upload-artifact@v7
+        with:
+          name: benchmarks-${{ matrix.os }}
+          path: results/
