@@ -41,7 +41,7 @@ LEAKS = {
 def test_a_planted_leak_is_found_and_not_repeated(audit, kind):
     text = f"first line\nsecond {LEAKS[kind]} end\n".encode()
     found = list(audit.findings([("notes.txt", text)], audit.patterns([])))
-    assert f"notes.txt: line 1: {kind}" in found
+    assert f"notes.txt: line 2: {kind}" in found
     assert LEAKS[kind] not in "".join(found)
 
 
@@ -55,10 +55,21 @@ def test_ordinary_text_is_left_alone(audit):
     assert list(audit.findings([("a", text)], audit.patterns([]))) == []
 
 
+def test_added_decorators_and_no_reply_addresses_are_no_addresses(audit, monkeypatch):
+    shown = b"\n+".join([b"By: A <noreply@mail.test>", b"@pytest.fixture", b"def one():"])
+    monkeypatch.setattr(audit, "_git", lambda *given: b"abc\n" if "rev-list" in given else shown)
+    assert list(audit.findings(audit.history(), audit.patterns([]))) == []
+    leak = b"+to: " + LEAKS["e-mail address"].encode()
+    monkeypatch.setattr(audit, "_git", lambda *given: b"abc\n" if "rev-list" in given else leak)
+    assert list(audit.findings(audit.history(), audit.patterns([]))) == [
+        "commit abc: line 1: e-mail address"
+    ]
+
+
 def test_private_words_are_reported_by_number_only(audit):
     rules = audit.patterns(["", "Zanzibar"])
     found = list(audit.findings([("a", b"the zanzibarProject")], rules))
-    assert found == ["a: line 0: private word 2"]
+    assert found == ["a: line 1: private word 2"]
 
 
 def test_the_word_list_must_stay_outside(audit, capsys):

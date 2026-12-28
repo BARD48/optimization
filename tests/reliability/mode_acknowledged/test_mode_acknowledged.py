@@ -16,7 +16,7 @@ from velopt.reliability.mode_acknowledged import (
 
 class Clock:
     def __init__(self):
-        self.now = 1000.0
+        self.now = 50.0
 
     def __call__(self):
         return self.now

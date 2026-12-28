@@ -37,7 +37,7 @@ PATTERNS = {
     rb"(?:10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}"
     rb"|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})\b",
     "internal host": rb"(?i)https?://[\w.-]+\.(?:internal|intranet|corp|lan)\b",
-    "e-mail address": rb"(?i)[\w.+-]+@(?!example\.|(?:[\w-]+\.)+example\b"
+    "e-mail address": rb"(?i)(?<![\w.+-])(?!noreply@)[\w.+-]+@(?!example\.|(?:[\w-]+\.)+example\b"
     rb"|users\.noreply\.github\.com)[\w-]+\.[a-z]{2,}\b",
 }
 COMMON_LOGINS = {"root", "user", "admin", "runner", "ubuntu", "build", "docker", "vscode"}
@@ -88,7 +88,9 @@ def archive_members(path: Path) -> Iterator[tuple[str, bytes]]:
 def history() -> Iterator[tuple[str, bytes]]:
     """Messages, people and changed lines of the commits that no remote has yet."""
     for commit in _git("rev-list", "HEAD", "--not", "--remotes").decode().split():
-        yield f"commit {commit[:10]}", _git("show", "--format=fuller", "--text", commit)
+        shown = _git("show", "--format=fuller", "--text", commit)
+        # Without the sign in front, or an added "@decorator.name" looks like an address.
+        yield f"commit {commit[:10]}", re.sub(rb"(?m)^[+-]", b" ", shown)
 
 
 def findings(
@@ -97,7 +99,7 @@ def findings(
     for name, content in sources:
         for kind, pattern in rules.items():
             for match in pattern.finditer(content):
-                line = content.count(b"\n", 0, match.start())
+                line = content.count(b"\n", 0, match.start()) + 1
                 yield f"{name}: line {line}: {kind}"
 
 
