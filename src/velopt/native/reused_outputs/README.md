@@ -62,9 +62,7 @@ def character_boxes(textpage):
     import pypdfium2.raw as raw
 
     characters = range(textpage.count_chars())
-    return read_each(
-        raw.FPDFText_GetCharBox, characters, [ctypes.c_double] * 4, fixed=(textpage,)
-    )
+    return read_each(raw.FPDFText_GetCharBox, characters, [ctypes.c_double] * 4, fixed=(textpage,))
 ```
 
 ## Benchmark
