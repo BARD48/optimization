@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.unreferenced_sweep",
+ "reference": "delete what is not named",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.75399999946535e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "delete what is not named",
+   "size": "small",
+   "samples": 10,
+   "loops": 441,
+   "wall_median_s": 0.00022522815419498263,
+   "wall_min_s": 0.0002229043537416707,
+   "wall_max_s": 0.0002302028730156216,
+   "wall_p95_s": null,
+   "cpu_s": 0.00022619579138321989,
+   "python_peak_bytes": 66600,
+   "process_peak_bytes": 0,
+   "observed": {
+    "lost_objects": 29,
+    "requests": 396
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "grace and a second look",
+   "size": "small",
+   "samples": 10,
+   "loops": 230,
+   "wall_median_s": 0.00042595059783153647,
+   "wall_min_s": 0.0004185481608700407,
+   "wall_max_s": 0.00043387967826160804,
+   "wall_p95_s": null,
+   "cpu_s": 0.00042541728695652195,
+   "python_peak_bytes": 83428,
+   "process_peak_bytes": 0,
+   "observed": {
+    "lost_objects": 0,
+    "requests": 741
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "delete what is not named",
+   "size": "medium",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.007575804076972977,
+   "wall_min_s": 0.007502672307684686,
+   "wall_max_s": 0.007751831000020432,
+   "wall_p95_s": null,
+   "cpu_s": 0.007595836999999991,
+   "python_peak_bytes": 596348,
+   "process_peak_bytes": 344064,
+   "observed": {
+    "lost_objects": 280,
+    "requests": 3956
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "grace and a second look",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.010649125166613278,
+   "wall_min_s": 0.01059138644430075,
+   "wall_max_s": 0.010774496444355464,
+   "wall_p95_s": null,
+   "cpu_s": 0.010655627955555566,
+   "python_peak_bytes": 471368,
+   "process_peak_bytes": 61440,
+   "observed": {
+    "lost_objects": 0,
+    "requests": 7381
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "delete what is not named",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09803971499968611,
+   "wall_min_s": 0.09717442800138087,
+   "wall_max_s": 0.10221567900043738,
+   "wall_p95_s": null,
+   "cpu_s": 0.09850877389999999,
+   "python_peak_bytes": 2542640,
+   "process_peak_bytes": 2183168,
+   "observed": {
+    "lost_objects": 1189,
+    "requests": 16003
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "grace and a second look",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.12531943599969964,
+   "wall_min_s": 0.12320136800008186,
+   "wall_max_s": 0.1347860869991564,
+   "wall_p95_s": null,
+   "cpu_s": 0.12662661870000003,
+   "python_peak_bytes": 2069812,
+   "process_peak_bytes": 1642496,
+   "observed": {
+    "lost_objects": 0,
+    "requests": 29750
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "lost objects are named by a record that is written while or shortly after the sweep",
+ "time_is_secondary": true
+}

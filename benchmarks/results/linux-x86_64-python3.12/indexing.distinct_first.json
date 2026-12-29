@@ -1,0 +1,170 @@
+{
+ "technique": "indexing.distinct_first",
+ "reference": "every occurrence",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3100000000321188e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "every occurrence",
+   "size": "small",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.004253936260857185,
+   "wall_min_s": 0.004164041260873605,
+   "wall_max_s": 0.0043306197391322476,
+   "wall_p95_s": null,
+   "cpu_s": 0.00424178796521739,
+   "python_peak_bytes": 118274,
+   "process_peak_bytes": 135168,
+   "observed": {
+    "different_results": 793
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "different values only",
+   "size": "small",
+   "samples": 10,
+   "loops": 112,
+   "wall_median_s": 0.0008963951473219822,
+   "wall_min_s": 0.0008752568750034177,
+   "wall_max_s": 0.0009092556785666213,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008951901348214285,
+   "python_peak_bytes": 118562,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "different_results": 793
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every occurrence",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04135791799990329,
+   "wall_min_s": 0.04104394050000337,
+   "wall_max_s": 0.04207228600034796,
+   "wall_p95_s": null,
+   "cpu_s": 0.04139301119999996,
+   "python_peak_bytes": 213688,
+   "process_peak_bytes": 151552,
+   "observed": {
+    "different_results": 1384
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "different values only",
+   "size": "medium",
+   "samples": 10,
+   "loops": 32,
+   "wall_median_s": 0.003177820734379111,
+   "wall_min_s": 0.0030591755624982397,
+   "wall_max_s": 0.0032269659687642616,
+   "wall_p95_s": null,
+   "cpu_s": 0.0031636262906250016,
+   "python_peak_bytes": 213976,
+   "process_peak_bytes": 0,
+   "observed": {
+    "different_results": 1384
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every occurrence",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.12453792749965942,
+   "wall_min_s": 0.12242355899979884,
+   "wall_max_s": 0.12698890800038498,
+   "wall_p95_s": null,
+   "cpu_s": 0.12459056490000009,
+   "python_peak_bytes": 216328,
+   "process_peak_bytes": 151552,
+   "observed": {
+    "different_results": 1392
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "different values only",
+   "size": "large",
+   "samples": 10,
+   "loops": 14,
+   "wall_median_s": 0.00658224442856538,
+   "wall_min_s": 0.0063719597142803,
+   "wall_max_s": 0.006851994071439549,
+   "wall_p95_s": null,
+   "cpu_s": 0.006605425749999995,
+   "python_peak_bytes": 216616,
+   "process_peak_bytes": 77824,
+   "observed": {
+    "different_results": 1392
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every occurrence",
+   "size": "all_different",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.023846012750027512,
+   "wall_min_s": 0.023275259000001824,
+   "wall_max_s": 0.025268696249895584,
+   "wall_p95_s": null,
+   "cpu_s": 0.024030892125000047,
+   "python_peak_bytes": 2839891,
+   "process_peak_bytes": 3211264,
+   "observed": {
+    "different_results": 20000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "different values only",
+   "size": "all_different",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02457458225001119,
+   "wall_min_s": 0.02387681749996773,
+   "wall_max_s": 0.025385282249999364,
+   "wall_p95_s": null,
+   "cpu_s": 0.02454475664999998,
+   "python_peak_bytes": 2840179,
+   "process_peak_bytes": 3223552,
+   "observed": {
+    "different_results": 20000
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "counts and their order are compared; all_different is the worst case",
+ "time_is_secondary": false
+}

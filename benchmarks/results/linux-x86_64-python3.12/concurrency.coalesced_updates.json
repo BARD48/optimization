@@ -1,0 +1,134 @@
+{
+ "technique": "concurrency.coalesced_updates",
+ "reference": "draw every event",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4049999990106699e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "draw every event",
+   "size": "small",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.00924704027271549,
+   "wall_min_s": 0.009112974818146375,
+   "wall_max_s": 0.009394888545516138,
+   "wall_p95_s": null,
+   "cpu_s": 0.009239408445454546,
+   "python_peak_bytes": 21459,
+   "process_peak_bytes": 192512,
+   "observed": {
+    "drawn": 300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ten times a second",
+   "size": "small",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.003830418480797212,
+   "wall_min_s": 0.003786510192255194,
+   "wall_max_s": 0.003979516538493044,
+   "wall_p95_s": null,
+   "cpu_s": 0.0038458830615384584,
+   "python_peak_bytes": 22259,
+   "process_peak_bytes": 417792,
+   "observed": {
+    "drawn": 32
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "draw every event",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.0369662825002403,
+   "wall_min_s": 0.0362926989995079,
+   "wall_max_s": 0.03758859433340452,
+   "wall_p95_s": null,
+   "cpu_s": 0.03696014800000003,
+   "python_peak_bytes": 21552,
+   "process_peak_bytes": 299008,
+   "observed": {
+    "drawn": 1200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ten times a second",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.014862328857166825,
+   "wall_min_s": 0.014550287000020035,
+   "wall_max_s": 0.01522104342854748,
+   "wall_p95_s": null,
+   "cpu_s": 0.014856558728571435,
+   "python_peak_bytes": 22352,
+   "process_peak_bytes": 200704,
+   "observed": {
+    "drawn": 121
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "draw every event",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09299888250097865,
+   "wall_min_s": 0.0919620170006965,
+   "wall_max_s": 0.0944180509995931,
+   "wall_p95_s": null,
+   "cpu_s": 0.09304917829999981,
+   "python_peak_bytes": 21552,
+   "process_peak_bytes": 249856,
+   "observed": {
+    "drawn": 3000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ten times a second",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03668603816640825,
+   "wall_min_s": 0.03607514633343575,
+   "wall_max_s": 0.04093049766682574,
+   "wall_p95_s": null,
+   "cpu_s": 0.03713149103333331,
+   "python_peak_bytes": 21336,
+   "process_peak_bytes": 290816,
+   "observed": {
+    "drawn": 295
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "about 100 events arrive in a simulated second; the view must end in the same state",
+ "time_is_secondary": false
+}

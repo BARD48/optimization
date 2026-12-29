@@ -1,0 +1,188 @@
+{
+ "technique": "indexing.stable_scores",
+ "reference": "add as they come",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4900000007145309e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "add as they come",
+   "size": "small",
+   "samples": 10,
+   "loops": 123,
+   "wall_median_s": 0.0008341471463453917,
+   "wall_min_s": 0.0008092898617947438,
+   "wall_max_s": 0.0008796653902408718,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008350806113821145,
+   "python_peak_bytes": 111480,
+   "process_peak_bytes": 0,
+   "observed": {
+    "different_rankings": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "rounded once",
+   "size": "small",
+   "samples": 10,
+   "loops": 65,
+   "wall_median_s": 0.0015358123999808762,
+   "wall_min_s": 0.001508516353855017,
+   "wall_max_s": 0.001588594446170296,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015368620569230773,
+   "python_peak_bytes": 115872,
+   "process_peak_bytes": 118784,
+   "observed": {
+    "different_rankings": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "rounded key",
+   "size": "small",
+   "samples": 10,
+   "loops": 64,
+   "wall_median_s": 0.0015990068124978052,
+   "wall_min_s": 0.0015710726093516314,
+   "wall_max_s": 0.001619528328120623,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015972446906250015,
+   "python_peak_bytes": 111472,
+   "process_peak_bytes": 57344,
+   "observed": {
+    "different_rankings": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "add as they come",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.015316843833261373,
+   "wall_min_s": 0.014948769833305656,
+   "wall_max_s": 0.015593108333329534,
+   "wall_p95_s": null,
+   "cpu_s": 0.01529285693333331,
+   "python_peak_bytes": 1492680,
+   "process_peak_bytes": 1482752,
+   "observed": {
+    "different_rankings": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "rounded once",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.025057882249939212,
+   "wall_min_s": 0.024734550499942998,
+   "wall_max_s": 0.025730347750140936,
+   "wall_p95_s": null,
+   "cpu_s": 0.02511462870000003,
+   "python_peak_bytes": 1497088,
+   "process_peak_bytes": 1753088,
+   "observed": {
+    "different_rankings": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "rounded key",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.025865279500067118,
+   "wall_min_s": 0.02540041675001703,
+   "wall_max_s": 0.02662863700015805,
+   "wall_p95_s": null,
+   "cpu_s": 0.025885665250000002,
+   "python_peak_bytes": 1492688,
+   "process_peak_bytes": 1564672,
+   "observed": {
+    "different_rankings": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "add as they come",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0890501879985095,
+   "wall_min_s": 0.08721568600049068,
+   "wall_max_s": 0.09298495700022613,
+   "wall_p95_s": null,
+   "cpu_s": 0.08963749900000018,
+   "python_peak_bytes": 7311352,
+   "process_peak_bytes": 8974336,
+   "observed": {
+    "different_rankings": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "rounded once",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13706799749979837,
+   "wall_min_s": 0.1340128990013909,
+   "wall_max_s": 0.1428001049989689,
+   "wall_p95_s": null,
+   "cpu_s": 0.1370235850000004,
+   "python_peak_bytes": 7315712,
+   "process_peak_bytes": 8884224,
+   "observed": {
+    "different_rankings": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "rounded key",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1439744654999231,
+   "wall_min_s": 0.13804741199965065,
+   "wall_max_s": 0.1478693849985575,
+   "wall_p95_s": null,
+   "cpu_s": 0.14308059400000026,
+   "python_peak_bytes": 7311312,
+   "process_peak_bytes": 8908800,
+   "observed": {
+    "different_rankings": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "six rankings of the same items; there should be one ranking, not six",
+ "time_is_secondary": true
+}

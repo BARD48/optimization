@@ -1,0 +1,140 @@
+{
+ "technique": "serialization.focused_excerpt",
+ "reference": "the beginning",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4039999989279295e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "the beginning",
+   "size": "small",
+   "samples": 10,
+   "loops": 14122,
+   "wall_median_s": 7.106162689412809e-06,
+   "wall_min_s": 7.0261442431056835e-06,
+   "wall_max_s": 7.159247840194457e-06,
+   "wall_p95_s": null,
+   "cpu_s": 7.09744344993627e-06,
+   "python_peak_bytes": 9739,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wanted_words_seen": 0.1,
+    "characters": 3000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "around the words",
+   "size": "small",
+   "samples": 10,
+   "loops": 22,
+   "wall_median_s": 0.004426135477263993,
+   "wall_min_s": 0.004345545499993684,
+   "wall_max_s": 0.004645679999984251,
+   "wall_p95_s": null,
+   "cpu_s": 0.004473337790909094,
+   "python_peak_bytes": 77531,
+   "process_peak_bytes": 278528,
+   "observed": {
+    "wanted_words_seen": 1.0,
+    "characters": 2869
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the beginning",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3482,
+   "wall_median_s": 2.8164595634488153e-05,
+   "wall_min_s": 2.7824387708612475e-05,
+   "wall_max_s": 2.9205629810561524e-05,
+   "wall_p95_s": null,
+   "cpu_s": 2.8328543193566902e-05,
+   "python_peak_bytes": 36391,
+   "process_peak_bytes": 24576,
+   "observed": {
+    "wanted_words_seen": 0.0,
+    "characters": 12000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "around the words",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06112959950041841,
+   "wall_min_s": 0.060419641499720456,
+   "wall_max_s": 0.06209365150061785,
+   "wall_p95_s": null,
+   "cpu_s": 0.061197517,
+   "python_peak_bytes": 314655,
+   "process_peak_bytes": 450560,
+   "observed": {
+    "wanted_words_seen": 1.0,
+    "characters": 11446
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the beginning",
+   "size": "large",
+   "samples": 10,
+   "loops": 2192,
+   "wall_median_s": 4.289847650598679e-05,
+   "wall_min_s": 4.208888047446801e-05,
+   "wall_max_s": 4.5027094890336055e-05,
+   "wall_p95_s": null,
+   "cpu_s": 4.3119456250000005e-05,
+   "python_peak_bytes": 54223,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wanted_words_seen": 0.006,
+    "characters": 18000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "around the words",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.22480589249971672,
+   "wall_min_s": 0.2191546729991387,
+   "wall_max_s": 0.23736114200073644,
+   "wall_p95_s": null,
+   "cpu_s": 0.22570285069999993,
+   "python_peak_bytes": 747191,
+   "process_peak_bytes": 684032,
+   "observed": {
+    "wanted_words_seen": 1.0,
+    "characters": 17185
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "both show true parts of the text within the same limit; look at the words seen",
+ "time_is_secondary": true
+}

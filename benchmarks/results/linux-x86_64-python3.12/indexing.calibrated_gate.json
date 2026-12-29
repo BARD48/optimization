@@ -1,0 +1,140 @@
+{
+ "technique": "indexing.calibrated_gate",
+ "reference": "always",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.745999998803427e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "always",
+   "size": "small",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005649322972203663,
+   "wall_min_s": 0.005599966944424118,
+   "wall_max_s": 0.005816614222213603,
+   "wall_p95_s": null,
+   "cpu_s": 0.005663279438888888,
+   "python_peak_bytes": 3927,
+   "process_peak_bytes": 0,
+   "observed": {
+    "stage_runs": 80,
+    "useful_missed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "calibrated gate",
+   "size": "small",
+   "samples": 10,
+   "loops": 33,
+   "wall_median_s": 0.003020947378789777,
+   "wall_min_s": 0.003001760181811705,
+   "wall_max_s": 0.0030414975757814705,
+   "wall_p95_s": null,
+   "cpu_s": 0.0030228879000000005,
+   "python_peak_bytes": 4293,
+   "process_peak_bytes": 0,
+   "observed": {
+    "stage_runs": 42,
+    "useful_missed": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.14142389900052876,
+   "wall_min_s": 0.1396705999995902,
+   "wall_max_s": 0.14305932600018423,
+   "wall_p95_s": null,
+   "cpu_s": 0.1413387737999999,
+   "python_peak_bytes": 53209,
+   "process_peak_bytes": 49152,
+   "observed": {
+    "stage_runs": 2000,
+    "useful_missed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "calibrated gate",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06242359149996446,
+   "wall_min_s": 0.0618662779997976,
+   "wall_max_s": 0.0635760489999484,
+   "wall_p95_s": null,
+   "cpu_s": 0.06254426599999999,
+   "python_peak_bytes": 52093,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "stage_runs": 863,
+    "useful_missed": 28
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3556914680002592,
+   "wall_min_s": 0.35183302699988417,
+   "wall_max_s": 0.3836753850000605,
+   "wall_p95_s": null,
+   "cpu_s": 0.3585774872,
+   "python_peak_bytes": 131288,
+   "process_peak_bytes": 0,
+   "observed": {
+    "stage_runs": 5000,
+    "useful_missed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "calibrated gate",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.15637386299977152,
+   "wall_min_s": 0.153443600999708,
+   "wall_max_s": 0.16336080400014907,
+   "wall_p95_s": null,
+   "cpu_s": 0.15713506689999993,
+   "python_peak_bytes": 126410,
+   "process_peak_bytes": 131072,
+   "observed": {
+    "stage_runs": 2150,
+    "useful_missed": 93
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the gate may miss one useful input in twenty; look at useful_missed as well as the time",
+ "time_is_secondary": false
+}

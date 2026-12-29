@@ -1,0 +1,188 @@
+{
+ "technique": "imaging.check_before_decode",
+ "reference": "decode, then check",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8490000002202578e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "decode, then check",
+   "size": "small",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.004010211695656282,
+   "wall_min_s": 0.003981603217376371,
+   "wall_max_s": 0.004054722869509335,
+   "wall_p95_s": null,
+   "cpu_s": 0.004014834526086955,
+   "python_peak_bytes": 61568,
+   "process_peak_bytes": 0,
+   "observed": {
+    "refused": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "library's open only",
+   "size": "small",
+   "samples": 10,
+   "loops": 1023,
+   "wall_median_s": 9.716924633470046e-05,
+   "wall_min_s": 9.505896578706017e-05,
+   "wall_max_s": 0.00010100371065596892,
+   "wall_p95_s": null,
+   "cpu_s": 9.733079540566967e-05,
+   "python_peak_bytes": 5895,
+   "process_peak_bytes": 184320,
+   "observed": {
+    "refused": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "header only",
+   "size": "small",
+   "samples": 10,
+   "loops": 3690,
+   "wall_median_s": 2.6702087805135558e-05,
+   "wall_min_s": 2.6612517614975897e-05,
+   "wall_max_s": 2.7994910568749118e-05,
+   "wall_p95_s": null,
+   "cpu_s": 2.6823398970189714e-05,
+   "python_peak_bytes": 1724,
+   "process_peak_bytes": 0,
+   "observed": {
+    "refused": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "decode, then check",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.031822068166851146,
+   "wall_min_s": 0.03128759633364098,
+   "wall_max_s": 0.03569650500018421,
+   "wall_p95_s": null,
+   "cpu_s": 0.03243656630000006,
+   "python_peak_bytes": 136533,
+   "process_peak_bytes": 167936,
+   "observed": {
+    "refused": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "library's open only",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1022,
+   "wall_median_s": 9.650568688869155e-05,
+   "wall_min_s": 9.423399021452746e-05,
+   "wall_max_s": 0.000101276644813799,
+   "wall_p95_s": null,
+   "cpu_s": 9.699726125244616e-05,
+   "python_peak_bytes": 6071,
+   "process_peak_bytes": 0,
+   "observed": {
+    "refused": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "header only",
+   "size": "medium",
+   "samples": 10,
+   "loops": 957,
+   "wall_median_s": 0.00010430250052251405,
+   "wall_min_s": 0.00010368579205913168,
+   "wall_max_s": 0.00010487501149498792,
+   "wall_p95_s": null,
+   "cpu_s": 0.00010428851661442019,
+   "python_peak_bytes": 1903,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "refused": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "decode, then check",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.22421834250053507,
+   "wall_min_s": 0.22173809400010214,
+   "wall_max_s": 0.23263200400106143,
+   "wall_p95_s": null,
+   "cpu_s": 0.22520057749999972,
+   "python_peak_bytes": 137364,
+   "process_peak_bytes": 0,
+   "observed": {
+    "refused": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "library's open only",
+   "size": "large",
+   "samples": 10,
+   "loops": 1052,
+   "wall_median_s": 9.5350934885096e-05,
+   "wall_min_s": 9.350350475399763e-05,
+   "wall_max_s": 9.99353184399207e-05,
+   "wall_p95_s": null,
+   "cpu_s": 9.555366368821315e-05,
+   "python_peak_bytes": 6122,
+   "process_peak_bytes": 0,
+   "observed": {
+    "refused": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "header only",
+   "size": "large",
+   "samples": 10,
+   "loops": 180,
+   "wall_median_s": 0.0005603720972228781,
+   "wall_min_s": 0.0005539202444399254,
+   "wall_max_s": 0.0005841699888959636,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005632623027777781,
+   "python_peak_bytes": 1904,
+   "process_peak_bytes": 8192,
+   "observed": {
+    "refused": 2
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "every variant must accept and refuse the same files and read the same sizes",
+ "time_is_secondary": false
+}

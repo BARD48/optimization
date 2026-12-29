@@ -1,0 +1,140 @@
+{
+ "technique": "io.immutable_assets",
+ "reference": "ask about every file",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5009999998483181e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "ask about every file",
+   "size": "small",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.006965802366600353,
+   "wall_min_s": 0.0067805495333838435,
+   "wall_max_s": 0.008673203066549225,
+   "wall_p95_s": null,
+   "cpu_s": 0.007242996320000001,
+   "python_peak_bytes": 99300,
+   "process_peak_bytes": 524288,
+   "observed": {
+    "requests": 28,
+    "sent_by_server": 15956
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "digest in the name",
+   "size": "small",
+   "samples": 10,
+   "loops": 29,
+   "wall_median_s": 0.0035401082758308522,
+   "wall_min_s": 0.003404790344826199,
+   "wall_max_s": 0.005163924896523581,
+   "wall_p95_s": null,
+   "cpu_s": 0.00383306594137931,
+   "python_peak_bytes": 92326,
+   "process_peak_bytes": 573440,
+   "observed": {
+    "requests": 12,
+    "sent_by_server": 16520
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask about every file",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.030947430833293765,
+   "wall_min_s": 0.02867387799960852,
+   "wall_max_s": 0.04473528400012583,
+   "wall_p95_s": null,
+   "cpu_s": 0.03602475080000003,
+   "python_peak_bytes": 2711397,
+   "process_peak_bytes": 2875392,
+   "observed": {
+    "requests": 114,
+    "sent_by_server": 375654
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "digest in the name",
+   "size": "medium",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.01035727329999645,
+   "wall_min_s": 0.010049121500014736,
+   "wall_max_s": 0.013448337299996638,
+   "wall_p95_s": null,
+   "cpu_s": 0.011572442630000004,
+   "python_peak_bytes": 2745355,
+   "process_peak_bytes": 3162112,
+   "observed": {
+    "requests": 26,
+    "sent_by_server": 385955
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask about every file",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11195870699975785,
+   "wall_min_s": 0.10936290999961784,
+   "wall_max_s": 0.1397062560008635,
+   "wall_p95_s": null,
+   "cpu_s": 0.11703907980000014,
+   "python_peak_bytes": 10557477,
+   "process_peak_bytes": 10506240,
+   "observed": {
+    "requests": 460,
+    "sent_by_server": 971502
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "digest in the name",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.02846507883320252,
+   "wall_min_s": 0.027861052000541047,
+   "wall_max_s": 0.043062111333104745,
+   "wall_p95_s": null,
+   "cpu_s": 0.030243806866666716,
+   "python_peak_bytes": 10598981,
+   "process_peak_bytes": 10752000,
+   "observed": {
+    "requests": 57,
+    "sent_by_server": 943636
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a local server answers at once; over a network each request also costs a round trip",
+ "time_is_secondary": true
+}

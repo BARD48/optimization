@@ -1,0 +1,146 @@
+{
+ "technique": "io.revisit_interval",
+ "reference": "every 24 h",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4260000007482176e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "every 24 h",
+   "size": "small",
+   "samples": 10,
+   "loops": 20,
+   "wall_median_s": 0.005101900900035617,
+   "wall_min_s": 0.005005268850072753,
+   "wall_max_s": 0.005436382249990856,
+   "wall_p95_s": null,
+   "cpu_s": 0.005132792899999999,
+   "python_peak_bytes": 26872,
+   "process_peak_bytes": 0,
+   "observed": {
+    "visits": 3000,
+    "most_in_one_hour": 50,
+    "stale_share": 0.0715
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "4 h to 14 days",
+   "size": "small",
+   "samples": 10,
+   "loops": 25,
+   "wall_median_s": 0.004174377239978639,
+   "wall_min_s": 0.004129686119995313,
+   "wall_max_s": 0.004488780920000863,
+   "wall_p95_s": null,
+   "cpu_s": 0.004210185759999998,
+   "python_peak_bytes": 95304,
+   "process_peak_bytes": 12288,
+   "observed": {
+    "visits": 1552,
+    "most_in_one_hour": 14,
+    "stale_share": 0.057
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every 24 h",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05473350600050253,
+   "wall_min_s": 0.054131272499944316,
+   "wall_max_s": 0.055438111000512436,
+   "wall_p95_s": null,
+   "cpu_s": 0.05472760700000001,
+   "python_peak_bytes": 134368,
+   "process_peak_bytes": 98304,
+   "observed": {
+    "visits": 30000,
+    "most_in_one_hour": 500,
+    "stale_share": 0.1145
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "4 h to 14 days",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06083226249984364,
+   "wall_min_s": 0.0602566339994155,
+   "wall_max_s": 0.06177339350051625,
+   "wall_p95_s": null,
+   "cpu_s": 0.060904799950000046,
+   "python_peak_bytes": 280264,
+   "process_peak_bytes": 106496,
+   "observed": {
+    "visits": 21519,
+    "most_in_one_hour": 89,
+    "stale_share": 0.09
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every 24 h",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.17615955350083823,
+   "wall_min_s": 0.1737709700009873,
+   "wall_max_s": 0.17875103299957118,
+   "wall_p95_s": null,
+   "cpu_s": 0.17608517029999993,
+   "python_peak_bytes": 396704,
+   "process_peak_bytes": 327680,
+   "observed": {
+    "visits": 90000,
+    "most_in_one_hour": 1500,
+    "stale_share": 0.1137
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "4 h to 14 days",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1897035384999981,
+   "wall_min_s": 0.1847056189999421,
+   "wall_max_s": 0.19464447499922244,
+   "wall_p95_s": null,
+   "cpu_s": 0.18941542880000045,
+   "python_peak_bytes": 550296,
+   "process_peak_bytes": 524288,
+   "observed": {
+    "visits": 63781,
+    "most_in_one_hour": 262,
+    "stale_share": 0.0943
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "simulated time; stale_share is the part of the time in which a stored page was out of date",
+ "time_is_secondary": true
+}

@@ -1,0 +1,134 @@
+{
+ "technique": "reliability.guarded_slots",
+ "reference": "release on the last line",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3919999997114019e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "release on the last line",
+   "size": "small",
+   "samples": 10,
+   "loops": 123,
+   "wall_median_s": 0.0008373313211324592,
+   "wall_min_s": 0.0008268742764139609,
+   "wall_max_s": 0.0008938387886220467,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008409652967479675,
+   "python_peak_bytes": 121095,
+   "process_peak_bytes": 159744,
+   "observed": {
+    "slots_never_given_back": 443
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lease",
+   "size": "small",
+   "samples": 10,
+   "loops": 51,
+   "wall_median_s": 0.002022985235289168,
+   "wall_min_s": 0.0019936662549084492,
+   "wall_max_s": 0.002039261392151364,
+   "wall_p95_s": null,
+   "cpu_s": 0.002020263643137255,
+   "python_peak_bytes": 122288,
+   "process_peak_bytes": 0,
+   "observed": {
+    "slots_never_given_back": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "release on the last line",
+   "size": "medium",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009067521272713335,
+   "wall_min_s": 0.00893280327264537,
+   "wall_max_s": 0.009309698454506526,
+   "wall_p95_s": null,
+   "cpu_s": 0.009074656899999993,
+   "python_peak_bytes": 1392741,
+   "process_peak_bytes": 1294336,
+   "observed": {
+    "slots_never_given_back": 4243
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lease",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.020939260100021784,
+   "wall_min_s": 0.02074148719984805,
+   "wall_max_s": 0.02108847359995707,
+   "wall_p95_s": null,
+   "cpu_s": 0.020916490040000006,
+   "python_peak_bytes": 1394133,
+   "process_peak_bytes": 1069056,
+   "observed": {
+    "slots_never_given_back": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "release on the last line",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.046377201750146924,
+   "wall_min_s": 0.045868879499721515,
+   "wall_max_s": 0.049314417999994475,
+   "wall_p95_s": null,
+   "cpu_s": 0.04671731600000002,
+   "python_peak_bytes": 7134143,
+   "process_peak_bytes": 7061504,
+   "observed": {
+    "slots_never_given_back": 21524
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lease",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10660992750035803,
+   "wall_min_s": 0.1043116029995872,
+   "wall_max_s": 0.10744603599960101,
+   "wall_p95_s": null,
+   "cpu_s": 0.10645248079999999,
+   "python_peak_bytes": 7135535,
+   "process_peak_bytes": 7069696,
+   "observed": {
+    "slots_never_given_back": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a service with fewer slots than slots_never_given_back would have stopped answering",
+ "time_is_secondary": true
+}

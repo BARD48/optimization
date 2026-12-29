@@ -1,0 +1,164 @@
+{
+ "technique": "concurrency.refusal_cause",
+ "reference": "every refusal lowers the limit",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6440000001338717e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "every refusal lowers the limit",
+   "size": "small",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.00396529522917414,
+   "wall_min_s": 0.003926298708317215,
+   "wall_max_s": 0.00409955345836958,
+   "wall_p95_s": null,
+   "cpu_s": 0.003988030633333335,
+   "python_peak_bytes": 283588,
+   "process_peak_bytes": 503808,
+   "observed": {
+    "rate_done_after_s": 26.0,
+    "rate_refusals": 1,
+    "rate_mean_slots": 25.6,
+    "parallel_done_after_s": 28.0,
+    "parallel_refusals": 2,
+    "parallel_mean_slots": 20.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "only refusals above the proven number",
+   "size": "small",
+   "samples": 10,
+   "loops": 22,
+   "wall_median_s": 0.004573860045514844,
+   "wall_min_s": 0.004495491045418021,
+   "wall_max_s": 0.004635102227273985,
+   "wall_p95_s": null,
+   "cpu_s": 0.004576642654545454,
+   "python_peak_bytes": 292436,
+   "process_peak_bytes": 544768,
+   "observed": {
+    "rate_done_after_s": 18.0,
+    "rate_refusals": 1,
+    "rate_mean_slots": 32.7,
+    "parallel_done_after_s": 28.0,
+    "parallel_refusals": 2,
+    "parallel_mean_slots": 20.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every refusal lowers the limit",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.01921972119998827,
+   "wall_min_s": 0.019052232000103687,
+   "wall_max_s": 0.019652464799946756,
+   "wall_p95_s": null,
+   "cpu_s": 0.01926781307999998,
+   "python_peak_bytes": 1294396,
+   "process_peak_bytes": 1732608,
+   "observed": {
+    "rate_done_after_s": 128.0,
+    "rate_refusals": 3,
+    "rate_mean_slots": 20.5,
+    "parallel_done_after_s": 144.0,
+    "parallel_refusals": 4,
+    "parallel_mean_slots": 17.7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "only refusals above the proven number",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02349725149997539,
+   "wall_min_s": 0.02310414524981752,
+   "wall_max_s": 0.024470200749874493,
+   "wall_p95_s": null,
+   "cpu_s": 0.02363284012500002,
+   "python_peak_bytes": 1304243,
+   "process_peak_bytes": 1728512,
+   "observed": {
+    "rate_done_after_s": 98.0,
+    "rate_refusals": 9,
+    "rate_mean_slots": 39.1,
+    "parallel_done_after_s": 144.0,
+    "parallel_refusals": 4,
+    "parallel_mean_slots": 17.7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every refusal lowers the limit",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06356218299970351,
+   "wall_min_s": 0.06272629799968854,
+   "wall_max_s": 0.06597755400071037,
+   "wall_p95_s": null,
+   "cpu_s": 0.06370312079999998,
+   "python_peak_bytes": 4291163,
+   "process_peak_bytes": 5619712,
+   "observed": {
+    "rate_done_after_s": 428.0,
+    "rate_refusals": 9,
+    "rate_mean_slots": 19.7,
+    "parallel_done_after_s": 484.0,
+    "parallel_refusals": 12,
+    "parallel_mean_slots": 17.4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "only refusals above the proven number",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07830115700016904,
+   "wall_min_s": 0.07726937699953851,
+   "wall_max_s": 0.08270852900022874,
+   "wall_p95_s": null,
+   "cpu_s": 0.07903084120000008,
+   "python_peak_bytes": 4303443,
+   "process_peak_bytes": 4878336,
+   "observed": {
+    "rate_done_after_s": 334.0,
+    "rate_refusals": 33,
+    "rate_mean_slots": 45.5,
+    "parallel_done_after_s": 484.0,
+    "parallel_refusals": 12,
+    "parallel_mean_slots": 17.4
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "all seconds are simulated; 'rate' is a service with a limit for each 10 seconds, 'parallel' one with a limit on calls at the same time",
+ "time_is_secondary": true
+}

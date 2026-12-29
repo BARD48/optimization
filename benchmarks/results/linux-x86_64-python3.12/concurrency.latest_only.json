@@ -1,0 +1,146 @@
+{
+ "technique": "concurrency.latest_only",
+ "reference": "run all",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.1180000001331791e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "run all",
+   "size": "small",
+   "samples": 10,
+   "loops": 25,
+   "wall_median_s": 0.004077735399987432,
+   "wall_min_s": 0.003978221119978116,
+   "wall_max_s": 0.004195533159945626,
+   "wall_p95_s": null,
+   "cpu_s": 0.004080498427999998,
+   "python_peak_bytes": 29841,
+   "process_peak_bytes": 253952,
+   "observed": {
+    "right_at_the_end": 0.25,
+    "work_steps": 320,
+    "published": 64
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "latest only",
+   "size": "small",
+   "samples": 10,
+   "loops": 42,
+   "wall_median_s": 0.0023916060118998367,
+   "wall_min_s": 0.002365006976149397,
+   "wall_max_s": 0.002463738452379836,
+   "wall_p95_s": null,
+   "cpu_s": 0.0024000387904761903,
+   "python_peak_bytes": 18875,
+   "process_peak_bytes": 380928,
+   "observed": {
+    "right_at_the_end": 1.0,
+    "work_steps": 142,
+    "published": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "run all",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.020080676499856055,
+   "wall_min_s": 0.019762368200099446,
+   "wall_max_s": 0.021476558400172506,
+   "wall_p95_s": null,
+   "cpu_s": 0.02030351516000003,
+   "python_peak_bytes": 32117,
+   "process_peak_bytes": 475136,
+   "observed": {
+    "right_at_the_end": 0.45,
+    "work_steps": 1600,
+    "published": 320
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "latest only",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.01122303599994565,
+   "wall_min_s": 0.010983513000004072,
+   "wall_max_s": 0.01158600611112585,
+   "wall_p95_s": null,
+   "cpu_s": 0.011214552011111111,
+   "python_peak_bytes": 18984,
+   "process_peak_bytes": 262144,
+   "observed": {
+    "right_at_the_end": 1.0,
+    "work_steps": 682,
+    "published": 44
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "run all",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07462006349942385,
+   "wall_min_s": 0.07382052000139083,
+   "wall_max_s": 0.08268245100043714,
+   "wall_p95_s": null,
+   "cpu_s": 0.07539773890000001,
+   "python_peak_bytes": 32181,
+   "process_peak_bytes": 487424,
+   "observed": {
+    "right_at_the_end": 0.31333333333333335,
+    "work_steps": 6000,
+    "published": 1200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "latest only",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.040328642499844136,
+   "wall_min_s": 0.03945969250071357,
+   "wall_max_s": 0.041601867499593936,
+   "wall_p95_s": null,
+   "cpu_s": 0.04042890370000003,
+   "python_peak_bytes": 19075,
+   "process_peak_bytes": 438272,
+   "observed": {
+    "right_at_the_end": 1.0,
+    "work_steps": 2420,
+    "published": 165
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "right_at_the_end is the share of boxes that end with the answer to their last text",
+ "time_is_secondary": false
+}

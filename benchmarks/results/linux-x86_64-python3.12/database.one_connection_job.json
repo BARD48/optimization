@@ -1,0 +1,152 @@
+{
+ "technique": "database.one_connection_job",
+ "reference": "borrow per step",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5930000003550049e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "borrow per step",
+   "size": "small",
+   "samples": 10,
+   "loops": 49,
+   "wall_median_s": 0.0020661217755072615,
+   "wall_min_s": 0.0020381258979554964,
+   "wall_max_s": 0.0021154655918582312,
+   "wall_p95_s": null,
+   "cpu_s": 0.0020676807632653066,
+   "python_peak_bytes": 111624,
+   "process_peak_bytes": 434176,
+   "observed": {
+    "simulated_s": 0.87,
+    "jobs_at_a_time": 18,
+    "short_query_wait_s": 0.003,
+    "overlaps": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hold for the job",
+   "size": "small",
+   "samples": 10,
+   "loops": 59,
+   "wall_median_s": 0.0017139562372811548,
+   "wall_min_s": 0.0016939506610269437,
+   "wall_max_s": 0.0017461995254453248,
+   "wall_p95_s": null,
+   "cpu_s": 0.001715942944067797,
+   "python_peak_bytes": 96608,
+   "process_peak_bytes": 315392,
+   "observed": {
+    "simulated_s": 2.54,
+    "jobs_at_a_time": 4,
+    "short_query_wait_s": 0.206,
+    "overlaps": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "borrow per step",
+   "size": "medium",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.00850262358327806,
+   "wall_min_s": 0.00842199625003559,
+   "wall_max_s": 0.008644640916675902,
+   "wall_p95_s": null,
+   "cpu_s": 0.008520831216666669,
+   "python_peak_bytes": 502096,
+   "process_peak_bytes": 598016,
+   "observed": {
+    "simulated_s": 0.99,
+    "jobs_at_a_time": 90,
+    "short_query_wait_s": 0.015,
+    "overlaps": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hold for the job",
+   "size": "medium",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.0071649857691227226,
+   "wall_min_s": 0.007101715461500974,
+   "wall_max_s": 0.007336402769187071,
+   "wall_p95_s": null,
+   "cpu_s": 0.007203804530769224,
+   "python_peak_bytes": 403712,
+   "process_peak_bytes": 487424,
+   "observed": {
+    "simulated_s": 11.78,
+    "jobs_at_a_time": 4,
+    "short_query_wait_s": 1.089,
+    "overlaps": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "borrow per step",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.034996910333575215,
+   "wall_min_s": 0.03342378099963147,
+   "wall_max_s": 0.04652643166627968,
+   "wall_p95_s": null,
+   "cpu_s": 0.03632375836666668,
+   "python_peak_bytes": 1970676,
+   "process_peak_bytes": 1978368,
+   "observed": {
+    "simulated_s": 2.33,
+    "jobs_at_a_time": 360,
+    "short_query_wait_s": 0.162,
+    "overlaps": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hold for the job",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.028251120249933592,
+   "wall_min_s": 0.027692792500147334,
+   "wall_max_s": 0.043076826500055176,
+   "wall_p95_s": null,
+   "cpu_s": 0.030365529025000004,
+   "python_peak_bytes": 1569672,
+   "process_peak_bytes": 1576960,
+   "observed": {
+    "simulated_s": 45.38,
+    "jobs_at_a_time": 4,
+    "short_query_wait_s": 4.449,
+    "overlaps": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "simulated: a pool of 4, and jobs whose steps mostly wait for another service",
+ "time_is_secondary": true
+}

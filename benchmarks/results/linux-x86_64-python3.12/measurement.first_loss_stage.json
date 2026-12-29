@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.first_loss_stage",
+ "reference": "end score",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6340000001946464e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "end score",
+   "size": "small",
+   "samples": 10,
+   "loops": 817,
+   "wall_median_s": 0.0001239564895945394,
+   "wall_min_s": 0.00012026226193321506,
+   "wall_max_s": 0.00012791005997509454,
+   "wall_p95_s": null,
+   "cpu_s": 0.00012415795948592405,
+   "python_peak_bytes": 1848,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "found": 79,
+    "stages_named": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "first loss",
+   "size": "small",
+   "samples": 10,
+   "loops": 32,
+   "wall_median_s": 0.003096311343739444,
+   "wall_min_s": 0.003071896468725299,
+   "wall_max_s": 0.0031477224375180413,
+   "wall_p95_s": null,
+   "cpu_s": 0.0031007893093749988,
+   "python_peak_bytes": 39192,
+   "process_peak_bytes": 24576,
+   "observed": {
+    "found": 79,
+    "stages_named": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "end score",
+   "size": "medium",
+   "samples": 10,
+   "loops": 127,
+   "wall_median_s": 0.0007820817834683799,
+   "wall_min_s": 0.0007741433307137771,
+   "wall_max_s": 0.0008028649133805407,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007830485346456699,
+   "python_peak_bytes": 1912,
+   "process_peak_bytes": 131072,
+   "observed": {
+    "found": 362,
+    "stages_named": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "first loss",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.01552298450003166,
+   "wall_min_s": 0.015436623714257231,
+   "wall_max_s": 0.01578118142866255,
+   "wall_p95_s": null,
+   "cpu_s": 0.01555941602857142,
+   "python_peak_bytes": 177412,
+   "process_peak_bytes": 61440,
+   "observed": {
+    "found": 362,
+    "stages_named": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "end score",
+   "size": "large",
+   "samples": 10,
+   "loops": 25,
+   "wall_median_s": 0.004120638259992119,
+   "wall_min_s": 0.004032360999990488,
+   "wall_max_s": 0.005034218080036226,
+   "wall_p95_s": null,
+   "cpu_s": 0.004269988112,
+   "python_peak_bytes": 1912,
+   "process_peak_bytes": 0,
+   "observed": {
+    "found": 1934,
+    "stages_named": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "first loss",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07898400100020808,
+   "wall_min_s": 0.07758955600002082,
+   "wall_max_s": 0.08455201200013107,
+   "wall_p95_s": null,
+   "cpu_s": 0.07921625939999996,
+   "python_peak_bytes": 661468,
+   "process_peak_bytes": 561152,
+   "observed": {
+    "found": 1934,
+    "stages_named": 3
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "stages_named: stages to which lost items were attributed",
+ "time_is_secondary": true
+}

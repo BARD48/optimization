@@ -1,0 +1,134 @@
+{
+ "technique": "database.bulk_update",
+ "reference": "one by one",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3570000003682026e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one by one",
+   "size": "small",
+   "samples": 10,
+   "loops": 126,
+   "wall_median_s": 0.0008039460119092952,
+   "wall_min_s": 0.0007920733095243267,
+   "wall_max_s": 0.0008394571349281395,
+   "wall_p95_s": null,
+   "cpu_s": 0.000806688304761905,
+   "python_peak_bytes": 19053,
+   "process_peak_bytes": 90112,
+   "observed": {
+    "statements": 500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "joined list",
+   "size": "small",
+   "samples": 10,
+   "loops": 95,
+   "wall_median_s": 0.0010288629105209687,
+   "wall_min_s": 0.0010097503368390454,
+   "wall_max_s": 0.0010761952315653234,
+   "wall_p95_s": null,
+   "cpu_s": 0.001031921953684211,
+   "python_peak_bytes": 130179,
+   "process_peak_bytes": 389120,
+   "observed": {
+    "statements": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one by one",
+   "size": "medium",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.008213416958293845,
+   "wall_min_s": 0.008172597416584418,
+   "wall_max_s": 0.008387547500054401,
+   "wall_p95_s": null,
+   "cpu_s": 0.008224377900000005,
+   "python_peak_bytes": 19277,
+   "process_peak_bytes": 401408,
+   "observed": {
+    "statements": 5000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "joined list",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.010795268666697666,
+   "wall_min_s": 0.01064548222206617,
+   "wall_max_s": 0.010927427000044392,
+   "wall_p95_s": null,
+   "cpu_s": 0.010786149844444445,
+   "python_peak_bytes": 1387271,
+   "process_peak_bytes": 1949696,
+   "observed": {
+    "statements": 39
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one by one",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.05520186349986034,
+   "wall_min_s": 0.05452076400069927,
+   "wall_max_s": 0.05756098399979237,
+   "wall_p95_s": null,
+   "cpu_s": 0.055480563599999935,
+   "python_peak_bytes": 20397,
+   "process_peak_bytes": 2490368,
+   "observed": {
+    "statements": 30000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "joined list",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07822712300003332,
+   "wall_min_s": 0.07752287699986482,
+   "wall_max_s": 0.08160368599965295,
+   "wall_p95_s": null,
+   "cpu_s": 0.07880005480000003,
+   "python_peak_bytes": 5412783,
+   "process_peak_bytes": 7757824,
+   "observed": {
+    "statements": 250
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "with a database server, every statement is a round trip on top of the time shown here",
+ "time_is_secondary": true
+}

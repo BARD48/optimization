@@ -1,0 +1,140 @@
+{
+ "technique": "io.layer_order",
+ "reference": "one copy, then install",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.566999999980112e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one copy, then install",
+   "size": "small",
+   "samples": 10,
+   "loops": 104,
+   "wall_median_s": 0.000948992860580452,
+   "wall_min_s": 0.0009322524519155615,
+   "wall_max_s": 0.0010853750192242073,
+   "wall_p95_s": null,
+   "cpu_s": 0.0009615494490384612,
+   "python_peak_bytes": 151429,
+   "process_peak_bytes": 270336,
+   "observed": {
+    "rebuilt_steps": 107,
+    "shipped_mb": 3791.5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "dependencies first",
+   "size": "small",
+   "samples": 10,
+   "loops": 99,
+   "wall_median_s": 0.001027286030306402,
+   "wall_min_s": 0.0010177996060666934,
+   "wall_max_s": 0.0010564268181813973,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010319984626262627,
+   "python_peak_bytes": 145754,
+   "process_peak_bytes": 385024,
+   "observed": {
+    "rebuilt_steps": 88,
+    "shipped_mb": 191.5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one copy, then install",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.010579812222204055,
+   "wall_min_s": 0.010474983111028754,
+   "wall_max_s": 0.010745349666548363,
+   "wall_p95_s": null,
+   "cpu_s": 0.010584048133333334,
+   "python_peak_bytes": 1815117,
+   "process_peak_bytes": 1658880,
+   "observed": {
+    "rebuilt_steps": 507,
+    "shipped_mb": 18270.6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "dependencies first",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.011044608722234747,
+   "wall_min_s": 0.010914679111212737,
+   "wall_max_s": 0.011162290222273441,
+   "wall_p95_s": null,
+   "cpu_s": 0.011035363366666677,
+   "python_peak_bytes": 1809596,
+   "process_peak_bytes": 1691648,
+   "observed": {
+    "rebuilt_steps": 426,
+    "shipped_mb": 1890.7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one copy, then install",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08694944099988788,
+   "wall_min_s": 0.08575220999955491,
+   "wall_max_s": 0.08975908799948229,
+   "wall_p95_s": null,
+   "cpu_s": 0.08754525539999998,
+   "python_peak_bytes": 14272916,
+   "process_peak_bytes": 15024128,
+   "observed": {
+    "rebuilt_steps": 1507,
+    "shipped_mb": 54734.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "dependencies first",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0881283019998591,
+   "wall_min_s": 0.08684623099907185,
+   "wall_max_s": 0.0926812620000419,
+   "wall_p95_s": null,
+   "cpu_s": 0.08869414500000002,
+   "python_peak_bytes": 14254985,
+   "process_peak_bytes": 15126528,
+   "observed": {
+    "rebuilt_steps": 1256,
+    "shipped_mb": 5054.9
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "simulated builds; the time is that of the simulation and says nothing about a builder",
+ "time_is_secondary": true
+}

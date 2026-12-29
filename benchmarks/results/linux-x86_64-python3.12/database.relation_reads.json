@@ -1,0 +1,134 @@
+{
+ "technique": "database.relation_reads",
+ "reference": "one ratio",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.340999999932535e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one ratio",
+   "size": "small",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02172467300010794,
+   "wall_min_s": 0.02123055399988516,
+   "wall_max_s": 0.025654968750131957,
+   "wall_p95_s": null,
+   "cpu_s": 0.0029172000499999976,
+   "python_peak_bytes": 5154,
+   "process_peak_bytes": 221184,
+   "observed": {
+    "relations_named": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "per relation",
+   "size": "small",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.026378983124914157,
+   "wall_min_s": 0.025671081999917078,
+   "wall_max_s": 0.03652834200011057,
+   "wall_p95_s": null,
+   "cpu_s": 0.0037637437749999947,
+   "python_peak_bytes": 10243,
+   "process_peak_bytes": 32768,
+   "observed": {
+    "relations_named": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one ratio",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.021833225500131448,
+   "wall_min_s": 0.021500091749658168,
+   "wall_max_s": 0.022783420999985537,
+   "wall_p95_s": null,
+   "cpu_s": 0.002855772125000011,
+   "python_peak_bytes": 5154,
+   "process_peak_bytes": 0,
+   "observed": {
+    "relations_named": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "per relation",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.02848177816667885,
+   "wall_min_s": 0.027805471666700516,
+   "wall_max_s": 0.03007606100012102,
+   "wall_p95_s": null,
+   "cpu_s": 0.0034847497333333217,
+   "python_peak_bytes": 10383,
+   "process_peak_bytes": 0,
+   "observed": {
+    "relations_named": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one ratio",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.026527518125021743,
+   "wall_min_s": 0.025809203249991697,
+   "wall_max_s": 0.033253752249947865,
+   "wall_p95_s": null,
+   "cpu_s": 0.0030399345000000078,
+   "python_peak_bytes": 5154,
+   "process_peak_bytes": 0,
+   "observed": {
+    "relations_named": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "per relation",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.03251228450017152,
+   "wall_min_s": 0.031986594499358034,
+   "wall_max_s": 0.036055915499673574,
+   "wall_p95_s": null,
+   "cpu_s": 0.003584641600000027,
+   "python_peak_bytes": 10383,
+   "process_peak_bytes": 0,
+   "observed": {
+    "relations_named": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "one table is read from below by construction; the question is who names it",
+ "time_is_secondary": true
+}

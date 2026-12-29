@@ -1,0 +1,134 @@
+{
+ "technique": "memory.drop_input_early",
+ "reference": "payload kept",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7219999994821933e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "payload kept",
+   "size": "small",
+   "samples": 10,
+   "loops": 94,
+   "wall_median_s": 0.0010954086702063348,
+   "wall_min_s": 0.0010590137978706868,
+   "wall_max_s": 0.001146748340430504,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010955001765957449,
+   "python_peak_bytes": 1419009,
+   "process_peak_bytes": 1581056,
+   "observed": {
+    "payloads_alive_during_wait": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "payload handed over",
+   "size": "small",
+   "samples": 10,
+   "loops": 163,
+   "wall_median_s": 0.0006372006748496699,
+   "wall_min_s": 0.0006202459509191289,
+   "wall_max_s": 0.000674589883439772,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006400015656441715,
+   "python_peak_bytes": 173350,
+   "process_peak_bytes": 339968,
+   "observed": {
+    "payloads_alive_during_wait": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "payload kept",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.019490753599984603,
+   "wall_min_s": 0.018896870000025955,
+   "wall_max_s": 0.02028832260002673,
+   "wall_p95_s": null,
+   "cpu_s": 0.019508867399999998,
+   "python_peak_bytes": 26657453,
+   "process_peak_bytes": 26869760,
+   "observed": {
+    "payloads_alive_during_wait": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "payload handed over",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.020588809599939847,
+   "wall_min_s": 0.02035735420013225,
+   "wall_max_s": 0.021524327199949768,
+   "wall_p95_s": null,
+   "cpu_s": 0.020671342399999997,
+   "python_peak_bytes": 702722,
+   "process_peak_bytes": 843776,
+   "observed": {
+    "payloads_alive_during_wait": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "payload kept",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07620662349972918,
+   "wall_min_s": 0.07449041300060344,
+   "wall_max_s": 0.0789583309997397,
+   "wall_p95_s": null,
+   "cpu_s": 0.07619952849999993,
+   "python_peak_bytes": 105823833,
+   "process_peak_bytes": 106172416,
+   "observed": {
+    "payloads_alive_during_wait": 400
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "payload handed over",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08269459050006844,
+   "wall_min_s": 0.08182054799999605,
+   "wall_max_s": 0.08542824199957977,
+   "wall_p95_s": null,
+   "cpu_s": 0.08294995409999997,
+   "python_peak_bytes": 1218402,
+   "process_peak_bytes": 1232896,
+   "observed": {
+    "payloads_alive_during_wait": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "payloads_alive_during_wait is counted when every request waits for the service",
+ "time_is_secondary": true
+}

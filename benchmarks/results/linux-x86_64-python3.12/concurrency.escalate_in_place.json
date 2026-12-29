@@ -1,0 +1,140 @@
+{
+ "technique": "concurrency.escalate_in_place",
+ "reference": "restart stronger",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.2810000011853617e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "restart stronger",
+   "size": "small",
+   "samples": 10,
+   "loops": 117,
+   "wall_median_s": 0.0008739129529918795,
+   "wall_min_s": 0.0008696474957322895,
+   "wall_max_s": 0.0009079751453100471,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008772286777777773,
+   "python_peak_bytes": 13688,
+   "process_peak_bytes": 32768,
+   "observed": {
+    "steps": 179,
+    "cost": 579
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "switch in place",
+   "size": "small",
+   "samples": 10,
+   "loops": 197,
+   "wall_median_s": 0.0005180328477167838,
+   "wall_min_s": 0.0005151525431474834,
+   "wall_max_s": 0.0005287919136997535,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005196487954314727,
+   "python_peak_bytes": 13080,
+   "process_peak_bytes": 0,
+   "observed": {
+    "steps": 103,
+    "cost": 199
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "restart stronger",
+   "size": "medium",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.009588154900029622,
+   "wall_min_s": 0.00955248450009094,
+   "wall_max_s": 0.009677487400040263,
+   "wall_p95_s": null,
+   "cpu_s": 0.00959469128999999,
+   "python_peak_bytes": 92252,
+   "process_peak_bytes": 0,
+   "observed": {
+    "steps": 1756,
+    "cost": 5756
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "switch in place",
+   "size": "medium",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.0056332833611223675,
+   "wall_min_s": 0.005608298055550322,
+   "wall_max_s": 0.005685286500010989,
+   "wall_p95_s": null,
+   "cpu_s": 0.005639167844444448,
+   "python_peak_bytes": 80756,
+   "process_peak_bytes": 0,
+   "observed": {
+    "steps": 1003,
+    "cost": 1991
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "restart stronger",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10625822949987196,
+   "wall_min_s": 0.10604907600099978,
+   "wall_max_s": 0.1339850740005204,
+   "wall_p95_s": null,
+   "cpu_s": 0.10912501269999994,
+   "python_peak_bytes": 1177524,
+   "process_peak_bytes": 512000,
+   "observed": {
+    "steps": 17511,
+    "cost": 57511
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "switch in place",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.0619916185000875,
+   "wall_min_s": 0.06178558050032734,
+   "wall_max_s": 0.06312552099916502,
+   "wall_p95_s": null,
+   "cpu_s": 0.062216373250000026,
+   "python_peak_bytes": 1048916,
+   "process_peak_bytes": 217088,
+   "observed": {
+    "steps": 10003,
+    "cost": 19971
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a step of the strong option is counted as five cheap ones",
+ "time_is_secondary": true
+}

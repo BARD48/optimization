@@ -1,0 +1,134 @@
+{
+ "technique": "database.rows_digest",
+ "reference": "fetch all rows",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4530000029822077e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "fetch all rows",
+   "size": "small",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.015290738083422184,
+   "wall_min_s": 0.014998843333463205,
+   "wall_max_s": 0.016457597999760765,
+   "wall_p95_s": null,
+   "cpu_s": 0.015508172083333337,
+   "python_peak_bytes": 4031371,
+   "process_peak_bytes": 3002368,
+   "observed": {
+    "rows_sent": 4000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "digest per range",
+   "size": "small",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.01950955280008202,
+   "wall_min_s": 0.019281255199894078,
+   "wall_max_s": 0.019938423600251554,
+   "wall_p95_s": null,
+   "cpu_s": 0.019551740299999988,
+   "python_peak_bytes": 297066,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rows_sent": 1229
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fetch all rows",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13032496550022188,
+   "wall_min_s": 0.12792396300028486,
+   "wall_max_s": 0.13394723199962755,
+   "wall_p95_s": null,
+   "cpu_s": 0.1305851995000002,
+   "python_peak_bytes": 30389937,
+   "process_peak_bytes": 20623360,
+   "observed": {
+    "rows_sent": 30000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "digest per range",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1074367715000335,
+   "wall_min_s": 0.10594288799984497,
+   "wall_max_s": 0.10950705499999458,
+   "wall_p95_s": null,
+   "cpu_s": 0.1075412853000001,
+   "python_peak_bytes": 334194,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rows_sent": 1424
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fetch all rows",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.27420987299956323,
+   "wall_min_s": 0.26488677599991206,
+   "wall_max_s": 0.28201002800051356,
+   "wall_p95_s": null,
+   "cpu_s": 0.2738328864,
+   "python_peak_bytes": 61034778,
+   "process_peak_bytes": 42373120,
+   "observed": {
+    "rows_sent": 60000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "digest per range",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.21079611949971877,
+   "wall_min_s": 0.2070128819996171,
+   "wall_max_s": 0.21459116999903927,
+   "wall_p95_s": null,
+   "cpu_s": 0.21061452450000023,
+   "python_peak_bytes": 377432,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "rows_sent": 1649
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "both copies are in this process, so sending a row costs nothing here, while the digests are computed by Python",
+ "time_is_secondary": true
+}

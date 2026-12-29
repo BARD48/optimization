@@ -1,0 +1,134 @@
+{
+ "technique": "reliability.regex_guard",
+ "reference": "search directly",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.2550000000620685e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "search directly",
+   "size": "small",
+   "samples": 10,
+   "loops": 145,
+   "wall_median_s": 0.000693687541388499,
+   "wall_min_s": 0.0006837737034496466,
+   "wall_max_s": 0.0007120860827603008,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006938646482758623,
+   "python_peak_bytes": 3306,
+   "process_peak_bytes": 8192,
+   "observed": {
+    "refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "check first",
+   "size": "small",
+   "samples": 10,
+   "loops": 153,
+   "wall_median_s": 0.000669080307185747,
+   "wall_min_s": 0.0006558004117644433,
+   "wall_max_s": 0.0007195224771315112,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006718455862745095,
+   "python_peak_bytes": 13406,
+   "process_peak_bytes": 0,
+   "observed": {
+    "refused": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "search directly",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.021405999099988547,
+   "wall_min_s": 0.021109788399917305,
+   "wall_max_s": 0.02168181259985431,
+   "wall_p95_s": null,
+   "cpu_s": 0.021432040800000003,
+   "python_peak_bytes": 4889,
+   "process_peak_bytes": 0,
+   "observed": {
+    "refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "check first",
+   "size": "medium",
+   "samples": 10,
+   "loops": 150,
+   "wall_median_s": 0.0006766595566659816,
+   "wall_min_s": 0.0006509371600016796,
+   "wall_max_s": 0.0006995476533362913,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006756172046666672,
+   "python_peak_bytes": 13411,
+   "process_peak_bytes": 0,
+   "observed": {
+    "refused": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "search directly",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.16850839450034982,
+   "wall_min_s": 0.1676845210004103,
+   "wall_max_s": 0.17198458900020341,
+   "wall_p95_s": null,
+   "cpu_s": 0.1694643492000001,
+   "python_peak_bytes": 4892,
+   "process_peak_bytes": 0,
+   "observed": {
+    "refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "check first",
+   "size": "large",
+   "samples": 10,
+   "loops": 150,
+   "wall_median_s": 0.0006646211800034507,
+   "wall_min_s": 0.0006547118599943739,
+   "wall_max_s": 0.0006872506333335574,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006680692360000015,
+   "python_peak_bytes": 13414,
+   "process_peak_bytes": 0,
+   "observed": {
+    "refused": 3
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "three more characters of hostile text take about eight times as long without the check",
+ "time_is_secondary": false
+}

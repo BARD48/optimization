@@ -1,0 +1,242 @@
+{
+ "technique": "memory.fewer_arenas",
+ "reference": "default",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.312999999947273e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "default",
+   "size": "small",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.024253798374957114,
+   "wall_min_s": 0.024005915750194617,
+   "wall_max_s": 0.025544539749944306,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004696551249999993,
+   "python_peak_bytes": 67157,
+   "process_peak_bytes": 0,
+   "observed": {
+    "retained_bytes": 9822208
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "1 arena",
+   "size": "small",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02052382662486707,
+   "wall_min_s": 0.020033464999869466,
+   "wall_max_s": 0.021432867250041454,
+   "wall_p95_s": null,
+   "cpu_s": 0.00044533092499999887,
+   "python_peak_bytes": 67319,
+   "process_peak_bytes": 0,
+   "observed": {
+    "retained_bytes": 2641920
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "2 arenas",
+   "size": "small",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.0219860203999815,
+   "wall_min_s": 0.021137335599996733,
+   "wall_max_s": 0.02332488279989775,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004684199000000011,
+   "python_peak_bytes": 67319,
+   "process_peak_bytes": 0,
+   "observed": {
+    "retained_bytes": 5029888
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "4 arenas",
+   "size": "small",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.024136290874935185,
+   "wall_min_s": 0.023788910999883228,
+   "wall_max_s": 0.02505556925007113,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004889539999999998,
+   "python_peak_bytes": 67260,
+   "process_peak_bytes": 102400,
+   "observed": {
+    "retained_bytes": 9805824
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "default",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1124217275000774,
+   "wall_min_s": 0.11085809199994401,
+   "wall_max_s": 0.12009651700009272,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005280682999999953,
+   "python_peak_bytes": 67217,
+   "process_peak_bytes": 0,
+   "observed": {
+    "retained_bytes": 121257984
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "1 arena",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0683404609999343,
+   "wall_min_s": 0.06606932599970605,
+   "wall_max_s": 0.07133102700026939,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005408123999999959,
+   "python_peak_bytes": 67320,
+   "process_peak_bytes": 0,
+   "observed": {
+    "retained_bytes": 17514496
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "2 arenas",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07773918200064145,
+   "wall_min_s": 0.0763234759997431,
+   "wall_max_s": 0.09380629699990095,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005613166000000058,
+   "python_peak_bytes": 67320,
+   "process_peak_bytes": 0,
+   "observed": {
+    "retained_bytes": 32403456
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "4 arenas",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09258126050008286,
+   "wall_min_s": 0.08912043899999844,
+   "wall_max_s": 0.10287168200011365,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005852252999999863,
+   "python_peak_bytes": 67320,
+   "process_peak_bytes": 0,
+   "observed": {
+    "retained_bytes": 62189568
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "default",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.6003354130002663,
+   "wall_min_s": 0.5213016200004859,
+   "wall_max_s": 0.6301322709996384,
+   "wall_p95_s": null,
+   "cpu_s": 0.000547496500000022,
+   "python_peak_bytes": 67218,
+   "process_peak_bytes": 0,
+   "observed": {
+    "retained_bytes": 647966720
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "1 arena",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2949570890000359,
+   "wall_min_s": 0.2828887510004279,
+   "wall_max_s": 0.3127848840003935,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005355128999999903,
+   "python_peak_bytes": 67321,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "retained_bytes": 53297152
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "2 arenas",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.31264829950032436,
+   "wall_min_s": 0.29966538500048046,
+   "wall_max_s": 0.35731358299926796,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005548127999999597,
+   "python_peak_bytes": 67321,
+   "process_peak_bytes": 200704,
+   "observed": {
+    "retained_bytes": 92999680
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "4 arenas",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3377248675001283,
+   "wall_min_s": 0.3291621270000178,
+   "wall_max_s": 0.35770962799961126,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005667255000000093,
+   "python_peak_bytes": 67321,
+   "process_peak_bytes": 73728,
+   "observed": {
+    "retained_bytes": 172523520
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "retained_bytes is resident memory gained while all threads are idle; the work suits few arenas, because the threads never allocate at the same time",
+ "time_is_secondary": true
+}

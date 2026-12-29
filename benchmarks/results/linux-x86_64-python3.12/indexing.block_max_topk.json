@@ -1,0 +1,188 @@
+{
+ "technique": "indexing.block_max_topk",
+ "reference": "score every match",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.740999998389725e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "score every match",
+   "size": "small",
+   "samples": 10,
+   "loops": 59,
+   "wall_median_s": 0.001646282033901008,
+   "wall_min_s": 0.001589102627110413,
+   "wall_max_s": 0.0017725612203429268,
+   "wall_p95_s": null,
+   "cpu_s": 0.0016551193559322045,
+   "python_peak_bytes": 223004,
+   "process_peak_bytes": 270336,
+   "observed": {
+    "documents_scored": 4402
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "blocks of 32",
+   "size": "small",
+   "samples": 10,
+   "loops": 62,
+   "wall_median_s": 0.0016494026612925213,
+   "wall_min_s": 0.0016217528387172816,
+   "wall_max_s": 0.0016792832419366365,
+   "wall_p95_s": null,
+   "cpu_s": 0.0016537529951612894,
+   "python_peak_bytes": 25376,
+   "process_peak_bytes": 0,
+   "observed": {
+    "documents_scored": 3241
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "blocks of 128",
+   "size": "small",
+   "samples": 10,
+   "loops": 83,
+   "wall_median_s": 0.0012114111325253504,
+   "wall_min_s": 0.0011845001807225606,
+   "wall_max_s": 0.0012388385060269256,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012123738108433734,
+   "python_peak_bytes": 21480,
+   "process_peak_bytes": 8192,
+   "observed": {
+    "documents_scored": 4188
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "score every match",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.025878506125081913,
+   "wall_min_s": 0.02388928425011727,
+   "wall_max_s": 0.027517675750004855,
+   "wall_p95_s": null,
+   "cpu_s": 0.025700009774999977,
+   "python_peak_bytes": 1775252,
+   "process_peak_bytes": 1789952,
+   "observed": {
+    "documents_scored": 36637
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "blocks of 32",
+   "size": "medium",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.006146409794115137,
+   "wall_min_s": 0.005882818411758789,
+   "wall_max_s": 0.00765309682356019,
+   "wall_p95_s": null,
+   "cpu_s": 0.006327649941176476,
+   "python_peak_bytes": 46088,
+   "process_peak_bytes": 0,
+   "observed": {
+    "documents_scored": 14608
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "blocks of 128",
+   "size": "medium",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.008001783846164193,
+   "wall_min_s": 0.007707666923054673,
+   "wall_max_s": 0.009754485615373527,
+   "wall_p95_s": null,
+   "cpu_s": 0.00830916925384613,
+   "python_peak_bytes": 28040,
+   "process_peak_bytes": 0,
+   "observed": {
+    "documents_scored": 33313
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "score every match",
+   "size": "large",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.02365173689995572,
+   "wall_min_s": 0.022398226000041176,
+   "wall_max_s": 0.02581960280003841,
+   "wall_p95_s": null,
+   "cpu_s": 0.023880636719999942,
+   "python_peak_bytes": 2773376,
+   "process_peak_bytes": 3325952,
+   "observed": {
+    "documents_scored": 33372
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "blocks of 32",
+   "size": "large",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009697313318197717,
+   "wall_min_s": 0.00921478999994592,
+   "wall_max_s": 0.010340935363687591,
+   "wall_p95_s": null,
+   "cpu_s": 0.009727171718181861,
+   "python_peak_bytes": 77168,
+   "process_peak_bytes": 86016,
+   "observed": {
+    "documents_scored": 13664
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "blocks of 128",
+   "size": "large",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009450816227234263,
+   "wall_min_s": 0.009330123909090948,
+   "wall_max_s": 0.012349538454559066,
+   "wall_p95_s": null,
+   "cpu_s": 0.00996427025454542,
+   "python_peak_bytes": 30280,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "documents_scored": 31583
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "ten queries of three words, the best ten documents each; indexes are built beforehand",
+ "time_is_secondary": false
+}

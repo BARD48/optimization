@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.hand_back_unread",
+ "reference": "one replica per request",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6719999997860668e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one replica per request",
+   "size": "small",
+   "samples": 10,
+   "loops": 25,
+   "wall_median_s": 0.004167226499994285,
+   "wall_min_s": 0.004088839799951529,
+   "wall_max_s": 0.004580580919937347,
+   "wall_p95_s": null,
+   "cpu_s": 0.004327616679999999,
+   "python_peak_bytes": 42182,
+   "process_peak_bytes": 729088,
+   "observed": {
+    "errors_to_client": 2,
+    "attempts": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hand back unread",
+   "size": "small",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.006331572499959748,
+   "wall_min_s": 0.006262016312462038,
+   "wall_max_s": 0.006390456562598956,
+   "wall_p95_s": null,
+   "cpu_s": 0.006308872968749999,
+   "python_peak_bytes": 42642,
+   "process_peak_bytes": 847872,
+   "observed": {
+    "errors_to_client": 0,
+    "attempts": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one replica per request",
+   "size": "medium",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.0106181899499461,
+   "wall_min_s": 0.010476312800165033,
+   "wall_max_s": 0.01071815550003521,
+   "wall_p95_s": null,
+   "cpu_s": 0.011144875730000009,
+   "python_peak_bytes": 72794,
+   "process_peak_bytes": 1101824,
+   "observed": {
+    "errors_to_client": 5,
+    "attempts": 15
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hand back unread",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.015966941928646908,
+   "wall_min_s": 0.01570184400017232,
+   "wall_max_s": 0.016517687714180544,
+   "wall_p95_s": null,
+   "cpu_s": 0.015818352457142863,
+   "python_peak_bytes": 72356,
+   "process_peak_bytes": 983040,
+   "observed": {
+    "errors_to_client": 0,
+    "attempts": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one replica per request",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.023298976499972923,
+   "wall_min_s": 0.023094334250345128,
+   "wall_max_s": 0.023566924749957252,
+   "wall_p95_s": null,
+   "cpu_s": 0.024895479950000056,
+   "python_peak_bytes": 169656,
+   "process_peak_bytes": 1060864,
+   "observed": {
+    "errors_to_client": 10,
+    "attempts": 30
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hand back unread",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.0346586536667625,
+   "wall_min_s": 0.033702893667092816,
+   "wall_max_s": 0.04846241500005514,
+   "wall_p95_s": null,
+   "cpu_s": 0.03478773833333335,
+   "python_peak_bytes": 168636,
+   "process_peak_bytes": 1236992,
+   "observed": {
+    "errors_to_client": 0,
+    "attempts": 40
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "one of three replicas is not ready during the whole run",
+ "time_is_secondary": true
+}

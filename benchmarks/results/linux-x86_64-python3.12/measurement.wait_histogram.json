@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.wait_histogram",
+ "reference": "plain pool",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5520000005153634e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "plain pool",
+   "size": "small",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013736286000104363,
+   "wall_min_s": 0.01312751014276208,
+   "wall_max_s": 0.014911487428564994,
+   "wall_p95_s": null,
+   "cpu_s": 0.005035002500000001,
+   "python_peak_bytes": 58380,
+   "process_peak_bytes": 176128,
+   "observed": {
+    "acquisitions_seen": 0,
+    "wait_seen_ms": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "instrumented pool",
+   "size": "small",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013952378285726548,
+   "wall_min_s": 0.013052479285501508,
+   "wall_max_s": 0.014423855571554409,
+   "wall_p95_s": null,
+   "cpu_s": 0.005183909914285714,
+   "python_peak_bytes": 61100,
+   "process_peak_bytes": 294912,
+   "observed": {
+    "acquisitions_seen": 20,
+    "wait_seen_ms": 20.3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "plain pool",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06441424150034436,
+   "wall_min_s": 0.061477678999835916,
+   "wall_max_s": 0.06627825499981554,
+   "wall_p95_s": null,
+   "cpu_s": 0.01854749445,
+   "python_peak_bytes": 202652,
+   "process_peak_bytes": 430080,
+   "observed": {
+    "acquisitions_seen": 0,
+    "wait_seen_ms": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "instrumented pool",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06364346100008333,
+   "wall_min_s": 0.060765402499782795,
+   "wall_max_s": 0.07157583549997071,
+   "wall_p95_s": null,
+   "cpu_s": 0.019660618599999992,
+   "python_peak_bytes": 201869,
+   "process_peak_bytes": 524288,
+   "observed": {
+    "acquisitions_seen": 100,
+    "wait_seen_ms": 119.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "plain pool",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1436839259995395,
+   "wall_min_s": 0.13940662700042594,
+   "wall_max_s": 0.1608622049989208,
+   "wall_p95_s": null,
+   "cpu_s": 0.16100916690000006,
+   "python_peak_bytes": 3677150,
+   "process_peak_bytes": 4161536,
+   "observed": {
+    "acquisitions_seen": 0,
+    "wait_seen_ms": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "instrumented pool",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.15012578000005306,
+   "wall_min_s": 0.14665094799966027,
+   "wall_max_s": 0.15388107699982356,
+   "wall_p95_s": null,
+   "cpu_s": 0.16752596109999987,
+   "python_peak_bytes": 3677569,
+   "process_peak_bytes": 4198400,
+   "observed": {
+    "acquisitions_seen": 2000,
+    "wait_seen_ms": 287.7
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "wait_seen_ms: time all callers together waited for a member, as each pool reports it",
+ "time_is_secondary": true
+}

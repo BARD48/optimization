@@ -1,0 +1,134 @@
+{
+ "technique": "measurement.ring_samples",
+ "reference": "growing list",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8820000011743332e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "growing list",
+   "size": "small",
+   "samples": 10,
+   "loops": 142,
+   "wall_median_s": 0.0007103032147837516,
+   "wall_min_s": 0.0006940602464785858,
+   "wall_max_s": 0.000732672415491014,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007139698816901407,
+   "python_peak_bytes": 504852,
+   "process_peak_bytes": 299008,
+   "observed": {
+    "rows_kept": 5000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "folding rings",
+   "size": "small",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005415094472179286,
+   "wall_min_s": 0.005149843833351042,
+   "wall_max_s": 0.006153473388824043,
+   "wall_p95_s": null,
+   "cpu_s": 0.0054466644388888865,
+   "python_peak_bytes": 232696,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "rows_kept": 763
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "growing list",
+   "size": "medium",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.007598209230729061,
+   "wall_min_s": 0.00737310407692768,
+   "wall_max_s": 0.007733898153814012,
+   "wall_p95_s": null,
+   "cpu_s": 0.007588244676923067,
+   "python_peak_bytes": 5089844,
+   "process_peak_bytes": 5820416,
+   "observed": {
+    "rows_kept": 50000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "folding rings",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04780634725057098,
+   "wall_min_s": 0.04680996850038355,
+   "wall_max_s": 0.048757860000478104,
+   "wall_p95_s": null,
+   "cpu_s": 0.047824534749999946,
+   "python_peak_bytes": 259200,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "rows_kept": 1125
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "growing list",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02343664149975666,
+   "wall_min_s": 0.022794394999891665,
+   "wall_max_s": 0.024886854000214953,
+   "wall_p95_s": null,
+   "cpu_s": 0.023626441949999986,
+   "python_peak_bytes": 15167412,
+   "process_peak_bytes": 16769024,
+   "observed": {
+    "rows_kept": 150000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "folding rings",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.14041864950013405,
+   "wall_min_s": 0.1384498799998255,
+   "wall_max_s": 0.14374288699946192,
+   "wall_p95_s": null,
+   "cpu_s": 0.14095623109999975,
+   "python_peak_bytes": 318408,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "rows_kept": 1375
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "rows_kept stops growing for the rings; each sample costs them more time than an append",
+ "time_is_secondary": true
+}

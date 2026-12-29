@@ -1,0 +1,140 @@
+{
+ "technique": "io.link_unchanged",
+ "reference": "copy everything",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3760000001639128e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "copy everything",
+   "size": "small",
+   "samples": 10,
+   "loops": 30,
+   "wall_median_s": 0.0034699780666414878,
+   "wall_min_s": 0.0033513732999684485,
+   "wall_max_s": 0.0036753089666793433,
+   "wall_p95_s": null,
+   "cpu_s": 0.003258652153333333,
+   "python_peak_bytes": 15043,
+   "process_peak_bytes": 0,
+   "observed": {
+    "bytes_written": 4194318,
+    "bytes_shared": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "link what stays",
+   "size": "small",
+   "samples": 10,
+   "loops": 69,
+   "wall_median_s": 0.0011619257391404076,
+   "wall_min_s": 0.001121701739132244,
+   "wall_max_s": 0.0012253109710044278,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010019529420289852,
+   "python_peak_bytes": 14601,
+   "process_peak_bytes": 45056,
+   "observed": {
+    "bytes_written": 14,
+    "bytes_shared": 4194304
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "copy everything",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.01906931360008457,
+   "wall_min_s": 0.01868062439971254,
+   "wall_max_s": 0.02050177679993794,
+   "wall_p95_s": null,
+   "cpu_s": 0.018840807100000002,
+   "python_peak_bytes": 15890,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "bytes_written": 33554446,
+    "bytes_shared": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "link what stays",
+   "size": "medium",
+   "samples": 10,
+   "loops": 78,
+   "wall_median_s": 0.0012652892115301467,
+   "wall_min_s": 0.0011861838076863652,
+   "wall_max_s": 0.0013207767820532378,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010932775474358954,
+   "python_peak_bytes": 14884,
+   "process_peak_bytes": 0,
+   "observed": {
+    "bytes_written": 14,
+    "bytes_shared": 33554432
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "copy everything",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06395345200007796,
+   "wall_min_s": 0.06339386199942965,
+   "wall_max_s": 0.07571644549989287,
+   "wall_p95_s": null,
+   "cpu_s": 0.06468000734999997,
+   "python_peak_bytes": 16812,
+   "process_peak_bytes": 0,
+   "observed": {
+    "bytes_written": 125829134,
+    "bytes_shared": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "link what stays",
+   "size": "large",
+   "samples": 10,
+   "loops": 79,
+   "wall_median_s": 0.001383659234168682,
+   "wall_min_s": 0.0012675353038180738,
+   "wall_max_s": 0.00151235182279897,
+   "wall_p95_s": null,
+   "cpu_s": 0.0011873560316455697,
+   "python_peak_bytes": 15110,
+   "process_peak_bytes": 0,
+   "observed": {
+    "bytes_written": 14,
+    "bytes_shared": 125829120
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a run makes a clone, changes its settings and deletes it again",
+ "time_is_secondary": false
+}

@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.unchanged_control",
+ "reference": "raw ratio",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6320000000291657e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "raw ratio",
+   "size": "small",
+   "samples": 10,
+   "loops": 878,
+   "wall_median_s": 0.00011504993621831529,
+   "wall_min_s": 0.00010848467881506686,
+   "wall_max_s": 0.00011858182118396521,
+   "wall_p95_s": null,
+   "cpu_s": 0.00011488921617312074,
+   "python_peak_bytes": 6792,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wrong_verdicts": 19,
+    "comparisons_with_drift": 30
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "adjusted ratio",
+   "size": "small",
+   "samples": 10,
+   "loops": 109,
+   "wall_median_s": 0.0008710003899026677,
+   "wall_min_s": 0.0008257101651389523,
+   "wall_max_s": 0.001024485394486665,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008779360376146788,
+   "python_peak_bytes": 7704,
+   "process_peak_bytes": 139264,
+   "observed": {
+    "wrong_verdicts": 0,
+    "comparisons_with_drift": 30
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "raw ratio",
+   "size": "medium",
+   "samples": 10,
+   "loops": 83,
+   "wall_median_s": 0.001234742331328025,
+   "wall_min_s": 0.0011997156747033347,
+   "wall_max_s": 0.0012707636988015581,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012368240024096394,
+   "python_peak_bytes": 61296,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wrong_verdicts": 188,
+    "comparisons_with_drift": 300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "adjusted ratio",
+   "size": "medium",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.008790848416689792,
+   "wall_min_s": 0.008402730833343716,
+   "wall_max_s": 0.009840937916578696,
+   "wall_p95_s": null,
+   "cpu_s": 0.008831168550000006,
+   "python_peak_bytes": 62208,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wrong_verdicts": 0,
+    "comparisons_with_drift": 300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "raw ratio",
+   "size": "large",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.013307940666588063,
+   "wall_min_s": 0.013034276166460282,
+   "wall_max_s": 0.019551304166573875,
+   "wall_p95_s": null,
+   "cpu_s": 0.01401855431666667,
+   "python_peak_bytes": 609408,
+   "process_peak_bytes": 655360,
+   "observed": {
+    "wrong_verdicts": 1969,
+    "comparisons_with_drift": 3000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "adjusted ratio",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08652491149950947,
+   "wall_min_s": 0.08467313400069543,
+   "wall_max_s": 0.0880242189996352,
+   "wall_p95_s": null,
+   "cpu_s": 0.08635834119999997,
+   "python_peak_bytes": 610320,
+   "process_peak_bytes": 593920,
+   "observed": {
+    "wrong_verdicts": 0,
+    "comparisons_with_drift": 3000
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "on a steady machine both must give the same verdicts; wrong_verdicts is under drift",
+ "time_is_secondary": true
+}

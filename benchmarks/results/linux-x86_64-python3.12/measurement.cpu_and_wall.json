@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.cpu_and_wall",
+ "reference": "one look at the clock",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.9009999991936866e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one look at the clock",
+   "size": "small",
+   "samples": 10,
+   "loops": 83,
+   "wall_median_s": 0.0012078314518026694,
+   "wall_min_s": 0.0012057716385571844,
+   "wall_max_s": 0.0012092619638580406,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012078887060240973,
+   "python_peak_bytes": 1144,
+   "process_peak_bytes": 0,
+   "observed": {
+    "worst_error_pct": 0.5,
+    "kinds_told": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "calibrated loops",
+   "size": "small",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05816864649978015,
+   "wall_min_s": 0.05809981249967677,
+   "wall_max_s": 0.05826096049986518,
+   "wall_p95_s": null,
+   "cpu_s": 0.058178900099999986,
+   "python_peak_bytes": 1720,
+   "process_peak_bytes": 0,
+   "observed": {
+    "worst_error_pct": 0.2,
+    "kinds_told": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one look at the clock",
+   "size": "medium",
+   "samples": 10,
+   "loops": 19,
+   "wall_median_s": 0.005209648263189592,
+   "wall_min_s": 0.0052088302631761365,
+   "wall_max_s": 0.005218817894752934,
+   "wall_p95_s": null,
+   "cpu_s": 0.005210752810526314,
+   "python_peak_bytes": 1144,
+   "process_peak_bytes": 0,
+   "observed": {
+    "worst_error_pct": 0.6,
+    "kinds_told": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "calibrated loops",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.6189830309995159,
+   "wall_min_s": 0.6186863599996286,
+   "wall_max_s": 0.6196589620012674,
+   "wall_p95_s": null,
+   "cpu_s": 0.6190416552,
+   "python_peak_bytes": 1752,
+   "process_peak_bytes": 0,
+   "observed": {
+    "worst_error_pct": 0.4,
+    "kinds_told": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one look at the clock",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.032366904166641085,
+   "wall_min_s": 0.03228853833328079,
+   "wall_max_s": 0.03246772066692453,
+   "wall_p95_s": null,
+   "cpu_s": 0.0021665795000001134,
+   "python_peak_bytes": 1168,
+   "process_peak_bytes": 0,
+   "observed": {
+    "worst_error_pct": 0.8,
+    "kinds_told": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "calibrated loops",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.322594021000441,
+   "wall_min_s": 1.3183044280012837,
+   "wall_max_s": 1.323851275999914,
+   "wall_p95_s": null,
+   "cpu_s": 0.2932101947,
+   "python_peak_bytes": 1720,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "worst_error_pct": 1.3,
+    "kinds_told": 2
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "kinds_told: calls recognised as computing or waiting; loops buy accuracy with time",
+ "time_is_secondary": true
+}

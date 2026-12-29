@@ -1,0 +1,146 @@
+{
+ "technique": "reliability.oom_victim",
+ "reference": "plain child",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5150000000074826e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "plain child",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012132146687463319,
+   "wall_min_s": 0.012060589875090955,
+   "wall_max_s": 0.013304700499929822,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006725688624999997,
+   "python_peak_bytes": 68478,
+   "process_peak_bytes": 335872,
+   "observed": {
+    "jobs": 1,
+    "finished": 0,
+    "first_in_line": false
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "expendable child",
+   "size": "small",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02727969324996593,
+   "wall_min_s": 0.026680616999783524,
+   "wall_max_s": 0.02770035325011122,
+   "wall_p95_s": null,
+   "cpu_s": 0.001218007975000001,
+   "python_peak_bytes": 72034,
+   "process_peak_bytes": 77824,
+   "observed": {
+    "jobs": 1,
+    "finished": 1,
+    "first_in_line": true
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "plain child",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05248824174987021,
+   "wall_min_s": 0.05024511649935448,
+   "wall_max_s": 0.05740605199935089,
+   "wall_p95_s": null,
+   "cpu_s": 0.0018855043000000043,
+   "python_peak_bytes": 69422,
+   "process_peak_bytes": 184320,
+   "observed": {
+    "jobs": 4,
+    "finished": 2,
+    "first_in_line": false
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "expendable child",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08509788599985768,
+   "wall_min_s": 0.08212440600073023,
+   "wall_max_s": 0.11814816700098163,
+   "wall_p95_s": null,
+   "cpu_s": 0.003592316999999995,
+   "python_peak_bytes": 73169,
+   "process_peak_bytes": 81920,
+   "observed": {
+    "jobs": 4,
+    "finished": 4,
+    "first_in_line": true
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "plain child",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10566380549971655,
+   "wall_min_s": 0.10096246399916708,
+   "wall_max_s": 0.10878760300147405,
+   "wall_p95_s": null,
+   "cpu_s": 0.003471374400000021,
+   "python_peak_bytes": 70612,
+   "process_peak_bytes": 0,
+   "observed": {
+    "jobs": 8,
+    "finished": 4,
+    "first_in_line": false
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "expendable child",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.17210264850018575,
+   "wall_min_s": 0.16394374599985895,
+   "wall_max_s": 0.1821027679998224,
+   "wall_p95_s": null,
+   "cpu_s": 0.006576683700000019,
+   "python_peak_bytes": 74809,
+   "process_peak_bytes": 237568,
+   "observed": {
+    "jobs": 8,
+    "finished": 8,
+    "first_in_line": true
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "kills are simulated; first_in_line is 1 only on Linux; the time is that of processes",
+ "time_is_secondary": true
+}

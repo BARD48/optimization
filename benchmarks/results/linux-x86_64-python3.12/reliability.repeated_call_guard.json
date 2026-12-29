@@ -1,0 +1,152 @@
+{
+ "technique": "reliability.repeated_call_guard",
+ "reference": "run each call",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.1650000014972193e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "run each call",
+   "size": "small",
+   "samples": 10,
+   "loops": 52,
+   "wall_median_s": 0.0018746843846097015,
+   "wall_min_s": 0.0018546992500187815,
+   "wall_max_s": 0.0021326781730889566,
+   "wall_p95_s": null,
+   "cpu_s": 0.0019093530692307693,
+   "python_peak_bytes": 91756,
+   "process_peak_bytes": 0,
+   "observed": {
+    "calls_made": 1692,
+    "steps": 1692,
+    "runs_at_the_step_limit": 32,
+    "facts_found": 533
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guard",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012291162249994159,
+   "wall_min_s": 0.01216801250006938,
+   "wall_max_s": 0.014488735499980976,
+   "wall_p95_s": null,
+   "cpu_s": 0.012578057874999998,
+   "python_peak_bytes": 102884,
+   "process_peak_bytes": 139264,
+   "observed": {
+    "calls_made": 612,
+    "steps": 673,
+    "runs_at_the_step_limit": 0,
+    "facts_found": 589
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "run each call",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.01802137370013952,
+   "wall_min_s": 0.017943921999903977,
+   "wall_max_s": 0.018858426600127133,
+   "wall_p95_s": null,
+   "cpu_s": 0.018154460640000016,
+   "python_peak_bytes": 867488,
+   "process_peak_bytes": 880640,
+   "observed": {
+    "calls_made": 15886,
+    "steps": 15886,
+    "runs_at_the_step_limit": 291,
+    "facts_found": 5311
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guard",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.12522101600097812,
+   "wall_min_s": 0.12367429100049776,
+   "wall_max_s": 0.12695586799964076,
+   "wall_p95_s": null,
+   "cpu_s": 0.1251881920999999,
+   "python_peak_bytes": 960638,
+   "process_peak_bytes": 1081344,
+   "observed": {
+    "calls_made": 6225,
+    "steps": 6748,
+    "runs_at_the_step_limit": 0,
+    "facts_found": 6008
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "run each call",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09413307799968607,
+   "wall_min_s": 0.09292990100038878,
+   "wall_max_s": 0.09805351099930704,
+   "wall_p95_s": null,
+   "cpu_s": 0.09457848840000019,
+   "python_peak_bytes": 4331761,
+   "process_peak_bytes": 4608000,
+   "observed": {
+    "calls_made": 81839,
+    "steps": 81839,
+    "runs_at_the_step_limit": 1513,
+    "facts_found": 26711
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guard",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.6296538209999198,
+   "wall_min_s": 0.6270758410009876,
+   "wall_max_s": 0.642123231998994,
+   "wall_p95_s": null,
+   "cpu_s": 0.6309026133999998,
+   "python_peak_bytes": 4763308,
+   "process_peak_bytes": 5152768,
+   "observed": {
+    "calls_made": 31208,
+    "steps": 34000,
+    "runs_at_the_step_limit": 0,
+    "facts_found": 30086
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "calls take no time here, so the time is the price of the guard; 30% of runs get stuck",
+ "time_is_secondary": true
+}

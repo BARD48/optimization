@@ -1,0 +1,134 @@
+{
+ "technique": "concurrency.loops_apart",
+ "reference": "loops in every replica",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.918000000600273e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "loops in every replica",
+   "size": "small",
+   "samples": 10,
+   "loops": 151,
+   "wall_median_s": 0.0006666376357617196,
+   "wall_min_s": 0.0006526701854334124,
+   "wall_max_s": 0.0007016549205230372,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006722198476821193,
+   "python_peak_bytes": 40672,
+   "process_peak_bytes": 405504,
+   "observed": {
+    "rounds_run": 48
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one owner by lease",
+   "size": "small",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04042524099986622,
+   "wall_min_s": 0.03596836799988523,
+   "wall_max_s": 0.04314716949920694,
+   "wall_p95_s": null,
+   "cpu_s": 0.009319463599999984,
+   "python_peak_bytes": 104103,
+   "process_peak_bytes": 1658880,
+   "observed": {
+    "rounds_run": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "loops in every replica",
+   "size": "medium",
+   "samples": 10,
+   "loops": 84,
+   "wall_median_s": 0.001247519380946133,
+   "wall_min_s": 0.0011767006904587366,
+   "wall_max_s": 0.0013157216190371574,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012411849797619038,
+   "python_peak_bytes": 47904,
+   "process_peak_bytes": 290816,
+   "observed": {
+    "rounds_run": 160
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one owner by lease",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04700120074994629,
+   "wall_min_s": 0.04229774750001525,
+   "wall_max_s": 0.05244022799979575,
+   "wall_p95_s": null,
+   "cpu_s": 0.017489098799999957,
+   "python_peak_bytes": 140455,
+   "process_peak_bytes": 1941504,
+   "observed": {
+    "rounds_run": 40
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "loops in every replica",
+   "size": "large",
+   "samples": 10,
+   "loops": 28,
+   "wall_median_s": 0.002744253107104149,
+   "wall_min_s": 0.002618982928587294,
+   "wall_max_s": 0.0033611004999849164,
+   "wall_p95_s": null,
+   "cpu_s": 0.0028400310607142876,
+   "python_peak_bytes": 68608,
+   "process_peak_bytes": 585728,
+   "observed": {
+    "rounds_run": 480
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one owner by lease",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.056514967500334023,
+   "wall_min_s": 0.05147725400001946,
+   "wall_max_s": 0.06046996750046674,
+   "wall_p95_s": null,
+   "cpu_s": 0.030181102600000065,
+   "python_peak_bytes": 149539,
+   "process_peak_bytes": 1703936,
+   "observed": {
+    "rounds_run": 120
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the same intervals are covered; how often each round is run is the point",
+ "time_is_secondary": true
+}

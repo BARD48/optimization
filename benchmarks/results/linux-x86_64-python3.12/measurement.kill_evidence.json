@@ -1,0 +1,146 @@
+{
+ "technique": "measurement.kill_evidence",
+ "reference": "exit code",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6250000003381615e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "exit code",
+   "size": "small",
+   "samples": 10,
+   "loops": 107819,
+   "wall_median_s": 9.202061556845469e-07,
+   "wall_min_s": 9.073538430219362e-07,
+   "wall_max_s": 9.374836717195189e-07,
+   "wall_p95_s": null,
+   "cpu_s": 9.198092052421193e-07,
+   "python_peak_bytes": 592,
+   "process_peak_bytes": 32768,
+   "observed": {
+    "wrong": 3,
+    "unknown": 0,
+    "of": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "kernel's counters",
+   "size": "small",
+   "samples": 10,
+   "loops": 47,
+   "wall_median_s": 0.0021985714680882434,
+   "wall_min_s": 0.0020799752340455134,
+   "wall_max_s": 0.002720226531891967,
+   "wall_p95_s": null,
+   "cpu_s": 0.0021838173574468076,
+   "python_peak_bytes": 8912,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wrong": 0,
+    "unknown": 1,
+    "of": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "exit code",
+   "size": "medium",
+   "samples": 10,
+   "loops": 42834,
+   "wall_median_s": 2.3773204346940024e-06,
+   "wall_min_s": 2.3462077088407925e-06,
+   "wall_max_s": 2.476864523510607e-06,
+   "wall_p95_s": null,
+   "cpu_s": 2.389825384040713e-06,
+   "python_peak_bytes": 856,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wrong": 15,
+    "unknown": 0,
+    "of": 30
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "kernel's counters",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.0114035528124532,
+   "wall_min_s": 0.010488921249816485,
+   "wall_max_s": 0.014902214499898037,
+   "wall_p95_s": null,
+   "cpu_s": 0.01143155761250001,
+   "python_peak_bytes": 9117,
+   "process_peak_bytes": 86016,
+   "observed": {
+    "wrong": 0,
+    "unknown": 5,
+    "of": 30
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "exit code",
+   "size": "large",
+   "samples": 10,
+   "loops": 10930,
+   "wall_median_s": 9.22357872830813e-06,
+   "wall_min_s": 9.122651326725701e-06,
+   "wall_max_s": 9.450411070341384e-06,
+   "wall_p95_s": null,
+   "cpu_s": 9.250992140896583e-06,
+   "python_peak_bytes": 1920,
+   "process_peak_bytes": 36864,
+   "observed": {
+    "wrong": 75,
+    "unknown": 0,
+    "of": 150
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "kernel's counters",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05548744850011644,
+   "wall_min_s": 0.05206079100025818,
+   "wall_max_s": 0.0687440069996228,
+   "wall_p95_s": null,
+   "cpu_s": 0.056142298000000014,
+   "python_peak_bytes": 425092,
+   "process_peak_bytes": 282624,
+   "observed": {
+    "wrong": 0,
+    "unknown": 25,
+    "of": 150
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "wrong: groups for which 'killed for lack of memory' was answered wrongly; the files are made up, and most of the time goes into writing them",
+ "time_is_secondary": true
+}

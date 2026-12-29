@@ -1,0 +1,134 @@
+{
+ "technique": "caching.negative_cache",
+ "reference": "found values only",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4929999991863951e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "found values only",
+   "size": "small",
+   "samples": 10,
+   "loops": 35,
+   "wall_median_s": 0.0028860476142913935,
+   "wall_min_s": 0.0028348870571270317,
+   "wall_max_s": 0.0032320327428481377,
+   "wall_p95_s": null,
+   "cpu_s": 0.0029176018685714298,
+   "python_peak_bytes": 76635,
+   "process_peak_bytes": 937984,
+   "observed": {
+    "queries": 295
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "absence too",
+   "size": "small",
+   "samples": 10,
+   "loops": 57,
+   "wall_median_s": 0.001728315754382748,
+   "wall_min_s": 0.00169500307018959,
+   "wall_max_s": 0.0017679995614040915,
+   "wall_p95_s": null,
+   "cpu_s": 0.0017272182491228072,
+   "python_peak_bytes": 77064,
+   "process_peak_bytes": 1024000,
+   "observed": {
+    "queries": 126
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "found values only",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.019207238699982553,
+   "wall_min_s": 0.018804402000023403,
+   "wall_max_s": 0.02910348659988813,
+   "wall_p95_s": null,
+   "cpu_s": 0.020246028220000004,
+   "python_peak_bytes": 118386,
+   "process_peak_bytes": 1069056,
+   "observed": {
+    "queries": 2097
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "absence too",
+   "size": "medium",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.004614918130439195,
+   "wall_min_s": 0.004532163869557932,
+   "wall_max_s": 0.00473676330432721,
+   "wall_p95_s": null,
+   "cpu_s": 0.0046263121173913055,
+   "python_peak_bytes": 115426,
+   "process_peak_bytes": 1232896,
+   "observed": {
+    "queries": 130
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "found values only",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.18033820450000349,
+   "wall_min_s": 0.17690704800043022,
+   "wall_max_s": 0.18138990199986438,
+   "wall_p95_s": null,
+   "cpu_s": 0.18011490439999997,
+   "python_peak_bytes": 520882,
+   "process_peak_bytes": 1261568,
+   "observed": {
+    "queries": 20099
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "absence too",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03192500666667305,
+   "wall_min_s": 0.03161915833334206,
+   "wall_max_s": 0.03244626766687967,
+   "wall_p95_s": null,
+   "cpu_s": 0.03193629920000006,
+   "python_peak_bytes": 517922,
+   "process_peak_bytes": 1212416,
+   "observed": {
+    "queries": 130
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the source is a local table; a remote one makes each saved query worth more",
+ "time_is_secondary": false
+}

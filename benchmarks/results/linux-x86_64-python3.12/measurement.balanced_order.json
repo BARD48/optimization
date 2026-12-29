@@ -1,0 +1,134 @@
+{
+ "technique": "measurement.balanced_order",
+ "reference": "rotation",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4039999989279295e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "rotation",
+   "size": "small",
+   "samples": 10,
+   "loops": 214,
+   "wall_median_s": 0.00046927529205974093,
+   "wall_min_s": 0.0004653760186930608,
+   "wall_max_s": 0.0004735670373800905,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004692979037383178,
+   "python_peak_bytes": 37848,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "false_difference_pct": 39.33
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "balanced",
+   "size": "small",
+   "samples": 10,
+   "loops": 199,
+   "wall_median_s": 0.0005030043040191706,
+   "wall_min_s": 0.0004995834422141288,
+   "wall_max_s": 0.000511692412059822,
+   "wall_p95_s": null,
+   "cpu_s": 0.000504131742713568,
+   "python_peak_bytes": 67656,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "false_difference_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "rotation",
+   "size": "medium",
+   "samples": 10,
+   "loops": 36,
+   "wall_median_s": 0.002806877958341324,
+   "wall_min_s": 0.002771439444434994,
+   "wall_max_s": 0.002832912916649851,
+   "wall_p95_s": null,
+   "cpu_s": 0.00280425365277778,
+   "python_peak_bytes": 201576,
+   "process_peak_bytes": 0,
+   "observed": {
+    "false_difference_pct": 39.73
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "balanced",
+   "size": "medium",
+   "samples": 10,
+   "loops": 33,
+   "wall_median_s": 0.0030134012727241056,
+   "wall_min_s": 0.0029843201514957013,
+   "wall_max_s": 0.003071126727291178,
+   "wall_p95_s": null,
+   "cpu_s": 0.003020129612121211,
+   "python_peak_bytes": 405784,
+   "process_peak_bytes": 167936,
+   "observed": {
+    "false_difference_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "rotation",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.03607121349978115,
+   "wall_min_s": 0.03559639950071869,
+   "wall_max_s": 0.03651590999925247,
+   "wall_p95_s": null,
+   "cpu_s": 0.03606510019999996,
+   "python_peak_bytes": 5973144,
+   "process_peak_bytes": 5332992,
+   "observed": {
+    "false_difference_pct": 39.92
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "balanced",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04183358024965855,
+   "wall_min_s": 0.04159150400028011,
+   "wall_max_s": 0.04237178600033076,
+   "wall_p95_s": null,
+   "cpu_s": 0.04192175844999992,
+   "python_peak_bytes": 11924980,
+   "process_peak_bytes": 11227136,
+   "observed": {
+    "false_difference_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "false_difference_pct: difference between two equal variants, because one of them always runs after the variant that leaves something behind",
+ "time_is_secondary": true
+}

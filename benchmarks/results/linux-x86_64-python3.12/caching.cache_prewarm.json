@@ -1,0 +1,140 @@
+{
+ "technique": "caching.cache_prewarm",
+ "reference": "filled by misses",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3560000002854622e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "filled by misses",
+   "size": "small",
+   "samples": 10,
+   "loops": 27,
+   "wall_median_s": 0.0038592502962981395,
+   "wall_min_s": 0.0037262818518515647,
+   "wall_max_s": 0.003999341222239578,
+   "wall_p95_s": null,
+   "cpu_s": 0.0038604907740740755,
+   "python_peak_bytes": 22626,
+   "process_peak_bytes": 155648,
+   "observed": {
+    "requests_that_waited": 71,
+    "loads": 71
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "most used keys first",
+   "size": "small",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.011153812499994982,
+   "wall_min_s": 0.009312362111106469,
+   "wall_max_s": 0.012583080333368142,
+   "wall_p95_s": null,
+   "cpu_s": 0.0071592982555555625,
+   "python_peak_bytes": 68304,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "requests_that_waited": 32,
+    "loads": 91
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "filled by misses",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.019477383399953398,
+   "wall_min_s": 0.01902772579996963,
+   "wall_max_s": 0.01978627580010652,
+   "wall_p95_s": null,
+   "cpu_s": 0.01940566276000002,
+   "python_peak_bytes": 91506,
+   "process_peak_bytes": 0,
+   "observed": {
+    "requests_that_waited": 356,
+    "loads": 356
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "most used keys first",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.026882767375127514,
+   "wall_min_s": 0.02519269300000815,
+   "wall_max_s": 0.028351861000146528,
+   "wall_p95_s": null,
+   "cpu_s": 0.0222833752,
+   "python_peak_bytes": 138826,
+   "process_peak_bytes": 208896,
+   "observed": {
+    "requests_that_waited": 262,
+    "loads": 359
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "filled by misses",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08382341449987507,
+   "wall_min_s": 0.0827818779998779,
+   "wall_max_s": 0.08611917200050812,
+   "wall_p95_s": null,
+   "cpu_s": 0.08397256399999967,
+   "python_peak_bytes": 404686,
+   "process_peak_bytes": 434176,
+   "observed": {
+    "requests_that_waited": 1468,
+    "loads": 1468
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "most used keys first",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09375331399996867,
+   "wall_min_s": 0.09061788399958459,
+   "wall_max_s": 0.0971447400006582,
+   "wall_p95_s": null,
+   "cpu_s": 0.08867941800000008,
+   "python_peak_bytes": 430529,
+   "process_peak_bytes": 335872,
+   "observed": {
+    "requests_that_waited": 1368,
+    "loads": 1468
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "requests arrive while the list is still being loaded, so some of them wait in any case; the time includes reading and writing the list",
+ "time_is_secondary": true
+}

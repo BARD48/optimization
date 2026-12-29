@@ -1,0 +1,146 @@
+{
+ "technique": "concurrency.pressure_signal",
+ "reference": "use above 85 %",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.1019999998372896e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "use above 85 %",
+   "size": "small",
+   "samples": 10,
+   "loops": 262,
+   "wall_median_s": 0.00037556381870436286,
+   "wall_min_s": 0.00037222240076127965,
+   "wall_max_s": 0.0003795479580092169,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003754259160305345,
+   "python_peak_bytes": 2312,
+   "process_peak_bytes": 0,
+   "observed": {
+    "false_alarms": 60,
+    "missed": 60,
+    "reactions": 240
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "time spent waiting",
+   "size": "small",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.003975040134614223,
+   "wall_min_s": 0.003927759692277715,
+   "wall_max_s": 0.00407646715386643,
+   "wall_p95_s": null,
+   "cpu_s": 0.003982707161538461,
+   "python_peak_bytes": 12123,
+   "process_peak_bytes": 0,
+   "observed": {
+    "false_alarms": 0,
+    "missed": 0,
+    "reactions": 55
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "use above 85 %",
+   "size": "medium",
+   "samples": 10,
+   "loops": 42,
+   "wall_median_s": 0.002420169630957909,
+   "wall_min_s": 0.0023583001666771623,
+   "wall_max_s": 0.0024584121904678924,
+   "wall_p95_s": null,
+   "cpu_s": 0.0024081011119047617,
+   "python_peak_bytes": 7464,
+   "process_peak_bytes": 114688,
+   "observed": {
+    "false_alarms": 375,
+    "missed": 375,
+    "reactions": 1500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "time spent waiting",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.024922605750134608,
+   "wall_min_s": 0.024259460999928706,
+   "wall_max_s": 0.02521553450014835,
+   "wall_p95_s": null,
+   "cpu_s": 0.024865571649999984,
+   "python_peak_bytes": 17216,
+   "process_peak_bytes": 32768,
+   "observed": {
+    "false_alarms": 0,
+    "missed": 0,
+    "reactions": 349
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "use above 85 %",
+   "size": "large",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.014257262499865777,
+   "wall_min_s": 0.014173192428383377,
+   "wall_max_s": 0.01468500600016601,
+   "wall_p95_s": null,
+   "cpu_s": 0.014336974928571448,
+   "python_peak_bytes": 38536,
+   "process_peak_bytes": 32768,
+   "observed": {
+    "false_alarms": 2250,
+    "missed": 2250,
+    "reactions": 9000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "time spent waiting",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.15043249200061837,
+   "wall_min_s": 0.1482124809990637,
+   "wall_max_s": 0.15417677900040871,
+   "wall_p95_s": null,
+   "cpu_s": 0.15060288329999993,
+   "python_peak_bytes": 48293,
+   "process_peak_bytes": 229376,
+   "observed": {
+    "false_alarms": 0,
+    "missed": 0,
+    "reactions": 2099
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a look every 2 s of a simulated day; both must agree when the machine is clearly idle or clearly overloaded",
+ "time_is_secondary": true
+}

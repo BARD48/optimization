@@ -1,0 +1,206 @@
+{
+ "technique": "reliability.local_share",
+ "reference": "store only, all wait",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6439999996897825e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "store only, all wait",
+   "size": "small",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03959260833350224,
+   "wall_min_s": 0.03788345066701974,
+   "wall_max_s": 0.04159163000016027,
+   "wall_p95_s": null,
+   "cpu_s": 0.005457283666666668,
+   "python_peak_bytes": 25205,
+   "process_peak_bytes": 1466368,
+   "observed": {
+    "limit": 10,
+    "at_once_with_store": 10,
+    "at_once_without": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "store only, no limit",
+   "size": "small",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.038393626666826705,
+   "wall_min_s": 0.037450796333359904,
+   "wall_max_s": 0.04200561733341601,
+   "wall_p95_s": null,
+   "cpu_s": 0.005284985000000002,
+   "python_peak_bytes": 26101,
+   "process_peak_bytes": 1515520,
+   "observed": {
+    "limit": 10,
+    "at_once_with_store": 10,
+    "at_once_without": 16
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "local share",
+   "size": "small",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04067636100035088,
+   "wall_min_s": 0.03900255050029955,
+   "wall_max_s": 0.042159424000601575,
+   "wall_p95_s": null,
+   "cpu_s": 0.00584719655,
+   "python_peak_bytes": 30533,
+   "process_peak_bytes": 1376256,
+   "observed": {
+    "limit": 10,
+    "at_once_with_store": 10,
+    "at_once_without": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "store only, all wait",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.039061373000095045,
+   "wall_min_s": 0.0380823674995554,
+   "wall_max_s": 0.04222991650021868,
+   "wall_p95_s": null,
+   "cpu_s": 0.00833066360000001,
+   "python_peak_bytes": 27989,
+   "process_peak_bytes": 1224704,
+   "observed": {
+    "limit": 10,
+    "at_once_with_store": 10,
+    "at_once_without": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "store only, no limit",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.039306106499983194,
+   "wall_min_s": 0.03705208599967591,
+   "wall_max_s": 0.044307644666332635,
+   "wall_p95_s": null,
+   "cpu_s": 0.008394890066666664,
+   "python_peak_bytes": 28709,
+   "process_peak_bytes": 1347584,
+   "observed": {
+    "limit": 10,
+    "at_once_with_store": 10,
+    "at_once_without": 16
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "local share",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.03878044425027838,
+   "wall_min_s": 0.034552441999949224,
+   "wall_max_s": 0.04345820949947665,
+   "wall_p95_s": null,
+   "cpu_s": 0.008544665249999995,
+   "python_peak_bytes": 31923,
+   "process_peak_bytes": 1212416,
+   "observed": {
+    "limit": 10,
+    "at_once_with_store": 10,
+    "at_once_without": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "store only, all wait",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04739131999986057,
+   "wall_min_s": 0.03629457050010387,
+   "wall_max_s": 0.05121641449932213,
+   "wall_p95_s": null,
+   "cpu_s": 0.016219827249999985,
+   "python_peak_bytes": 28638,
+   "process_peak_bytes": 1335296,
+   "observed": {
+    "limit": 10,
+    "at_once_with_store": 10,
+    "at_once_without": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "store only, no limit",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.047748307500114606,
+   "wall_min_s": 0.04170824399989215,
+   "wall_max_s": 0.05103019000034692,
+   "wall_p95_s": null,
+   "cpu_s": 0.016920643150000036,
+   "python_peak_bytes": 30164,
+   "process_peak_bytes": 1548288,
+   "observed": {
+    "limit": 10,
+    "at_once_with_store": 10,
+    "at_once_without": 16
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "local share",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04721908000010444,
+   "wall_min_s": 0.043958337500043854,
+   "wall_max_s": 0.05147163849960634,
+   "wall_p95_s": null,
+   "cpu_s": 0.018398887399999998,
+   "python_peak_bytes": 34862,
+   "process_peak_bytes": 1347584,
+   "observed": {
+    "limit": 10,
+    "at_once_with_store": 10,
+    "at_once_without": 10
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "while the store is there, all must grant the same; the time is that of SQLite",
+ "time_is_secondary": true
+}

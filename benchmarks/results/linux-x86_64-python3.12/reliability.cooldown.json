@@ -1,0 +1,146 @@
+{
+ "technique": "reliability.cooldown",
+ "reference": "call every time",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3140000003630803e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "call every time",
+   "size": "small",
+   "samples": 10,
+   "loops": 361,
+   "wall_median_s": 0.0002749657423818641,
+   "wall_min_s": 0.00026729349307247493,
+   "wall_max_s": 0.0002793581939019489,
+   "wall_p95_s": null,
+   "cpu_s": 0.00027464456620498616,
+   "python_peak_bytes": 8752,
+   "process_peak_bytes": 0,
+   "observed": {
+    "waited_s": 188.3,
+    "calls_sent": 300,
+    "answered": 265
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "breaker",
+   "size": "small",
+   "samples": 10,
+   "loops": 216,
+   "wall_median_s": 0.00045668991203826775,
+   "wall_min_s": 0.00044561321759054544,
+   "wall_max_s": 0.00047172799073720215,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004581961129629629,
+   "python_peak_bytes": 9112,
+   "process_peak_bytes": 73728,
+   "observed": {
+    "waited_s": 42.6,
+    "calls_sent": 259,
+    "answered": 253
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "call every time",
+   "size": "medium",
+   "samples": 10,
+   "loops": 36,
+   "wall_median_s": 0.002708634027789635,
+   "wall_min_s": 0.002693663027760825,
+   "wall_max_s": 0.0028811779444468913,
+   "wall_p95_s": null,
+   "cpu_s": 0.0027288306666666618,
+   "python_peak_bytes": 109328,
+   "process_peak_bytes": 0,
+   "observed": {
+    "waited_s": 1714.2,
+    "calls_sent": 3000,
+    "answered": 2684
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "breaker",
+   "size": "medium",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.004349802065205396,
+   "wall_min_s": 0.00430168530439677,
+   "wall_max_s": 0.0045624866521077065,
+   "wall_p95_s": null,
+   "cpu_s": 0.004375590604347819,
+   "python_peak_bytes": 109784,
+   "process_peak_bytes": 0,
+   "observed": {
+    "waited_s": 303.8,
+    "calls_sent": 2709,
+    "answered": 2675
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "call every time",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.027842153250048796,
+   "wall_min_s": 0.027356375000181288,
+   "wall_max_s": 0.02825286849974873,
+   "wall_p95_s": null,
+   "cpu_s": 0.02785603689999998,
+   "python_peak_bytes": 1096816,
+   "process_peak_bytes": 1187840,
+   "observed": {
+    "waited_s": 18062.7,
+    "calls_sent": 30000,
+    "answered": 26654
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "breaker",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.043448598249597126,
+   "wall_min_s": 0.04284020500017505,
+   "wall_max_s": 0.04424222700072278,
+   "wall_p95_s": null,
+   "cpu_s": 0.04350156575000006,
+   "python_peak_bytes": 1097208,
+   "process_peak_bytes": 929792,
+   "observed": {
+    "waited_s": 2927.2,
+    "calls_sent": 26962,
+    "answered": 26643
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "simulated clock; a few answers less are the calls refused before the recovery was seen",
+ "time_is_secondary": true
+}

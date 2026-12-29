@@ -1,0 +1,134 @@
+{
+ "technique": "io.identity_before_body",
+ "reference": "read, then check",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6379999996374295e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "read, then check",
+   "size": "small",
+   "samples": 10,
+   "loops": 22,
+   "wall_median_s": 0.004504139772755232,
+   "wall_min_s": 0.004458316090924861,
+   "wall_max_s": 0.004736225681798797,
+   "wall_p95_s": null,
+   "cpu_s": 0.004543027104545454,
+   "python_peak_bytes": 2229518,
+   "process_peak_bytes": 2236416,
+   "observed": {
+    "refused_body_bytes_read": 5242880
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "check the head",
+   "size": "small",
+   "samples": 10,
+   "loops": 356,
+   "wall_median_s": 0.00026041352387519407,
+   "wall_min_s": 0.0002572291488750227,
+   "wall_max_s": 0.0003159531516819166,
+   "wall_p95_s": null,
+   "cpu_s": 0.0002661545898876405,
+   "python_peak_bytes": 75711,
+   "process_peak_bytes": 327680,
+   "observed": {
+    "refused_body_bytes_read": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read, then check",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.0343140784998468,
+   "wall_min_s": 0.03383745866631216,
+   "wall_max_s": 0.03607412633330872,
+   "wall_p95_s": null,
+   "cpu_s": 0.034400554600000015,
+   "python_peak_bytes": 8471886,
+   "process_peak_bytes": 8568832,
+   "observed": {
+    "refused_body_bytes_read": 41943040
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "check the head",
+   "size": "medium",
+   "samples": 10,
+   "loops": 79,
+   "wall_median_s": 0.0012648738544342023,
+   "wall_min_s": 0.0012532424936833632,
+   "wall_max_s": 0.001303346873423316,
+   "wall_p95_s": null,
+   "cpu_s": 0.001268367039240506,
+   "python_peak_bytes": 75615,
+   "process_peak_bytes": 372736,
+   "observed": {
+    "refused_body_bytes_read": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read, then check",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02498855150020063,
+   "wall_min_s": 0.02399636375002956,
+   "wall_max_s": 0.029461479500241694,
+   "wall_p95_s": null,
+   "cpu_s": 0.025710685374999986,
+   "python_peak_bytes": 17384846,
+   "process_peak_bytes": 17133568,
+   "observed": {
+    "refused_body_bytes_read": 125829120
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "check the head",
+   "size": "large",
+   "samples": 10,
+   "loops": 28,
+   "wall_median_s": 0.0035145420178456076,
+   "wall_min_s": 0.003444538749980503,
+   "wall_max_s": 0.004212323999971497,
+   "wall_p95_s": null,
+   "cpu_s": 0.0035861390678571413,
+   "python_peak_bytes": 75679,
+   "process_peak_bytes": 294912,
+   "observed": {
+    "refused_body_bytes_read": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "an in-process caller: no network, so only the reading and copying is measured",
+ "time_is_secondary": false
+}

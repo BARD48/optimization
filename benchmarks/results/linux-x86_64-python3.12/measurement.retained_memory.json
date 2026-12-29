@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.retained_memory",
+ "reference": "resident memory grew",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3730000016920485e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "resident memory grew",
+   "size": "small",
+   "samples": 10,
+   "loops": 623,
+   "wall_median_s": 0.00016866242134985229,
+   "wall_min_s": 0.00015945862118720678,
+   "wall_max_s": 0.00017373369021086044,
+   "wall_p95_s": null,
+   "cpu_s": 0.00016833854077046543,
+   "python_peak_bytes": 56784,
+   "process_peak_bytes": 57344,
+   "observed": {
+    "leaks_missed": 200,
+    "false_alarms": 200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "compare the owners",
+   "size": "small",
+   "samples": 10,
+   "loops": 33,
+   "wall_median_s": 0.003045496378807443,
+   "wall_min_s": 0.002882490636362821,
+   "wall_max_s": 0.0032756195151622787,
+   "wall_p95_s": null,
+   "cpu_s": 0.003062494027272726,
+   "python_peak_bytes": 146744,
+   "process_peak_bytes": 106496,
+   "observed": {
+    "leaks_missed": 0,
+    "false_alarms": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "resident memory grew",
+   "size": "medium",
+   "samples": 10,
+   "loops": 51,
+   "wall_median_s": 0.0019111077156897713,
+   "wall_min_s": 0.0018645298235188581,
+   "wall_max_s": 0.0019547935097958256,
+   "wall_p95_s": null,
+   "cpu_s": 0.0019082690176470607,
+   "python_peak_bytes": 548696,
+   "process_peak_bytes": 372736,
+   "observed": {
+    "leaks_missed": 2000,
+    "false_alarms": 2000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "compare the owners",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.02970364616673275,
+   "wall_min_s": 0.02928041366673521,
+   "wall_max_s": 0.029974954000257032,
+   "wall_p95_s": null,
+   "cpu_s": 0.029657569766666707,
+   "python_peak_bytes": 773056,
+   "process_peak_bytes": 745472,
+   "observed": {
+    "leaks_missed": 0,
+    "false_alarms": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "resident memory grew",
+   "size": "large",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.015400367750165362,
+   "wall_min_s": 0.014497970666525362,
+   "wall_max_s": 0.016138583166745473,
+   "wall_p95_s": null,
+   "cpu_s": 0.015291922833333324,
+   "python_peak_bytes": 4104264,
+   "process_peak_bytes": 4427776,
+   "observed": {
+    "leaks_missed": 15000,
+    "false_alarms": 15000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "compare the owners",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.23885218750001513,
+   "wall_min_s": 0.2250194919997739,
+   "wall_max_s": 0.24555234200124687,
+   "wall_p95_s": null,
+   "cpu_s": 0.23706439390000042,
+   "python_peak_bytes": 4328624,
+   "process_peak_bytes": 4608000,
+   "observed": {
+    "leaks_missed": 0,
+    "false_alarms": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a quarter each: settled, objects kept, room kept by the allocator, handles left open",
+ "time_is_secondary": true
+}

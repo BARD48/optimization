@@ -1,0 +1,386 @@
+{
+ "technique": "native.direct_png",
+ "reference": "python and zlib, level 1",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8759999989015341e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "python and zlib, level 1",
+   "size": "small",
+   "samples": 10,
+   "loops": 32,
+   "wall_median_s": 0.0031230484999866803,
+   "wall_min_s": 0.0030739017187215723,
+   "wall_max_s": 0.003152206249978917,
+   "wall_p95_s": null,
+   "cpu_s": 0.0031212384874999993,
+   "python_peak_bytes": 409025,
+   "process_peak_bytes": 376832,
+   "observed": {
+    "text_bytes": 5613,
+    "scan_bytes": 46457,
+    "photo_bytes": 57159
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pillow, level 1",
+   "size": "small",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.0069772872083528155,
+   "wall_min_s": 0.0067689163333852775,
+   "wall_max_s": 0.007177569999991344,
+   "wall_p95_s": null,
+   "cpu_s": 0.006975298600000003,
+   "python_peak_bytes": 169455,
+   "process_peak_bytes": 9834496,
+   "observed": {
+    "text_bytes": 6433,
+    "scan_bytes": 50927,
+    "photo_bytes": 50913
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "native, level 1",
+   "size": "small",
+   "samples": 10,
+   "loops": 68,
+   "wall_median_s": 0.0014507776691195485,
+   "wall_min_s": 0.0014165098676344582,
+   "wall_max_s": 0.0015308866323346807,
+   "wall_p95_s": null,
+   "cpu_s": 0.0014541602602941173,
+   "python_peak_bytes": 161093,
+   "process_peak_bytes": 647168,
+   "observed": {
+    "text_bytes": 8635,
+    "scan_bytes": 70809,
+    "photo_bytes": 80298
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "native up, level 1",
+   "size": "small",
+   "samples": 10,
+   "loops": 61,
+   "wall_median_s": 0.0016536873114747605,
+   "wall_min_s": 0.0016368281967068649,
+   "wall_max_s": 0.0016645687868969885,
+   "wall_p95_s": null,
+   "cpu_s": 0.001652177531147541,
+   "python_peak_bytes": 168984,
+   "process_peak_bytes": 634880,
+   "observed": {
+    "text_bytes": 10553,
+    "scan_bytes": 80917,
+    "photo_bytes": 76163
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "python and zlib, level 6",
+   "size": "small",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.014613253000009405,
+   "wall_min_s": 0.014460507999891499,
+   "wall_max_s": 0.014809000571403885,
+   "wall_p95_s": null,
+   "cpu_s": 0.014609363300000025,
+   "python_peak_bytes": 403238,
+   "process_peak_bytes": 262144,
+   "observed": {
+    "text_bytes": 3414,
+    "scan_bytes": 45210,
+    "photo_bytes": 57367
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "native, level 6",
+   "size": "small",
+   "samples": 10,
+   "loops": 27,
+   "wall_median_s": 0.0037119337221830154,
+   "wall_min_s": 0.0036635409629794864,
+   "wall_max_s": 0.0037797001851787274,
+   "wall_p95_s": null,
+   "cpu_s": 0.0037224544888888903,
+   "python_peak_bytes": 109263,
+   "process_peak_bytes": 446464,
+   "observed": {
+    "text_bytes": 3285,
+    "scan_bytes": 44850,
+    "photo_bytes": 59777
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "python and zlib, level 1",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.19824903849985276,
+   "wall_min_s": 0.19510636199993314,
+   "wall_max_s": 0.20182058600039454,
+   "wall_p95_s": null,
+   "cpu_s": 0.1983891638000003,
+   "python_peak_bytes": 14598905,
+   "process_peak_bytes": 13451264,
+   "observed": {
+    "text_bytes": 347742,
+    "scan_bytes": 3251314,
+    "photo_bytes": 3657436
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pillow, level 1",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.49362250700141885,
+   "wall_min_s": 0.49043288199936796,
+   "wall_max_s": 0.5011999369999103,
+   "wall_p95_s": null,
+   "cpu_s": 0.4944987109000003,
+   "python_peak_bytes": 7837787,
+   "process_peak_bytes": 23900160,
+   "observed": {
+    "text_bytes": 403644,
+    "scan_bytes": 3612028,
+    "photo_bytes": 3632288
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "native, level 1",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10927909149904735,
+   "wall_min_s": 0.10779445899970597,
+   "wall_max_s": 0.11114428499968199,
+   "wall_p95_s": null,
+   "cpu_s": 0.10934810360000106,
+   "python_peak_bytes": 11126163,
+   "process_peak_bytes": 14655488,
+   "observed": {
+    "text_bytes": 550895,
+    "scan_bytes": 4978724,
+    "photo_bytes": 5595193
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "native up, level 1",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13615500300056738,
+   "wall_min_s": 0.1333976009991602,
+   "wall_max_s": 0.13956904699989536,
+   "wall_p95_s": null,
+   "cpu_s": 0.13635489929999967,
+   "python_peak_bytes": 11810352,
+   "process_peak_bytes": 14901248,
+   "observed": {
+    "text_bytes": 682986,
+    "scan_bytes": 5742341,
+    "photo_bytes": 5383674
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "python and zlib, level 6",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.136790593999649,
+   "wall_min_s": 1.1292912480002997,
+   "wall_max_s": 1.146892802998991,
+   "wall_p95_s": null,
+   "cpu_s": 1.1362425288000002,
+   "python_peak_bytes": 14583228,
+   "process_peak_bytes": 13185024,
+   "observed": {
+    "text_bytes": 206958,
+    "scan_bytes": 3164444,
+    "photo_bytes": 3728183
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "native, level 6",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2608232285001577,
+   "wall_min_s": 0.2581555839988141,
+   "wall_max_s": 0.29699202299889293,
+   "wall_p95_s": null,
+   "cpu_s": 0.2643137214000005,
+   "python_peak_bytes": 7233856,
+   "process_peak_bytes": 9273344,
+   "observed": {
+    "text_bytes": 198281,
+    "scan_bytes": 3144173,
+    "photo_bytes": 3890051
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "python and zlib, level 1",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.7845646069990835,
+   "wall_min_s": 0.780468609998934,
+   "wall_max_s": 0.7930334900011076,
+   "wall_p95_s": null,
+   "cpu_s": 0.7863342342000038,
+   "python_peak_bytes": 56981256,
+   "process_peak_bytes": 49889280,
+   "observed": {
+    "text_bytes": 1383790,
+    "scan_bytes": 12936191,
+    "photo_bytes": 14198879
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pillow, level 1",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.9947258029997101,
+   "wall_min_s": 1.9806562089997897,
+   "wall_max_s": 2.031337334001364,
+   "wall_p95_s": null,
+   "cpu_s": 1.9965585336000018,
+   "python_peak_bytes": 30684791,
+   "process_peak_bytes": 78397440,
+   "observed": {
+    "text_bytes": 1622221,
+    "scan_bytes": 14400350,
+    "photo_bytes": 14507740
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "native, level 1",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.43494366750019253,
+   "wall_min_s": 0.423451427001055,
+   "wall_max_s": 0.457652027000222,
+   "wall_p95_s": null,
+   "cpu_s": 0.4366102413999954,
+   "python_peak_bytes": 44137592,
+   "process_peak_bytes": 56856576,
+   "observed": {
+    "text_bytes": 2203858,
+    "scan_bytes": 19789019,
+    "photo_bytes": 22143364
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "native up, level 1",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.550425131999873,
+   "wall_min_s": 0.5351639970012911,
+   "wall_max_s": 0.5570511860005354,
+   "wall_p95_s": null,
+   "cpu_s": 0.5471816141999966,
+   "python_peak_bytes": 47052071,
+   "process_peak_bytes": 58490880,
+   "observed": {
+    "text_bytes": 2678088,
+    "scan_bytes": 22858773,
+    "photo_bytes": 21513859
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "python and zlib, level 6",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 4.745358670000314,
+   "wall_min_s": 4.70224885800053,
+   "wall_max_s": 4.795556506998764,
+   "wall_p95_s": null,
+   "cpu_s": 4.739878392300002,
+   "python_peak_bytes": 57385148,
+   "process_peak_bytes": 50257920,
+   "observed": {
+    "text_bytes": 820620,
+    "scan_bytes": 12396463,
+    "photo_bytes": 14701350
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "native, level 6",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.0551231119998192,
+   "wall_min_s": 1.0475434960007988,
+   "wall_max_s": 1.0753904360008164,
+   "wall_p95_s": null,
+   "cpu_s": 1.056659550600004,
+   "python_peak_bytes": 28186313,
+   "process_peak_bytes": 34762752,
+   "observed": {
+    "text_bytes": 783537,
+    "scan_bytes": 12334535,
+    "photo_bytes": 15066890
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "compare variants of the same level; sizes in bytes per kind of page",
+ "time_is_secondary": false
+}

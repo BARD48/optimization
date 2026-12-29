@@ -1,0 +1,134 @@
+{
+ "technique": "database.statement_setting",
+ "reference": "set and reset",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3180000002499526e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "set and reset",
+   "size": "small",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.016384841583203524,
+   "wall_min_s": 0.0163711143331966,
+   "wall_max_s": 0.02113570966654758,
+   "wall_p95_s": null,
+   "cpu_s": 0.0026709580333333315,
+   "python_peak_bytes": 9016,
+   "process_peak_bytes": 0,
+   "observed": {
+    "changed_outside": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "for the block",
+   "size": "small",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.01961246979990392,
+   "wall_min_s": 0.018850813400058543,
+   "wall_max_s": 0.020305138399999124,
+   "wall_p95_s": null,
+   "cpu_s": 0.0027087547999999962,
+   "python_peak_bytes": 8711,
+   "process_peak_bytes": 0,
+   "observed": {
+    "changed_outside": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "set and reset",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08460058400032722,
+   "wall_min_s": 0.08187525900029868,
+   "wall_max_s": 0.08952091399987694,
+   "wall_p95_s": null,
+   "cpu_s": 0.012919676599999996,
+   "python_peak_bytes": 15463,
+   "process_peak_bytes": 249856,
+   "observed": {
+    "changed_outside": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "for the block",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09935241099992709,
+   "wall_min_s": 0.09789366699988022,
+   "wall_max_s": 0.1064541489995463,
+   "wall_p95_s": null,
+   "cpu_s": 0.01373539930000004,
+   "python_peak_bytes": 14323,
+   "process_peak_bytes": 237568,
+   "observed": {
+    "changed_outside": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "set and reset",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.24279199900047388,
+   "wall_min_s": 0.23924725899996702,
+   "wall_max_s": 0.2500670640001772,
+   "wall_p95_s": null,
+   "cpu_s": 0.0370474454999999,
+   "python_peak_bytes": 29051,
+   "process_peak_bytes": 0,
+   "observed": {
+    "changed_outside": 60
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "for the block",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.29644304200064653,
+   "wall_min_s": 0.2906620710000425,
+   "wall_max_s": 0.3271611949985527,
+   "wall_p95_s": null,
+   "cpu_s": 0.04132073220000001,
+   "python_peak_bytes": 27563,
+   "process_peak_bytes": 90112,
+   "observed": {
+    "changed_outside": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "changed_outside: how often the session's own value was gone afterwards",
+ "time_is_secondary": true
+}

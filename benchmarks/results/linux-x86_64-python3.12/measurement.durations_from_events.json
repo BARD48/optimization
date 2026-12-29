@@ -1,0 +1,146 @@
+{
+ "technique": "measurement.durations_from_events",
+ "reference": "timer in memory",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8639999996850065e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "timer in memory",
+   "size": "small",
+   "samples": 10,
+   "loops": 148,
+   "wall_median_s": 0.0006767583378331364,
+   "wall_min_s": 0.0006657304729742464,
+   "wall_max_s": 0.0006852393175658772,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006764196040540544,
+   "python_peak_bytes": 183492,
+   "process_peak_bytes": 49152,
+   "observed": {
+    "lost": 379,
+    "unfinished": 0,
+    "of": 2000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stored events",
+   "size": "small",
+   "samples": 10,
+   "loops": 65,
+   "wall_median_s": 0.0015756312769344032,
+   "wall_min_s": 0.0015567149846062351,
+   "wall_max_s": 0.0016225519846137524,
+   "wall_p95_s": null,
+   "cpu_s": 0.001579619092307692,
+   "python_peak_bytes": 153408,
+   "process_peak_bytes": 61440,
+   "observed": {
+    "lost": 0,
+    "unfinished": 49,
+    "of": 2000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "timer in memory",
+   "size": "medium",
+   "samples": 10,
+   "loops": 14,
+   "wall_median_s": 0.007286657357131584,
+   "wall_min_s": 0.007019689285698405,
+   "wall_max_s": 0.007765696928670097,
+   "wall_p95_s": null,
+   "cpu_s": 0.00732421422142858,
+   "python_peak_bytes": 1196444,
+   "process_peak_bytes": 1302528,
+   "observed": {
+    "lost": 3982,
+    "unfinished": 0,
+    "of": 20000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stored events",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.016630312999950547,
+   "wall_min_s": 0.016352213833367085,
+   "wall_max_s": 0.01721124583339891,
+   "wall_p95_s": null,
+   "cpu_s": 0.016658227716666658,
+   "python_peak_bytes": 1182712,
+   "process_peak_bytes": 1331200,
+   "observed": {
+    "lost": 0,
+    "unfinished": 407,
+    "of": 20000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "timer in memory",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07586901099966781,
+   "wall_min_s": 0.07399179300045944,
+   "wall_max_s": 0.08358213599967712,
+   "wall_p95_s": null,
+   "cpu_s": 0.07646381209999982,
+   "python_peak_bytes": 10025636,
+   "process_peak_bytes": 12029952,
+   "observed": {
+    "lost": 38189,
+    "unfinished": 0,
+    "of": 200000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stored events",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.17678127399994992,
+   "wall_min_s": 0.17287554499853286,
+   "wall_max_s": 0.1820095429993671,
+   "wall_p95_s": null,
+   "cpu_s": 0.17707316389999983,
+   "python_peak_bytes": 20463224,
+   "process_peak_bytes": 23142400,
+   "observed": {
+    "lost": 0,
+    "unfinished": 3948,
+    "of": 200000
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "lost: jobs of which neither a duration nor the lack of an end is known",
+ "time_is_secondary": true
+}

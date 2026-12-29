@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.item_isolation",
+ "reference": "plain loop",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4999999997655777e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "plain loop",
+   "size": "small",
+   "samples": 10,
+   "loops": 94,
+   "wall_median_s": 0.0010280911542491942,
+   "wall_min_s": 0.0010155504042678389,
+   "wall_max_s": 0.0010590735212819245,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010318619457446812,
+   "python_peak_bytes": 35716,
+   "process_peak_bytes": 167936,
+   "observed": {
+    "finished": 397,
+    "untouched_or_failed": 603
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guard each item",
+   "size": "small",
+   "samples": 10,
+   "loops": 36,
+   "wall_median_s": 0.002711741708354667,
+   "wall_min_s": 0.0026892713055733314,
+   "wall_max_s": 0.0029176786389244727,
+   "wall_p95_s": null,
+   "cpu_s": 0.0027403423833333327,
+   "python_peak_bytes": 85596,
+   "process_peak_bytes": 12288,
+   "observed": {
+    "finished": 995,
+    "untouched_or_failed": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "plain loop",
+   "size": "medium",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.008718007208320461,
+   "wall_min_s": 0.008623608333285423,
+   "wall_max_s": 0.008900599833395972,
+   "wall_p95_s": null,
+   "cpu_s": 0.008749408849999992,
+   "python_peak_bytes": 272815,
+   "process_peak_bytes": 0,
+   "observed": {
+    "finished": 3355,
+    "untouched_or_failed": 6645
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guard each item",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.026975928000183558,
+   "wall_min_s": 0.026671725750020414,
+   "wall_max_s": 0.02733277650031596,
+   "wall_p95_s": null,
+   "cpu_s": 0.026968857999999984,
+   "python_peak_bytes": 812714,
+   "process_peak_bytes": 0,
+   "observed": {
+    "finished": 9950,
+    "untouched_or_failed": 50
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "plain loop",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03571737533335787,
+   "wall_min_s": 0.03520425366635512,
+   "wall_max_s": 0.03693934066662526,
+   "wall_p95_s": null,
+   "cpu_s": 0.035943591699999985,
+   "python_peak_bytes": 1106556,
+   "process_peak_bytes": 0,
+   "observed": {
+    "finished": 13700,
+    "untouched_or_failed": 26300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guard each item",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10832828399998107,
+   "wall_min_s": 0.10732149599971308,
+   "wall_max_s": 0.1290286350013048,
+   "wall_p95_s": null,
+   "cpu_s": 0.11052749410000011,
+   "python_peak_bytes": 3225418,
+   "process_peak_bytes": 0,
+   "observed": {
+    "finished": 39800,
+    "untouched_or_failed": 200
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the plain loop is quicker because it stops at the first damaged document",
+ "time_is_secondary": true
+}

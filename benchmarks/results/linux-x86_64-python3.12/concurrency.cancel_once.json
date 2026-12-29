@@ -1,0 +1,140 @@
+{
+ "technique": "concurrency.cancel_once",
+ "reference": "cancel in a loop",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.492000000131611e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "cancel in a loop",
+   "size": "small",
+   "samples": 10,
+   "loops": 74,
+   "wall_median_s": 0.001323028114871409,
+   "wall_min_s": 0.0012862949054062876,
+   "wall_max_s": 0.0013615732837884884,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013235751351351355,
+   "python_peak_bytes": 239996,
+   "process_peak_bytes": 458752,
+   "observed": {
+    "cleaned_up": 13,
+    "cancels": 87
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel once",
+   "size": "small",
+   "samples": 10,
+   "loops": 61,
+   "wall_median_s": 0.0016251153032886786,
+   "wall_min_s": 0.001575337639343295,
+   "wall_max_s": 0.001676276786890755,
+   "wall_p95_s": null,
+   "cpu_s": 0.0016201051196721304,
+   "python_peak_bytes": 292772,
+   "process_peak_bytes": 675840,
+   "observed": {
+    "cleaned_up": 50,
+    "cancels": 50
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel in a loop",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013597811928515773,
+   "wall_min_s": 0.013389154142974544,
+   "wall_max_s": 0.014112064857077453,
+   "wall_p95_s": null,
+   "cpu_s": 0.013671739585714285,
+   "python_peak_bytes": 2341128,
+   "process_peak_bytes": 2908160,
+   "observed": {
+    "cleaned_up": 125,
+    "cancels": 875
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel once",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.015949513416671834,
+   "wall_min_s": 0.015554955166711201,
+   "wall_max_s": 0.01681610833323551,
+   "wall_p95_s": null,
+   "cpu_s": 0.016021185216666654,
+   "python_peak_bytes": 2869104,
+   "process_peak_bytes": 3239936,
+   "observed": {
+    "cleaned_up": 500,
+    "cancels": 500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel in a loop",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09976052649926714,
+   "wall_min_s": 0.09609720300068147,
+   "wall_max_s": 0.11061756100025377,
+   "wall_p95_s": null,
+   "cpu_s": 0.10192879169999998,
+   "python_peak_bytes": 14050032,
+   "process_peak_bytes": 16318464,
+   "observed": {
+    "cleaned_up": 750,
+    "cancels": 5250
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel once",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1118453529998078,
+   "wall_min_s": 0.10969873999965785,
+   "wall_max_s": 0.1328948609989311,
+   "wall_p95_s": null,
+   "cpu_s": 0.11506049569999996,
+   "python_peak_bytes": 17218032,
+   "process_peak_bytes": 19230720,
+   "observed": {
+    "cleaned_up": 3000,
+    "cancels": 3000
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "cleanups take 1 to 4 steps in simulated time; every task ends both ways, cleaned_up says how many finished their cleanup",
+ "time_is_secondary": true
+}

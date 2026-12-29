@@ -1,0 +1,146 @@
+{
+ "technique": "measurement.stall_sampler",
+ "reference": "late callback",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.2739999988298223e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "late callback",
+   "size": "small",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.045795634500336746,
+   "wall_min_s": 0.04572887450012786,
+   "wall_max_s": 0.046471075999761524,
+   "wall_p95_s": null,
+   "cpu_s": 0.04585121104999999,
+   "python_peak_bytes": 16488,
+   "process_peak_bytes": 327680,
+   "observed": {
+    "function_named": 0.0,
+    "found_ms": 40.3,
+    "stall_ms": 45.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stall sampler",
+   "size": "small",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04622705949986994,
+   "wall_min_s": 0.04607423749985173,
+   "wall_max_s": 0.04677686299964989,
+   "wall_p95_s": null,
+   "cpu_s": 0.04626667044999996,
+   "python_peak_bytes": 26050,
+   "process_peak_bytes": 364544,
+   "observed": {
+    "function_named": 1.0,
+    "found_ms": 36.8,
+    "stall_ms": 45.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "late callback",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.16098667599999317,
+   "wall_min_s": 0.1605233379996207,
+   "wall_max_s": 0.161913445999744,
+   "wall_p95_s": null,
+   "cpu_s": 0.16106927470000013,
+   "python_peak_bytes": 249272,
+   "process_peak_bytes": 393216,
+   "observed": {
+    "function_named": 0.0,
+    "found_ms": 145.4,
+    "stall_ms": 150.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stall sampler",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1618044104998262,
+   "wall_min_s": 0.16123596999932488,
+   "wall_max_s": 0.16341887199996563,
+   "wall_p95_s": null,
+   "cpu_s": 0.16249191009999975,
+   "python_peak_bytes": 258858,
+   "process_peak_bytes": 409600,
+   "observed": {
+    "function_named": 1.0,
+    "found_ms": 140.9,
+    "stall_ms": 150.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "late callback",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.34265610549937264,
+   "wall_min_s": 0.34169666199886706,
+   "wall_max_s": 0.345503488999384,
+   "wall_p95_s": null,
+   "cpu_s": 0.3428338966,
+   "python_peak_bytes": 980436,
+   "process_peak_bytes": 1343488,
+   "observed": {
+    "function_named": 0.0,
+    "found_ms": 295.4,
+    "stall_ms": 300.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stall sampler",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.34433816550063057,
+   "wall_min_s": 0.34279247599988594,
+   "wall_max_s": 0.3687179049993574,
+   "wall_p95_s": null,
+   "cpu_s": 0.3474536952999996,
+   "python_peak_bytes": 990022,
+   "process_peak_bytes": 1253376,
+   "observed": {
+    "function_named": 1.0,
+    "found_ms": 289.3,
+    "stall_ms": 300.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "function_named: 1 when the report names the function that blocked for stall_ms",
+ "time_is_secondary": true
+}

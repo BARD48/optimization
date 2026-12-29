@@ -1,0 +1,134 @@
+{
+ "technique": "reliability.park_for_decision",
+ "reference": "wait inside the request",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.427000000830958e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "wait inside the request",
+   "size": "small",
+   "samples": 10,
+   "loops": 705,
+   "wall_median_s": 0.0001467242290778065,
+   "wall_min_s": 0.00013886603829884366,
+   "wall_max_s": 0.00016082235035471656,
+   "wall_p95_s": null,
+   "cpu_s": 0.00014827228255319145,
+   "python_peak_bytes": 212334,
+   "process_peak_bytes": 307200,
+   "observed": {
+    "peak_contexts_held": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "park",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08225985999979457,
+   "wall_min_s": 0.06709000199953152,
+   "wall_max_s": 0.0956989699989208,
+   "wall_p95_s": null,
+   "cpu_s": 0.006518858999999965,
+   "python_peak_bytes": 137350,
+   "process_peak_bytes": 1437696,
+   "observed": {
+    "peak_contexts_held": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait inside the request",
+   "size": "medium",
+   "samples": 10,
+   "loops": 237,
+   "wall_median_s": 0.0004553937510555531,
+   "wall_min_s": 0.00043010515612029406,
+   "wall_max_s": 0.0005453680464194769,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004623552746835444,
+   "python_peak_bytes": 687976,
+   "process_peak_bytes": 856064,
+   "observed": {
+    "peak_contexts_held": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "park",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1859258439999394,
+   "wall_min_s": 0.16808838100041612,
+   "wall_max_s": 0.1992946659993322,
+   "wall_p95_s": null,
+   "cpu_s": 0.015365123399999958,
+   "python_peak_bytes": 141516,
+   "process_peak_bytes": 1708032,
+   "observed": {
+    "peak_contexts_held": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait inside the request",
+   "size": "large",
+   "samples": 10,
+   "loops": 64,
+   "wall_median_s": 0.0015172427578136194,
+   "wall_min_s": 0.0014317629687354838,
+   "wall_max_s": 0.0017487310781234555,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015431607234374979,
+   "python_peak_bytes": 2725908,
+   "process_peak_bytes": 2838528,
+   "observed": {
+    "peak_contexts_held": 40
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "park",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.6708215305006888,
+   "wall_min_s": 0.6372338139990461,
+   "wall_max_s": 0.6891919530007726,
+   "wall_p95_s": null,
+   "cpu_s": 0.05086597029999997,
+   "python_peak_bytes": 159176,
+   "process_peak_bytes": 1679360,
+   "observed": {
+    "peak_contexts_held": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "parking writes to the disk, so it is slower; the point is what is held meanwhile",
+ "time_is_secondary": true
+}

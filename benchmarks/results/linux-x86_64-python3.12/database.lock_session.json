@@ -1,0 +1,134 @@
+{
+ "technique": "database.lock_session",
+ "reference": "lock per connection",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.9819999996784077e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "lock per connection",
+   "size": "small",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.003879530538457542,
+   "wall_min_s": 0.0036916330769040193,
+   "wall_max_s": 0.0039406940385071304,
+   "wall_p95_s": null,
+   "cpu_s": 0.0022122457846153842,
+   "python_peak_bytes": 63488,
+   "process_peak_bytes": 0,
+   "observed": {
+    "connections": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one lock session",
+   "size": "small",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.011078538722358644,
+   "wall_min_s": 0.010853445555565285,
+   "wall_max_s": 0.011441618666746459,
+   "wall_p95_s": null,
+   "cpu_s": 0.003196262044444442,
+   "python_peak_bytes": 39235,
+   "process_peak_bytes": 0,
+   "observed": {
+    "connections": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock per connection",
+   "size": "medium",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.007025984933352447,
+   "wall_min_s": 0.006193346266688119,
+   "wall_max_s": 0.007461145266643143,
+   "wall_p95_s": null,
+   "cpu_s": 0.006175505353333337,
+   "python_peak_bytes": 206954,
+   "process_peak_bytes": 221184,
+   "observed": {
+    "connections": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one lock session",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03874921066684085,
+   "wall_min_s": 0.03730215566671783,
+   "wall_max_s": 0.04199808966707982,
+   "wall_p95_s": null,
+   "cpu_s": 0.010643472866666686,
+   "python_peak_bytes": 104230,
+   "process_peak_bytes": 0,
+   "observed": {
+    "connections": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock per connection",
+   "size": "large",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.01712010283335985,
+   "wall_min_s": 0.015103091333306414,
+   "wall_max_s": 0.01835975183348637,
+   "wall_p95_s": null,
+   "cpu_s": 0.016480527450000008,
+   "python_peak_bytes": 624538,
+   "process_peak_bytes": 94208,
+   "observed": {
+    "connections": 60
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one lock session",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11629438149975613,
+   "wall_min_s": 0.10981263099893113,
+   "wall_max_s": 0.11952652599939029,
+   "wall_p95_s": null,
+   "cpu_s": 0.03216815280000027,
+   "python_peak_bytes": 280710,
+   "process_peak_bytes": 286720,
+   "observed": {
+    "connections": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the figure that matters is how many connections the locks keep busy",
+ "time_is_secondary": true
+}

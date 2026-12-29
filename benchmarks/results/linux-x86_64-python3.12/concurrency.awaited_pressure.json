@@ -1,0 +1,140 @@
+{
+ "technique": "concurrency.awaited_pressure",
+ "reference": "one counter",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6970000000782193e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one counter",
+   "size": "small",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.005773179088250532,
+   "wall_min_s": 0.005618507764665992,
+   "wall_max_s": 0.0064265362353206215,
+   "wall_p95_s": null,
+   "cpu_s": 0.005821671929411763,
+   "python_peak_bytes": 240920,
+   "process_peak_bytes": 364544,
+   "observed": {
+    "bulk_done_after_s": 68.2,
+    "request_wait_ms": 550
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "awaited and unawaited apart",
+   "size": "small",
+   "samples": 10,
+   "loops": 19,
+   "wall_median_s": 0.005446085789500151,
+   "wall_min_s": 0.0053047131052727835,
+   "wall_max_s": 0.007359414631585088,
+   "wall_p95_s": null,
+   "cpu_s": 0.005644750352631581,
+   "python_peak_bytes": 246808,
+   "process_peak_bytes": 352256,
+   "observed": {
+    "bulk_done_after_s": 44.2,
+    "request_wait_ms": 1200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one counter",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.026428159625083936,
+   "wall_min_s": 0.02630957174960713,
+   "wall_max_s": 0.027312675249959284,
+   "wall_p95_s": null,
+   "cpu_s": 0.026552687275000042,
+   "python_peak_bytes": 1132816,
+   "process_peak_bytes": 1294336,
+   "observed": {
+    "bulk_done_after_s": 328.3,
+    "request_wait_ms": 433
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "awaited and unawaited apart",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.0259853509999175,
+   "wall_min_s": 0.025710292999974627,
+   "wall_max_s": 0.02627554324999437,
+   "wall_p95_s": null,
+   "cpu_s": 0.026034554424999988,
+   "python_peak_bytes": 1139192,
+   "process_peak_bytes": 1404928,
+   "observed": {
+    "bulk_done_after_s": 214.7,
+    "request_wait_ms": 1200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one counter",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13462882549993083,
+   "wall_min_s": 0.13132414199935738,
+   "wall_max_s": 0.13911562400062394,
+   "wall_p95_s": null,
+   "cpu_s": 0.13499166509999982,
+   "python_peak_bytes": 5612032,
+   "process_peak_bytes": 6098944,
+   "observed": {
+    "bulk_done_after_s": 1635.3,
+    "request_wait_ms": 406
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "awaited and unawaited apart",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13294097450034315,
+   "wall_min_s": 0.13068913700044504,
+   "wall_max_s": 0.13606371900095837,
+   "wall_p95_s": null,
+   "cpu_s": 0.1332159625,
+   "python_peak_bytes": 5618408,
+   "process_peak_bytes": 6107136,
+   "observed": {
+    "bulk_done_after_s": 1067.2,
+    "request_wait_ms": 1200
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "all seconds are simulated; a quota with evenly spaced calls, and a limiter that takes slots from the bulk work while someone waits",
+ "time_is_secondary": true
+}

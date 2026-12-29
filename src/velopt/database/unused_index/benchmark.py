@@ -58,7 +58,7 @@ def _run(state: State) -> Result:
     first, state.first = state.first, state.first + state.rows
     state.connection.execute(
         "INSERT INTO visit SELECT n, 'place ' || n * 7919 %% 997, n * 31 %% 5000, md5(n::text)"
-        " FROM generate_series(%s::int, %s::int) n",
+        " FROM generate_series(%s::bigint, %s::bigint) n",
         (first, state.first - 1),
     )
     table = state.connection.execute(

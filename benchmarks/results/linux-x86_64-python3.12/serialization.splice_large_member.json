@@ -1,0 +1,188 @@
+{
+ "technique": "serialization.splice_large_member",
+ "reference": "json.loads",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7330000012805158e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "json.loads",
+   "size": "small",
+   "samples": 10,
+   "loops": 91,
+   "wall_median_s": 0.001087589967038174,
+   "wall_min_s": 0.0010813993846098598,
+   "wall_max_s": 0.0011534856593453486,
+   "wall_p95_s": null,
+   "cpu_s": 0.001097145658241758,
+   "python_peak_bytes": 284993,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "bytes_of_samples": 161880
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "json.loads, then array",
+   "size": "small",
+   "samples": 10,
+   "loops": 76,
+   "wall_median_s": 0.0013045370328894166,
+   "wall_min_s": 0.0012901338421120033,
+   "wall_max_s": 0.0014408567631586553,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013187241486842104,
+   "python_peak_bytes": 284993,
+   "process_peak_bytes": 57344,
+   "observed": {
+    "bytes_of_samples": 40080
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "array in slices",
+   "size": "small",
+   "samples": 10,
+   "loops": 79,
+   "wall_median_s": 0.0012561803227809038,
+   "wall_min_s": 0.001248366962027842,
+   "wall_max_s": 0.0012813700759349408,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012622283772151888,
+   "python_peak_bytes": 226159,
+   "process_peak_bytes": 0,
+   "observed": {
+    "bytes_of_samples": 40648
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "json.loads",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.021003185299923642,
+   "wall_min_s": 0.02077467580020311,
+   "wall_max_s": 0.022413911600233406,
+   "wall_p95_s": null,
+   "cpu_s": 0.02120476323999995,
+   "python_peak_bytes": 5283852,
+   "process_peak_bytes": 0,
+   "observed": {
+    "bytes_of_samples": 3200984
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "json.loads, then array",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02530125450016385,
+   "wall_min_s": 0.025077783249798813,
+   "wall_max_s": 0.025476388000242878,
+   "wall_p95_s": null,
+   "cpu_s": 0.025295533849999986,
+   "python_peak_bytes": 5283852,
+   "process_peak_bytes": 0,
+   "observed": {
+    "bytes_of_samples": 800080
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "array in slices",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.024315402875117798,
+   "wall_min_s": 0.024200937999921734,
+   "wall_max_s": 0.024606678749933053,
+   "wall_p95_s": null,
+   "cpu_s": 0.024348652675000016,
+   "python_peak_bytes": 2969615,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "bytes_of_samples": 817536
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "json.loads",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2202593740003067,
+   "wall_min_s": 0.21359771199968236,
+   "wall_max_s": 0.22493776999908732,
+   "wall_p95_s": null,
+   "cpu_s": 0.2203962564000001,
+   "python_peak_bytes": 53098035,
+   "process_peak_bytes": 0,
+   "observed": {
+    "bytes_of_samples": 32448728
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "json.loads, then array",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.26326695999978256,
+   "wall_min_s": 0.2554058619989519,
+   "wall_max_s": 0.2697496399996453,
+   "wall_p95_s": null,
+   "cpu_s": 0.26303230069999994,
+   "python_peak_bytes": 53098035,
+   "process_peak_bytes": 172032,
+   "observed": {
+    "bytes_of_samples": 8000080
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "array in slices",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.24773693499901128,
+   "wall_min_s": 0.24486937900110206,
+   "wall_max_s": 0.2611967230004666,
+   "wall_p95_s": null,
+   "cpu_s": 0.24887881250000063,
+   "python_peak_bytes": 28926293,
+   "process_peak_bytes": 167936,
+   "observed": {
+    "bytes_of_samples": 8207720
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "compare the peak of memory; the digits are converted by the same code in all variants",
+ "time_is_secondary": true
+}

@@ -1,0 +1,152 @@
+{
+ "technique": "concurrency.split_lanes_pool",
+ "reference": "eight shared",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4420000002957067e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "eight shared",
+   "size": "small",
+   "samples": 10,
+   "loops": 22,
+   "wall_median_s": 0.004519666727281385,
+   "wall_min_s": 0.004346991045415713,
+   "wall_max_s": 0.004684513000029256,
+   "wall_p95_s": null,
+   "cpu_s": 0.004506445827272726,
+   "python_peak_bytes": 247484,
+   "process_peak_bytes": 532480,
+   "observed": {
+    "mean_wait_short_s": 0.0029994175504194543,
+    "mean_wait_long_s": 0.0,
+    "mean_wait_all_s": 0.002379537923332767,
+    "longest_wait_s": 0.09997633674947792
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "six and two",
+   "size": "small",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004590857095233028,
+   "wall_min_s": 0.004473848619021564,
+   "wall_max_s": 0.0047638500952113345,
+   "wall_p95_s": null,
+   "cpu_s": 0.004588016152380952,
+   "python_peak_bytes": 247780,
+   "process_peak_bytes": 503808,
+   "observed": {
+    "mean_wait_short_s": 0.019113325240278038,
+    "mean_wait_long_s": 0.7109577760297908,
+    "mean_wait_all_s": 0.16209451173677736,
+    "longest_wait_s": 4.0086661061443465
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "eight shared",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.046419459249591455,
+   "wall_min_s": 0.04485626850055269,
+   "wall_max_s": 0.04696927199984202,
+   "wall_p95_s": null,
+   "cpu_s": 0.04618361304999992,
+   "python_peak_bytes": 2382896,
+   "process_peak_bytes": 2871296,
+   "observed": {
+    "mean_wait_short_s": 0.03249840210831309,
+    "mean_wait_long_s": 0.02548468216730469,
+    "mean_wait_all_s": 0.031156443692933484,
+    "longest_wait_s": 1.6926462104697748
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "six and two",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04643333024978347,
+   "wall_min_s": 0.045711305499935406,
+   "wall_max_s": 0.04853500349963724,
+   "wall_p95_s": null,
+   "cpu_s": 0.04659519124999991,
+   "python_peak_bytes": 2383216,
+   "process_peak_bytes": 2887680,
+   "observed": {
+    "mean_wait_short_s": 0.02235716650175696,
+    "mean_wait_long_s": 1.1509212331341758,
+    "mean_wait_all_s": 0.23828909125075975,
+    "longest_wait_s": 7.675817186217728
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "eight shared",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09160587400037912,
+   "wall_min_s": 0.090612620999309,
+   "wall_max_s": 0.09372190000067349,
+   "wall_p95_s": null,
+   "cpu_s": 0.09172959950000008,
+   "python_peak_bytes": 4756840,
+   "process_peak_bytes": 5578752,
+   "observed": {
+    "mean_wait_short_s": 0.017581487822061065,
+    "mean_wait_long_s": 0.019530533211535292,
+    "mean_wait_all_s": 0.017986889263071702,
+    "longest_wait_s": 0.9592167190864984
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "six and two",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09343665150026936,
+   "wall_min_s": 0.0922780220007553,
+   "wall_max_s": 0.09587678300158586,
+   "wall_p95_s": null,
+   "cpu_s": 0.09365999930000016,
+   "python_peak_bytes": 4757152,
+   "process_peak_bytes": 5615616,
+   "observed": {
+    "mean_wait_short_s": 0.01680993223177514,
+    "mean_wait_long_s": 1.4139950841714233,
+    "mean_wait_all_s": 0.30742444383522194,
+    "longest_wait_s": 9.773390608422005
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "five jobs arrive a second and keep about 4.5 of 8 places busy; waits are simulated",
+ "time_is_secondary": true
+}

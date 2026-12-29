@@ -1,0 +1,134 @@
+{
+ "technique": "concurrency.dedicated_thread",
+ "reference": "lock around each call",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3960000000423634e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "lock around each call",
+   "size": "small",
+   "samples": 10,
+   "loops": 14,
+   "wall_median_s": 0.007101183214282563,
+   "wall_min_s": 0.006912647500030289,
+   "wall_max_s": 0.007832565214292637,
+   "wall_p95_s": null,
+   "cpu_s": 0.007932141114285715,
+   "python_peak_bytes": 45939,
+   "process_peak_bytes": 1417216,
+   "observed": {
+    "threads_seen": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "owner thread",
+   "size": "small",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.020859728600044036,
+   "wall_min_s": 0.020251667800039286,
+   "wall_max_s": 0.021536728999853948,
+   "wall_p95_s": null,
+   "cpu_s": 0.024345344980000006,
+   "python_peak_bytes": 82228,
+   "process_peak_bytes": 1499136,
+   "observed": {
+    "threads_seen": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock around each call",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.02950074116658167,
+   "wall_min_s": 0.02908498200001001,
+   "wall_max_s": 0.0301773186668773,
+   "wall_p95_s": null,
+   "cpu_s": 0.032780047633333295,
+   "python_peak_bytes": 179299,
+   "process_peak_bytes": 1671168,
+   "observed": {
+    "threads_seen": 9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "owner thread",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0911356494998472,
+   "wall_min_s": 0.09002688400141778,
+   "wall_max_s": 0.09328461999939464,
+   "wall_p95_s": null,
+   "cpu_s": 0.109881363,
+   "python_peak_bytes": 195125,
+   "process_peak_bytes": 1576960,
+   "observed": {
+    "threads_seen": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock around each call",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07290262849892315,
+   "wall_min_s": 0.07142423199911718,
+   "wall_max_s": 0.07663851899997098,
+   "wall_p95_s": null,
+   "cpu_s": 0.08104061820000004,
+   "python_peak_bytes": 393293,
+   "process_peak_bytes": 1785856,
+   "observed": {
+    "threads_seen": 9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "owner thread",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2233749765000539,
+   "wall_min_s": 0.22283810000044468,
+   "wall_max_s": 0.22605776199998218,
+   "wall_p95_s": null,
+   "cpu_s": 0.27133947830000027,
+   "python_peak_bytes": 403245,
+   "process_peak_bytes": 1986560,
+   "observed": {
+    "threads_seen": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "threads_seen is how many threads the library was called from; the owner costs time",
+ "time_is_secondary": true
+}

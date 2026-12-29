@@ -1,0 +1,134 @@
+{
+ "technique": "caching.old_layout_read_through",
+ "reference": "empty start",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.943000000004247e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "empty start",
+   "size": "small",
+   "samples": 10,
+   "loops": 28,
+   "wall_median_s": 0.0035894274464323772,
+   "wall_min_s": 0.0035459047142662064,
+   "wall_max_s": 0.003650190571436594,
+   "wall_p95_s": null,
+   "cpu_s": 0.0035946739250000003,
+   "python_peak_bytes": 32342,
+   "process_peak_bytes": 86016,
+   "observed": {
+    "computed": 34
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read through",
+   "size": "small",
+   "samples": 10,
+   "loops": 92,
+   "wall_median_s": 0.001095221831519666,
+   "wall_min_s": 0.0010451659130447533,
+   "wall_max_s": 0.0011190033587018147,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010901201782608698,
+   "python_peak_bytes": 34320,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "computed": 7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "empty start",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.0229313452500719,
+   "wall_min_s": 0.022546671500094817,
+   "wall_max_s": 0.023080150750047324,
+   "wall_p95_s": null,
+   "cpu_s": 0.022871102125000008,
+   "python_peak_bytes": 196988,
+   "process_peak_bytes": 147456,
+   "observed": {
+    "computed": 214
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read through",
+   "size": "medium",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.008694200590897792,
+   "wall_min_s": 0.00862256500005804,
+   "wall_max_s": 0.011912543545473785,
+   "wall_p95_s": null,
+   "cpu_s": 0.009191640181818176,
+   "python_peak_bytes": 243332,
+   "process_peak_bytes": 73728,
+   "observed": {
+    "computed": 59
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "empty start",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07876524399989648,
+   "wall_min_s": 0.07772663600007945,
+   "wall_max_s": 0.08262176900007034,
+   "wall_p95_s": null,
+   "cpu_s": 0.07911190980000002,
+   "python_peak_bytes": 710474,
+   "process_peak_bytes": 811008,
+   "observed": {
+    "computed": 728
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read through",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03112914049976704,
+   "wall_min_s": 0.03072587666671704,
+   "wall_max_s": 0.03148379633330478,
+   "wall_p95_s": null,
+   "cpu_s": 0.0311129592333334,
+   "python_peak_bytes": 904704,
+   "process_peak_bytes": 868352,
+   "observed": {
+    "computed": 201
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the budget holds nine tenths of the old entries; computing an entry is some hashing here, so the gain in time depends on what a real entry costs",
+ "time_is_secondary": false
+}

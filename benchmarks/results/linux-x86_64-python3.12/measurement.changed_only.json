@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.changed_only",
+ "reference": "score all",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5409999996052193e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "score all",
+   "size": "small",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009389972545498247,
+   "wall_min_s": 0.00925441972735412,
+   "wall_max_s": 0.009522801181943081,
+   "wall_p95_s": null,
+   "cpu_s": 0.00939430568181818,
+   "python_peak_bytes": 27104,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "scorer_calls": 2400,
+    "error_pct_of_effect": 61.8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "score changed",
+   "size": "small",
+   "samples": 10,
+   "loops": 73,
+   "wall_median_s": 0.0013692189588927909,
+   "wall_min_s": 0.001357029205480589,
+   "wall_max_s": 0.0013899282191593794,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013709362164383559,
+   "python_peak_bytes": 34624,
+   "process_peak_bytes": 81920,
+   "observed": {
+    "scorer_calls": 200,
+    "error_pct_of_effect": 19.3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "score all",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04609139225021863,
+   "wall_min_s": 0.04577998900003877,
+   "wall_max_s": 0.04633157799980836,
+   "wall_p95_s": null,
+   "cpu_s": 0.04607376080000012,
+   "python_peak_bytes": 27104,
+   "process_peak_bytes": 143360,
+   "observed": {
+    "scorer_calls": 12000,
+    "error_pct_of_effect": 23.2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "score changed",
+   "size": "medium",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.006614556800074448,
+   "wall_min_s": 0.006520402400080154,
+   "wall_max_s": 0.006994150066748262,
+   "wall_p95_s": null,
+   "cpu_s": 0.00666132330666667,
+   "python_peak_bytes": 61752,
+   "process_peak_bytes": 0,
+   "observed": {
+    "scorer_calls": 1000,
+    "error_pct_of_effect": 9.7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "score all",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2309686705002605,
+   "wall_min_s": 0.22951861999899847,
+   "wall_max_s": 0.24054440100007923,
+   "wall_p95_s": null,
+   "cpu_s": 0.23248223819999997,
+   "python_peak_bytes": 27104,
+   "process_peak_bytes": 131072,
+   "observed": {
+    "scorer_calls": 60000,
+    "error_pct_of_effect": 13.4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "score changed",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03414046416643639,
+   "wall_min_s": 0.03386954633363833,
+   "wall_max_s": 0.03510425300009956,
+   "wall_p95_s": null,
+   "cpu_s": 0.03428332366666667,
+   "python_peak_bytes": 169272,
+   "process_peak_bytes": 139264,
+   "observed": {
+    "scorer_calls": 5000,
+    "error_pct_of_effect": 5.6
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "with a scorer that never errs both give the same; a real scorer costs far more per call",
+ "time_is_secondary": true
+}

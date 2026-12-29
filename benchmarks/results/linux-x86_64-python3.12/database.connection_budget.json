@@ -1,0 +1,140 @@
+{
+ "technique": "database.connection_budget",
+ "reference": "each pool",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.2429999998175845e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "each pool",
+   "size": "small",
+   "samples": 10,
+   "loops": 530,
+   "wall_median_s": 0.00018979617075531695,
+   "wall_min_s": 0.000187439754717041,
+   "wall_max_s": 0.00019356975283030034,
+   "wall_p95_s": null,
+   "cpu_s": 0.00019010681188679241,
+   "python_peak_bytes": 47705,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "deployments": 100,
+    "found_too_large": 57
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the whole budget",
+   "size": "small",
+   "samples": 10,
+   "loops": 155,
+   "wall_median_s": 0.0006564192129043212,
+   "wall_min_s": 0.0006529188580550966,
+   "wall_max_s": 0.0006734821096840953,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006588582580645157,
+   "python_peak_bytes": 83413,
+   "process_peak_bytes": 0,
+   "observed": {
+    "deployments": 100,
+    "found_too_large": 90
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "each pool",
+   "size": "medium",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.0047133100237953755,
+   "wall_min_s": 0.004645510714302266,
+   "wall_max_s": 0.005007334333380901,
+   "wall_p95_s": null,
+   "cpu_s": 0.004746747728571431,
+   "python_peak_bytes": 903359,
+   "process_peak_bytes": 1093632,
+   "observed": {
+    "deployments": 2000,
+    "found_too_large": 1040
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the whole budget",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.014994395785704131,
+   "wall_min_s": 0.014720517428681237,
+   "wall_max_s": 0.016031485571407496,
+   "wall_p95_s": null,
+   "cpu_s": 0.015152376757142864,
+   "python_peak_bytes": 1579554,
+   "process_peak_bytes": 1658880,
+   "observed": {
+    "deployments": 2000,
+    "found_too_large": 1662
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "each pool",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.02829453033336904,
+   "wall_min_s": 0.027778017999783817,
+   "wall_max_s": 0.02999787366631305,
+   "wall_p95_s": null,
+   "cpu_s": 0.02851572683333341,
+   "python_peak_bytes": 4465324,
+   "process_peak_bytes": 4755456,
+   "observed": {
+    "deployments": 10000,
+    "found_too_large": 5078
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the whole budget",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08922915899984218,
+   "wall_min_s": 0.08804838600008225,
+   "wall_max_s": 0.09265921699989121,
+   "wall_p95_s": null,
+   "cpu_s": 0.08966246699999977,
+   "python_peak_bytes": 7869599,
+   "process_peak_bytes": 8380416,
+   "observed": {
+    "deployments": 10000,
+    "found_too_large": 8300
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "both ways must agree where a single pool is too large; the sum finds the others",
+ "time_is_secondary": true
+}

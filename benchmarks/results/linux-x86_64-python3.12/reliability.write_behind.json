@@ -1,0 +1,134 @@
+{
+ "technique": "reliability.write_behind",
+ "reference": "write each event",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4059999999815886e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "write each event",
+   "size": "small",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.004791740666658168,
+   "wall_min_s": 0.0032514607222159007,
+   "wall_max_s": 0.005257668111173391,
+   "wall_p95_s": null,
+   "cpu_s": 0.0018160934611111102,
+   "python_peak_bytes": 19040,
+   "process_peak_bytes": 0,
+   "observed": {
+    "transactions": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "write behind",
+   "size": "small",
+   "samples": 10,
+   "loops": 270,
+   "wall_median_s": 0.00040570546851894404,
+   "wall_min_s": 0.00036894085926043635,
+   "wall_max_s": 0.000441819066664148,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003272629107407406,
+   "python_peak_bytes": 10873,
+   "process_peak_bytes": 28672,
+   "observed": {
+    "transactions": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "write each event",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.025760910166657897,
+   "wall_min_s": 0.018583071666701773,
+   "wall_max_s": 0.030953485666638397,
+   "wall_p95_s": null,
+   "cpu_s": 0.01015019626666666,
+   "python_peak_bytes": 39238,
+   "process_peak_bytes": 0,
+   "observed": {
+    "transactions": 600
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "write behind",
+   "size": "medium",
+   "samples": 10,
+   "loops": 105,
+   "wall_median_s": 0.0009400643618954789,
+   "wall_min_s": 0.0007886536285652601,
+   "wall_max_s": 0.0011586893428535577,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008454930580952383,
+   "python_peak_bytes": 26130,
+   "process_peak_bytes": 352256,
+   "observed": {
+    "transactions": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "write each event",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10876572149936692,
+   "wall_min_s": 0.08304956000029051,
+   "wall_max_s": 0.1238476519993128,
+   "wall_p95_s": null,
+   "cpu_s": 0.045551710600000114,
+   "python_peak_bytes": 65068,
+   "process_peak_bytes": 131072,
+   "observed": {
+    "transactions": 3000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "write behind",
+   "size": "large",
+   "samples": 10,
+   "loops": 25,
+   "wall_median_s": 0.003307604680012446,
+   "wall_min_s": 0.0031714730000385314,
+   "wall_max_s": 0.004547396560010384,
+   "wall_p95_s": null,
+   "cpu_s": 0.0033900469280000022,
+   "python_peak_bytes": 55368,
+   "process_peak_bytes": 0,
+   "observed": {
+    "transactions": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "WAL without a disk flush for each transaction; with one, the difference grows",
+ "time_is_secondary": false
+}

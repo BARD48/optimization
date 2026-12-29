@@ -1,0 +1,140 @@
+{
+ "technique": "concurrency.bulk_windows",
+ "reference": "whenever there is work",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7090000001829253e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "whenever there is work",
+   "size": "small",
+   "samples": 10,
+   "loops": 2026,
+   "wall_median_s": 5.06968321813722e-05,
+   "wall_min_s": 4.872229812448682e-05,
+   "wall_max_s": 5.181765301119564e-05,
+   "wall_p95_s": null,
+   "cpu_s": 5.05392590325765e-05,
+   "python_peak_bytes": 12328,
+   "process_peak_bytes": 0,
+   "observed": {
+    "pieces_in_busy_hours": 132,
+    "done_after_hours": 50.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "nights and weekends",
+   "size": "small",
+   "samples": 10,
+   "loops": 109,
+   "wall_median_s": 0.0009143321238531718,
+   "wall_min_s": 0.0009055306789110929,
+   "wall_max_s": 0.0009596862844005921,
+   "wall_p95_s": null,
+   "cpu_s": 0.0009228769100917432,
+   "python_peak_bytes": 15434,
+   "process_peak_bytes": 81920,
+   "observed": {
+    "pieces_in_busy_hours": 0,
+    "done_after_hours": 118.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whenever there is work",
+   "size": "medium",
+   "samples": 10,
+   "loops": 207,
+   "wall_median_s": 0.00048377214251458,
+   "wall_min_s": 0.00046831440096321755,
+   "wall_max_s": 0.0005022644975852105,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004832754980676333,
+   "python_peak_bytes": 122280,
+   "process_peak_bytes": 98304,
+   "observed": {
+    "pieces_in_busy_hours": 900,
+    "done_after_hours": 500.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "nights and weekends",
+   "size": "medium",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.006840408400057641,
+   "wall_min_s": 0.0067893964666533675,
+   "wall_max_s": 0.006927426066734673,
+   "wall_p95_s": null,
+   "cpu_s": 0.006847145979999993,
+   "python_peak_bytes": 126156,
+   "process_peak_bytes": 45056,
+   "observed": {
+    "pieces_in_busy_hours": 0,
+    "done_after_hours": 862.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whenever there is work",
+   "size": "large",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004843940619052557,
+   "wall_min_s": 0.004725066142869071,
+   "wall_max_s": 0.004986295904711282,
+   "wall_p95_s": null,
+   "cpu_s": 0.0048569754857142825,
+   "python_peak_bytes": 1206728,
+   "process_peak_bytes": 1171456,
+   "observed": {
+    "pieces_in_busy_hours": 9000,
+    "done_after_hours": 5000.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "nights and weekends",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06772696749976603,
+   "wall_min_s": 0.06709853000029398,
+   "wall_max_s": 0.06874435499958054,
+   "wall_p95_s": null,
+   "cpu_s": 0.06778012170000007,
+   "python_peak_bytes": 1211590,
+   "process_peak_bytes": 1159168,
+   "observed": {
+    "pieces_in_busy_hours": 0,
+    "done_after_hours": 8582.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a piece takes ten minutes on the simulated clock; the time shown is that of asking the schedule",
+ "time_is_secondary": true
+}

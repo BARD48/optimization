@@ -1,0 +1,134 @@
+{
+ "technique": "caching.file_identity",
+ "reference": "parse each time",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6269999996154638e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "parse each time",
+   "size": "small",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.004159889312499369,
+   "wall_min_s": 0.004085929458331823,
+   "wall_max_s": 0.004494318500026869,
+   "wall_p95_s": null,
+   "cpu_s": 0.0041974388,
+   "python_peak_bytes": 161609,
+   "process_peak_bytes": 155648,
+   "observed": {
+    "parsed": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "parse when changed",
+   "size": "small",
+   "samples": 10,
+   "loops": 92,
+   "wall_median_s": 0.0010719301141327141,
+   "wall_min_s": 0.0010432923695687982,
+   "wall_max_s": 0.001135741771735332,
+   "wall_p95_s": null,
+   "cpu_s": 0.00107063127173913,
+   "python_peak_bytes": 160994,
+   "process_peak_bytes": 212992,
+   "observed": {
+    "parsed": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "parse each time",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.042745151750068544,
+   "wall_min_s": 0.042548140500002773,
+   "wall_max_s": 0.04353685449996192,
+   "wall_p95_s": null,
+   "cpu_s": 0.04292542954999996,
+   "python_peak_bytes": 1544504,
+   "process_peak_bytes": 2027520,
+   "observed": {
+    "parsed": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "parse when changed",
+   "size": "medium",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.008025721041652407,
+   "wall_min_s": 0.007842596666705504,
+   "wall_max_s": 0.008193901416689187,
+   "wall_p95_s": null,
+   "cpu_s": 0.008026815374999996,
+   "python_peak_bytes": 1543854,
+   "process_peak_bytes": 1634304,
+   "observed": {
+    "parsed": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "parse each time",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1706641219998346,
+   "wall_min_s": 0.1687779510002656,
+   "wall_max_s": 0.17541588000040065,
+   "wall_p95_s": null,
+   "cpu_s": 0.17114743849999997,
+   "python_peak_bytes": 6180083,
+   "process_peak_bytes": 7725056,
+   "observed": {
+    "parsed": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "parse when changed",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.030107115666548147,
+   "wall_min_s": 0.029751019666946377,
+   "wall_max_s": 0.03070153733309174,
+   "wall_p95_s": null,
+   "cpu_s": 0.03016822543333338,
+   "python_peak_bytes": 6179374,
+   "process_peak_bytes": 7319552,
+   "observed": {
+    "parsed": 2
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "20 reads; both variants also write the file twice, which is part of the time",
+ "time_is_secondary": false
+}

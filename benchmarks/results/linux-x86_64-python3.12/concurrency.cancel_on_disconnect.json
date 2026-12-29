@@ -1,0 +1,206 @@
+{
+ "technique": "concurrency.cancel_on_disconnect",
+ "reference": "run to the end",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8800000010088525e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "run to the end",
+   "size": "small",
+   "samples": 10,
+   "loops": 25,
+   "wall_median_s": 0.0039151507599672185,
+   "wall_min_s": 0.0038635209199856034,
+   "wall_max_s": 0.0041197952000220535,
+   "wall_p95_s": null,
+   "cpu_s": 0.003951173584000001,
+   "python_peak_bytes": 98116,
+   "process_peak_bytes": 393216,
+   "observed": {
+    "steps": 800,
+    "wasted_steps": 132,
+    "simulated_s": 8.000000000001819
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask every second",
+   "size": "small",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.0056047238610719636,
+   "wall_min_s": 0.005462477111096733,
+   "wall_max_s": 0.005730450999989343,
+   "wall_p95_s": null,
+   "cpu_s": 0.00559757562777778,
+   "python_peak_bytes": 128692,
+   "process_peak_bytes": 438272,
+   "observed": {
+    "steps": 740,
+    "wasted_steps": 72,
+    "simulated_s": 8.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait for the goodbye",
+   "size": "small",
+   "samples": 10,
+   "loops": 14,
+   "wall_median_s": 0.00706317171430523,
+   "wall_min_s": 0.006814522214231796,
+   "wall_max_s": 0.007301642642882403,
+   "wall_p95_s": null,
+   "cpu_s": 0.007033022707142856,
+   "python_peak_bytes": 138572,
+   "process_peak_bytes": 573440,
+   "observed": {
+    "steps": 668,
+    "wasted_steps": 0,
+    "simulated_s": 7.4978935236409825
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "run to the end",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03929500849972101,
+   "wall_min_s": 0.03830072200010667,
+   "wall_max_s": 0.04074903966708613,
+   "wall_p95_s": null,
+   "cpu_s": 0.039356903033333376,
+   "python_peak_bytes": 676812,
+   "process_peak_bytes": 1118208,
+   "observed": {
+    "steps": 8000,
+    "wasted_steps": 1051,
+    "simulated_s": 79.99999999995453
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask every second",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05203548674990088,
+   "wall_min_s": 0.05137632950027182,
+   "wall_max_s": 0.05437346950020583,
+   "wall_p95_s": null,
+   "cpu_s": 0.05230117469999995,
+   "python_peak_bytes": 709308,
+   "process_peak_bytes": 1073152,
+   "observed": {
+    "steps": 7483,
+    "wasted_steps": 534,
+    "simulated_s": 74.99999999995362
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait for the goodbye",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08410575249945396,
+   "wall_min_s": 0.08224396300101944,
+   "wall_max_s": 0.08839811799953168,
+   "wall_p95_s": null,
+   "cpu_s": 0.0847013592999998,
+   "python_peak_bytes": 721436,
+   "process_peak_bytes": 1069056,
+   "observed": {
+    "steps": 6949,
+    "wasted_steps": 0,
+    "simulated_s": 69.97341998968
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "run to the end",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.048653989999820624,
+   "wall_min_s": 0.04816804100028094,
+   "wall_max_s": 0.05106689100011863,
+   "wall_p95_s": null,
+   "cpu_s": 0.048898270650000075,
+   "python_peak_bytes": 843076,
+   "process_peak_bytes": 1048576,
+   "observed": {
+    "steps": 10000,
+    "wasted_steps": 1476,
+    "simulated_s": 99.99999999993634
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask every second",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06489576800004215,
+   "wall_min_s": 0.06414222499915923,
+   "wall_max_s": 0.0660004615001526,
+   "wall_p95_s": null,
+   "cpu_s": 0.06490590349999996,
+   "python_peak_bytes": 876164,
+   "process_peak_bytes": 1204224,
+   "observed": {
+    "steps": 9272,
+    "wasted_steps": 748,
+    "simulated_s": 92.99999999993724
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait for the goodbye",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10293579250082985,
+   "wall_min_s": 0.10230468100053258,
+   "wall_max_s": 0.10489041399887356,
+   "wall_p95_s": null,
+   "cpu_s": 0.10320813869999998,
+   "python_peak_bytes": 886412,
+   "process_peak_bytes": 1257472,
+   "observed": {
+    "steps": 8524,
+    "wasted_steps": 0,
+    "simulated_s": 85.5404163120727
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "wasted steps began after their client had left; ten requests run at a time",
+ "time_is_secondary": true
+}

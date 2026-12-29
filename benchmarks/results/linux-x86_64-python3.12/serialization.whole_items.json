@@ -1,0 +1,146 @@
+{
+ "technique": "serialization.whole_items",
+ "reference": "join, then cut",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8610000012131422e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "join, then cut",
+   "size": "small",
+   "samples": 10,
+   "loops": 318,
+   "wall_median_s": 0.0003367896745274826,
+   "wall_min_s": 0.00031962294339545733,
+   "wall_max_s": 0.00048240479559954455,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003601300968553459,
+   "python_peak_bytes": 851776,
+   "process_peak_bytes": 622592,
+   "observed": {
+    "broken": 40,
+    "not_mentioned": 351,
+    "urgent_whole_pct": 70
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whole items by priority",
+   "size": "small",
+   "samples": 10,
+   "loops": 51,
+   "wall_median_s": 0.0020301383725453374,
+   "wall_min_s": 0.002000332372571232,
+   "wall_max_s": 0.0024383017254662907,
+   "wall_p95_s": null,
+   "cpu_s": 0.0020719917882352935,
+   "python_peak_bytes": 742308,
+   "process_peak_bytes": 684032,
+   "observed": {
+    "broken": 0,
+    "not_mentioned": 0,
+    "urgent_whole_pct": 99
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "join, then cut",
+   "size": "medium",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.005629263562468623,
+   "wall_min_s": 0.005467455062557747,
+   "wall_max_s": 0.006331768749987532,
+   "wall_p95_s": null,
+   "cpu_s": 0.005719914943750001,
+   "python_peak_bytes": 9234022,
+   "process_peak_bytes": 9080832,
+   "observed": {
+    "broken": 500,
+    "not_mentioned": 4293,
+    "urgent_whole_pct": 69
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whole items by priority",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02317195012483353,
+   "wall_min_s": 0.022865416249715054,
+   "wall_max_s": 0.025439331750021665,
+   "wall_p95_s": null,
+   "cpu_s": 0.023377135324999975,
+   "python_peak_bytes": 8500343,
+   "process_peak_bytes": 8290304,
+   "observed": {
+    "broken": 0,
+    "not_mentioned": 0,
+    "urgent_whole_pct": 98
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "join, then cut",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.029151134166568227,
+   "wall_min_s": 0.028554016000271076,
+   "wall_max_s": 0.031526863333662426,
+   "wall_p95_s": null,
+   "cpu_s": 0.02948167179999993,
+   "python_peak_bytes": 45404808,
+   "process_peak_bytes": 45883392,
+   "observed": {
+    "broken": 2410,
+    "not_mentioned": 19893,
+    "urgent_whole_pct": 71
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whole items by priority",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11933024950030813,
+   "wall_min_s": 0.11813686499954201,
+   "wall_max_s": 0.12349198000083561,
+   "wall_p95_s": null,
+   "cpu_s": 0.1199755912000005,
+   "python_peak_bytes": 42099806,
+   "process_peak_bytes": 42188800,
+   "observed": {
+    "broken": 0,
+    "not_mentioned": 0,
+    "urgent_whole_pct": 98
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "urgent_whole_pct: how many items of the highest priority are in the message as a whole",
+ "time_is_secondary": true
+}

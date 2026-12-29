@@ -1,0 +1,188 @@
+{
+ "technique": "caching.change_stamp",
+ "reference": "load each time",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4429999986020903e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "load each time",
+   "size": "small",
+   "samples": 10,
+   "loops": 38,
+   "wall_median_s": 0.0026503165526336444,
+   "wall_min_s": 0.002594784052641779,
+   "wall_max_s": 0.0026942297631649126,
+   "wall_p95_s": null,
+   "cpu_s": 0.0026430947315789484,
+   "python_peak_bytes": 398943,
+   "process_peak_bytes": 323584,
+   "observed": {
+    "loads": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stamp of whole rows",
+   "size": "small",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.01135985244445692,
+   "wall_min_s": 0.010835684222203983,
+   "wall_max_s": 0.011742596777771218,
+   "wall_p95_s": null,
+   "cpu_s": 0.011316072888888888,
+   "python_peak_bytes": 581833,
+   "process_peak_bytes": 958464,
+   "observed": {
+    "loads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stamp of two columns",
+   "size": "small",
+   "samples": 10,
+   "loops": 75,
+   "wall_median_s": 0.0013083224666722041,
+   "wall_min_s": 0.00128484805332846,
+   "wall_max_s": 0.0013383318000099583,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013083241413333335,
+   "python_peak_bytes": 384697,
+   "process_peak_bytes": 471040,
+   "observed": {
+    "loads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "load each time",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02558471287500197,
+   "wall_min_s": 0.025282880000077057,
+   "wall_max_s": 0.02628252149997934,
+   "wall_p95_s": null,
+   "cpu_s": 0.02561546862499997,
+   "python_peak_bytes": 3819635,
+   "process_peak_bytes": 4227072,
+   "observed": {
+    "loads": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stamp of whole rows",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09931006999977399,
+   "wall_min_s": 0.09779655000056664,
+   "wall_max_s": 0.10744440899998153,
+   "wall_p95_s": null,
+   "cpu_s": 0.1001262081000002,
+   "python_peak_bytes": 5640919,
+   "process_peak_bytes": 6090752,
+   "observed": {
+    "loads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stamp of two columns",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012336955062494326,
+   "wall_min_s": 0.012168191125056182,
+   "wall_max_s": 0.012873469374994784,
+   "wall_p95_s": null,
+   "cpu_s": 0.012384458912499962,
+   "python_peak_bytes": 3805389,
+   "process_peak_bytes": 4263936,
+   "observed": {
+    "loads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "load each time",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07972706099963034,
+   "wall_min_s": 0.07714526200015825,
+   "wall_max_s": 0.08437101300023642,
+   "wall_p95_s": null,
+   "cpu_s": 0.07984014530000003,
+   "python_peak_bytes": 11529219,
+   "process_peak_bytes": 12128256,
+   "observed": {
+    "loads": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stamp of whole rows",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3786123319996477,
+   "wall_min_s": 0.37256923299992195,
+   "wall_max_s": 0.39453497199974663,
+   "wall_p95_s": null,
+   "cpu_s": 0.3804441356000002,
+   "python_peak_bytes": 17065611,
+   "process_peak_bytes": 22999040,
+   "observed": {
+    "loads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stamp of two columns",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03813864816659891,
+   "wall_min_s": 0.03695873933338589,
+   "wall_max_s": 0.04433237299993683,
+   "wall_p95_s": null,
+   "cpu_s": 0.038695536766666726,
+   "python_peak_bytes": 11514973,
+   "process_peak_bytes": 12288000,
+   "observed": {
+    "loads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "10 reads with one change in the middle; the database is in memory, so there is no network, whose cost would add to every row that is read",
+ "time_is_secondary": false
+}

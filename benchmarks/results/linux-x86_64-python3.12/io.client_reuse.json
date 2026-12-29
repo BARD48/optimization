@@ -1,0 +1,134 @@
+{
+ "technique": "io.client_reuse",
+ "reference": "connection per request",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7660000004582344e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "connection per request",
+   "size": "small",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.007013194999975288,
+   "wall_min_s": 0.006583252466710595,
+   "wall_max_s": 0.007464502200067121,
+   "wall_p95_s": null,
+   "cpu_s": 0.007292267406666666,
+   "python_peak_bytes": 43309,
+   "process_peak_bytes": 544768,
+   "observed": {
+    "connections": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pool",
+   "size": "small",
+   "samples": 10,
+   "loops": 33,
+   "wall_median_s": 0.0031265035000119083,
+   "wall_min_s": 0.0027447548181953607,
+   "wall_max_s": 0.0033177460909152587,
+   "wall_p95_s": null,
+   "cpu_s": 0.003124122875757577,
+   "python_peak_bytes": 44773,
+   "process_peak_bytes": 577536,
+   "observed": {
+    "connections": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "connection per request",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06722764299956907,
+   "wall_min_s": 0.06478228200103331,
+   "wall_max_s": 0.0679872679993423,
+   "wall_p95_s": null,
+   "cpu_s": 0.06977227339999992,
+   "python_peak_bytes": 119297,
+   "process_peak_bytes": 786432,
+   "observed": {
+    "connections": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pool",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.022113272499882444,
+   "wall_min_s": 0.021518375800224022,
+   "wall_max_s": 0.02335533299992676,
+   "wall_p95_s": null,
+   "cpu_s": 0.022582298520000002,
+   "python_peak_bytes": 132633,
+   "process_peak_bytes": 684032,
+   "observed": {
+    "connections": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "connection per request",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.20249218200024188,
+   "wall_min_s": 0.19980355900042923,
+   "wall_max_s": 0.2381320010008494,
+   "wall_p95_s": null,
+   "cpu_s": 0.21434532139999973,
+   "python_peak_bytes": 260149,
+   "process_peak_bytes": 790528,
+   "observed": {
+    "connections": 300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pool",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06564588724995701,
+   "wall_min_s": 0.06198582249999163,
+   "wall_max_s": 0.08220871800040186,
+   "wall_p95_s": null,
+   "cpu_s": 0.06919115170000016,
+   "python_peak_bytes": 262955,
+   "process_peak_bytes": 643072,
+   "observed": {
+    "connections": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the server is local and has no TLS, the case where a new connection is cheapest; its work is part of the time",
+ "time_is_secondary": false
+}

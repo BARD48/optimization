@@ -1,0 +1,164 @@
+{
+ "technique": "database.larger_pool",
+ "reference": "n connections",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.6680000004830617e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "n connections",
+   "size": "small",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009688422681806102,
+   "wall_min_s": 0.009574182181743461,
+   "wall_max_s": 0.010359823999930417,
+   "wall_p95_s": null,
+   "cpu_s": 0.009763569600000008,
+   "python_peak_bytes": 165148,
+   "process_peak_bytes": 401408,
+   "observed": {
+    "simulated_s": 2.11,
+    "queries_per_s": 38.0,
+    "waited_in_pool_s": 39.3,
+    "server_work_s": 8.08,
+    "statements_at_a_time": 4,
+    "opened": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "up to 2n",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.013136455937456049,
+   "wall_min_s": 0.012745220875103769,
+   "wall_max_s": 0.01732774224979039,
+   "wall_p95_s": null,
+   "cpu_s": 0.013518236324999999,
+   "python_peak_bytes": 167564,
+   "process_peak_bytes": 331776,
+   "observed": {
+    "simulated_s": 2.11,
+    "queries_per_s": 37.9,
+    "waited_in_pool_s": 34.6,
+    "server_work_s": 8.24,
+    "statements_at_a_time": 8,
+    "opened": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "n connections",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.031124384499889857,
+   "wall_min_s": 0.030612567666442676,
+   "wall_max_s": 0.0315192256669737,
+   "wall_p95_s": null,
+   "cpu_s": 0.031076717166666632,
+   "python_peak_bytes": 402652,
+   "process_peak_bytes": 0,
+   "observed": {
+    "simulated_s": 6.25,
+    "queries_per_s": 38.4,
+    "waited_in_pool_s": 130.2,
+    "server_work_s": 24.76,
+    "statements_at_a_time": 4,
+    "opened": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "up to 2n",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.041303742000309285,
+   "wall_min_s": 0.040841009999894595,
+   "wall_max_s": 0.0423137299994778,
+   "wall_p95_s": null,
+   "cpu_s": 0.04137036904999993,
+   "python_peak_bytes": 404540,
+   "process_peak_bytes": 0,
+   "observed": {
+    "simulated_s": 6.37,
+    "queries_per_s": 37.7,
+    "waited_in_pool_s": 130.1,
+    "server_work_s": 25.27,
+    "statements_at_a_time": 8,
+    "opened": 14
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "n connections",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10529284950098372,
+   "wall_min_s": 0.10350686799938558,
+   "wall_max_s": 0.10740707300101349,
+   "wall_p95_s": null,
+   "cpu_s": 0.1054724319,
+   "python_peak_bytes": 1274040,
+   "process_peak_bytes": 1294336,
+   "observed": {
+    "simulated_s": 20.29,
+    "queries_per_s": 39.4,
+    "waited_in_pool_s": 419.4,
+    "server_work_s": 80.19,
+    "statements_at_a_time": 4,
+    "opened": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "up to 2n",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1389807085006396,
+   "wall_min_s": 0.13689294399955543,
+   "wall_max_s": 0.1415100860012899,
+   "wall_p95_s": null,
+   "cpu_s": 0.13908709670000013,
+   "python_peak_bytes": 1275928,
+   "process_peak_bytes": 1437696,
+   "observed": {
+    "simulated_s": 20.6,
+    "queries_per_s": 38.8,
+    "waited_in_pool_s": 462.3,
+    "server_work_s": 81.85,
+    "statements_at_a_time": 8,
+    "opened": 26
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "simulated: the server has as many processors as n, and a switch costs a little",
+ "time_is_secondary": true
+}

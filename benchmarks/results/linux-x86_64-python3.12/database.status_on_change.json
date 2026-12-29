@@ -1,0 +1,134 @@
+{
+ "technique": "database.status_on_change",
+ "reference": "every tick",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.2589999993650736e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "every tick",
+   "size": "small",
+   "samples": 10,
+   "loops": 125,
+   "wall_median_s": 0.0007973689240025124,
+   "wall_min_s": 0.0007904029359924607,
+   "wall_max_s": 0.000814567496010568,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007988114111999999,
+   "python_peak_bytes": 20544,
+   "process_peak_bytes": 12288,
+   "observed": {
+    "writes": 300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "on change",
+   "size": "small",
+   "samples": 10,
+   "loops": 686,
+   "wall_median_s": 0.00014700902915424074,
+   "wall_min_s": 0.00014499816326500421,
+   "wall_max_s": 0.00014970050874541147,
+   "wall_p95_s": null,
+   "cpu_s": 0.00014686821239067048,
+   "python_peak_bytes": 7655,
+   "process_peak_bytes": 0,
+   "observed": {
+    "writes": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every tick",
+   "size": "medium",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.007962749923046011,
+   "wall_min_s": 0.00788142315384623,
+   "wall_max_s": 0.008194862153966543,
+   "wall_p95_s": null,
+   "cpu_s": 0.007984895992307697,
+   "python_peak_bytes": 35500,
+   "process_peak_bytes": 49152,
+   "observed": {
+    "writes": 3000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "on change",
+   "size": "medium",
+   "samples": 10,
+   "loops": 69,
+   "wall_median_s": 0.00147118692029176,
+   "wall_min_s": 0.001456995927530469,
+   "wall_max_s": 0.001512261217388753,
+   "wall_p95_s": null,
+   "cpu_s": 0.001474541837681158,
+   "python_peak_bytes": 35612,
+   "process_peak_bytes": 8192,
+   "observed": {
+    "writes": 120
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every tick",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05184658274993126,
+   "wall_min_s": 0.051637341999594355,
+   "wall_max_s": 0.05308991350011638,
+   "wall_p95_s": null,
+   "cpu_s": 0.05214553275000004,
+   "python_peak_bytes": 126859,
+   "process_peak_bytes": 0,
+   "observed": {
+    "writes": 20000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "on change",
+   "size": "large",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.009741386599944234,
+   "wall_min_s": 0.009642817300118622,
+   "wall_max_s": 0.009958986999845366,
+   "wall_p95_s": null,
+   "cpu_s": 0.009768498650000002,
+   "python_peak_bytes": 126527,
+   "process_peak_bytes": 0,
+   "observed": {
+    "writes": 800
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the database is in memory; on a disk or behind a network each write costs far more",
+ "time_is_secondary": true
+}

@@ -4,6 +4,7 @@
   after an interruption and writes one JSON file each plus a summary.
 - [datasets/export.py](datasets/export.py) writes the synthetic data sets to files, or proves with
   checksums that this machine makes the same ones.
-- `results/<machine>/SUMMARY.md` is what a run left behind. `results/local/` is ignored by git.
+- [results](results/README.md) holds stored runs with their conditions. `results/local/` is ignored by
+  git.
 
 How the figures come about and how to read them: [docs/benchmarking.md](../docs/benchmarking.md).

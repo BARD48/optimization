@@ -1,0 +1,146 @@
+{
+ "technique": "measurement.people_from_rate",
+ "reference": "clients as people",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3270000014387051e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "clients as people",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.013182430750021012,
+   "wall_min_s": 0.012841790500033312,
+   "wall_max_s": 0.013673294750105924,
+   "wall_p95_s": null,
+   "cpu_s": 0.013201122837500006,
+   "python_peak_bytes": 78524,
+   "process_peak_bytes": 397312,
+   "observed": {
+    "people": 8,
+    "capacity_used": 0.19,
+    "answer_s": 0.5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "rate times cycle",
+   "size": "small",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02667874887470134,
+   "wall_min_s": 0.026203380249626207,
+   "wall_max_s": 0.027234493500145618,
+   "wall_p95_s": null,
+   "cpu_s": 0.026710803750000005,
+   "python_peak_bytes": 192623,
+   "process_peak_bytes": 380928,
+   "observed": {
+    "people": 35,
+    "capacity_used": 0.79,
+    "answer_s": 0.5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "clients as people",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05017021725006998,
+   "wall_min_s": 0.049321350500576955,
+   "wall_max_s": 0.05243532599979517,
+   "wall_p95_s": null,
+   "cpu_s": 0.050319372700000045,
+   "python_peak_bytes": 214383,
+   "process_peak_bytes": 495616,
+   "observed": {
+    "people": 8,
+    "capacity_used": 0.05,
+    "answer_s": 0.5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "rate times cycle",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1329287505004686,
+   "wall_min_s": 0.1307011059998331,
+   "wall_max_s": 0.13942926399977296,
+   "wall_p95_s": null,
+   "cpu_s": 0.13346939790000006,
+   "python_peak_bytes": 714999,
+   "process_peak_bytes": 946176,
+   "observed": {
+    "people": 131,
+    "capacity_used": 0.8,
+    "answer_s": 0.54
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "clients as people",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.14070113100024173,
+   "wall_min_s": 0.13779362099921855,
+   "wall_max_s": 0.14496181999857072,
+   "wall_p95_s": null,
+   "cpu_s": 0.14125717729999998,
+   "python_peak_bytes": 601135,
+   "process_peak_bytes": 978944,
+   "observed": {
+    "people": 8,
+    "capacity_used": 0.02,
+    "answer_s": 0.5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "rate times cycle",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.41116806299942255,
+   "wall_min_s": 0.40377602400076285,
+   "wall_max_s": 0.418306551000569,
+   "wall_p95_s": null,
+   "cpu_s": 0.4105436998999994,
+   "python_peak_bytes": 2099915,
+   "process_peak_bytes": 2572288,
+   "observed": {
+    "people": 387,
+    "capacity_used": 0.8,
+    "answer_s": 0.56
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the predicted people are then simulated against the same server",
+ "time_is_secondary": true
+}

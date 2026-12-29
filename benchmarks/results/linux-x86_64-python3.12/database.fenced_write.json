@@ -1,0 +1,134 @@
+{
+ "technique": "database.fenced_write",
+ "reference": "lock assumed",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6890000003044747e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "lock assumed",
+   "size": "small",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.010947168200073066,
+   "wall_min_s": 0.009828967100111186,
+   "wall_max_s": 0.0113845975998629,
+   "wall_p95_s": null,
+   "cpu_s": 0.002140047950000001,
+   "python_peak_bytes": 13084,
+   "process_peak_bytes": 0,
+   "observed": {
+    "late_writes": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock checked",
+   "size": "small",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.017986763500024004,
+   "wall_min_s": 0.01633710933341111,
+   "wall_max_s": 0.018640298333290655,
+   "wall_p95_s": null,
+   "cpu_s": 0.003355075350000001,
+   "python_peak_bytes": 17049,
+   "process_peak_bytes": 245760,
+   "observed": {
+    "late_writes": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock assumed",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04407601599996269,
+   "wall_min_s": 0.042184110499874805,
+   "wall_max_s": 0.050794855499589175,
+   "wall_p95_s": null,
+   "cpu_s": 0.009142356200000002,
+   "python_peak_bytes": 14852,
+   "process_peak_bytes": 65536,
+   "observed": {
+    "late_writes": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock checked",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08414654350053752,
+   "wall_min_s": 0.08304903299904254,
+   "wall_max_s": 0.09281384099995194,
+   "wall_p95_s": null,
+   "cpu_s": 0.016399608499999996,
+   "python_peak_bytes": 18240,
+   "process_peak_bytes": 0,
+   "observed": {
+    "late_writes": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock assumed",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.18302107850013272,
+   "wall_min_s": 0.1648004079997918,
+   "wall_max_s": 0.18559495599947695,
+   "wall_p95_s": null,
+   "cpu_s": 0.034296962599999994,
+   "python_peak_bytes": 19757,
+   "process_peak_bytes": 307200,
+   "observed": {
+    "late_writes": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock checked",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3195044375006546,
+   "wall_min_s": 0.29499895200024184,
+   "wall_max_s": 0.3644448530012596,
+   "wall_p95_s": null,
+   "cpu_s": 0.060832716399999855,
+   "python_peak_bytes": 23145,
+   "process_peak_bytes": 249856,
+   "observed": {
+    "late_writes": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the check costs two statements a transaction; it is there to refuse the late write",
+ "time_is_secondary": true
+}

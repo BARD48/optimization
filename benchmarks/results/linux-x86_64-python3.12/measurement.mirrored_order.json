@@ -1,0 +1,134 @@
+{
+ "technique": "measurement.mirrored_order",
+ "reference": "all A, then all B",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5680000000628525e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "all A, then all B",
+   "size": "small",
+   "samples": 10,
+   "loops": 191,
+   "wall_median_s": 0.0005353376099460238,
+   "wall_min_s": 0.0005256683089005753,
+   "wall_max_s": 0.000599801863878688,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005404202356020945,
+   "python_peak_bytes": 3192,
+   "process_peak_bytes": 0,
+   "observed": {
+    "error_pct": 23.2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "mirrored pairs",
+   "size": "small",
+   "samples": 10,
+   "loops": 140,
+   "wall_median_s": 0.0006959174142853694,
+   "wall_min_s": 0.0006863148285706952,
+   "wall_max_s": 0.000714111692858361,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006982120121428573,
+   "python_peak_bytes": 107192,
+   "process_peak_bytes": 102400,
+   "observed": {
+    "error_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all A, then all B",
+   "size": "medium",
+   "samples": 10,
+   "loops": 19,
+   "wall_median_s": 0.005252339105314413,
+   "wall_min_s": 0.005163553578983594,
+   "wall_max_s": 0.005793744052617082,
+   "wall_p95_s": null,
+   "cpu_s": 0.005340612515789467,
+   "python_peak_bytes": 3192,
+   "process_peak_bytes": 81920,
+   "observed": {
+    "error_pct": 23.19
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "mirrored pairs",
+   "size": "medium",
+   "samples": 10,
+   "loops": 14,
+   "wall_median_s": 0.007175320321493928,
+   "wall_min_s": 0.007084183999982737,
+   "wall_max_s": 0.010745707499933945,
+   "wall_p95_s": null,
+   "cpu_s": 0.0075465189571428636,
+   "python_peak_bytes": 1047512,
+   "process_peak_bytes": 905216,
+   "observed": {
+    "error_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all A, then all B",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05325069624996104,
+   "wall_min_s": 0.05252533749990107,
+   "wall_max_s": 0.05638466549953591,
+   "wall_p95_s": null,
+   "cpu_s": 0.05383629564999999,
+   "python_peak_bytes": 3192,
+   "process_peak_bytes": 0,
+   "observed": {
+    "error_pct": 23.19
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "mirrored pairs",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07157835549969604,
+   "wall_min_s": 0.06913080500089563,
+   "wall_max_s": 0.08929953000006208,
+   "wall_p95_s": null,
+   "cpu_s": 0.07348877199999997,
+   "python_peak_bytes": 10403320,
+   "process_peak_bytes": 13819904,
+   "observed": {
+    "error_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "error_pct: distance to the true ratio while the machine slows down; costs are simulated",
+ "time_is_secondary": true
+}

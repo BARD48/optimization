@@ -1,0 +1,134 @@
+{
+ "technique": "measurement.slot_time_capacity",
+ "reference": "from latency",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.509000000510241e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "from latency",
+   "size": "small",
+   "samples": 10,
+   "loops": 2099,
+   "wall_median_s": 4.6857774892810456e-05,
+   "wall_min_s": 4.6267679371148824e-05,
+   "wall_max_s": 4.966502334470285e-05,
+   "wall_p95_s": null,
+   "cpu_s": 4.704673673177703e-05,
+   "python_peak_bytes": 2832,
+   "process_peak_bytes": 0,
+   "observed": {
+    "mean_error_pct": 90.3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "from held slots",
+   "size": "small",
+   "samples": 10,
+   "loops": 62,
+   "wall_median_s": 0.0016241409435356364,
+   "wall_min_s": 0.0015618193709733238,
+   "wall_max_s": 0.0016929267903246763,
+   "wall_p95_s": null,
+   "cpu_s": 0.0016213524467741942,
+   "python_peak_bytes": 9180,
+   "process_peak_bytes": 0,
+   "observed": {
+    "mean_error_pct": 0.3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "from latency",
+   "size": "medium",
+   "samples": 10,
+   "loops": 620,
+   "wall_median_s": 0.00016110986048554495,
+   "wall_min_s": 0.0001574632725820383,
+   "wall_max_s": 0.00020640448225798714,
+   "wall_p95_s": null,
+   "cpu_s": 0.00017220155370967753,
+   "python_peak_bytes": 6056,
+   "process_peak_bytes": 0,
+   "observed": {
+    "mean_error_pct": 87.2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "from held slots",
+   "size": "medium",
+   "samples": 10,
+   "loops": 25,
+   "wall_median_s": 0.003911412779998499,
+   "wall_min_s": 0.003779149559995858,
+   "wall_max_s": 0.004107466040004511,
+   "wall_p95_s": null,
+   "cpu_s": 0.003927399207999997,
+   "python_peak_bytes": 13484,
+   "process_peak_bytes": 0,
+   "observed": {
+    "mean_error_pct": 0.2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "from latency",
+   "size": "large",
+   "samples": 10,
+   "loops": 236,
+   "wall_median_s": 0.0004132447266953423,
+   "wall_min_s": 0.00037612872881516646,
+   "wall_max_s": 0.0005205945296623567,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004279913877118636,
+   "python_peak_bytes": 13712,
+   "process_peak_bytes": 139264,
+   "observed": {
+    "mean_error_pct": 87.7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "from held slots",
+   "size": "large",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.009710343149981782,
+   "wall_min_s": 0.009463822500038077,
+   "wall_max_s": 0.010133277500062831,
+   "wall_p95_s": null,
+   "cpu_s": 0.009753560919999993,
+   "python_peak_bytes": 21372,
+   "process_peak_bytes": 0,
+   "observed": {
+    "mean_error_pct": 0.2
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "services that do nothing outside of one slot must get the same prediction from both",
+ "time_is_secondary": true
+}

@@ -1,0 +1,146 @@
+{
+ "technique": "measurement.capped_presence",
+ "reference": "set of names",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5560000008463248e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "set of names",
+   "size": "small",
+   "samples": 10,
+   "loops": 74,
+   "wall_median_s": 0.0012882728378458155,
+   "wall_min_s": 0.0012772530135161768,
+   "wall_max_s": 0.0013274129729767526,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012960279945945948,
+   "python_peak_bytes": 78752,
+   "process_peak_bytes": 20480,
+   "observed": {
+    "count": 2000,
+    "exact": true,
+    "names_kept": 2000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "capped digests",
+   "size": "small",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.0059471527058442865,
+   "wall_min_s": 0.005886398764714078,
+   "wall_max_s": 0.006400765705941868,
+   "wall_p95_s": null,
+   "cpu_s": 0.005988320823529413,
+   "python_peak_bytes": 230869,
+   "process_peak_bytes": 114688,
+   "observed": {
+    "count": 2000,
+    "exact": true,
+    "names_kept": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "set of names",
+   "size": "medium",
+   "samples": 10,
+   "loops": 19,
+   "wall_median_s": 0.005308776631576812,
+   "wall_min_s": 0.005238031578923447,
+   "wall_max_s": 0.005451173263186081,
+   "wall_p95_s": null,
+   "cpu_s": 0.005309331531578946,
+   "python_peak_bytes": 312224,
+   "process_peak_bytes": 471040,
+   "observed": {
+    "count": 8000,
+    "exact": true,
+    "names_kept": 8000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "capped digests",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02441981662514081,
+   "wall_min_s": 0.02409666300036406,
+   "wall_max_s": 0.02511257674996159,
+   "wall_p95_s": null,
+   "cpu_s": 0.024530315375000035,
+   "python_peak_bytes": 918085,
+   "process_peak_bytes": 978944,
+   "observed": {
+    "count": 8000,
+    "exact": true,
+    "names_kept": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "set of names",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04717551175008339,
+   "wall_min_s": 0.04631372699986969,
+   "wall_max_s": 0.04969410949979647,
+   "wall_p95_s": null,
+   "cpu_s": 0.04745355835000002,
+   "python_peak_bytes": 2884512,
+   "process_peak_bytes": 2678784,
+   "observed": {
+    "count": 60000,
+    "exact": true,
+    "names_kept": 60000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "capped digests",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.18896205850069236,
+   "wall_min_s": 0.1853605680007604,
+   "wall_max_s": 0.19815477699921757,
+   "wall_p95_s": null,
+   "cpu_s": 0.18967668610000016,
+   "python_peak_bytes": 1016085,
+   "process_peak_bytes": 655360,
+   "observed": {
+    "count": 10000,
+    "exact": false,
+    "names_kept": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the large data set has more users than the cap; the digest makes each visit slower",
+ "time_is_secondary": true
+}

@@ -1,0 +1,134 @@
+{
+ "technique": "concurrency.debounced_job",
+ "reference": "a run per commit",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3350000003242712e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "a run per commit",
+   "size": "small",
+   "samples": 10,
+   "loops": 46,
+   "wall_median_s": 0.002231157119556725,
+   "wall_min_s": 0.002202079304365527,
+   "wall_max_s": 0.003093376304367785,
+   "wall_p95_s": null,
+   "cpu_s": 0.002401551993478262,
+   "python_peak_bytes": 55928,
+   "process_peak_bytes": 380928,
+   "observed": {
+    "runs": 60
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a run per window",
+   "size": "small",
+   "samples": 10,
+   "loops": 59,
+   "wall_median_s": 0.0017120502881294607,
+   "wall_min_s": 0.0016836663050788171,
+   "wall_max_s": 0.0018762428813500003,
+   "wall_p95_s": null,
+   "cpu_s": 0.0017326137728813562,
+   "python_peak_bytes": 47376,
+   "process_peak_bytes": 274432,
+   "observed": {
+    "runs": 28
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a run per commit",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.028936774166747153,
+   "wall_min_s": 0.028744672666410526,
+   "wall_max_s": 0.03025540966640013,
+   "wall_p95_s": null,
+   "cpu_s": 0.029044317733333342,
+   "python_peak_bytes": 150616,
+   "process_peak_bytes": 552960,
+   "observed": {
+    "runs": 400
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a run per window",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.021024821900027746,
+   "wall_min_s": 0.020707607000076678,
+   "wall_max_s": 0.021365614800015465,
+   "wall_p95_s": null,
+   "cpu_s": 0.02099601654,
+   "python_peak_bytes": 147796,
+   "process_peak_bytes": 614400,
+   "observed": {
+    "runs": 234
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a run per commit",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0685745799992219,
+   "wall_min_s": 0.06841553800040856,
+   "wall_max_s": 0.0691143900003226,
+   "wall_p95_s": null,
+   "cpu_s": 0.06868661200000004,
+   "python_peak_bytes": 222424,
+   "process_peak_bytes": 466944,
+   "observed": {
+    "runs": 700
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a run per window",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.047503164500085404,
+   "wall_min_s": 0.0469994940003744,
+   "wall_max_s": 0.05032485900028405,
+   "wall_p95_s": null,
+   "cpu_s": 0.04806735419999999,
+   "python_peak_bytes": 216356,
+   "process_peak_bytes": 516096,
+   "observed": {
+    "runs": 406
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the job really counts words; only the pauses between commits are simulated",
+ "time_is_secondary": false
+}

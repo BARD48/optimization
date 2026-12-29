@@ -1,0 +1,134 @@
+{
+ "technique": "database.unused_index",
+ "reference": "keep all",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6680000001212392e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "keep all",
+   "size": "small",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.010300655099945289,
+   "wall_min_s": 0.009113942499971018,
+   "wall_max_s": 0.01303659469995182,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004556013000000009,
+   "python_peak_bytes": 4451,
+   "process_peak_bytes": 0,
+   "observed": {
+    "indexes": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "drop unused",
+   "size": "small",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004658414357133248,
+   "wall_min_s": 0.004548924190419798,
+   "wall_max_s": 0.004813130666661891,
+   "wall_p95_s": null,
+   "cpu_s": 0.00039603224285714297,
+   "python_peak_bytes": 4837,
+   "process_peak_bytes": 0,
+   "observed": {
+    "indexes": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "keep all",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.0673713052497078,
+   "wall_min_s": 0.060477459500361874,
+   "wall_max_s": 0.08001486549983383,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006776781000000009,
+   "python_peak_bytes": 4451,
+   "process_peak_bytes": 28672,
+   "observed": {
+    "indexes": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "drop unused",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.016625757833329164,
+   "wall_min_s": 0.016119177833388676,
+   "wall_max_s": 0.01985003199994632,
+   "wall_p95_s": null,
+   "cpu_s": 0.000474761683333332,
+   "python_peak_bytes": 4837,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "indexes": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "keep all",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.43274502250005753,
+   "wall_min_s": 0.3708081189997756,
+   "wall_max_s": 0.5510477659991011,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008985373000000352,
+   "python_peak_bytes": 4451,
+   "process_peak_bytes": 81920,
+   "observed": {
+    "indexes": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "drop unused",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08402588650005782,
+   "wall_min_s": 0.07758656700025313,
+   "wall_max_s": 0.08860658899902774,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006952510999999717,
+   "python_peak_bytes": 4837,
+   "process_peak_bytes": 0,
+   "observed": {
+    "indexes": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "measures the inserts; finding and dropping belong to the preparation",
+ "time_is_secondary": false
+}

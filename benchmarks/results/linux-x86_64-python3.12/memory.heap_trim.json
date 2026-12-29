@@ -1,0 +1,188 @@
+{
+ "technique": "memory.heap_trim",
+ "reference": "all at once",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3460000012344153e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "all at once",
+   "size": "small",
+   "samples": 10,
+   "loops": 37,
+   "wall_median_s": 0.002657210972977958,
+   "wall_min_s": 0.0025631158648655008,
+   "wall_max_s": 0.0028504294324267067,
+   "wall_p95_s": null,
+   "cpu_s": 0.0026865099000000004,
+   "python_peak_bytes": 7861344,
+   "process_peak_bytes": 7405568,
+   "observed": {
+    "retained_bytes": 5926912.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all at once, trimmed",
+   "size": "small",
+   "samples": 10,
+   "loops": 19,
+   "wall_median_s": 0.004851646263169211,
+   "wall_min_s": 0.0046122940000139735,
+   "wall_max_s": 0.005116320578915628,
+   "wall_p95_s": null,
+   "cpu_s": 0.004866525426315789,
+   "python_peak_bytes": 7861344,
+   "process_peak_bytes": 7208960,
+   "observed": {
+    "retained_bytes": 135168.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "in chunks",
+   "size": "small",
+   "samples": 10,
+   "loops": 40,
+   "wall_median_s": 0.0025258894874923502,
+   "wall_min_s": 0.002416286624998065,
+   "wall_max_s": 0.0025506237750050785,
+   "wall_p95_s": null,
+   "cpu_s": 0.0025078506099999996,
+   "python_peak_bytes": 1999555,
+   "process_peak_bytes": 1908736,
+   "observed": {
+    "retained_bytes": 28672.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all at once",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.0183844734166693,
+   "wall_min_s": 0.016735463333285832,
+   "wall_max_s": 0.025149086833304562,
+   "wall_p95_s": null,
+   "cpu_s": 0.01886045204999999,
+   "python_peak_bytes": 39307008,
+   "process_peak_bytes": 39370752,
+   "observed": {
+    "retained_bytes": 37744640.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all at once, trimmed",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.028146730666473253,
+   "wall_min_s": 0.026127213666768512,
+   "wall_max_s": 0.0301199306665391,
+   "wall_p95_s": null,
+   "cpu_s": 0.028182681566666663,
+   "python_peak_bytes": 39307008,
+   "process_peak_bytes": 39067648,
+   "observed": {
+    "retained_bytes": 1060864.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "in chunks",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012908683437501622,
+   "wall_min_s": 0.012036833124966506,
+   "wall_max_s": 0.013350438500083328,
+   "wall_p95_s": null,
+   "cpu_s": 0.012812004837500002,
+   "python_peak_bytes": 2067731,
+   "process_peak_bytes": 1826816,
+   "observed": {
+    "retained_bytes": 118784.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all at once",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10088390749979226,
+   "wall_min_s": 0.06017537900061143,
+   "wall_max_s": 0.1141413109999121,
+   "wall_p95_s": null,
+   "cpu_s": 0.09201736950000008,
+   "python_peak_bytes": 157235232,
+   "process_peak_bytes": 158662656,
+   "observed": {
+    "retained_bytes": 156712960.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all at once, trimmed",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09551600550048533,
+   "wall_min_s": 0.07910520799941878,
+   "wall_max_s": 0.12204230799943616,
+   "wall_p95_s": null,
+   "cpu_s": 0.09709800970000027,
+   "python_peak_bytes": 157235232,
+   "process_peak_bytes": 158621696,
+   "observed": {
+    "retained_bytes": 4513792.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "in chunks",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05136876799997481,
+   "wall_min_s": 0.04977706899990153,
+   "wall_max_s": 0.052848623499812675,
+   "wall_p95_s": null,
+   "cpu_s": 0.0513775518000001,
+   "python_peak_bytes": 2323391,
+   "process_peak_bytes": 2109440,
+   "observed": {
+    "retained_bytes": 421888.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "retained_bytes is resident memory gained by a fresh process after the work",
+ "time_is_secondary": true
+}

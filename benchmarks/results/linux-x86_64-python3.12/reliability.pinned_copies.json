@@ -1,0 +1,146 @@
+{
+ "technique": "reliability.pinned_copies",
+ "reference": "compare on examples",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4999999997655777e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "compare on examples",
+   "size": "small",
+   "samples": 10,
+   "loops": 48,
+   "wall_median_s": 0.0019698938020837886,
+   "wall_min_s": 0.0018953214375111809,
+   "wall_max_s": 0.002095672250031081,
+   "wall_p95_s": null,
+   "cpu_s": 0.0019289140145833333,
+   "python_peak_bytes": 66690,
+   "process_peak_bytes": 65536,
+   "observed": {
+    "hidden_changes_noticed": 0.0,
+    "gross_changes_noticed": 1.0,
+    "alarms_for_harmless_edits": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pinned fingerprints",
+   "size": "small",
+   "samples": 10,
+   "loops": 32,
+   "wall_median_s": 0.0030130705312672035,
+   "wall_min_s": 0.0028975981562666675,
+   "wall_max_s": 0.004168811593785904,
+   "wall_p95_s": null,
+   "cpu_s": 0.0031123852124999994,
+   "python_peak_bytes": 50356,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "hidden_changes_noticed": 1.0,
+    "gross_changes_noticed": 1.0,
+    "alarms_for_harmless_edits": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "compare on examples",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.01495943059999263,
+   "wall_min_s": 0.013806328999999095,
+   "wall_max_s": 0.017470260200207123,
+   "wall_p95_s": null,
+   "cpu_s": 0.014579699839999974,
+   "python_peak_bytes": 170751,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "hidden_changes_noticed": 0.0,
+    "gross_changes_noticed": 1.0,
+    "alarms_for_harmless_edits": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pinned fingerprints",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.021534695250011282,
+   "wall_min_s": 0.020872995499757963,
+   "wall_max_s": 0.023002680250101548,
+   "wall_p95_s": null,
+   "cpu_s": 0.021443629399999962,
+   "python_peak_bytes": 61797,
+   "process_peak_bytes": 20480,
+   "observed": {
+    "hidden_changes_noticed": 1.0,
+    "gross_changes_noticed": 1.0,
+    "alarms_for_harmless_edits": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "compare on examples",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04986897324988604,
+   "wall_min_s": 0.047201117999975395,
+   "wall_max_s": 0.05096419899928151,
+   "wall_p95_s": null,
+   "cpu_s": 0.04821707559999999,
+   "python_peak_bytes": 314617,
+   "process_peak_bytes": 24576,
+   "observed": {
+    "hidden_changes_noticed": 0.0,
+    "gross_changes_noticed": 1.0,
+    "alarms_for_harmless_edits": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pinned fingerprints",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07335788799900911,
+   "wall_min_s": 0.06994742300048529,
+   "wall_max_s": 0.08160235600007582,
+   "wall_p95_s": null,
+   "cpu_s": 0.0737263270999998,
+   "python_peak_bytes": 82706,
+   "process_peak_bytes": 0,
+   "observed": {
+    "hidden_changes_noticed": 1.0,
+    "gross_changes_noticed": 1.0,
+    "alarms_for_harmless_edits": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "shares from 0 to 1; both must agree on the harmless and the gross edits",
+ "time_is_secondary": true
+}

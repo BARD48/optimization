@@ -1,0 +1,206 @@
+{
+ "technique": "concurrency.reserved_slots",
+ "reference": "one semaphore",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.1970000005921975e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one semaphore",
+   "size": "small",
+   "samples": 10,
+   "loops": 20,
+   "wall_median_s": 0.0047654623249854915,
+   "wall_min_s": 0.004691751800055499,
+   "wall_max_s": 0.004915688100027182,
+   "wall_p95_s": null,
+   "cpu_s": 0.004784072044999999,
+   "python_peak_bytes": 485482,
+   "process_peak_bytes": 790528,
+   "observed": {
+    "urgent_median": 228,
+    "urgent_worst": 254,
+    "background_in_rush": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "strict priority",
+   "size": "small",
+   "samples": 10,
+   "loops": 20,
+   "wall_median_s": 0.00472351072503443,
+   "wall_min_s": 0.0046882305000508495,
+   "wall_max_s": 0.005330620149925381,
+   "wall_p95_s": null,
+   "cpu_s": 0.004819111295000003,
+   "python_peak_bytes": 231718,
+   "process_peak_bytes": 532480,
+   "observed": {
+    "urgent_median": 64,
+    "urgent_worst": 90,
+    "background_in_rush": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a reserve for each",
+   "size": "small",
+   "samples": 10,
+   "loops": 20,
+   "wall_median_s": 0.0049959904500155965,
+   "wall_min_s": 0.004952359650087601,
+   "wall_max_s": 0.0056063946999529435,
+   "wall_p95_s": null,
+   "cpu_s": 0.005071583285000002,
+   "python_peak_bytes": 270530,
+   "process_peak_bytes": 499712,
+   "observed": {
+    "urgent_median": 92,
+    "urgent_worst": 158,
+    "background_in_rush": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one semaphore",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.024262223749929035,
+   "wall_min_s": 0.024075095249827427,
+   "wall_max_s": 0.025219424999704643,
+   "wall_p95_s": null,
+   "cpu_s": 0.02447689452499997,
+   "python_peak_bytes": 2381282,
+   "process_peak_bytes": 2686976,
+   "observed": {
+    "urgent_median": 1148,
+    "urgent_worst": 1274,
+    "background_in_rush": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "strict priority",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.024204171749715897,
+   "wall_min_s": 0.023854792999827623,
+   "wall_max_s": 0.025632529750055255,
+   "wall_p95_s": null,
+   "cpu_s": 0.024388181875000046,
+   "python_peak_bytes": 823318,
+   "process_peak_bytes": 1015808,
+   "observed": {
+    "urgent_median": 164,
+    "urgent_worst": 290,
+    "background_in_rush": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a reserve for each",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.025639318374942377,
+   "wall_min_s": 0.025033043999883375,
+   "wall_max_s": 0.02651504825007578,
+   "wall_p95_s": null,
+   "cpu_s": 0.02565726414999998,
+   "python_peak_bytes": 1195718,
+   "process_peak_bytes": 1380352,
+   "observed": {
+    "urgent_median": 359,
+    "urgent_worst": 692,
+    "background_in_rush": 43
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one semaphore",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07278298199980782,
+   "wall_min_s": 0.07221840099919064,
+   "wall_max_s": 0.07455029499942611,
+   "wall_p95_s": null,
+   "cpu_s": 0.07302493550000015,
+   "python_peak_bytes": 7217386,
+   "process_peak_bytes": 7499776,
+   "observed": {
+    "urgent_median": 3448,
+    "urgent_worst": 3824,
+    "background_in_rush": 300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "strict priority",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07448692450088856,
+   "wall_min_s": 0.07276937599999656,
+   "wall_max_s": 0.07657829699928698,
+   "wall_p95_s": null,
+   "cpu_s": 0.07447609729999982,
+   "python_peak_bytes": 2258890,
+   "process_peak_bytes": 2588672,
+   "observed": {
+    "urgent_median": 414,
+    "urgent_worst": 790,
+    "background_in_rush": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a reserve for each",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07767098450040066,
+   "wall_min_s": 0.07601974499993958,
+   "wall_max_s": 0.08087199599867745,
+   "wall_p95_s": null,
+   "cpu_s": 0.07787225579999983,
+   "python_peak_bytes": 3533126,
+   "process_peak_bytes": 4079616,
+   "observed": {
+    "urgent_median": 1026,
+    "urgent_worst": 2026,
+    "background_in_rush": 124
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "waits in turns of the event loop; background jobs done before the last urgent one",
+ "time_is_secondary": true
+}

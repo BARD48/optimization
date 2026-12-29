@@ -1,0 +1,146 @@
+{
+ "technique": "measurement.limit_probe",
+ "reference": "guess",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7790000015338592e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "guess",
+   "size": "small",
+   "samples": 10,
+   "loops": 42,
+   "wall_median_s": 0.0023554344642910847,
+   "wall_min_s": 0.002304297738105344,
+   "wall_max_s": 0.0024160636904482437,
+   "wall_p95_s": null,
+   "cpu_s": 0.0023569760142857134,
+   "python_peak_bytes": 70484,
+   "process_peak_bytes": 344064,
+   "observed": {
+    "wrong": 2,
+    "of": 5,
+    "calls": 163
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stepped probe",
+   "size": "small",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.010374444555559928,
+   "wall_min_s": 0.010140304333415569,
+   "wall_max_s": 0.010557952555447829,
+   "wall_p95_s": null,
+   "cpu_s": 0.010362261988888882,
+   "python_peak_bytes": 82163,
+   "process_peak_bytes": 389120,
+   "observed": {
+    "wrong": 0,
+    "of": 5,
+    "calls": 996
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guess",
+   "size": "medium",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.00936267363629833,
+   "wall_min_s": 0.009175791999950889,
+   "wall_max_s": 0.010054728272734792,
+   "wall_p95_s": null,
+   "cpu_s": 0.009429972054545453,
+   "python_peak_bytes": 83739,
+   "process_peak_bytes": 327680,
+   "observed": {
+    "wrong": 8,
+    "of": 20,
+    "calls": 652
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stepped probe",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04137042350021147,
+   "wall_min_s": 0.04028489700067439,
+   "wall_max_s": 0.041928081999685674,
+   "wall_p95_s": null,
+   "cpu_s": 0.04127487069999995,
+   "python_peak_bytes": 93245,
+   "process_peak_bytes": 507904,
+   "observed": {
+    "wrong": 0,
+    "of": 20,
+    "calls": 3984
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guess",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03716475416695175,
+   "wall_min_s": 0.0366048089999822,
+   "wall_max_s": 0.038849550666782307,
+   "wall_p95_s": null,
+   "cpu_s": 0.03733046629999999,
+   "python_peak_bytes": 115909,
+   "process_peak_bytes": 352256,
+   "observed": {
+    "wrong": 32,
+    "of": 80,
+    "calls": 2608
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stepped probe",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.16259540550072415,
+   "wall_min_s": 0.1614207250004256,
+   "wall_max_s": 0.1672492110010353,
+   "wall_p95_s": null,
+   "cpu_s": 0.1631854001,
+   "python_peak_bytes": 103910,
+   "process_peak_bytes": 311296,
+   "observed": {
+    "wrong": 0,
+    "of": 80,
+    "calls": 15936
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "wrong: services whose kind of limit or its size was not recognised; time is simulated, a real probe is slow because of its pauses",
+ "time_is_secondary": true
+}

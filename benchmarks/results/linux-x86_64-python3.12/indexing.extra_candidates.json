@@ -1,0 +1,146 @@
+{
+ "technique": "indexing.extra_candidates",
+ "reference": "two searches",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6980000001609596e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "two searches",
+   "size": "small",
+   "samples": 10,
+   "loops": 32,
+   "wall_median_s": 0.0030722890937653347,
+   "wall_min_s": 0.0030306129374935153,
+   "wall_max_s": 0.003522536343751881,
+   "wall_p95_s": null,
+   "cpu_s": 0.0031173079999999983,
+   "python_peak_bytes": 43438,
+   "process_peak_bytes": 40960,
+   "observed": {
+    "wanted_found": 6,
+    "full_scans": 12,
+    "candidates_scored": 360
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one extra list",
+   "size": "small",
+   "samples": 10,
+   "loops": 62,
+   "wall_median_s": 0.0016173981612962142,
+   "wall_min_s": 0.0015901755322550843,
+   "wall_max_s": 0.0016607100806434192,
+   "wall_p95_s": null,
+   "cpu_s": 0.0016147302935483885,
+   "python_peak_bytes": 41974,
+   "process_peak_bytes": 77824,
+   "observed": {
+    "wanted_found": 6,
+    "full_scans": 6,
+    "candidates_scored": 180
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "two searches",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.051134682999872894,
+   "wall_min_s": 0.049514766999891435,
+   "wall_max_s": 0.05257899150001322,
+   "wall_p95_s": null,
+   "cpu_s": 0.05095718860000002,
+   "python_peak_bytes": 289444,
+   "process_peak_bytes": 167936,
+   "observed": {
+    "wanted_found": 20,
+    "full_scans": 40,
+    "candidates_scored": 1200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one extra list",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.025388459875102853,
+   "wall_min_s": 0.02484582099987165,
+   "wall_max_s": 0.025802818499869318,
+   "wall_p95_s": null,
+   "cpu_s": 0.025379203024999974,
+   "python_peak_bytes": 287460,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wanted_found": 20,
+    "full_scans": 20,
+    "candidates_scored": 600
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "two searches",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.31413349049989847,
+   "wall_min_s": 0.30578841300030035,
+   "wall_max_s": 0.32361889599997085,
+   "wall_p95_s": null,
+   "cpu_s": 0.3143060715000002,
+   "python_peak_bytes": 1195789,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wanted_found": 30,
+    "full_scans": 60,
+    "candidates_scored": 1800
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one extra list",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.15739526649940672,
+   "wall_min_s": 0.15065647400024318,
+   "wall_max_s": 0.1694774529996721,
+   "wall_p95_s": null,
+   "cpu_s": 0.15805994680000027,
+   "python_peak_bytes": 1197951,
+   "process_peak_bytes": 40960,
+   "observed": {
+    "wanted_found": 30,
+    "full_scans": 30,
+    "candidates_scored": 900
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "both ways find the same wanted documents and all of the best ones for the short wording",
+ "time_is_secondary": false
+}

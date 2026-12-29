@@ -1,0 +1,134 @@
+{
+ "technique": "reliability.edge_log",
+ "reference": "log every report",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.2869999999054471e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "log every report",
+   "size": "small",
+   "samples": 10,
+   "loops": 35,
+   "wall_median_s": 0.002969167571453519,
+   "wall_min_s": 0.002867447885728325,
+   "wall_max_s": 0.0030503269143082436,
+   "wall_p95_s": null,
+   "cpu_s": 0.0029660329257142834,
+   "python_peak_bytes": 37585,
+   "process_peak_bytes": 45056,
+   "observed": {
+    "log_lines": 412
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "log the edges",
+   "size": "small",
+   "samples": 10,
+   "loops": 341,
+   "wall_median_s": 0.00029740251319711143,
+   "wall_min_s": 0.00029574438709764134,
+   "wall_max_s": 0.0003051861847545238,
+   "wall_p95_s": null,
+   "cpu_s": 0.0002988019466275661,
+   "python_peak_bytes": 5686,
+   "process_peak_bytes": 98304,
+   "observed": {
+    "log_lines": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "log every report",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.014083992928395413,
+   "wall_min_s": 0.013930484571184414,
+   "wall_max_s": 0.014275006142789997,
+   "wall_p95_s": null,
+   "cpu_s": 0.014098763357142824,
+   "python_peak_bytes": 167288,
+   "process_peak_bytes": 0,
+   "observed": {
+    "log_lines": 1970
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "log the edges",
+   "size": "medium",
+   "samples": 10,
+   "loops": 77,
+   "wall_median_s": 0.0012831550000012245,
+   "wall_min_s": 0.0012786834415544639,
+   "wall_max_s": 0.0013109565194784633,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012886575090909097,
+   "python_peak_bytes": 5789,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "log_lines": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "log every report",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05713975900016521,
+   "wall_min_s": 0.05564009200043074,
+   "wall_max_s": 0.05854544249996252,
+   "wall_p95_s": null,
+   "cpu_s": 0.05715155864999995,
+   "python_peak_bytes": 668953,
+   "process_peak_bytes": 0,
+   "observed": {
+    "log_lines": 7996
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "log the edges",
+   "size": "large",
+   "samples": 10,
+   "loops": 20,
+   "wall_median_s": 0.005148588575002578,
+   "wall_min_s": 0.004996619800022017,
+   "wall_max_s": 0.005240546000004542,
+   "wall_p95_s": null,
+   "cpu_s": 0.005140813034999998,
+   "python_peak_bytes": 6326,
+   "process_peak_bytes": 0,
+   "observed": {
+    "log_lines": 11
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "both logs must account for the same number of failures of each component",
+ "time_is_secondary": false
+}

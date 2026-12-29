@@ -1,0 +1,140 @@
+{
+ "technique": "caching.ttl_cache",
+ "reference": "dictionary with expiry",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4660000005051188e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "dictionary with expiry",
+   "size": "small",
+   "samples": 10,
+   "loops": 207,
+   "wall_median_s": 0.0004885571038665298,
+   "wall_min_s": 0.00048054634299805383,
+   "wall_max_s": 0.0006755804009683915,
+   "wall_p95_s": null,
+   "cpu_s": 0.000509843055072464,
+   "python_peak_bytes": 109596,
+   "process_peak_bytes": 0,
+   "observed": {
+    "most_entries": 524,
+    "computed": 621
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "bounded, 128 entries",
+   "size": "small",
+   "samples": 10,
+   "loops": 61,
+   "wall_median_s": 0.0016463553770485245,
+   "wall_min_s": 0.0016177589016285205,
+   "wall_max_s": 0.0016971883442685614,
+   "wall_p95_s": null,
+   "cpu_s": 0.0016481542344262301,
+   "python_peak_bytes": 107762,
+   "process_peak_bytes": 167936,
+   "observed": {
+    "most_entries": 128,
+    "computed": 624
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "dictionary with expiry",
+   "size": "medium",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005696555222231028,
+   "wall_min_s": 0.005652023000038753,
+   "wall_max_s": 0.005825431277773734,
+   "wall_p95_s": null,
+   "cpu_s": 0.005719053561111117,
+   "python_peak_bytes": 1278433,
+   "process_peak_bytes": 1220608,
+   "observed": {
+    "most_entries": 5126,
+    "computed": 6655
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "bounded, 128 entries",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.017534092749959502,
+   "wall_min_s": 0.01746099500011648,
+   "wall_max_s": 0.0179830876665316,
+   "wall_p95_s": null,
+   "cpu_s": 0.017612162916666688,
+   "python_peak_bytes": 578992,
+   "process_peak_bytes": 450560,
+   "observed": {
+    "most_entries": 128,
+    "computed": 6664
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "dictionary with expiry",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06586810625003636,
+   "wall_min_s": 0.06441087300026993,
+   "wall_max_s": 0.06780243499997596,
+   "wall_p95_s": null,
+   "cpu_s": 0.06595886450000003,
+   "python_peak_bytes": 11996903,
+   "process_peak_bytes": 13819904,
+   "observed": {
+    "most_entries": 52014,
+    "computed": 67715
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "bounded, 128 entries",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.18157996149966493,
+   "wall_min_s": 0.17871465999996872,
+   "wall_max_s": 0.1848276889995759,
+   "wall_p95_s": null,
+   "cpu_s": 0.1818491272000001,
+   "python_peak_bytes": 5278070,
+   "process_peak_bytes": 5554176,
+   "observed": {
+    "most_entries": 128,
+    "computed": 67724
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the point is most_entries: the dictionary keeps keys that nobody asks for again",
+ "time_is_secondary": true
+}

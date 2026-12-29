@@ -1,0 +1,146 @@
+{
+ "technique": "concurrency.backlog_cap",
+ "reference": "no cap on waiting",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7190000001221506e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "no cap on waiting",
+   "size": "small",
+   "samples": 10,
+   "loops": 217,
+   "wall_median_s": 0.00046989253686438825,
+   "wall_min_s": 0.0004522810184358848,
+   "wall_max_s": 0.0004897880506949083,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004704770548387097,
+   "python_peak_bytes": 19407,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "expired_share": 0.5774647887323944,
+    "urgent_served": 5,
+    "most_waiting": 74
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "capped at the door",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08168485050009622,
+   "wall_min_s": 0.06982704700021714,
+   "wall_max_s": 0.08866021799985901,
+   "wall_p95_s": null,
+   "cpu_s": 0.016761278499999997,
+   "python_peak_bytes": 30013,
+   "process_peak_bytes": 1257472,
+   "observed": {
+    "expired_share": 0.16666666666666663,
+    "urgent_served": 12,
+    "most_waiting": 14
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "no cap on waiting",
+   "size": "medium",
+   "samples": 10,
+   "loops": 35,
+   "wall_median_s": 0.0029713558428349123,
+   "wall_min_s": 0.002873684742839292,
+   "wall_max_s": 0.0031908566285502662,
+   "wall_p95_s": null,
+   "cpu_s": 0.002985938428571427,
+   "python_peak_bytes": 26073,
+   "process_peak_bytes": 0,
+   "observed": {
+    "expired_share": 0.5652173913043479,
+    "urgent_served": 8,
+    "most_waiting": 82
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "capped at the door",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.14938491500015516,
+   "wall_min_s": 0.12781386400092742,
+   "wall_max_s": 0.16766413399818703,
+   "wall_p95_s": null,
+   "cpu_s": 0.047367766999999936,
+   "python_peak_bytes": 46243,
+   "process_peak_bytes": 1130496,
+   "observed": {
+    "expired_share": 0.038461538461538436,
+    "urgent_served": 72,
+    "most_waiting": 14
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "no cap on waiting",
+   "size": "large",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009676506545474695,
+   "wall_min_s": 0.00907658690894922,
+   "wall_max_s": 0.010450149363598692,
+   "wall_p95_s": null,
+   "cpu_s": 0.00970899850000002,
+   "python_peak_bytes": 32592,
+   "process_peak_bytes": 98304,
+   "observed": {
+    "expired_share": 0.5452478399272396,
+    "urgent_served": 23,
+    "most_waiting": 81
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "capped at the door",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.7412081599995872,
+   "wall_min_s": 0.3841888229999313,
+   "wall_max_s": 0.7605696600003284,
+   "wall_p95_s": null,
+   "cpu_s": 0.14813454999999998,
+   "python_peak_bytes": 94114,
+   "process_peak_bytes": 1101824,
+   "observed": {
+    "expired_share": 0.011857707509881465,
+    "urgent_served": 247,
+    "most_waiting": 14
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "ticks are simulated; the capped queue is on disk, the open one in memory",
+ "time_is_secondary": true
+}

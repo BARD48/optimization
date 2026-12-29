@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.context_across_queue",
+ "reference": "new root in the worker",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4039999989279295e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "new root in the worker",
+   "size": "small",
+   "samples": 10,
+   "loops": 40,
+   "wall_median_s": 0.002440828950011564,
+   "wall_min_s": 0.0024248956750398064,
+   "wall_max_s": 0.0025707818499995485,
+   "wall_p95_s": null,
+   "cpu_s": 0.002467216284999999,
+   "python_peak_bytes": 253973,
+   "process_peak_bytes": 45056,
+   "observed": {
+    "attempts_joined_to_request": 0.0,
+    "queue_wait_spans": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "identity stored with the job",
+   "size": "small",
+   "samples": 10,
+   "loops": 27,
+   "wall_median_s": 0.0038195303333715723,
+   "wall_min_s": 0.003749695148144383,
+   "wall_max_s": 0.003959994222222357,
+   "wall_p95_s": null,
+   "cpu_s": 0.003822658255555555,
+   "python_peak_bytes": 369786,
+   "process_peak_bytes": 290816,
+   "observed": {
+    "attempts_joined_to_request": 1.0,
+    "queue_wait_spans": 305
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "new root in the worker",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02477388775014333,
+   "wall_min_s": 0.02456020699992223,
+   "wall_max_s": 0.025800739500027703,
+   "wall_p95_s": null,
+   "cpu_s": 0.024838853800000005,
+   "python_peak_bytes": 2420527,
+   "process_peak_bytes": 2187264,
+   "observed": {
+    "attempts_joined_to_request": 0.0,
+    "queue_wait_spans": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "identity stored with the job",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03849938800006687,
+   "wall_min_s": 0.03823984766677313,
+   "wall_max_s": 0.04010375966633243,
+   "wall_p95_s": null,
+   "cpu_s": 0.038726853999999956,
+   "python_peak_bytes": 3571655,
+   "process_peak_bytes": 3604480,
+   "observed": {
+    "attempts_joined_to_request": 1.0,
+    "queue_wait_spans": 3042
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "new root in the worker",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0982629479995012,
+   "wall_min_s": 0.09725071499997284,
+   "wall_max_s": 0.10089526000047044,
+   "wall_p95_s": null,
+   "cpu_s": 0.09840129749999997,
+   "python_peak_bytes": 9158291,
+   "process_peak_bytes": 9703424,
+   "observed": {
+    "attempts_joined_to_request": 0.0,
+    "queue_wait_spans": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "identity stored with the job",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1543786780002847,
+   "wall_min_s": 0.15323216800061346,
+   "wall_max_s": 0.15725251399999252,
+   "wall_p95_s": null,
+   "cpu_s": 0.15474911940000008,
+   "python_peak_bytes": 13673255,
+   "process_peak_bytes": 14495744,
+   "observed": {
+    "attempts_joined_to_request": 1.0,
+    "queue_wait_spans": 11920
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the added time is the cost of one identity and one span per attempt",
+ "time_is_secondary": true
+}

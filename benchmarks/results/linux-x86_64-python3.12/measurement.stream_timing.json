@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.stream_timing",
+ "reference": "one duration",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3550000002027218e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one duration",
+   "size": "small",
+   "samples": 10,
+   "loops": 224,
+   "wall_median_s": 0.0004776284508888498,
+   "wall_min_s": 0.0004445897812550876,
+   "wall_max_s": 0.0005278231607072874,
+   "wall_p95_s": null,
+   "cpu_s": 0.000477239005357143,
+   "python_peak_bytes": 3064,
+   "process_peak_bytes": 8192,
+   "observed": {
+    "misjudged": 20,
+    "of": 30
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "timeline",
+   "size": "small",
+   "samples": 10,
+   "loops": 34,
+   "wall_median_s": 0.0028010760588318482,
+   "wall_min_s": 0.002753399470587764,
+   "wall_max_s": 0.002894427088208699,
+   "wall_p95_s": null,
+   "cpu_s": 0.0028198091088235317,
+   "python_peak_bytes": 12280,
+   "process_peak_bytes": 77824,
+   "observed": {
+    "misjudged": 0,
+    "of": 30
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one duration",
+   "size": "medium",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004738257547614921,
+   "wall_min_s": 0.004452584142893015,
+   "wall_max_s": 0.004810855666662627,
+   "wall_p95_s": null,
+   "cpu_s": 0.0046760046999999956,
+   "python_peak_bytes": 8772,
+   "process_peak_bytes": 0,
+   "observed": {
+    "misjudged": 100,
+    "of": 150
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "timeline",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.028382725000028586,
+   "wall_min_s": 0.027271345749795728,
+   "wall_max_s": 0.030653315499876044,
+   "wall_p95_s": null,
+   "cpu_s": 0.028455267750000034,
+   "python_peak_bytes": 49964,
+   "process_peak_bytes": 106496,
+   "observed": {
+    "misjudged": 0,
+    "of": 150
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one duration",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.023711734249900474,
+   "wall_min_s": 0.022806207250141597,
+   "wall_max_s": 0.023999339749934734,
+   "wall_p95_s": null,
+   "cpu_s": 0.02356940112500001,
+   "python_peak_bytes": 15668,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "misjudged": 200,
+    "of": 300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "timeline",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1421684915003425,
+   "wall_min_s": 0.13150540099923091,
+   "wall_max_s": 0.14541157699932228,
+   "wall_p95_s": null,
+   "cpu_s": 0.14108482780000015,
+   "python_peak_bytes": 97108,
+   "process_peak_bytes": 147456,
+   "observed": {
+    "misjudged": 0,
+    "of": 300
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "misjudged: streams whose late start or standstill was not seen; the streams are simulated, so the run time is what the timers themselves cost",
+ "time_is_secondary": true
+}

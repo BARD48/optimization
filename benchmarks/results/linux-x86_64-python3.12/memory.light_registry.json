@@ -1,0 +1,134 @@
+{
+ "technique": "memory.light_registry",
+ "reference": "registry of classes",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.2729999997750383e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "registry of classes",
+   "size": "small",
+   "samples": 10,
+   "loops": 79,
+   "wall_median_s": 0.001298555405067913,
+   "wall_min_s": 0.0012333037721539686,
+   "wall_max_s": 0.0014584290632838825,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013106116759493665,
+   "python_peak_bytes": 380808,
+   "process_peak_bytes": 405504,
+   "observed": {
+    "plugins_loaded": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "registry of references",
+   "size": "small",
+   "samples": 10,
+   "loops": 383,
+   "wall_median_s": 0.00024874514882352217,
+   "wall_min_s": 0.00024297290861420576,
+   "wall_max_s": 0.00029929449608225836,
+   "wall_p95_s": null,
+   "cpu_s": 0.0002553656971279374,
+   "python_peak_bytes": 84532,
+   "process_peak_bytes": 110592,
+   "observed": {
+    "plugins_loaded": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "registry of classes",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013816827714306004,
+   "wall_min_s": 0.013633349571396789,
+   "wall_max_s": 0.017395695428604085,
+   "wall_p95_s": null,
+   "cpu_s": 0.014276444985714277,
+   "python_peak_bytes": 7828929,
+   "process_peak_bytes": 8491008,
+   "observed": {
+    "plugins_loaded": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "registry of references",
+   "size": "medium",
+   "samples": 10,
+   "loops": 74,
+   "wall_median_s": 0.0013268492229685392,
+   "wall_min_s": 0.0012744885405457328,
+   "wall_max_s": 0.0014499787297289593,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013401373486486509,
+   "python_peak_bytes": 794683,
+   "process_peak_bytes": 970752,
+   "observed": {
+    "plugins_loaded": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "registry of classes",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.18235764649989505,
+   "wall_min_s": 0.17161073999977816,
+   "wall_max_s": 0.21032457599994814,
+   "wall_p95_s": null,
+   "cpu_s": 0.1850070919000002,
+   "python_peak_bytes": 63167639,
+   "process_peak_bytes": 67657728,
+   "observed": {
+    "plugins_loaded": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "registry of references",
+   "size": "large",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.007188330150029287,
+   "wall_min_s": 0.006364451199988253,
+   "wall_max_s": 0.008171098300044833,
+   "wall_p95_s": null,
+   "cpu_s": 0.0071330690399999865,
+   "python_peak_bytes": 3173211,
+   "process_peak_bytes": 3342336,
+   "observed": {
+    "plugins_loaded": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the plugins are generated files; each run lists all of them and uses one",
+ "time_is_secondary": false
+}

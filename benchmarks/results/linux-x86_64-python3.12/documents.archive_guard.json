@@ -1,0 +1,134 @@
+{
+ "technique": "documents.archive_guard",
+ "reference": "extractall",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5480000001844019e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "extractall",
+   "size": "small",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.006859613600014806,
+   "wall_min_s": 0.006571583733239095,
+   "wall_max_s": 0.007561125000089912,
+   "wall_p95_s": null,
+   "cpu_s": 0.006874304826666664,
+   "python_peak_bytes": 265110,
+   "process_peak_bytes": 147456,
+   "observed": {
+    "hostile_bytes": 2000000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guarded",
+   "size": "small",
+   "samples": 10,
+   "loops": 67,
+   "wall_median_s": 0.0015059754253736934,
+   "wall_min_s": 0.0014765844179196596,
+   "wall_max_s": 0.0018667806716485525,
+   "wall_p95_s": null,
+   "cpu_s": 0.001531471414925373,
+   "python_peak_bytes": 77814,
+   "process_peak_bytes": 278528,
+   "observed": {
+    "hostile_bytes": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "extractall",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05484996350014626,
+   "wall_min_s": 0.05417321099957917,
+   "wall_max_s": 0.05800600300062797,
+   "wall_p95_s": null,
+   "cpu_s": 0.05518937540000004,
+   "python_peak_bytes": 980115,
+   "process_peak_bytes": 114688,
+   "observed": {
+    "hostile_bytes": 20000000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guarded",
+   "size": "medium",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.006730172166680859,
+   "wall_min_s": 0.006623110466777386,
+   "wall_max_s": 0.0069002981999801705,
+   "wall_p95_s": null,
+   "cpu_s": 0.006709567573333341,
+   "python_peak_bytes": 703827,
+   "process_peak_bytes": 188416,
+   "observed": {
+    "hostile_bytes": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "extractall",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1584021374992517,
+   "wall_min_s": 0.1558544420004182,
+   "wall_max_s": 0.1615393629999744,
+   "wall_p95_s": null,
+   "cpu_s": 0.15854224929999994,
+   "python_peak_bytes": 2412249,
+   "process_peak_bytes": 159744,
+   "observed": {
+    "hostile_bytes": 60000000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guarded",
+   "size": "large",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.014450495428458714,
+   "wall_min_s": 0.014091716285682716,
+   "wall_max_s": 0.014989222285813801,
+   "wall_p95_s": null,
+   "cpu_s": 0.014411141857142847,
+   "python_peak_bytes": 2059583,
+   "process_peak_bytes": 176128,
+   "observed": {
+    "hostile_bytes": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "hostile_bytes: what the expanding archive could put on the disk",
+ "time_is_secondary": true
+}

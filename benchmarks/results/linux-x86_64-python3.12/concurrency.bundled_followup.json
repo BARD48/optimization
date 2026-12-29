@@ -1,0 +1,140 @@
+{
+ "technique": "concurrency.bundled_followup",
+ "reference": "step, then checks",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3640000000592067e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "step, then checks",
+   "size": "small",
+   "samples": 10,
+   "loops": 106,
+   "wall_median_s": 0.0009701676273646128,
+   "wall_min_s": 0.0009528139433931979,
+   "wall_max_s": 0.0010006366509394797,
+   "wall_p95_s": null,
+   "cpu_s": 0.0009742831122641509,
+   "python_peak_bytes": 25348,
+   "process_peak_bytes": 282624,
+   "observed": {
+    "round_trips": 90,
+    "virtual_s": 4.499999999995907
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "checks bundled",
+   "size": "small",
+   "samples": 10,
+   "loops": 67,
+   "wall_median_s": 0.0015493455522431108,
+   "wall_min_s": 0.0015201580596900085,
+   "wall_max_s": 0.0015854898358238236,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015512483432835826,
+   "python_peak_bytes": 28652,
+   "process_peak_bytes": 286720,
+   "observed": {
+    "round_trips": 30,
+    "virtual_s": 1.4999999999986358
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "step, then checks",
+   "size": "medium",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.006030843176471107,
+   "wall_min_s": 0.0058904867647095885,
+   "wall_max_s": 0.007303162117643617,
+   "wall_p95_s": null,
+   "cpu_s": 0.006149353064705886,
+   "python_peak_bytes": 84684,
+   "process_peak_bytes": 430080,
+   "observed": {
+    "round_trips": 600,
+    "virtual_s": 29.999999999972715
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "checks bundled",
+   "size": "medium",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.009563392949985428,
+   "wall_min_s": 0.009441436500128474,
+   "wall_max_s": 0.009847915400132478,
+   "wall_p95_s": null,
+   "cpu_s": 0.009607656500000004,
+   "python_peak_bytes": 87956,
+   "process_peak_bytes": 262144,
+   "observed": {
+    "round_trips": 200,
+    "virtual_s": 9.999999999990905
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "step, then checks",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.02883651699994516,
+   "wall_min_s": 0.028575270999984543,
+   "wall_max_s": 0.029183296333333903,
+   "wall_p95_s": null,
+   "cpu_s": 0.028814661866666657,
+   "python_peak_bytes": 363724,
+   "process_peak_bytes": 655360,
+   "observed": {
+    "round_trips": 3000,
+    "virtual_s": 149.99999999986358
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "checks bundled",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04746720474986432,
+   "wall_min_s": 0.04633414750060183,
+   "wall_max_s": 0.04926667250038008,
+   "wall_p95_s": null,
+   "cpu_s": 0.04771700964999996,
+   "python_peak_bytes": 367028,
+   "process_peak_bytes": 753664,
+   "observed": {
+    "round_trips": 1000,
+    "virtual_s": 49.999999999954525
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a round trip is simulated; the checks themselves cost the same either way",
+ "time_is_secondary": true
+}

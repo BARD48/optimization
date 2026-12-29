@@ -1,0 +1,134 @@
+{
+ "technique": "memory.hide_optional_import",
+ "reference": "load what is there",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4989999996828374e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "load what is there",
+   "size": "small",
+   "samples": 10,
+   "loops": 52,
+   "wall_median_s": 0.0018302866442179667,
+   "wall_min_s": 0.0017221506153908615,
+   "wall_max_s": 0.0021896711153798465,
+   "wall_p95_s": null,
+   "cpu_s": 0.0018648933365384614,
+   "python_peak_bytes": 1589154,
+   "process_peak_bytes": 1691648,
+   "observed": {
+    "modules_loaded": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hide the package",
+   "size": "small",
+   "samples": 10,
+   "loops": 802,
+   "wall_median_s": 0.0001187856159595865,
+   "wall_min_s": 0.00011293593017417106,
+   "wall_max_s": 0.00012161880174590849,
+   "wall_p95_s": null,
+   "cpu_s": 0.000117703092394015,
+   "python_peak_bytes": 45476,
+   "process_peak_bytes": 126976,
+   "observed": {
+    "modules_loaded": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "load what is there",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.019378253124955336,
+   "wall_min_s": 0.018692711749963564,
+   "wall_max_s": 0.019663350250084477,
+   "wall_p95_s": null,
+   "cpu_s": 0.019327268824999987,
+   "python_peak_bytes": 21337953,
+   "process_peak_bytes": 22155264,
+   "observed": {
+    "modules_loaded": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hide the package",
+   "size": "medium",
+   "samples": 10,
+   "loops": 839,
+   "wall_median_s": 0.0001150209052447041,
+   "wall_min_s": 0.00011298742073914876,
+   "wall_max_s": 0.00012184340166847014,
+   "wall_p95_s": null,
+   "cpu_s": 0.00011561706972586418,
+   "python_peak_bytes": 45316,
+   "process_peak_bytes": 106496,
+   "observed": {
+    "modules_loaded": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "load what is there",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08819411850026881,
+   "wall_min_s": 0.08643507699980546,
+   "wall_max_s": 0.09133155099971191,
+   "wall_p95_s": null,
+   "cpu_s": 0.08839855029999999,
+   "python_peak_bytes": 130913664,
+   "process_peak_bytes": 135131136,
+   "observed": {
+    "modules_loaded": 22
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hide the package",
+   "size": "large",
+   "samples": 10,
+   "loops": 848,
+   "wall_median_s": 0.00011716457016467207,
+   "wall_min_s": 0.00011104325943412029,
+   "wall_max_s": 0.00012186251768860461,
+   "wall_p95_s": null,
+   "cpu_s": 0.0001161939753537734,
+   "python_peak_bytes": 45316,
+   "process_peak_bytes": 0,
+   "observed": {
+    "modules_loaded": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the packages are made up: this shows the mechanism, not what a real one costs",
+ "time_is_secondary": false
+}

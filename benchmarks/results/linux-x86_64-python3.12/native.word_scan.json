@@ -1,0 +1,206 @@
+{
+ "technique": "native.word_scan",
+ "reference": "regex and dictionary",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.2889999993225274e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "regex and dictionary",
+   "size": "small",
+   "samples": 10,
+   "loops": 39,
+   "wall_median_s": 0.002614420948726221,
+   "wall_min_s": 0.002595648512793466,
+   "wall_max_s": 0.0026766907692198846,
+   "wall_p95_s": null,
+   "cpu_s": 0.002623720643589744,
+   "python_peak_bytes": 278101,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "finds": 2154
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "scanner",
+   "size": "small",
+   "samples": 10,
+   "loops": 297,
+   "wall_median_s": 0.0003415576127932116,
+   "wall_min_s": 0.0003352372659964531,
+   "wall_max_s": 0.00034905284512132484,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003420663090909089,
+   "python_peak_bytes": 275422,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "finds": 2154
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "regex and dictionary",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.025375886500114575,
+   "wall_min_s": 0.02514412224991247,
+   "wall_max_s": 0.025921572750121413,
+   "wall_p95_s": null,
+   "cpu_s": 0.025453280624999998,
+   "python_peak_bytes": 1410293,
+   "process_peak_bytes": 0,
+   "observed": {
+    "finds": 10942
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "scanner",
+   "size": "medium",
+   "samples": 10,
+   "loops": 29,
+   "wall_median_s": 0.0035495504827285284,
+   "wall_min_s": 0.0034386261034122637,
+   "wall_max_s": 0.003637237517288103,
+   "wall_p95_s": null,
+   "cpu_s": 0.0035421878896551738,
+   "python_peak_bytes": 1400286,
+   "process_peak_bytes": 0,
+   "observed": {
+    "finds": 10942
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "regex and dictionary",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.15102536300037173,
+   "wall_min_s": 0.1499452569987625,
+   "wall_max_s": 0.1521531540001888,
+   "wall_p95_s": null,
+   "cpu_s": 0.15102636640000008,
+   "python_peak_bytes": 7220485,
+   "process_peak_bytes": 0,
+   "observed": {
+    "finds": 55990
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "scanner",
+   "size": "large",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.01938100610004767,
+   "wall_min_s": 0.01918306699990353,
+   "wall_max_s": 0.020742380800220415,
+   "wall_p95_s": null,
+   "cpu_s": 0.01955548257999995,
+   "python_peak_bytes": 7166766,
+   "process_peak_bytes": 0,
+   "observed": {
+    "finds": 55990
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "regex and dictionary",
+   "size": "many_finds",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03629977166686634,
+   "wall_min_s": 0.036004740333131245,
+   "wall_max_s": 0.03759128166711889,
+   "wall_p95_s": null,
+   "cpu_s": 0.036537479900000135,
+   "python_peak_bytes": 12406753,
+   "process_peak_bytes": 10797056,
+   "observed": {
+    "finds": 96724
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "scanner",
+   "size": "many_finds",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.014576650428612734,
+   "wall_min_s": 0.013239676142932564,
+   "wall_max_s": 0.015396349000054346,
+   "wall_p95_s": null,
+   "cpu_s": 0.014474203242857163,
+   "python_peak_bytes": 15023274,
+   "process_peak_bytes": 16711680,
+   "observed": {
+    "finds": 96724
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "regex and dictionary",
+   "size": "other_letters",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03223195816675191,
+   "wall_min_s": 0.03147730900006233,
+   "wall_max_s": 0.03574513233312852,
+   "wall_p95_s": null,
+   "cpu_s": 0.03252767786666671,
+   "python_peak_bytes": 1327765,
+   "process_peak_bytes": 0,
+   "observed": {
+    "finds": 10342
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "scanner",
+   "size": "other_letters",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.0316869640000732,
+   "wall_min_s": 0.03121354599958674,
+   "wall_max_s": 0.04071627499979513,
+   "wall_p95_s": null,
+   "cpu_s": 0.032646382899999854,
+   "python_peak_bytes": 1327829,
+   "process_peak_bytes": 0,
+   "observed": {
+    "finds": 10342
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "'other_letters' is not ASCII, so the scanner uses Python's regular expressions",
+ "time_is_secondary": false
+}

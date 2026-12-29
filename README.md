@@ -143,7 +143,8 @@ They run offline: `python examples/page_export.py`.
   correct under load. Their benchmarks say so and show the count that matters.
 - Ideas that work but did not earn a recommendation are kept in [experiments](experiments), with
   their tests and what came out.
-- The figures under [benchmarks/results](benchmarks/results) belong to the machines named there.
+- One complete run is stored with its conditions, also where a technique gained nothing:
+  [benchmarks/results](benchmarks/results/README.md). The figures belong to that machine.
 - PostgreSQL techniques are tested against a real server, the others without any service.
 - Version 0.1.0: names and signatures may still change.
 

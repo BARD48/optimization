@@ -1,0 +1,188 @@
+{
+ "technique": "concurrency.direct_handoff",
+ "reference": "counter and wake-up",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.745999998803427e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "counter and wake-up",
+   "size": "small",
+   "samples": 10,
+   "loops": 74,
+   "wall_median_s": 0.0013957850540562602,
+   "wall_min_s": 0.0013748071891854666,
+   "wall_max_s": 0.0014392404459490412,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013985627918918925,
+   "python_peak_bytes": 68324,
+   "process_peak_bytes": 491520,
+   "observed": {
+    "worst_overtaken": 175
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "direct hand-over",
+   "size": "small",
+   "samples": 10,
+   "loops": 63,
+   "wall_median_s": 0.0015811648571408504,
+   "wall_min_s": 0.001562646476183242,
+   "wall_max_s": 0.0016218160952352235,
+   "wall_p95_s": null,
+   "cpu_s": 0.001585257833333334,
+   "python_peak_bytes": 52218,
+   "process_peak_bytes": 360448,
+   "observed": {
+    "worst_overtaken": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "asyncio.Semaphore",
+   "size": "small",
+   "samples": 10,
+   "loops": 60,
+   "wall_median_s": 0.00165687479167597,
+   "wall_min_s": 0.0016318487333289037,
+   "wall_max_s": 0.001720341849977558,
+   "wall_p95_s": null,
+   "cpu_s": 0.0016587422366666686,
+   "python_peak_bytes": 52898,
+   "process_peak_bytes": 454656,
+   "observed": {
+    "worst_overtaken": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "counter and wake-up",
+   "size": "medium",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.008172954153801234,
+   "wall_min_s": 0.00805932892301196,
+   "wall_max_s": 0.008288455153888208,
+   "wall_p95_s": null,
+   "cpu_s": 0.008171813838461535,
+   "python_peak_bytes": 200320,
+   "process_peak_bytes": 417792,
+   "observed": {
+    "worst_overtaken": 1075
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "direct hand-over",
+   "size": "medium",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009328859045457317,
+   "wall_min_s": 0.009193359272764857,
+   "wall_max_s": 0.009774106000060618,
+   "wall_p95_s": null,
+   "cpu_s": 0.00937975273636365,
+   "python_peak_bytes": 186453,
+   "process_peak_bytes": 315392,
+   "observed": {
+    "worst_overtaken": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "asyncio.Semaphore",
+   "size": "medium",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.00963094690005164,
+   "wall_min_s": 0.009559067099871754,
+   "wall_max_s": 0.010025460199904046,
+   "wall_p95_s": null,
+   "cpu_s": 0.009702375619999995,
+   "python_peak_bytes": 187197,
+   "process_peak_bytes": 471040,
+   "observed": {
+    "worst_overtaken": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "counter and wake-up",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.039133231999888565,
+   "wall_min_s": 0.03857655266680619,
+   "wall_max_s": 0.040180237333212666,
+   "wall_p95_s": null,
+   "cpu_s": 0.0391606231333333,
+   "python_peak_bytes": 609267,
+   "process_peak_bytes": 909312,
+   "observed": {
+    "worst_overtaken": 3398
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "direct hand-over",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04273062550009854,
+   "wall_min_s": 0.04221417700046004,
+   "wall_max_s": 0.043815424000058556,
+   "wall_p95_s": null,
+   "cpu_s": 0.0427730347499999,
+   "python_peak_bytes": 576433,
+   "process_peak_bytes": 798720,
+   "observed": {
+    "worst_overtaken": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "asyncio.Semaphore",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.043780884750049154,
+   "wall_min_s": 0.04325920100018266,
+   "wall_max_s": 0.044319401499706146,
+   "wall_p95_s": null,
+   "cpu_s": 0.04376486869999985,
+   "python_peak_bytes": 577177,
+   "process_peak_bytes": 765952,
+   "observed": {
+    "worst_overtaken": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "worst_overtaken is how many later requests were served before one that waited",
+ "time_is_secondary": true
+}

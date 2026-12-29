@@ -1,0 +1,146 @@
+{
+ "technique": "concurrency.reserve_final_step",
+ "reference": "spend all",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4949999993518759e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "spend all",
+   "size": "small",
+   "samples": 10,
+   "loops": 31,
+   "wall_median_s": 0.003167862048382719,
+   "wall_min_s": 0.0031273293225826965,
+   "wall_max_s": 0.0034040862902921,
+   "wall_p95_s": null,
+   "cpu_s": 0.0031919005709677437,
+   "python_peak_bytes": 170900,
+   "process_peak_bytes": 466944,
+   "observed": {
+    "lost_runs": 18,
+    "partial_runs": 0,
+    "notes_delivered": 97
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "keep a reserve",
+   "size": "small",
+   "samples": 10,
+   "loops": 30,
+   "wall_median_s": 0.003326950866661112,
+   "wall_min_s": 0.00324650303330903,
+   "wall_max_s": 0.0034421550000236795,
+   "wall_p95_s": null,
+   "cpu_s": 0.0033313099666666657,
+   "python_peak_bytes": 175452,
+   "process_peak_bytes": 512000,
+   "observed": {
+    "lost_runs": 0,
+    "partial_runs": 19,
+    "notes_delivered": 190
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "spend all",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.034955019000032436,
+   "wall_min_s": 0.034684256999753416,
+   "wall_max_s": 0.03589804399962304,
+   "wall_p95_s": null,
+   "cpu_s": 0.035128495933333365,
+   "python_peak_bytes": 1634512,
+   "process_peak_bytes": 2117632,
+   "observed": {
+    "lost_runs": 215,
+    "partial_runs": 0,
+    "notes_delivered": 1014
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "keep a reserve",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.037008450499949205,
+   "wall_min_s": 0.03628064466708262,
+   "wall_max_s": 0.0377337063334077,
+   "wall_p95_s": null,
+   "cpu_s": 0.03693883616666668,
+   "python_peak_bytes": 1675144,
+   "process_peak_bytes": 2101248,
+   "observed": {
+    "lost_runs": 0,
+    "partial_runs": 231,
+    "notes_delivered": 2200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "spend all",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.23145755299992743,
+   "wall_min_s": 0.22754015699865704,
+   "wall_max_s": 0.25093784400087316,
+   "wall_p95_s": null,
+   "cpu_s": 0.23538382440000002,
+   "python_peak_bytes": 9789264,
+   "process_peak_bytes": 10969088,
+   "observed": {
+    "lost_runs": 1322,
+    "partial_runs": 0,
+    "notes_delivered": 5923
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "keep a reserve",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.26013098300063575,
+   "wall_min_s": 0.2585010250004416,
+   "wall_max_s": 0.30394891499963705,
+   "wall_p95_s": null,
+   "cpu_s": 0.2653338052999998,
+   "python_peak_bytes": 10044856,
+   "process_peak_bytes": 11223040,
+   "observed": {
+    "lost_runs": 0,
+    "partial_runs": 1378,
+    "notes_delivered": 13348
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "every run may make 8 calls and take 12 simulated seconds, the summary included",
+ "time_is_secondary": true
+}

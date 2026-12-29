@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.target_guard",
+ "reference": "look for a local name",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.513999999147586e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "look for a local name",
+   "size": "small",
+   "samples": 10,
+   "loops": 3538,
+   "wall_median_s": 2.8701387507083505e-05,
+   "wall_min_s": 2.720376992681144e-05,
+   "wall_max_s": 2.9089944318875888e-05,
+   "wall_p95_s": null,
+   "cpu_s": 2.855334078575467e-05,
+   "python_peak_bytes": 3648,
+   "process_peak_bytes": 0,
+   "observed": {
+    "real_hit": 100,
+    "own_refused": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guard",
+   "size": "small",
+   "samples": 10,
+   "loops": 59,
+   "wall_median_s": 0.0017153147627279887,
+   "wall_min_s": 0.0016846371694925236,
+   "wall_max_s": 0.0017768064237192818,
+   "wall_p95_s": null,
+   "cpu_s": 0.001717071750847458,
+   "python_peak_bytes": 43294,
+   "process_peak_bytes": 155648,
+   "observed": {
+    "real_hit": 0,
+    "own_refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "look for a local name",
+   "size": "medium",
+   "samples": 10,
+   "loops": 368,
+   "wall_median_s": 0.0002692174116838902,
+   "wall_min_s": 0.00025802194021628605,
+   "wall_max_s": 0.0002794062690218593,
+   "wall_p95_s": null,
+   "cpu_s": 0.0002691729649456518,
+   "python_peak_bytes": 31136,
+   "process_peak_bytes": 73728,
+   "observed": {
+    "real_hit": 1000,
+    "own_refused": 200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guard",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.01709834908327442,
+   "wall_min_s": 0.016402287999881082,
+   "wall_max_s": 0.01840773849986969,
+   "wall_p95_s": null,
+   "cpu_s": 0.01715574828333334,
+   "python_peak_bytes": 130492,
+   "process_peak_bytes": 16384,
+   "observed": {
+    "real_hit": 0,
+    "own_refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "look for a local name",
+   "size": "large",
+   "samples": 10,
+   "loops": 35,
+   "wall_median_s": 0.0027563802428890736,
+   "wall_min_s": 0.0026780134857420177,
+   "wall_max_s": 0.0028756346285393063,
+   "wall_p95_s": null,
+   "cpu_s": 0.0027742279514285633,
+   "python_peak_bytes": 298304,
+   "process_peak_bytes": 20480,
+   "observed": {
+    "real_hit": 10000,
+    "own_refused": 2000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guard",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1696648989991445,
+   "wall_min_s": 0.16416995899999165,
+   "wall_max_s": 0.17284878399914305,
+   "wall_p95_s": null,
+   "cpu_s": 0.16934222440000007,
+   "python_peak_bytes": 413099,
+   "process_peak_bytes": 471040,
+   "observed": {
+    "real_hit": 0,
+    "own_refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "real_hit: tools started against a system that is not disposable; name lookups and answers are simulated",
+ "time_is_secondary": true
+}

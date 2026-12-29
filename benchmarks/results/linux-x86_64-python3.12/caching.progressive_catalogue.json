@@ -1,0 +1,140 @@
+{
+ "technique": "caching.progressive_catalogue",
+ "reference": "everything each time",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6939999998299982e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "everything each time",
+   "size": "small",
+   "samples": 10,
+   "loops": 52,
+   "wall_median_s": 0.0019406412211537827,
+   "wall_min_s": 0.001893644538470723,
+   "wall_max_s": 0.002002701211530131,
+   "wall_p95_s": null,
+   "cpu_s": 0.0019512361999999997,
+   "python_peak_bytes": 204753,
+   "process_peak_bytes": 180224,
+   "observed": {
+    "sent_bytes": 347380,
+    "lookups": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "names, details on demand",
+   "size": "small",
+   "samples": 10,
+   "loops": 88,
+   "wall_median_s": 0.0011800698636389743,
+   "wall_min_s": 0.001164962034088355,
+   "wall_max_s": 0.0014783969886386992,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012311759704545452,
+   "python_peak_bytes": 131284,
+   "process_peak_bytes": 200704,
+   "observed": {
+    "sent_bytes": 27390,
+    "lookups": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "everything each time",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03625000033328737,
+   "wall_min_s": 0.035358424999988834,
+   "wall_max_s": 0.036878010333566635,
+   "wall_p95_s": null,
+   "cpu_s": 0.03613109543333336,
+   "python_peak_bytes": 1286156,
+   "process_peak_bytes": 1298432,
+   "observed": {
+    "sent_bytes": 5224920,
+    "lookups": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "names, details on demand",
+   "size": "medium",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.0066095638999892495,
+   "wall_min_s": 0.006378964133364207,
+   "wall_max_s": 0.006808983999993264,
+   "wall_p95_s": null,
+   "cpu_s": 0.006574612853333338,
+   "python_peak_bytes": 971116,
+   "process_peak_bytes": 241664,
+   "observed": {
+    "sent_bytes": 236672,
+    "lookups": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "everything each time",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.12362967199987906,
+   "wall_min_s": 0.12038336700061336,
+   "wall_max_s": 0.1288522880004166,
+   "wall_p95_s": null,
+   "cpu_s": 0.12406215510000011,
+   "python_peak_bytes": 4067789,
+   "process_peak_bytes": 4341760,
+   "observed": {
+    "sent_bytes": 17377760,
+    "lookups": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "names, details on demand",
+   "size": "large",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.019036558700008754,
+   "wall_min_s": 0.01867566100008844,
+   "wall_max_s": 0.020202591600173035,
+   "wall_p95_s": null,
+   "cpu_s": 0.01916944882000001,
+   "python_peak_bytes": 3302037,
+   "process_peak_bytes": 2273280,
+   "observed": {
+    "sent_bytes": 715110,
+    "lookups": 5
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "every entry a receiver uses must have the same details in both variants; a lookup is one more round trip, which costs nothing here",
+ "time_is_secondary": false
+}

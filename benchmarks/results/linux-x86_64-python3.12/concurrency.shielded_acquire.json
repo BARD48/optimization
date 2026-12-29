@@ -1,0 +1,134 @@
+{
+ "technique": "concurrency.shielded_acquire",
+ "reference": "await acquire",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6649999992068842e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "await acquire",
+   "size": "small",
+   "samples": 10,
+   "loops": 81,
+   "wall_median_s": 0.0012077841172890378,
+   "wall_min_s": 0.0011897194073955892,
+   "wall_max_s": 0.0012380949135856805,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012118864037037032,
+   "python_peak_bytes": 295340,
+   "process_peak_bytes": 733184,
+   "observed": {
+    "leaked": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "acquire safely",
+   "size": "small",
+   "samples": 10,
+   "loops": 29,
+   "wall_median_s": 0.0033274929482700073,
+   "wall_min_s": 0.0032479901724557217,
+   "wall_max_s": 0.0034073629310647636,
+   "wall_p95_s": null,
+   "cpu_s": 0.0033176070275862065,
+   "python_peak_bytes": 599020,
+   "process_peak_bytes": 950272,
+   "observed": {
+    "leaked": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "await acquire",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012426488625010279,
+   "wall_min_s": 0.012338344249883448,
+   "wall_max_s": 0.01277449712483758,
+   "wall_p95_s": null,
+   "cpu_s": 0.01247305142500001,
+   "python_peak_bytes": 2779576,
+   "process_peak_bytes": 3506176,
+   "observed": {
+    "leaked": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "acquire safely",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03607919383345386,
+   "wall_min_s": 0.03538328000043597,
+   "wall_max_s": 0.0373089423331597,
+   "wall_p95_s": null,
+   "cpu_s": 0.03608450573333335,
+   "python_peak_bytes": 5789048,
+   "process_peak_bytes": 6467584,
+   "observed": {
+    "leaked": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "await acquire",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.05926639649987919,
+   "wall_min_s": 0.057428988000538084,
+   "wall_max_s": 0.06316094800058636,
+   "wall_p95_s": null,
+   "cpu_s": 0.05941622489999983,
+   "python_peak_bytes": 11107876,
+   "process_peak_bytes": 13004800,
+   "observed": {
+    "leaked": 400
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "acquire safely",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1799022180002794,
+   "wall_min_s": 0.17474493400004576,
+   "wall_max_s": 0.19338729700029944,
+   "wall_p95_s": null,
+   "cpu_s": 0.1813790391999997,
+   "python_peak_bytes": 23042320,
+   "process_peak_bytes": 24973312,
+   "observed": {
+    "leaked": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "8 of 20 workers are cancelled; the others must finish alike. The price is two more tasks for each use",
+ "time_is_secondary": true
+}

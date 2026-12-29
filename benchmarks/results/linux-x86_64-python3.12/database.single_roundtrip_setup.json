@@ -1,0 +1,134 @@
+{
+ "technique": "database.single_roundtrip_setup",
+ "reference": "one by one",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5109999997875434e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one by one",
+   "size": "small",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04061732724949252,
+   "wall_min_s": 0.039013447000797896,
+   "wall_max_s": 0.053498924499763234,
+   "wall_p95_s": null,
+   "cpu_s": 0.009860952350000002,
+   "python_peak_bytes": 31142,
+   "process_peak_bytes": 0,
+   "observed": {
+    "setup_statements": 14
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "together",
+   "size": "small",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.029102768166618866,
+   "wall_min_s": 0.027596722666203277,
+   "wall_max_s": 0.031789706333559785,
+   "wall_p95_s": null,
+   "cpu_s": 0.00827467376666667,
+   "python_peak_bytes": 30807,
+   "process_peak_bytes": 212992,
+   "observed": {
+    "setup_statements": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one by one",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11810799049999332,
+   "wall_min_s": 0.1169617819996347,
+   "wall_max_s": 0.13359249799941608,
+   "wall_p95_s": null,
+   "cpu_s": 0.029072207100000004,
+   "python_peak_bytes": 34166,
+   "process_peak_bytes": 0,
+   "observed": {
+    "setup_statements": 42
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "together",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08470825949916616,
+   "wall_min_s": 0.08082442999875639,
+   "wall_max_s": 0.10699021700020239,
+   "wall_p95_s": null,
+   "cpu_s": 0.02459710270000002,
+   "python_peak_bytes": 34095,
+   "process_peak_bytes": 188416,
+   "observed": {
+    "setup_statements": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one by one",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3018331324992687,
+   "wall_min_s": 0.2951584729999013,
+   "wall_max_s": 0.3126314210003329,
+   "wall_p95_s": null,
+   "cpu_s": 0.0701640218,
+   "python_peak_bytes": 37646,
+   "process_peak_bytes": 0,
+   "observed": {
+    "setup_statements": 105
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "together",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.20459470300102112,
+   "wall_min_s": 0.20053365099920484,
+   "wall_max_s": 0.2069202189995849,
+   "wall_p95_s": null,
+   "cpu_s": 0.057424504699999934,
+   "python_peak_bytes": 37575,
+   "process_peak_bytes": 200704,
+   "observed": {
+    "setup_statements": 15
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "opening the connections is part of the time, as it is in a pool",
+ "time_is_secondary": false
+}

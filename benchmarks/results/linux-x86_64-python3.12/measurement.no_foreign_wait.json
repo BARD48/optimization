@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.no_foreign_wait",
+ "reference": "text search",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3279999997450886e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "text search",
+   "size": "small",
+   "samples": 10,
+   "loops": 115,
+   "wall_median_s": 0.0008552616347831487,
+   "wall_min_s": 0.0008454654347904421,
+   "wall_max_s": 0.0008791365652185682,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008593974765217391,
+   "python_peak_bytes": 28438,
+   "process_peak_bytes": 0,
+   "observed": {
+    "missed": 62,
+    "false_alarms": 50
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "syntax tree",
+   "size": "small",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013440551785736585,
+   "wall_min_s": 0.013299725999916388,
+   "wall_max_s": 0.01388403314298817,
+   "wall_p95_s": null,
+   "cpu_s": 0.013489977771428569,
+   "python_peak_bytes": 1074042,
+   "process_peak_bytes": 405504,
+   "observed": {
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "text search",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.011084760500024358,
+   "wall_min_s": 0.011041262888789384,
+   "wall_max_s": 0.01116146855545392,
+   "wall_p95_s": null,
+   "cpu_s": 0.01109585778888888,
+   "python_peak_bytes": 135998,
+   "process_peak_bytes": 77824,
+   "observed": {
+    "missed": 652,
+    "false_alarms": 653
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "syntax tree",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.16987704600069264,
+   "wall_min_s": 0.16793155099912838,
+   "wall_max_s": 0.18056062200048473,
+   "wall_p95_s": null,
+   "cpu_s": 0.17113113249999992,
+   "python_peak_bytes": 2874002,
+   "process_peak_bytes": 3031040,
+   "observed": {
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "text search",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02776560362485725,
+   "wall_min_s": 0.027335787000083656,
+   "wall_max_s": 0.029960035500153026,
+   "wall_p95_s": null,
+   "cpu_s": 0.027986973624999977,
+   "python_peak_bytes": 305488,
+   "process_peak_bytes": 389120,
+   "observed": {
+    "missed": 1633,
+    "false_alarms": 1681
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "syntax tree",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.41782972349938063,
+   "wall_min_s": 0.39866195100148616,
+   "wall_max_s": 0.43165524899995944,
+   "wall_p95_s": null,
+   "cpu_s": 0.41480129489999973,
+   "python_peak_bytes": 2953855,
+   "process_peak_bytes": 2662400,
+   "observed": {
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "both must find every plain sleep and web request inside of a transaction",
+ "time_is_secondary": true
+}

@@ -1,0 +1,146 @@
+{
+ "technique": "database.peek_before_claim",
+ "reference": "claim every tick",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.1010000001986384e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "claim every tick",
+   "size": "small",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.015912486799788895,
+   "wall_min_s": 0.012813896000079695,
+   "wall_max_s": 0.017770588399798726,
+   "wall_p95_s": null,
+   "cpu_s": 0.005559385819999998,
+   "python_peak_bytes": 7089,
+   "process_peak_bytes": 208896,
+   "observed": {
+    "connections": 20,
+    "claiming_statements": 20,
+    "claimed": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask first",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.010951540499945622,
+   "wall_min_s": 0.008821222124879569,
+   "wall_max_s": 0.012753260374893216,
+   "wall_p95_s": null,
+   "cpu_s": 0.0014424676875,
+   "python_peak_bytes": 8637,
+   "process_peak_bytes": 155648,
+   "observed": {
+    "connections": 1,
+    "claiming_statements": 1,
+    "claimed": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "claim every tick",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.03598089087495282,
+   "wall_min_s": 0.02423762575017463,
+   "wall_max_s": 0.04195257950004816,
+   "wall_p95_s": null,
+   "cpu_s": 0.013990590525000004,
+   "python_peak_bytes": 7145,
+   "process_peak_bytes": 102400,
+   "observed": {
+    "connections": 60,
+    "claiming_statements": 60,
+    "claimed": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask first",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.022473748083333096,
+   "wall_min_s": 0.01717866033353251,
+   "wall_max_s": 0.025078577500001604,
+   "wall_p95_s": null,
+   "cpu_s": 0.002252185199999999,
+   "python_peak_bytes": 12525,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "connections": 1,
+    "claiming_statements": 3,
+    "claimed": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "claim every tick",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0833549770004538,
+   "wall_min_s": 0.07022721900102624,
+   "wall_max_s": 0.09154157500051952,
+   "wall_p95_s": null,
+   "cpu_s": 0.03265396579999993,
+   "python_peak_bytes": 7529,
+   "process_peak_bytes": 118784,
+   "observed": {
+    "connections": 140,
+    "claiming_statements": 140,
+    "claimed": 7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask first",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.0517787867493098,
+   "wall_min_s": 0.04645025549962156,
+   "wall_max_s": 0.05595695300053194,
+   "wall_p95_s": null,
+   "cpu_s": 0.006135091150000016,
+   "python_peak_bytes": 20301,
+   "process_peak_bytes": 73728,
+   "observed": {
+    "connections": 1,
+    "claiming_statements": 7,
+    "claimed": 7
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "one tick in twenty finds a job; ticks follow each other without a pause",
+ "time_is_secondary": false
+}

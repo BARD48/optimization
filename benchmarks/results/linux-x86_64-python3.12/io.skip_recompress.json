@@ -1,0 +1,140 @@
+{
+ "technique": "io.skip_recompress",
+ "reference": "unpack and pack",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.2840000014335828e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "unpack and pack",
+   "size": "small",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.010737002000092212,
+   "wall_min_s": 0.010674313111141802,
+   "wall_max_s": 0.010998958999860205,
+   "wall_p95_s": null,
+   "cpu_s": 0.010760858933333334,
+   "python_peak_bytes": 611766,
+   "process_peak_bytes": 24576,
+   "observed": {
+    "times_unpacked": 4,
+    "bytes_sent": 187142
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pass through",
+   "size": "small",
+   "samples": 10,
+   "loops": 312,
+   "wall_median_s": 0.00031040167307485087,
+   "wall_min_s": 0.0003065844262856934,
+   "wall_max_s": 0.00032400953846379893,
+   "wall_p95_s": null,
+   "cpu_s": 0.00031222850320512823,
+   "python_peak_bytes": 247043,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "times_unpacked": 1,
+    "bytes_sent": 187142
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "unpack and pack",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09033344049930747,
+   "wall_min_s": 0.0898536039985629,
+   "wall_max_s": 0.09193916700132831,
+   "wall_p95_s": null,
+   "cpu_s": 0.09054666859999982,
+   "python_peak_bytes": 3273303,
+   "process_peak_bytes": 368640,
+   "observed": {
+    "times_unpacked": 4,
+    "bytes_sent": 1485000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pass through",
+   "size": "medium",
+   "samples": 10,
+   "loops": 32,
+   "wall_median_s": 0.003160101656249026,
+   "wall_min_s": 0.0031357189062646285,
+   "wall_max_s": 0.003251487281261234,
+   "wall_p95_s": null,
+   "cpu_s": 0.0031724337218749983,
+   "python_peak_bytes": 2469799,
+   "process_peak_bytes": 155648,
+   "observed": {
+    "times_unpacked": 1,
+    "bytes_sent": 1485000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "unpack and pack",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3629171354996288,
+   "wall_min_s": 0.35951203299919143,
+   "wall_max_s": 0.37070690899963665,
+   "wall_p95_s": null,
+   "cpu_s": 0.3641112066999999,
+   "python_peak_bytes": 12933660,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "times_unpacked": 4,
+    "bytes_sent": 5946520
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pass through",
+   "size": "large",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.013244318437500624,
+   "wall_min_s": 0.012840902500101947,
+   "wall_max_s": 0.01396419299999252,
+   "wall_p95_s": null,
+   "cpu_s": 0.013253983350000009,
+   "python_peak_bytes": 9891671,
+   "process_peak_bytes": 245760,
+   "observed": {
+    "times_unpacked": 1,
+    "bytes_sent": 5946520
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "four clients, of which one accepts no compression",
+ "time_is_secondary": false
+}

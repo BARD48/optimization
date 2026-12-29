@@ -1,0 +1,140 @@
+{
+ "technique": "concurrency.shared_poll",
+ "reference": "a timer for each watcher",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.621999999201762e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "a timer for each watcher",
+   "size": "small",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.008335985291675268,
+   "wall_min_s": 0.008215847833374331,
+   "wall_max_s": 0.008645485416764132,
+   "wall_p95_s": null,
+   "cpu_s": 0.008355652616666669,
+   "python_peak_bytes": 67092,
+   "process_peak_bytes": 393216,
+   "observed": {
+    "polls": 440,
+    "seen_late_s": 2.1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one poll for all",
+   "size": "small",
+   "samples": 10,
+   "loops": 50,
+   "wall_median_s": 0.0020254579500033286,
+   "wall_min_s": 0.0020109077999950387,
+   "wall_max_s": 0.0020658856600130095,
+   "wall_p95_s": null,
+   "cpu_s": 0.0020299828120000003,
+   "python_peak_bytes": 69816,
+   "process_peak_bytes": 352256,
+   "observed": {
+    "polls": 29,
+    "seen_late_s": 1.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a timer for each watcher",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08758506950016454,
+   "wall_min_s": 0.08672019300138345,
+   "wall_max_s": 0.09077495400015323,
+   "wall_p95_s": null,
+   "cpu_s": 0.08778271679999997,
+   "python_peak_bytes": 555492,
+   "process_peak_bytes": 888832,
+   "observed": {
+    "polls": 4414,
+    "seen_late_s": 2.2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one poll for all",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012936460312516829,
+   "wall_min_s": 0.012776548250030828,
+   "wall_max_s": 0.013161378250060807,
+   "wall_p95_s": null,
+   "cpu_s": 0.012942177099999997,
+   "python_peak_bytes": 557704,
+   "process_peak_bytes": 880640,
+   "observed": {
+    "polls": 29,
+    "seen_late_s": 1.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a timer for each watcher",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.45458985549976205,
+   "wall_min_s": 0.45100153899875295,
+   "wall_max_s": 0.4773220560000482,
+   "wall_p95_s": null,
+   "cpu_s": 0.45681473230000014,
+   "python_peak_bytes": 2747416,
+   "process_peak_bytes": 3186688,
+   "observed": {
+    "polls": 21660,
+    "seen_late_s": 2.2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one poll for all",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06807421450048423,
+   "wall_min_s": 0.06699634200049331,
+   "wall_max_s": 0.07261647300038021,
+   "wall_p95_s": null,
+   "cpu_s": 0.06871716249999968,
+   "python_peak_bytes": 2694640,
+   "process_peak_bytes": 3260416,
+   "observed": {
+    "polls": 29,
+    "seen_late_s": 1.8
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "every watcher looks at the same job until it is done; a poll takes 0.2 simulated s",
+ "time_is_secondary": true
+}

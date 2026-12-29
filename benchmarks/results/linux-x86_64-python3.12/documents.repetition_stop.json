@@ -1,0 +1,140 @@
+{
+ "technique": "documents.repetition_stop",
+ "reference": "read to the end",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3179999998058634e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "read to the end",
+   "size": "small",
+   "samples": 10,
+   "loops": 483,
+   "wall_median_s": 0.0002143468716360083,
+   "wall_min_s": 0.0002125031925450977,
+   "wall_max_s": 0.00022149514492558856,
+   "wall_p95_s": null,
+   "cpu_s": 0.00021588523146997928,
+   "python_peak_bytes": 75248,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "characters_read": 12000,
+    "loops": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop at the loop",
+   "size": "small",
+   "samples": 10,
+   "loops": 41,
+   "wall_median_s": 0.0024891340000267074,
+   "wall_min_s": 0.0024698212927011434,
+   "wall_max_s": 0.0025281416097508243,
+   "wall_p95_s": null,
+   "cpu_s": 0.0024912351219512187,
+   "python_peak_bytes": 77156,
+   "process_peak_bytes": 159744,
+   "observed": {
+    "characters_read": 9010,
+    "loops": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read to the end",
+   "size": "medium",
+   "samples": 10,
+   "loops": 86,
+   "wall_median_s": 0.0011656879651127383,
+   "wall_min_s": 0.0011556984069779161,
+   "wall_max_s": 0.0012070291627952789,
+   "wall_p95_s": null,
+   "cpu_s": 0.0011732331895348825,
+   "python_peak_bytes": 372238,
+   "process_peak_bytes": 212992,
+   "observed": {
+    "characters_read": 60000,
+    "loops": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop at the loop",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.014477717999917723,
+   "wall_min_s": 0.014342213857162278,
+   "wall_max_s": 0.014807877428600997,
+   "wall_p95_s": null,
+   "cpu_s": 0.014509012542857126,
+   "python_peak_bytes": 349016,
+   "process_peak_bytes": 196608,
+   "observed": {
+    "characters_read": 43455,
+    "loops": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read to the end",
+   "size": "large",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.006184921031263002,
+   "wall_min_s": 0.006031938812498083,
+   "wall_max_s": 0.008229894062537824,
+   "wall_p95_s": null,
+   "cpu_s": 0.006352460712499996,
+   "python_peak_bytes": 1871926,
+   "process_peak_bytes": 1241088,
+   "observed": {
+    "characters_read": 300000,
+    "loops": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop at the loop",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07501338949987257,
+   "wall_min_s": 0.07390573200063955,
+   "wall_max_s": 0.07775566400050593,
+   "wall_p95_s": null,
+   "cpu_s": 0.07530974900000027,
+   "python_peak_bytes": 1712580,
+   "process_peak_bytes": 1323008,
+   "observed": {
+    "characters_read": 215395,
+    "loops": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the generator here is free, so only the guard's own cost shows in the time; with a real model every character read has a price",
+ "time_is_secondary": true
+}

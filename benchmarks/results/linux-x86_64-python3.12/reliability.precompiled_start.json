@@ -1,0 +1,188 @@
+{
+ "technique": "reliability.precompiled_start",
+ "reference": "compared by time",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6030000002942302e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "compared by time",
+   "size": "small",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.015167280928575826,
+   "wall_min_s": 0.01480727228564709,
+   "wall_max_s": 0.015630786285847926,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003903839142857147,
+   "python_peak_bytes": 63770,
+   "process_peak_bytes": 0,
+   "observed": {
+    "compiled_at_start": 11
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "checked hash",
+   "size": "small",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.010082458599936218,
+   "wall_min_s": 0.00983508970002731,
+   "wall_max_s": 0.014378013200075656,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003815635800000006,
+   "python_peak_bytes": 63770,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "compiled_at_start": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "unchecked hash",
+   "size": "small",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.009890407700004288,
+   "wall_min_s": 0.009594240200021887,
+   "wall_max_s": 0.010081425700082036,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003534179400000004,
+   "python_peak_bytes": 63770,
+   "process_peak_bytes": 0,
+   "observed": {
+    "compiled_at_start": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "compared by time",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07561807150068489,
+   "wall_min_s": 0.07398287400064874,
+   "wall_max_s": 0.07715851000102703,
+   "wall_p95_s": null,
+   "cpu_s": 0.00047078879999996605,
+   "python_peak_bytes": 63770,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "compiled_at_start": 61
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "checked hash",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.015754418583128427,
+   "wall_min_s": 0.015172964000157663,
+   "wall_max_s": 0.016320523999941845,
+   "wall_p95_s": null,
+   "cpu_s": 0.00043344936666666055,
+   "python_peak_bytes": 63770,
+   "process_peak_bytes": 0,
+   "observed": {
+    "compiled_at_start": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "unchecked hash",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.01493962264287672,
+   "wall_min_s": 0.01454396700007367,
+   "wall_max_s": 0.015217271428420125,
+   "wall_p95_s": null,
+   "cpu_s": 0.00037853867142856643,
+   "python_peak_bytes": 63770,
+   "process_peak_bytes": 0,
+   "observed": {
+    "compiled_at_start": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "compared by time",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.29207725950072927,
+   "wall_min_s": 0.2849402130013914,
+   "wall_max_s": 0.3071177580004587,
+   "wall_p95_s": null,
+   "cpu_s": 0.000577147499999997,
+   "python_peak_bytes": 63770,
+   "process_peak_bytes": 0,
+   "observed": {
+    "compiled_at_start": 201
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "checked hash",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.033698745500259975,
+   "wall_min_s": 0.031971488000029545,
+   "wall_max_s": 0.03461575533340996,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006648880000000042,
+   "python_peak_bytes": 63770,
+   "process_peak_bytes": 0,
+   "observed": {
+    "compiled_at_start": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "unchecked hash",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.030389173832797194,
+   "wall_min_s": 0.029357457999746355,
+   "wall_max_s": 0.03293500266651487,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004864654999999848,
+   "python_peak_bytes": 63770,
+   "process_peak_bytes": 0,
+   "observed": {
+    "compiled_at_start": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "building is not timed; each run is one start of a new interpreter",
+ "time_is_secondary": false
+}

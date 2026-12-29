@@ -1,0 +1,134 @@
+{
+ "technique": "concurrency.library_thread_caps",
+ "reference": "environment as it is",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5329999989432963e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "environment as it is",
+   "size": "small",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.009732554649963277,
+   "wall_min_s": 0.009609185000044818,
+   "wall_max_s": 0.01085541659995215,
+   "wall_p95_s": null,
+   "cpu_s": 0.012539126179999988,
+   "python_peak_bytes": 119699,
+   "process_peak_bytes": 630784,
+   "observed": {
+    "library_threads": 40
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "share of the cores",
+   "size": "small",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005506893055553519,
+   "wall_min_s": 0.005416857888829125,
+   "wall_max_s": 0.005648769277690412,
+   "wall_p95_s": null,
+   "cpu_s": 0.008547198938888893,
+   "python_peak_bytes": 44006,
+   "process_peak_bytes": 450560,
+   "observed": {
+    "library_threads": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "environment as it is",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03396505500010487,
+   "wall_min_s": 0.033238402333760554,
+   "wall_max_s": 0.034645767333131516,
+   "wall_p95_s": null,
+   "cpu_s": 0.060429549466666635,
+   "python_peak_bytes": 186836,
+   "process_peak_bytes": 737280,
+   "observed": {
+    "library_threads": 40
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "share of the cores",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.029646588666764728,
+   "wall_min_s": 0.02898521400008273,
+   "wall_max_s": 0.03023666199987929,
+   "wall_p95_s": null,
+   "cpu_s": 0.058027111899999984,
+   "python_peak_bytes": 109090,
+   "process_peak_bytes": 454656,
+   "observed": {
+    "library_threads": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "environment as it is",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.16616156300096918,
+   "wall_min_s": 0.16360783399977663,
+   "wall_max_s": 0.17459135900026013,
+   "wall_p95_s": null,
+   "cpu_s": 0.32952012119999985,
+   "python_peak_bytes": 548243,
+   "process_peak_bytes": 1085440,
+   "observed": {
+    "library_threads": 40
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "share of the cores",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.16395083150018763,
+   "wall_min_s": 0.15815421600018453,
+   "wall_max_s": 0.1663883530000021,
+   "wall_p95_s": null,
+   "cpu_s": 0.3324203515999997,
+   "python_peak_bytes": 469339,
+   "process_peak_bytes": 860160,
+   "observed": {
+    "library_threads": 8
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "4 workers with a stand-in for a native library; the threads of all together",
+ "time_is_secondary": true
+}

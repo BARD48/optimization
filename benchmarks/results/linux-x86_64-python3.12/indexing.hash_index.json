@@ -1,0 +1,188 @@
+{
+ "technique": "indexing.hash_index",
+ "reference": "scan",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4710000009188207e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "scan",
+   "size": "small",
+   "samples": 10,
+   "loops": 79,
+   "wall_median_s": 0.0011962821898791097,
+   "wall_min_s": 0.001182347772152718,
+   "wall_max_s": 0.0012624481265862137,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012118547025316464,
+   "python_peak_bytes": 6304,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "records_found": 225
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "index, built each time",
+   "size": "small",
+   "samples": 10,
+   "loops": 494,
+   "wall_median_s": 0.00019804956781376584,
+   "wall_min_s": 0.0001955499412953779,
+   "wall_max_s": 0.0002019008744937015,
+   "wall_p95_s": null,
+   "cpu_s": 0.00019861074493927124,
+   "python_peak_bytes": 156464,
+   "process_peak_bytes": 0,
+   "observed": {
+    "records_found": 225
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "index, kept",
+   "size": "small",
+   "samples": 10,
+   "loops": 7612,
+   "wall_median_s": 1.3201227075647619e-05,
+   "wall_min_s": 1.30489904098942e-05,
+   "wall_max_s": 1.360297543347369e-05,
+   "wall_p95_s": null,
+   "cpu_s": 1.3226684708355227e-05,
+   "python_peak_bytes": 6304,
+   "process_peak_bytes": 8192,
+   "observed": {
+    "records_found": 225
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "scan",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.01464123899995684,
+   "wall_min_s": 0.013510876142910482,
+   "wall_max_s": 0.015891552285601,
+   "wall_p95_s": null,
+   "cpu_s": 0.014607507928571404,
+   "python_peak_bytes": 6432,
+   "process_peak_bytes": 24576,
+   "observed": {
+    "records_found": 235
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "index, built each time",
+   "size": "medium",
+   "samples": 10,
+   "loops": 31,
+   "wall_median_s": 0.003354385290329505,
+   "wall_min_s": 0.0031828162580847764,
+   "wall_max_s": 0.0034440221935520023,
+   "wall_p95_s": null,
+   "cpu_s": 0.0033251221064516116,
+   "python_peak_bytes": 1487136,
+   "process_peak_bytes": 819200,
+   "observed": {
+    "records_found": 235
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "index, kept",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6234,
+   "wall_median_s": 1.6598931103597414e-05,
+   "wall_min_s": 1.5960186236709664e-05,
+   "wall_max_s": 1.676131969848731e-05,
+   "wall_p95_s": null,
+   "cpu_s": 1.6523230285530985e-05,
+   "python_peak_bytes": 6432,
+   "process_peak_bytes": 0,
+   "observed": {
+    "records_found": 235
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "scan",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07005139300008523,
+   "wall_min_s": 0.06717773199943622,
+   "wall_max_s": 0.08594466199974704,
+   "wall_p95_s": null,
+   "cpu_s": 0.07328885869999997,
+   "python_peak_bytes": 6304,
+   "process_peak_bytes": 0,
+   "observed": {
+    "records_found": 225
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "index, built each time",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.022211923249983556,
+   "wall_min_s": 0.02170976024990523,
+   "wall_max_s": 0.024003128749882308,
+   "wall_p95_s": null,
+   "cpu_s": 0.02269228747500005,
+   "python_peak_bytes": 9062208,
+   "process_peak_bytes": 6410240,
+   "observed": {
+    "records_found": 225
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "index, kept",
+   "size": "large",
+   "samples": 10,
+   "loops": 6191,
+   "wall_median_s": 1.658386230010535e-05,
+   "wall_min_s": 1.6308981909174063e-05,
+   "wall_max_s": 1.6706102083736476e-05,
+   "wall_p95_s": null,
+   "cpu_s": 1.654359547730577e-05,
+   "python_peak_bytes": 6304,
+   "process_peak_bytes": 0,
+   "observed": {
+    "records_found": 225
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "fifty lookups a run",
+ "time_is_secondary": false
+}

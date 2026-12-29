@@ -1,0 +1,134 @@
+{
+ "technique": "database.late_bound_groups",
+ "reference": "expanded records",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6240000002554211e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "expanded records",
+   "size": "small",
+   "samples": 10,
+   "loops": 80,
+   "wall_median_s": 0.0012395090687505217,
+   "wall_min_s": 0.0012309477250028067,
+   "wall_max_s": 0.001269943350007452,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012466166800000004,
+   "python_peak_bytes": 271752,
+   "process_peak_bytes": 73728,
+   "observed": {
+    "records_rewritten_per_change": 14.375
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "group names",
+   "size": "small",
+   "samples": 10,
+   "loops": 412,
+   "wall_median_s": 0.0002435268580082495,
+   "wall_min_s": 0.00024052401699168293,
+   "wall_max_s": 0.00027308313835057506,
+   "wall_p95_s": null,
+   "cpu_s": 0.0002469637230582525,
+   "python_peak_bytes": 6584,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "records_rewritten_per_change": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "expanded records",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.014934575714245772,
+   "wall_min_s": 0.014815369428366207,
+   "wall_max_s": 0.015463319285637616,
+   "wall_p95_s": null,
+   "cpu_s": 0.014993460128571424,
+   "python_peak_bytes": 2719664,
+   "process_peak_bytes": 1695744,
+   "observed": {
+    "records_rewritten_per_change": 173.875
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "group names",
+   "size": "medium",
+   "samples": 10,
+   "loops": 51,
+   "wall_median_s": 0.00194661982352366,
+   "wall_min_s": 0.0019361070980284793,
+   "wall_max_s": 0.0019867326274620343,
+   "wall_p95_s": null,
+   "cpu_s": 0.0019524833372549,
+   "python_peak_bytes": 22712,
+   "process_peak_bytes": 0,
+   "observed": {
+    "records_rewritten_per_change": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "expanded records",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08115686400014965,
+   "wall_min_s": 0.0793762159992184,
+   "wall_max_s": 0.08686556999964523,
+   "wall_p95_s": null,
+   "cpu_s": 0.08166008820000004,
+   "python_peak_bytes": 13618472,
+   "process_peak_bytes": 8237056,
+   "observed": {
+    "records_rewritten_per_change": 857.625
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "group names",
+   "size": "large",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.009970475299905957,
+   "wall_min_s": 0.00983046959991043,
+   "wall_max_s": 0.010101309600031527,
+   "wall_p95_s": null,
+   "cpu_s": 0.009972475650000012,
+   "python_peak_bytes": 101384,
+   "process_peak_bytes": 0,
+   "observed": {
+    "records_rewritten_per_change": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "each run: eight membership changes, each followed by one search of one user",
+ "time_is_secondary": true
+}

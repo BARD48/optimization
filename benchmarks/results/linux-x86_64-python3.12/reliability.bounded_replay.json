@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.bounded_replay",
+ "reference": "load the backlog",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6889999994162963e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "load the backlog",
+   "size": "small",
+   "samples": 10,
+   "loops": 31,
+   "wall_median_s": 0.003192975741923522,
+   "wall_min_s": 0.0031479392258211927,
+   "wall_max_s": 0.0032448621289903157,
+   "wall_p95_s": null,
+   "cpu_s": 0.003198156812903227,
+   "python_peak_bytes": 1804247,
+   "process_peak_bytes": 1650688,
+   "observed": {
+    "entries_in_memory": 2000,
+    "checkpoints": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "blocks of 500",
+   "size": "small",
+   "samples": 10,
+   "loops": 32,
+   "wall_median_s": 0.0030420194843543413,
+   "wall_min_s": 0.0030096563749566485,
+   "wall_max_s": 0.0034111454374965433,
+   "wall_p95_s": null,
+   "cpu_s": 0.0030787246187499993,
+   "python_peak_bytes": 900778,
+   "process_peak_bytes": 974848,
+   "observed": {
+    "entries_in_memory": 500,
+    "checkpoints": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "load the backlog",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.018380183499933388,
+   "wall_min_s": 0.017642766833281105,
+   "wall_max_s": 0.019022383999981685,
+   "wall_p95_s": null,
+   "cpu_s": 0.0184311784,
+   "python_peak_bytes": 9062236,
+   "process_peak_bytes": 9543680,
+   "observed": {
+    "entries_in_memory": 10000,
+    "checkpoints": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "blocks of 500",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.015553989142712714,
+   "wall_min_s": 0.01531799828574419,
+   "wall_max_s": 0.015907769000218,
+   "wall_p95_s": null,
+   "cpu_s": 0.015563637285714296,
+   "python_peak_bytes": 902189,
+   "process_peak_bytes": 1228800,
+   "observed": {
+    "entries_in_memory": 500,
+    "checkpoints": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "load the backlog",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09275151800102321,
+   "wall_min_s": 0.0918498000010004,
+   "wall_max_s": 0.09745610999925702,
+   "wall_p95_s": null,
+   "cpu_s": 0.09354201829999989,
+   "python_peak_bytes": 45460636,
+   "process_peak_bytes": 46530560,
+   "observed": {
+    "entries_in_memory": 50000,
+    "checkpoints": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "blocks of 500",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07784390350025205,
+   "wall_min_s": 0.07669454300048528,
+   "wall_max_s": 0.0808715890016174,
+   "wall_p95_s": null,
+   "cpu_s": 0.07824545499999988,
+   "python_peak_bytes": 911259,
+   "process_peak_bytes": 1044480,
+   "observed": {
+    "entries_in_memory": 500,
+    "checkpoints": 100
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "look at the memory: it follows the backlog in one case and the block in the other",
+ "time_is_secondary": true
+}

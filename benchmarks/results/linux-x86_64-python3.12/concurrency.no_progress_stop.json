@@ -1,0 +1,134 @@
+{
+ "technique": "concurrency.no_progress_stop",
+ "reference": "12 rounds",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.370000000695427e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "12 rounds",
+   "size": "small",
+   "samples": 10,
+   "loops": 41,
+   "wall_median_s": 0.0024166138536889864,
+   "wall_min_s": 0.002376231487798533,
+   "wall_max_s": 0.0024530452194928176,
+   "wall_p95_s": null,
+   "cpu_s": 0.002415413885365855,
+   "python_peak_bytes": 8876,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rounds": 144
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "until nothing is new",
+   "size": "small",
+   "samples": 10,
+   "loops": 53,
+   "wall_median_s": 0.00188049230188692,
+   "wall_min_s": 0.0018630632075312533,
+   "wall_max_s": 0.0019671974528566076,
+   "wall_p95_s": null,
+   "cpu_s": 0.0018930570018867927,
+   "python_peak_bytes": 11358,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rounds": 52
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "12 rounds",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.014589951500056486,
+   "wall_min_s": 0.014496787428340343,
+   "wall_max_s": 0.015255042285778992,
+   "wall_p95_s": null,
+   "cpu_s": 0.014706405657142861,
+   "python_peak_bytes": 6231,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rounds": 144
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "until nothing is new",
+   "size": "medium",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004742228761902619,
+   "wall_min_s": 0.0046886995714885416,
+   "wall_max_s": 0.004866022333382196,
+   "wall_p95_s": null,
+   "cpu_s": 0.004755778757142854,
+   "python_peak_bytes": 7722,
+   "process_peak_bytes": 24576,
+   "observed": {
+    "rounds": 44
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "12 rounds",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06738244149983075,
+   "wall_min_s": 0.06690891399921384,
+   "wall_max_s": 0.07100943999830633,
+   "wall_p95_s": null,
+   "cpu_s": 0.0679549294,
+   "python_peak_bytes": 7902,
+   "process_peak_bytes": 16384,
+   "observed": {
+    "rounds": 144
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "until nothing is new",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02362306824988991,
+   "wall_min_s": 0.023151554749802017,
+   "wall_max_s": 0.024838437250309653,
+   "wall_p95_s": null,
+   "cpu_s": 0.02370581519999999,
+   "python_peak_bytes": 10394,
+   "process_peak_bytes": 20480,
+   "observed": {
+    "rounds": 50
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "twelve searches; in this collection an empty round means that nothing can follow",
+ "time_is_secondary": false
+}

@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.memory_kinds",
+ "reference": "one resident number",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.0860000002898005e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one resident number",
+   "size": "small",
+   "samples": 10,
+   "loops": 542,
+   "wall_median_s": 0.00019544629520242945,
+   "wall_min_s": 0.00019261209963185316,
+   "wall_max_s": 0.000232738156828888,
+   "wall_p95_s": null,
+   "cpu_s": 0.00019994533616236163,
+   "python_peak_bytes": 3016,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "false_alarms": 40,
+    "missed": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "by kind",
+   "size": "small",
+   "samples": 10,
+   "loops": 93,
+   "wall_median_s": 0.0010431435591360036,
+   "wall_min_s": 0.001023114000007251,
+   "wall_max_s": 0.0010534397956836338,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010422619752688174,
+   "python_peak_bytes": 4296,
+   "process_peak_bytes": 0,
+   "observed": {
+    "false_alarms": 0,
+    "missed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one resident number",
+   "size": "medium",
+   "samples": 10,
+   "loops": 55,
+   "wall_median_s": 0.0018758126909068035,
+   "wall_min_s": 0.0018625150908932978,
+   "wall_max_s": 0.001897917654555799,
+   "wall_p95_s": null,
+   "cpu_s": 0.0018760122145454591,
+   "python_peak_bytes": 25352,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "false_alarms": 400,
+    "missed": 200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "by kind",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.010524100888889935,
+   "wall_min_s": 0.010455803333267491,
+   "wall_max_s": 0.010691520777779968,
+   "wall_p95_s": null,
+   "cpu_s": 0.01053922314444445,
+   "python_peak_bytes": 26452,
+   "process_peak_bytes": 0,
+   "observed": {
+    "false_alarms": 0,
+    "missed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one resident number",
+   "size": "large",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.018835436500012293,
+   "wall_min_s": 0.018539038399831044,
+   "wall_max_s": 0.019434197200098424,
+   "wall_p95_s": null,
+   "cpu_s": 0.01886392483999998,
+   "python_peak_bytes": 245672,
+   "process_peak_bytes": 348160,
+   "observed": {
+    "false_alarms": 4000,
+    "missed": 2000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "by kind",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10556320099931327,
+   "wall_min_s": 0.10469361299874436,
+   "wall_max_s": 0.10782327500055544,
+   "wall_p95_s": null,
+   "cpu_s": 0.10564079910000004,
+   "python_peak_bytes": 246772,
+   "process_peak_bytes": 327680,
+   "observed": {
+    "false_alarms": 0,
+    "missed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "false_alarms: growth of mapped files or shared memory called a leak; missed: leaks that went to swap",
+ "time_is_secondary": true
+}

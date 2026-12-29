@@ -1,0 +1,134 @@
+{
+ "technique": "imaging.skip_conversion",
+ "reference": "always convert",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.2910000002364086e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "always convert",
+   "size": "small",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004769017095202885,
+   "wall_min_s": 0.004636558904773362,
+   "wall_max_s": 0.005490708761932356,
+   "wall_p95_s": null,
+   "cpu_s": 0.004855443257142856,
+   "python_peak_bytes": 2516,
+   "process_peak_bytes": 6062080,
+   "observed": {
+    "new_images": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "only if needed",
+   "size": "small",
+   "samples": 10,
+   "loops": 295,
+   "wall_median_s": 0.00034170422203391417,
+   "wall_min_s": 0.0003377152711853002,
+   "wall_max_s": 0.0003533938474547694,
+   "wall_p95_s": null,
+   "cpu_s": 0.00034295664745762696,
+   "python_peak_bytes": 924,
+   "process_peak_bytes": 0,
+   "observed": {
+    "new_images": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always convert",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.023007496750324208,
+   "wall_min_s": 0.022215563749796274,
+   "wall_max_s": 0.024908500499805086,
+   "wall_p95_s": null,
+   "cpu_s": 0.02323182232500004,
+   "python_peak_bytes": 2516,
+   "process_peak_bytes": 21684224,
+   "observed": {
+    "new_images": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "only if needed",
+   "size": "medium",
+   "samples": 10,
+   "loops": 68,
+   "wall_median_s": 0.001440519955876345,
+   "wall_min_s": 0.001406382838227086,
+   "wall_max_s": 0.0019844973970547844,
+   "wall_p95_s": null,
+   "cpu_s": 0.001491040651470589,
+   "python_peak_bytes": 924,
+   "process_peak_bytes": 0,
+   "observed": {
+    "new_images": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always convert",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09084025050015043,
+   "wall_min_s": 0.08973874100047396,
+   "wall_max_s": 0.09684857899992494,
+   "wall_p95_s": null,
+   "cpu_s": 0.09170488570000002,
+   "python_peak_bytes": 2516,
+   "process_peak_bytes": 87072768,
+   "observed": {
+    "new_images": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "only if needed",
+   "size": "large",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.005609697441179699,
+   "wall_min_s": 0.005584898294139695,
+   "wall_max_s": 0.00579802435287788,
+   "wall_p95_s": null,
+   "cpu_s": 0.005640566194117641,
+   "python_peak_bytes": 924,
+   "process_peak_bytes": 0,
+   "observed": {
+    "new_images": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "three RGB pages and a grey one pass through three steps that each want RGB",
+ "time_is_secondary": false
+}

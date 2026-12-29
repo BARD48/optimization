@@ -1,0 +1,140 @@
+{
+ "technique": "caching.stale_while_refresh",
+ "reference": "load on expiry",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.793999999222251e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "load on expiry",
+   "size": "small",
+   "samples": 10,
+   "loops": 25,
+   "wall_median_s": 0.0040170990200203965,
+   "wall_min_s": 0.003933908239996526,
+   "wall_max_s": 0.004397495359989989,
+   "wall_p95_s": null,
+   "cpu_s": 0.004048340580000001,
+   "python_peak_bytes": 61419,
+   "process_peak_bytes": 360448,
+   "observed": {
+    "callers_that_waited": 100,
+    "loads": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "refresh in background",
+   "size": "small",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.0038140394999922698,
+   "wall_min_s": 0.0037413423461447773,
+   "wall_max_s": 0.003978076346146946,
+   "wall_p95_s": null,
+   "cpu_s": 0.0038385902499999992,
+   "python_peak_bytes": 66053,
+   "process_peak_bytes": 405504,
+   "observed": {
+    "callers_that_waited": 20,
+    "loads": 7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "load on expiry",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.042402967249927315,
+   "wall_min_s": 0.0408551935001924,
+   "wall_max_s": 0.04955033700025524,
+   "wall_p95_s": null,
+   "cpu_s": 0.04378181109999992,
+   "python_peak_bytes": 237931,
+   "process_peak_bytes": 479232,
+   "observed": {
+    "callers_that_waited": 1000,
+    "loads": 50
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "refresh in background",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.0393432319999647,
+   "wall_min_s": 0.03840660149990072,
+   "wall_max_s": 0.0433534819999295,
+   "wall_p95_s": null,
+   "cpu_s": 0.03997755109999994,
+   "python_peak_bytes": 241839,
+   "process_peak_bytes": 630784,
+   "observed": {
+    "callers_that_waited": 20,
+    "loads": 63
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "load on expiry",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.195382586499818,
+   "wall_min_s": 0.19121705799989286,
+   "wall_max_s": 0.20391012900017813,
+   "wall_p95_s": null,
+   "cpu_s": 0.1961508297,
+   "python_peak_bytes": 935531,
+   "process_peak_bytes": 1486848,
+   "observed": {
+    "callers_that_waited": 5000,
+    "loads": 250
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "refresh in background",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1774530689999665,
+   "wall_min_s": 0.17422884999996313,
+   "wall_max_s": 0.18285393600035604,
+   "wall_p95_s": null,
+   "cpu_s": 0.17804325490000003,
+   "python_peak_bytes": 948208,
+   "process_peak_bytes": 1540096,
+   "observed": {
+    "callers_that_waited": 20,
+    "loads": 313
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the source does not change here, so both variants return equal values; what counts is how many callers had to wait for a load",
+ "time_is_secondary": true
+}

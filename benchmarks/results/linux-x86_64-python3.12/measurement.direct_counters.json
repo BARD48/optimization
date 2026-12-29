@@ -1,0 +1,134 @@
+{
+ "technique": "measurement.direct_counters",
+ "reference": "a question for each object",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7660000004582344e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "a question for each object",
+   "size": "small",
+   "samples": 10,
+   "loops": 84,
+   "wall_median_s": 0.0012112526845244464,
+   "wall_min_s": 0.001205113297622856,
+   "wall_max_s": 0.0012556302976268593,
+   "wall_p95_s": null,
+   "cpu_s": 0.001219960651190476,
+   "python_peak_bytes": 63566,
+   "process_peak_bytes": 106496,
+   "observed": {
+    "files_read": 40
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "files in one pass",
+   "size": "small",
+   "samples": 10,
+   "loops": 906,
+   "wall_median_s": 0.00010854294536405983,
+   "wall_min_s": 0.00010746704525328791,
+   "wall_max_s": 0.00012124334437171667,
+   "wall_p95_s": null,
+   "cpu_s": 0.00011044005022075057,
+   "python_peak_bytes": 73175,
+   "process_peak_bytes": 16384,
+   "observed": {
+    "files_read": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a question for each object",
+   "size": "medium",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.010246393600118607,
+   "wall_min_s": 0.00973461989997304,
+   "wall_max_s": 0.012675824200050556,
+   "wall_p95_s": null,
+   "cpu_s": 0.010540106779999996,
+   "python_peak_bytes": 195941,
+   "process_peak_bytes": 0,
+   "observed": {
+    "files_read": 320
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "files in one pass",
+   "size": "medium",
+   "samples": 10,
+   "loops": 116,
+   "wall_median_s": 0.0008667056551750083,
+   "wall_min_s": 0.0008422015517241782,
+   "wall_max_s": 0.0010593229138004094,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008926076646551727,
+   "python_peak_bytes": 113465,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "files_read": 160
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a question for each object",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.0502981135000482,
+   "wall_min_s": 0.04909168549966125,
+   "wall_max_s": 0.05297414350025065,
+   "wall_p95_s": null,
+   "cpu_s": 0.05032249519999996,
+   "python_peak_bytes": 617783,
+   "process_peak_bytes": 352256,
+   "observed": {
+    "files_read": 1600
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "files in one pass",
+   "size": "large",
+   "samples": 10,
+   "loops": 22,
+   "wall_median_s": 0.0044916234545450025,
+   "wall_min_s": 0.004369744272728646,
+   "wall_max_s": 0.004676114136435155,
+   "wall_p95_s": null,
+   "cpu_s": 0.004479627581818179,
+   "python_peak_bytes": 301849,
+   "process_peak_bytes": 172032,
+   "observed": {
+    "files_read": 800
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the question is answered inside of the process; a child process for each costs more",
+ "time_is_secondary": false
+}

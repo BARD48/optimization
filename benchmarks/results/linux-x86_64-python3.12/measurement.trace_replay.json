@@ -1,0 +1,197 @@
+{
+ "technique": "measurement.trace_replay",
+ "reference": "50 requests, shuffled",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.2189999996081724e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "50 requests, shuffled",
+   "size": "small",
+   "samples": 10,
+   "loops": 351,
+   "wall_median_s": 0.0002989686011400838,
+   "wall_min_s": 0.0002913175014219034,
+   "wall_max_s": 0.00031884800569513186,
+   "wall_p95_s": null,
+   "cpu_s": 0.0002997576518518518,
+   "python_peak_bytes": 16036,
+   "process_peak_bytes": 0,
+   "observed": {
+    "hit_percent_found": 90.8,
+    "wrong_by_points": 57.800000000000004
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all keys, shuffled",
+   "size": "small",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.004264769437516709,
+   "wall_min_s": 0.004245837000022827,
+   "wall_max_s": 0.004873845166684987,
+   "wall_p95_s": null,
+   "cpu_s": 0.004356242754166667,
+   "python_peak_bytes": 101224,
+   "process_peak_bytes": 98304,
+   "observed": {
+    "hit_percent_found": 23.599999999999998,
+    "wrong_by_points": 9.400000000000002
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "replayed trace",
+   "size": "small",
+   "samples": 10,
+   "loops": 28,
+   "wall_median_s": 0.0036399195178741395,
+   "wall_min_s": 0.0035790489999791525,
+   "wall_max_s": 0.004147551142848117,
+   "wall_p95_s": null,
+   "cpu_s": 0.003695164853571431,
+   "python_peak_bytes": 38376,
+   "process_peak_bytes": 0,
+   "observed": {
+    "hit_percent_found": 33.0,
+    "wrong_by_points": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "50 requests, shuffled",
+   "size": "medium",
+   "samples": 10,
+   "loops": 66,
+   "wall_median_s": 0.0014495882348566022,
+   "wall_min_s": 0.0013682153181765568,
+   "wall_max_s": 0.0014836581666520833,
+   "wall_p95_s": null,
+   "cpu_s": 0.0014310392075757561,
+   "python_peak_bytes": 16036,
+   "process_peak_bytes": 155648,
+   "observed": {
+    "hit_percent_found": 98.36666666666667,
+    "wrong_by_points": 74.96666666666667
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all keys, shuffled",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02628332187509841,
+   "wall_min_s": 0.025367039500451938,
+   "wall_max_s": 0.027407414249864814,
+   "wall_p95_s": null,
+   "cpu_s": 0.026305278474999992,
+   "python_peak_bytes": 524608,
+   "process_peak_bytes": 413696,
+   "observed": {
+    "hit_percent_found": 6.800000000000001,
+    "wrong_by_points": 16.6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "replayed trace",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.021721048749896,
+   "wall_min_s": 0.02128777625011935,
+   "wall_max_s": 0.02269273699994301,
+   "wall_p95_s": null,
+   "cpu_s": 0.021793064825000007,
+   "python_peak_bytes": 189940,
+   "process_peak_bytes": 8192,
+   "observed": {
+    "hit_percent_found": 23.400000000000002,
+    "wrong_by_points": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "50 requests, shuffled",
+   "size": "large",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.00542977933330096,
+   "wall_min_s": 0.005147847666699413,
+   "wall_max_s": 0.0057802021110546775,
+   "wall_p95_s": null,
+   "cpu_s": 0.00545124732777776,
+   "python_peak_bytes": 15876,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "hit_percent_found": 99.58333333333333,
+    "wrong_by_points": 76.95
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all keys, shuffled",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10379494300013903,
+   "wall_min_s": 0.1001290339991101,
+   "wall_max_s": 0.11712994600020465,
+   "wall_p95_s": null,
+   "cpu_s": 0.10436914109999992,
+   "python_peak_bytes": 2062084,
+   "process_peak_bytes": 1855488,
+   "observed": {
+    "hit_percent_found": 3.0666666666666664,
+    "wrong_by_points": 19.566666666666666
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "replayed trace",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08606726299967704,
+   "wall_min_s": 0.0848426800002926,
+   "wall_max_s": 0.08960161399954814,
+   "wall_p95_s": null,
+   "cpu_s": 0.08657621900000034,
+   "python_peak_bytes": 727280,
+   "process_peak_bytes": 319488,
+   "observed": {
+    "hit_percent_found": 22.633333333333333,
+    "wrong_by_points": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the question is how far the hit share found is from that of the real trace",
+ "time_is_secondary": true
+}

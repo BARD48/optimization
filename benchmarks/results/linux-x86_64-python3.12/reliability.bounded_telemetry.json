@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.bounded_telemetry",
+ "reference": "list, caller sends",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.355999999841373e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "list, caller sends",
+   "size": "small",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.011818696444505703,
+   "wall_min_s": 0.011504222888915037,
+   "wall_max_s": 0.012362608555526499,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007702704888888908,
+   "python_peak_bytes": 12208,
+   "process_peak_bytes": 0,
+   "observed": {
+    "longest_add_us": 2227.7,
+    "all_adds_ms": 10.997
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "bounded buffer",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.013438091437592448,
+   "wall_min_s": 0.012766765999913332,
+   "wall_max_s": 0.014465932000121029,
+   "wall_p95_s": null,
+   "cpu_s": 0.0022127393624999997,
+   "python_peak_bytes": 25760,
+   "process_peak_bytes": 0,
+   "observed": {
+    "longest_add_us": 17.7,
+    "all_adds_ms": 0.523
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "list, caller sends",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05177406924985917,
+   "wall_min_s": 0.04861949200039817,
+   "wall_max_s": 0.05322054499993101,
+   "wall_p95_s": null,
+   "cpu_s": 0.006554893599999995,
+   "python_peak_bytes": 94704,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "longest_add_us": 2301.2,
+    "all_adds_ms": 47.103
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "bounded buffer",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05545346599956247,
+   "wall_min_s": 0.052239349999581464,
+   "wall_max_s": 0.05651320749984734,
+   "wall_p95_s": null,
+   "cpu_s": 0.012489840499999993,
+   "python_peak_bytes": 110512,
+   "process_peak_bytes": 540672,
+   "observed": {
+    "longest_add_us": 177.1,
+    "all_adds_ms": 8.455
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "list, caller sends",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13951022050059692,
+   "wall_min_s": 0.12903319799988822,
+   "wall_max_s": 0.14495518100011395,
+   "wall_p95_s": null,
+   "cpu_s": 0.026597981100000046,
+   "python_peak_bytes": 458832,
+   "process_peak_bytes": 274432,
+   "observed": {
+    "longest_add_us": 2658.2,
+    "all_adds_ms": 138.909
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "bounded buffer",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.14878412149937503,
+   "wall_min_s": 0.13802186499924574,
+   "wall_max_s": 0.154483951999282,
+   "wall_p95_s": null,
+   "cpu_s": 0.047004986600000034,
+   "python_peak_bytes": 474912,
+   "process_peak_bytes": 647168,
+   "observed": {
+    "longest_add_us": 258.9,
+    "all_adds_ms": 41.016
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the wall time includes the delivery of everything; the callers feel only the adds",
+ "time_is_secondary": true
+}

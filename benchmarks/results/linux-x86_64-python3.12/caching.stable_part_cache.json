@@ -1,0 +1,140 @@
+{
+ "technique": "caching.stable_part_cache",
+ "reference": "whole result, 30 s",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.5529999998497033e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "whole result, 30 s",
+   "size": "small",
+   "samples": 10,
+   "loops": 36,
+   "wall_median_s": 0.0027339030277870636,
+   "wall_min_s": 0.0027272708055584693,
+   "wall_max_s": 0.002798706750000848,
+   "wall_p95_s": null,
+   "cpu_s": 0.002748327836111112,
+   "python_peak_bytes": 32135,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "old_answers": 0.22,
+    "decisions": 79
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "decision only",
+   "size": "small",
+   "samples": 10,
+   "loops": 103,
+   "wall_median_s": 0.0009731329029103646,
+   "wall_min_s": 0.0009464829223290808,
+   "wall_max_s": 0.0010294057572854867,
+   "wall_p95_s": null,
+   "cpu_s": 0.0009773220640776697,
+   "python_peak_bytes": 38508,
+   "process_peak_bytes": 200704,
+   "observed": {
+    "old_answers": 0.0,
+    "decisions": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whole result, 30 s",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.02171908999998777,
+   "wall_min_s": 0.021441781999965315,
+   "wall_max_s": 0.022293211999931374,
+   "wall_p95_s": null,
+   "cpu_s": 0.021797650859999997,
+   "python_peak_bytes": 335231,
+   "process_peak_bytes": 397312,
+   "observed": {
+    "old_answers": 0.16466666666666666,
+    "decisions": 623
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "decision only",
+   "size": "medium",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004373490261904018,
+   "wall_min_s": 0.004274271142830479,
+   "wall_max_s": 0.0045002664285545635,
+   "wall_p95_s": null,
+   "cpu_s": 0.004374414590476185,
+   "python_peak_bytes": 412140,
+   "process_peak_bytes": 401408,
+   "observed": {
+    "old_answers": 0.0,
+    "decisions": 60
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whole result, 30 s",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08658665999973891,
+   "wall_min_s": 0.08577495499957877,
+   "wall_max_s": 0.09192839599927538,
+   "wall_p95_s": null,
+   "cpu_s": 0.0870699776000003,
+   "python_peak_bytes": 1500545,
+   "process_peak_bytes": 1638400,
+   "observed": {
+    "old_answers": 0.18433333333333332,
+    "decisions": 2441
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "decision only",
+   "size": "large",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.018359607399997913,
+   "wall_min_s": 0.0181871153999964,
+   "wall_max_s": 0.018857952799953635,
+   "wall_p95_s": null,
+   "cpu_s": 0.018408622300000007,
+   "python_peak_bytes": 1882592,
+   "process_peak_bytes": 2064384,
+   "observed": {
+    "old_answers": 0.0,
+    "decisions": 200
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "one second between requests, simulated; the decision is a few hundred hash rounds",
+ "time_is_secondary": true
+}

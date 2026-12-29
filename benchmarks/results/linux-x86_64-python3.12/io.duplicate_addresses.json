@@ -1,0 +1,140 @@
+{
+ "technique": "io.duplicate_addresses",
+ "reference": "every address",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6869999992508156e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "every address",
+   "size": "small",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.024657715249986722,
+   "wall_min_s": 0.023911738249807968,
+   "wall_max_s": 0.049071316250319796,
+   "wall_p95_s": null,
+   "cpu_s": 0.029672667275,
+   "python_peak_bytes": 880337,
+   "process_peak_bytes": 835584,
+   "observed": {
+    "fetches": 101,
+    "different_contents": 40
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one per content",
+   "size": "small",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.0163934414998342,
+   "wall_min_s": 0.015560454833272766,
+   "wall_max_s": 0.030338387166618002,
+   "wall_p95_s": null,
+   "cpu_s": 0.019002679433333343,
+   "python_peak_bytes": 451342,
+   "process_peak_bytes": 909312,
+   "observed": {
+    "fetches": 48,
+    "different_contents": 40
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every address",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07668909449967032,
+   "wall_min_s": 0.07494257700091111,
+   "wall_max_s": 0.08246057699943776,
+   "wall_p95_s": null,
+   "cpu_s": 0.07901109129999986,
+   "python_peak_bytes": 2814924,
+   "process_peak_bytes": 3432448,
+   "observed": {
+    "fetches": 345,
+    "different_contents": 120
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one per content",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.047780080750271736,
+   "wall_min_s": 0.04611048199967627,
+   "wall_max_s": 0.049765025500164484,
+   "wall_p95_s": null,
+   "cpu_s": 0.04810245234999995,
+   "python_peak_bytes": 1193823,
+   "process_peak_bytes": 1572864,
+   "observed": {
+    "fetches": 143,
+    "different_contents": 120
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every address",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2432923545002268,
+   "wall_min_s": 0.23658639899986156,
+   "wall_max_s": 0.2633428350000031,
+   "wall_p95_s": null,
+   "cpu_s": 0.25039899340000016,
+   "python_peak_bytes": 8753419,
+   "process_peak_bytes": 8732672,
+   "observed": {
+    "fetches": 1086,
+    "different_contents": 400
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one per content",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.14581653350069246,
+   "wall_min_s": 0.14314276600089215,
+   "wall_max_s": 0.22006474799854914,
+   "wall_p95_s": null,
+   "cpu_s": 0.15615731369999955,
+   "python_peak_bytes": 3737011,
+   "process_peak_bytes": 4198400,
+   "observed": {
+    "fetches": 446,
+    "different_contents": 400
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the server answers at once over the loopback interface; across a network each fetch saved is worth far more",
+ "time_is_secondary": false
+}
