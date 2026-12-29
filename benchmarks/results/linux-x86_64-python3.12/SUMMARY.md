@@ -14,12 +14,12 @@ technique is not its speed but the observed facts.
 
 | Technique | Data | Variant | Wall | vs ref | CPU | Python peak | Process peak | Observed facts |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| `caching.absent_module` | small | search each time | 597 us | reference | 610 us | 5.4 KiB | 168.0 KiB | - |
-| `caching.absent_module` | small | absence remembered | 66.9 us | 0.11 | 67.1 us | 5.0 KiB | 120.0 KiB | - |
-| `caching.absent_module` | medium | search each time | 5.89 ms | reference | 5.92 ms | 23.6 KiB | 0 B | - |
-| `caching.absent_module` | medium | absence remembered | 417 us | 0.07 | 417 us | 23.3 KiB | 4.0 KiB | - |
-| `caching.absent_module` | large | search each time | 29 ms | reference | 29.2 ms | 105.7 KiB | 0 B | - |
-| `caching.absent_module` | large | absence remembered | 1.97 ms | 0.07 | 1.96 ms | 105.3 KiB | 0 B | - |
+| `caching.absent_module` | small | search each time | 649 us | reference | 665 us | 5.4 KiB | 0 B | - |
+| `caching.absent_module` | small | absence remembered | 74.1 us | 0.11 | 75.2 us | 5.0 KiB | 224.0 KiB | - |
+| `caching.absent_module` | medium | search each time | 6.35 ms | reference | 6.52 ms | 23.6 KiB | 176.0 KiB | - |
+| `caching.absent_module` | medium | absence remembered | 458 us | 0.07 | 460 us | 23.3 KiB | 0 B | - |
+| `caching.absent_module` | large | search each time | 33.2 ms | reference | 32.9 ms | 105.7 KiB | 160.0 KiB | - |
+| `caching.absent_module` | large | absence remembered | 2.21 ms | 0.07 | 2.21 ms | 105.3 KiB | 76.0 KiB | - |
 | `caching.batch_reuse` | small | whole batch | 1.22 ms | reference | 1.22 ms | 15.2 KiB | 168.0 KiB | items_computed 120 |
 | `caching.batch_reuse` | small | missing items | 370 us | 0.30 | 371 us | 10.6 KiB | 212.0 KiB | items_computed 24 |
 | `caching.batch_reuse` | medium | whole batch | 11.1 ms | reference | 11.1 ms | 124.9 KiB | 236.0 KiB | items_computed 1100 |
@@ -35,12 +35,12 @@ technique is not its speed but the observed facts.
 | `caching.boundary_expiry` | large | lifetime of 2 hours | 136 ms | reference | 136 ms | 1.5 MiB | 2.1 MiB | wrong_answers 8678, computed 480 |
 | `caching.boundary_expiry` | large | lifetime of 5 minutes | 193 ms | 1.41 (see facts) | 193 ms | 1.5 MiB | 1.9 MiB | wrong_answers 313, computed 10364 |
 | `caching.boundary_expiry` | large | 2 hours or the next boundary | 178 ms | 1.30 (see facts) | 178 ms | 1.5 MiB | 1.5 MiB | wrong_answers 0, computed 533 |
-| `caching.cache_prewarm` | small | filled by misses | 3.86 ms | reference | 3.86 ms | 22.1 KiB | 152.0 KiB | requests_that_waited 71, loads 71 |
-| `caching.cache_prewarm` | small | most used keys first | 11.2 ms | 2.89 (see facts) | 7.16 ms | 66.7 KiB | 52.0 KiB | requests_that_waited 32, loads 91 |
-| `caching.cache_prewarm` | medium | filled by misses | 19.5 ms | reference | 19.4 ms | 89.4 KiB | 0 B | requests_that_waited 356, loads 356 |
-| `caching.cache_prewarm` | medium | most used keys first | 26.9 ms | 1.38 (see facts) | 22.3 ms | 135.6 KiB | 204.0 KiB | requests_that_waited 262, loads 359 |
-| `caching.cache_prewarm` | large | filled by misses | 83.8 ms | reference | 84 ms | 395.2 KiB | 424.0 KiB | requests_that_waited 1468, loads 1468 |
-| `caching.cache_prewarm` | large | most used keys first | 93.8 ms | 1.12 (see facts) | 88.7 ms | 420.4 KiB | 328.0 KiB | requests_that_waited 1368, loads 1468 |
+| `caching.cache_prewarm` | small | filled by misses | 3.92 ms | reference | 3.98 ms | 22.1 KiB | 148.0 KiB | requests_that_waited 71, loads 71 |
+| `caching.cache_prewarm` | small | most used keys first | 12.3 ms | 3.14 (see facts) | 7.44 ms | 66.9 KiB | 132.0 KiB | requests_that_waited 23, loads 91 |
+| `caching.cache_prewarm` | medium | filled by misses | 21.6 ms | reference | 23.9 ms | 89.4 KiB | 92.0 KiB | requests_that_waited 356, loads 356 |
+| `caching.cache_prewarm` | medium | most used keys first | 28.3 ms | 1.31 (see facts) | 25.2 ms | 135.9 KiB | 284.0 KiB | requests_that_waited 263, loads 360 |
+| `caching.cache_prewarm` | large | filled by misses | 96.3 ms | reference | 96.2 ms | 395.2 KiB | 88.0 KiB | requests_that_waited 1468, loads 1468 |
+| `caching.cache_prewarm` | large | most used keys first | 104 ms | 1.08 (see facts) | 98.5 ms | 420.1 KiB | 148.0 KiB | requests_that_waited 1369, loads 1468 |
 | `caching.capability_probe` | small | try each time | 7.02 ms | reference | 7.02 ms | 48.7 KiB | 160.0 KiB | requests_sent 90 |
 | `caching.capability_probe` | small | refusal remembered | 4.93 ms | 0.70 | 4.96 ms | 47.5 KiB | 0 B | requests_sent 63 |
 | `caching.capability_probe` | medium | try each time | 70 ms | reference | 70.5 ms | 70.3 KiB | 80.0 KiB | requests_sent 900 |
@@ -62,12 +62,12 @@ technique is not its speed but the observed facts.
 | `caching.changed_step_replay` | medium | changed steps | 36.5 ms | 0.66 | 36.6 ms | 3.5 MiB | 3.8 MiB | steps_executed 15 |
 | `caching.changed_step_replay` | large | run all | 247 ms | reference | 253 ms | 34.3 MiB | 38.3 MiB | steps_executed 25 |
 | `caching.changed_step_replay` | large | changed steps | 156 ms | 0.63 | 157 ms | 15.3 MiB | 17.3 MiB | steps_executed 15 |
-| `caching.compiled_cache` | small | compile each time | 13.4 ms | reference | 13.4 ms | 598.7 KiB | 104.0 KiB | compiled 50 |
-| `caching.compiled_cache` | small | compiled once | 6.24 ms | 0.47 | 6.25 ms | 381.5 KiB | 232.0 KiB | compiled 20 |
-| `caching.compiled_cache` | medium | compile each time | 55.3 ms | reference | 55.2 ms | 1.1 MiB | 780.0 KiB | compiled 200 |
-| `caching.compiled_cache` | medium | compiled once | 7.87 ms | 0.14 | 8.08 ms | 381.5 KiB | 172.0 KiB | compiled 20 |
-| `caching.compiled_cache` | large | compile each time | 162 ms | reference | 162 ms | 1.3 MiB | 1.0 MiB | compiled 600 |
-| `caching.compiled_cache` | large | compiled once | 11.7 ms | 0.07 | 11.7 ms | 381.5 KiB | 268.0 KiB | compiled 20 |
+| `caching.compiled_cache` | small | compile each time | 14.9 ms | reference | 15.1 ms | 598.7 KiB | 124.0 KiB | compiled 50 |
+| `caching.compiled_cache` | small | compiled once | 6.78 ms | 0.46 | 6.75 ms | 381.5 KiB | 168.0 KiB | compiled 20 |
+| `caching.compiled_cache` | medium | compile each time | 60.1 ms | reference | 60.8 ms | 1.1 MiB | 512.0 KiB | compiled 200 |
+| `caching.compiled_cache` | medium | compiled once | 8.35 ms | 0.14 | 8.43 ms | 381.5 KiB | 156.0 KiB | compiled 20 |
+| `caching.compiled_cache` | large | compile each time | 176 ms | reference | 178 ms | 1.3 MiB | 624.0 KiB | compiled 600 |
+| `caching.compiled_cache` | large | compiled once | 12.8 ms | 0.07 | 13 ms | 381.5 KiB | 264.0 KiB | compiled 20 |
 | `caching.content_store` | small | start over | 11.8 ms | reference | 11.8 ms | 324.9 KiB | 0 B | computed 10 |
 | `caching.content_store` | small | plain files | 189 us | 0.02 | 188 us | 30.6 KiB | 0 B | computed 0 |
 | `caching.content_store` | small | content store | 294 us | 0.02 | 291 us | 31.9 KiB | 0 B | computed 0 |
@@ -77,12 +77,12 @@ technique is not its speed but the observed facts.
 | `caching.content_store` | large | start over | 191 ms | reference | 191 ms | 525.5 KiB | 36.0 KiB | computed 40 |
 | `caching.content_store` | large | plain files | 1.05 ms | 0.01 | 1.05 ms | 220.4 KiB | 28.0 KiB | computed 0 |
 | `caching.content_store` | large | content store | 1.58 ms | 0.01 | 1.58 ms | 223.0 KiB | 4.0 KiB | computed 0 |
-| `caching.cost_aware_eviction` | small | least recently used | 6.24 ms | reference | 6.56 ms | 39.3 KiB | 0 B | cost_of_misses 19664, misses 394 |
-| `caching.cost_aware_eviction` | small | least worthy | 5.21 ms | 0.84 | 5.68 ms | 60.1 KiB | 24.0 KiB | cost_of_misses 14483, misses 317 |
-| `caching.cost_aware_eviction` | medium | least recently used | 106 ms | reference | 107 ms | 329.7 KiB | 204.0 KiB | cost_of_misses 343534, misses 3520 |
-| `caching.cost_aware_eviction` | medium | least worthy | 45.3 ms | 0.43 | 45.4 ms | 370.6 KiB | 208.0 KiB | cost_of_misses 119148, misses 2868 |
-| `caching.cost_aware_eviction` | large | least recently used | 296 ms | reference | 300 ms | 1.0 MiB | 916.0 KiB | cost_of_misses 962640, misses 11028 |
-| `caching.cost_aware_eviction` | large | least worthy | 129 ms | 0.43 | 132 ms | 1.1 MiB | 1.3 MiB | cost_of_misses 317348, misses 8794 |
+| `caching.cost_aware_eviction` | small | least recently used | 7.01 ms | reference | 7.08 ms | 39.3 KiB | 12.0 KiB | cost_of_misses 19664, misses 394 |
+| `caching.cost_aware_eviction` | small | least worthy | 5.79 ms | 0.83 | 5.87 ms | 60.1 KiB | 0 B | cost_of_misses 14483, misses 317 |
+| `caching.cost_aware_eviction` | medium | least recently used | 121 ms | reference | 119 ms | 329.7 KiB | 300.0 KiB | cost_of_misses 343534, misses 3520 |
+| `caching.cost_aware_eviction` | medium | least worthy | 51 ms | 0.42 | 51.5 ms | 370.6 KiB | 308.0 KiB | cost_of_misses 119148, misses 2868 |
+| `caching.cost_aware_eviction` | large | least recently used | 348 ms | reference | 349 ms | 1.0 MiB | 712.0 KiB | cost_of_misses 962640, misses 11028 |
+| `caching.cost_aware_eviction` | large | least worthy | 151 ms | 0.43 | 149 ms | 1.1 MiB | 756.0 KiB | cost_of_misses 317348, misses 8794 |
 | `caching.count_fingerprint` | small | load each time | 2.21 ms | reference | 2.21 ms | 184.7 KiB | 176.0 KiB | loads 10 |
 | `caching.count_fingerprint` | small | count and latest | 547 us | 0.25 | 549 us | 364.4 KiB | 384.0 KiB | loads 2 |
 | `caching.count_fingerprint` | small | change_stamp, for comparison | 1.23 ms | 0.56 | 1.24 ms | 364.6 KiB | 396.0 KiB | loads 2 |
@@ -143,48 +143,48 @@ technique is not its speed but the observed facts.
 | `caching.idle_refresh` | medium | ahead, when idle | 20.4 ms | 4.87 (see facts) | 20.4 ms | 151.7 KiB | 440.0 KiB | callers_waited 284, loads 854 |
 | `caching.idle_refresh` | large | on request | 17 ms | reference | 17.5 ms | 477.4 KiB | 376.0 KiB | callers_waited 1228, loads 1228 |
 | `caching.idle_refresh` | large | ahead, when idle | 60.2 ms | 3.55 (see facts) | 60.3 ms | 532.1 KiB | 532.0 KiB | callers_waited 700, loads 1984 |
-| `caching.immutable_versions` | small | expand each time | 5.67 ms | reference | 5.7 ms | 86.0 KiB | 72.0 KiB | expanded 100 |
-| `caching.immutable_versions` | small | published once | 4.14 ms | 0.73 | 4.18 ms | 294.2 KiB | 292.0 KiB | expanded 20 |
-| `caching.immutable_versions` | medium | expand each time | 70.4 ms | reference | 70.5 ms | 316.6 KiB | 304.0 KiB | expanded 500 |
-| `caching.immutable_versions` | medium | published once | 36.2 ms | 0.51 | 36.4 ms | 926.3 KiB | 884.0 KiB | expanded 45 |
-| `caching.immutable_versions` | large | expand each time | 196 ms | reference | 197 ms | 532.7 KiB | 520.0 KiB | expanded 1000 |
-| `caching.immutable_versions` | large | published once | 118 ms | 0.60 | 125 ms | 1.4 MiB | 1.4 MiB | expanded 105 |
-| `caching.key_affinity_routing` | small | round robin | 1.1 ms | reference | 1.19 ms | 71.1 KiB | 108.0 KiB | hit_share 0.356, most_open_on_one 3 |
-| `caching.key_affinity_routing` | small | by key, bounded | 6.46 ms | 5.87 (see facts) | 6.89 ms | 62.5 KiB | 60.0 KiB | hit_share 0.536, most_open_on_one 3 |
-| `caching.key_affinity_routing` | medium | round robin | 5.68 ms | reference | 5.69 ms | 234.8 KiB | 248.0 KiB | hit_share 0.528333, most_open_on_one 3 |
-| `caching.key_affinity_routing` | medium | by key, bounded | 32.7 ms | 5.75 (see facts) | 32.8 ms | 165.7 KiB | 152.0 KiB | hit_share 0.751, most_open_on_one 3 |
-| `caching.key_affinity_routing` | large | round robin | 26.7 ms | reference | 26.6 ms | 862.2 KiB | 1008.0 KiB | hit_share 0.558267, most_open_on_one 3 |
-| `caching.key_affinity_routing` | large | by key, bounded | 161 ms | 6.04 (see facts) | 162 ms | 513.0 KiB | 500.0 KiB | hit_share 0.790333, most_open_on_one 3 |
-| `caching.late_result_kept` | small | cancel on timeout | 4.01 ms | reference | 4 ms | 42.4 KiB | 508.0 KiB | answered_share 0.2, works_started 84, works_finished 4 |
-| `caching.late_result_kept` | small | finish and keep | 1.79 ms | 0.45 (see facts) | 1.8 ms | 59.7 KiB | 476.0 KiB | answered_share 0.84, works_started 10, works_finished 10 |
-| `caching.late_result_kept` | medium | cancel on timeout | 19.7 ms | reference | 19.6 ms | 48.6 KiB | 384.0 KiB | answered_share 0.2, works_started 420, works_finished 20 |
-| `caching.late_result_kept` | medium | finish and keep | 8.24 ms | 0.42 (see facts) | 8.67 ms | 79.3 KiB | 480.0 KiB | answered_share 0.84, works_started 50, works_finished 50 |
-| `caching.late_result_kept` | large | cancel on timeout | 79.3 ms | reference | 79.6 ms | 73.5 KiB | 504.0 KiB | answered_share 0.2, works_started 1680, works_finished 80 |
-| `caching.late_result_kept` | large | finish and keep | 33.2 ms | 0.42 (see facts) | 33.2 ms | 153.9 KiB | 492.0 KiB | answered_share 0.84, works_started 200, works_finished 200 |
-| `caching.match_new_items` | small | drop everything | 6.3 ms | reference | 6.32 ms | 128.8 KiB | 128.0 KiB | searches 81 |
-| `caching.match_new_items` | small | drop what it can enter | 3.81 ms | 0.61 | 3.81 ms | 118.0 KiB | 32.0 KiB | searches 44 |
-| `caching.match_new_items` | medium | drop everything | 214 ms | reference | 218 ms | 728.3 KiB | 708.0 KiB | searches 277 |
-| `caching.match_new_items` | medium | drop what it can enter | 40 ms | 0.19 | 42.5 ms | 522.3 KiB | 668.0 KiB | searches 49 |
-| `caching.match_new_items` | large | drop everything | 350 ms | reference | 352 ms | 938.2 KiB | 1.0 MiB | searches 349 |
-| `caching.match_new_items` | large | drop what it can enter | 62.8 ms | 0.18 | 62.6 ms | 663.4 KiB | 532.0 KiB | searches 57 |
-| `caching.negative_cache` | small | found values only | 2.89 ms | reference | 2.92 ms | 74.8 KiB | 916.0 KiB | queries 295 |
-| `caching.negative_cache` | small | absence too | 1.73 ms | 0.60 | 1.73 ms | 75.3 KiB | 1000.0 KiB | queries 126 |
-| `caching.negative_cache` | medium | found values only | 19.2 ms | reference | 20.2 ms | 115.6 KiB | 1.0 MiB | queries 2097 |
-| `caching.negative_cache` | medium | absence too | 4.61 ms | 0.24 | 4.63 ms | 112.7 KiB | 1.2 MiB | queries 130 |
-| `caching.negative_cache` | large | found values only | 180 ms | reference | 180 ms | 508.7 KiB | 1.2 MiB | queries 20099 |
-| `caching.negative_cache` | large | absence too | 31.9 ms | 0.18 | 31.9 ms | 505.8 KiB | 1.2 MiB | queries 130 |
-| `caching.old_layout_read_through` | small | empty start | 3.59 ms | reference | 3.59 ms | 31.6 KiB | 84.0 KiB | computed 34 |
-| `caching.old_layout_read_through` | small | read through | 1.1 ms | 0.31 | 1.09 ms | 33.5 KiB | 52.0 KiB | computed 7 |
-| `caching.old_layout_read_through` | medium | empty start | 22.9 ms | reference | 22.9 ms | 192.4 KiB | 144.0 KiB | computed 214 |
-| `caching.old_layout_read_through` | medium | read through | 8.69 ms | 0.38 | 9.19 ms | 237.6 KiB | 72.0 KiB | computed 59 |
-| `caching.old_layout_read_through` | large | empty start | 78.8 ms | reference | 79.1 ms | 693.8 KiB | 792.0 KiB | computed 728 |
-| `caching.old_layout_read_through` | large | read through | 31.1 ms | 0.40 | 31.1 ms | 883.5 KiB | 848.0 KiB | computed 201 |
-| `caching.parameter_snapping` | small | exact width | 5.87 ms | reference | 5.87 ms | 43.8 KiB | 0 B | rendered 47 |
-| `caching.parameter_snapping` | small | next of four widths | 494 us | 0.08 | 495 us | 14.9 KiB | 0 B | rendered 4 |
-| `caching.parameter_snapping` | medium | exact width | 33.9 ms | reference | 35 ms | 207.9 KiB | 0 B | rendered 265 |
-| `caching.parameter_snapping` | medium | next of four widths | 643 us | 0.02 | 655 us | 16.9 KiB | 4.0 KiB | rendered 4 |
-| `caching.parameter_snapping` | large | exact width | 113 ms | reference | 113 ms | 719.4 KiB | 188.0 KiB | rendered 881 |
-| `caching.parameter_snapping` | large | next of four widths | 2.22 ms | 0.02 | 2.22 ms | 100.8 KiB | 20.0 KiB | rendered 4 |
+| `caching.immutable_versions` | small | expand each time | 6.61 ms | reference | 6.76 ms | 86.0 KiB | 40.0 KiB | expanded 100 |
+| `caching.immutable_versions` | small | published once | 4.93 ms | 0.75 | 4.96 ms | 294.2 KiB | 316.0 KiB | expanded 20 |
+| `caching.immutable_versions` | medium | expand each time | 75.8 ms | reference | 75.3 ms | 316.6 KiB | 196.0 KiB | expanded 500 |
+| `caching.immutable_versions` | medium | published once | 38.7 ms | 0.51 | 39.2 ms | 926.3 KiB | 904.0 KiB | expanded 45 |
+| `caching.immutable_versions` | large | expand each time | 206 ms | reference | 205 ms | 532.7 KiB | 412.0 KiB | expanded 1000 |
+| `caching.immutable_versions` | large | published once | 130 ms | 0.63 | 131 ms | 1.4 MiB | 1.3 MiB | expanded 105 |
+| `caching.key_affinity_routing` | small | round robin | 1.05 ms | reference | 1.03 ms | 71.1 KiB | 0 B | hit_share 0.356, most_open_on_one 3 |
+| `caching.key_affinity_routing` | small | by key, bounded | 5.79 ms | 5.52 (see facts) | 5.83 ms | 62.5 KiB | 0 B | hit_share 0.536, most_open_on_one 3 |
+| `caching.key_affinity_routing` | medium | round robin | 6.28 ms | reference | 6.18 ms | 234.8 KiB | 284.0 KiB | hit_share 0.528333, most_open_on_one 3 |
+| `caching.key_affinity_routing` | medium | by key, bounded | 36.4 ms | 5.80 (see facts) | 36.3 ms | 165.7 KiB | 236.0 KiB | hit_share 0.751, most_open_on_one 3 |
+| `caching.key_affinity_routing` | large | round robin | 31.5 ms | reference | 31 ms | 862.2 KiB | 812.0 KiB | hit_share 0.558267, most_open_on_one 3 |
+| `caching.key_affinity_routing` | large | by key, bounded | 183 ms | 5.81 (see facts) | 182 ms | 513.0 KiB | 276.0 KiB | hit_share 0.790333, most_open_on_one 3 |
+| `caching.late_result_kept` | small | cancel on timeout | 4.27 ms | reference | 4.27 ms | 42.6 KiB | 448.0 KiB | answered_share 0.2, works_started 84, works_finished 4 |
+| `caching.late_result_kept` | small | finish and keep | 1.87 ms | 0.44 (see facts) | 1.86 ms | 59.5 KiB | 420.0 KiB | answered_share 0.84, works_started 10, works_finished 10 |
+| `caching.late_result_kept` | medium | cancel on timeout | 20.6 ms | reference | 20.6 ms | 48.6 KiB | 284.0 KiB | answered_share 0.2, works_started 420, works_finished 20 |
+| `caching.late_result_kept` | medium | finish and keep | 8.95 ms | 0.44 (see facts) | 8.85 ms | 79.2 KiB | 432.0 KiB | answered_share 0.84, works_started 50, works_finished 50 |
+| `caching.late_result_kept` | large | cancel on timeout | 79.5 ms | reference | 80.5 ms | 72.3 KiB | 272.0 KiB | answered_share 0.2, works_started 1680, works_finished 80 |
+| `caching.late_result_kept` | large | finish and keep | 33.8 ms | 0.42 (see facts) | 33.9 ms | 152.4 KiB | 508.0 KiB | answered_share 0.84, works_started 200, works_finished 200 |
+| `caching.match_new_items` | small | drop everything | 8.08 ms | reference | 8.37 ms | 128.8 KiB | 84.0 KiB | searches 81 |
+| `caching.match_new_items` | small | drop what it can enter | 4.79 ms | 0.59 | 4.73 ms | 118.0 KiB | 0 B | searches 44 |
+| `caching.match_new_items` | medium | drop everything | 267 ms | reference | 266 ms | 728.3 KiB | 908.0 KiB | searches 277 |
+| `caching.match_new_items` | medium | drop what it can enter | 49.1 ms | 0.18 | 50.8 ms | 522.3 KiB | 528.0 KiB | searches 49 |
+| `caching.match_new_items` | large | drop everything | 433 ms | reference | 436 ms | 938.2 KiB | 1.0 MiB | searches 349 |
+| `caching.match_new_items` | large | drop what it can enter | 79.5 ms | 0.18 | 79 ms | 663.4 KiB | 628.0 KiB | searches 57 |
+| `caching.negative_cache` | small | found values only | 3.08 ms | reference | 3.1 ms | 74.8 KiB | 980.0 KiB | queries 295 |
+| `caching.negative_cache` | small | absence too | 1.83 ms | 0.59 | 1.83 ms | 75.3 KiB | 848.0 KiB | queries 126 |
+| `caching.negative_cache` | medium | found values only | 21.5 ms | reference | 21.4 ms | 115.6 KiB | 860.0 KiB | queries 2097 |
+| `caching.negative_cache` | medium | absence too | 5.07 ms | 0.24 | 5.05 ms | 112.7 KiB | 988.0 KiB | queries 130 |
+| `caching.negative_cache` | large | found values only | 201 ms | reference | 201 ms | 508.7 KiB | 1.1 MiB | queries 20099 |
+| `caching.negative_cache` | large | absence too | 36.1 ms | 0.18 | 36.3 ms | 505.8 KiB | 1.2 MiB | queries 130 |
+| `caching.old_layout_read_through` | small | empty start | 3.76 ms | reference | 3.75 ms | 31.6 KiB | 0 B | computed 34 |
+| `caching.old_layout_read_through` | small | read through | 1.12 ms | 0.30 | 1.13 ms | 33.5 KiB | 168.0 KiB | computed 7 |
+| `caching.old_layout_read_through` | medium | empty start | 23.5 ms | reference | 23.3 ms | 192.4 KiB | 96.0 KiB | computed 214 |
+| `caching.old_layout_read_through` | medium | read through | 8.85 ms | 0.38 | 8.9 ms | 237.6 KiB | 204.0 KiB | computed 59 |
+| `caching.old_layout_read_through` | large | empty start | 85 ms | reference | 85.7 ms | 693.8 KiB | 644.0 KiB | computed 728 |
+| `caching.old_layout_read_through` | large | read through | 32.8 ms | 0.39 | 32.8 ms | 883.5 KiB | 840.0 KiB | computed 201 |
+| `caching.parameter_snapping` | small | exact width | 6.32 ms | reference | 6.5 ms | 43.8 KiB | 0 B | rendered 47 |
+| `caching.parameter_snapping` | small | next of four widths | 575 us | 0.09 | 574 us | 14.9 KiB | 0 B | rendered 4 |
+| `caching.parameter_snapping` | medium | exact width | 41.2 ms | reference | 41.8 ms | 207.9 KiB | 148.0 KiB | rendered 265 |
+| `caching.parameter_snapping` | medium | next of four widths | 771 us | 0.02 | 767 us | 16.9 KiB | 168.0 KiB | rendered 4 |
+| `caching.parameter_snapping` | large | exact width | 136 ms | reference | 135 ms | 719.4 KiB | 112.0 KiB | rendered 881 |
+| `caching.parameter_snapping` | large | next of four widths | 2.59 ms | 0.02 | 2.59 ms | 100.8 KiB | 104.0 KiB | rendered 4 |
 | `caching.process_on_first_need` | small | process all | 16 ms | reference | 16.5 ms | 27.7 KiB | 96.0 KiB | items_processed 100 |
 | `caching.process_on_first_need` | small | on first need | 1.47 ms | 0.09 | 1.47 ms | 35.5 KiB | 340.0 KiB | items_processed 5 |
 | `caching.process_on_first_need` | medium | process all | 62.4 ms | reference | 62.6 ms | 111.1 KiB | 80.0 KiB | items_processed 400 |
@@ -197,12 +197,12 @@ technique is not its speed but the observed facts.
 | `caching.progressive_catalogue` | medium | names, details on demand | 6.61 ms | 0.18 | 6.57 ms | 948.4 KiB | 236.0 KiB | sent_bytes 236672, lookups 5 |
 | `caching.progressive_catalogue` | large | everything each time | 124 ms | reference | 124 ms | 3.9 MiB | 4.1 MiB | sent_bytes 1.73778e+07, lookups 0 |
 | `caching.progressive_catalogue` | large | names, details on demand | 19 ms | 0.15 | 19.2 ms | 3.1 MiB | 2.2 MiB | sent_bytes 715110, lookups 5 |
-| `caching.proven_fresh_snapshot` | small | read each time | 4.1 ms | reference | 4.16 ms | 120.5 KiB | 368.0 KiB | reads 600, markers 0 |
-| `caching.proven_fresh_snapshot` | small | proven snapshot | 360 us | 0.09 | 379 us | 15.0 KiB | 276.0 KiB | reads 2, markers 30 |
-| `caching.proven_fresh_snapshot` | medium | read each time | 19.9 ms | reference | 20 ms | 571.9 KiB | 788.0 KiB | reads 3000, markers 0 |
-| `caching.proven_fresh_snapshot` | medium | proven snapshot | 1.27 ms | 0.06 | 1.28 ms | 37.3 KiB | 264.0 KiB | reads 7, markers 150 |
-| `caching.proven_fresh_snapshot` | large | read each time | 77.7 ms | reference | 78.1 ms | 2.2 MiB | 2.5 MiB | reads 12000, markers 0 |
-| `caching.proven_fresh_snapshot` | large | proven snapshot | 4.86 ms | 0.06 | 4.84 ms | 121.0 KiB | 388.0 KiB | reads 25, markers 600 |
+| `caching.proven_fresh_snapshot` | small | read each time | 4.4 ms | reference | 4.34 ms | 120.5 KiB | 264.0 KiB | reads 600, markers 0 |
+| `caching.proven_fresh_snapshot` | small | proven snapshot | 378 us | 0.09 | 379 us | 15.0 KiB | 336.0 KiB | reads 2, markers 30 |
+| `caching.proven_fresh_snapshot` | medium | read each time | 21.7 ms | reference | 21.5 ms | 571.9 KiB | 936.0 KiB | reads 3000, markers 0 |
+| `caching.proven_fresh_snapshot` | medium | proven snapshot | 1.43 ms | 0.07 | 1.4 ms | 37.3 KiB | 396.0 KiB | reads 7, markers 150 |
+| `caching.proven_fresh_snapshot` | large | read each time | 87.8 ms | reference | 87.8 ms | 2.2 MiB | 2.5 MiB | reads 12000, markers 0 |
+| `caching.proven_fresh_snapshot` | large | proven snapshot | 5.29 ms | 0.06 | 5.27 ms | 121.0 KiB | 152.0 KiB | reads 25, markers 600 |
 | `caching.redo_within_budget` | small | drop and remake | 874 us | reference | 877 us | 14.4 KiB | 0 B | most_decisions_in_a_tick 81, answers_under_old_rules 0 |
 | `caching.redo_within_budget` | small | redo by budget | 1.61 ms | 1.84 (see facts) | 1.63 ms | 43.5 KiB | 156.0 KiB | most_decisions_in_a_tick 20, answers_under_old_rules 537 |
 | `caching.redo_within_budget` | medium | drop and remake | 4.52 ms | reference | 4.52 ms | 68.1 KiB | 140.0 KiB | most_decisions_in_a_tick 96, answers_under_old_rules 0 |
@@ -221,12 +221,12 @@ technique is not its speed but the observed facts.
 | `caching.request_memo` | medium | once per request | 15.1 ms | 0.78 | 15.3 ms | 340.6 KiB | 824.0 KiB | computed 200 |
 | `caching.request_memo` | large | each part computes | 115 ms | reference | 115 ms | 260.7 KiB | 688.0 KiB | computed 10800 |
 | `caching.request_memo` | large | once per request | 89.6 ms | 0.78 | 89.2 ms | 473.3 KiB | 848.0 KiB | computed 1200 |
-| `caching.reuse_streak_cap` | small | reuse while the check passes | 189 us | reference | 189 us | 12.0 KiB | 184.0 KiB | mean_missing 5.01, full_runs 1 |
-| `caching.reuse_streak_cap` | small | full after 8 reuses | 705 us | 3.73 (see facts) | 708 us | 19.6 KiB | 140.0 KiB | mean_missing 0.59, full_runs 12 |
-| `caching.reuse_streak_cap` | medium | reuse while the check passes | 1.01 ms | reference | 1.05 ms | 38.5 KiB | 68.0 KiB | mean_missing 24.855, full_runs 1 |
-| `caching.reuse_streak_cap` | medium | full after 8 reuses | 8.09 ms | 8.01 (see facts) | 8.19 ms | 64.0 KiB | 68.0 KiB | mean_missing 0.5275, full_runs 45 |
-| `caching.reuse_streak_cap` | large | reuse while the check passes | 7.99 ms | reference | 8.03 ms | 130.0 KiB | 120.0 KiB | mean_missing 118.651, full_runs 1 |
-| `caching.reuse_streak_cap` | large | full after 8 reuses | 105 ms | 13.18 (see facts) | 106 ms | 226.4 KiB | 384.0 KiB | mean_missing 0.602667, full_runs 167 |
+| `caching.reuse_streak_cap` | small | reuse while the check passes | 217 us | reference | 215 us | 12.0 KiB | 120.0 KiB | mean_missing 5.01, full_runs 1 |
+| `caching.reuse_streak_cap` | small | full after 8 reuses | 809 us | 3.72 (see facts) | 786 us | 19.6 KiB | 152.0 KiB | mean_missing 0.59, full_runs 12 |
+| `caching.reuse_streak_cap` | medium | reuse while the check passes | 1.14 ms | reference | 1.14 ms | 38.5 KiB | 44.0 KiB | mean_missing 24.855, full_runs 1 |
+| `caching.reuse_streak_cap` | medium | full after 8 reuses | 8.98 ms | 7.90 (see facts) | 8.93 ms | 64.0 KiB | 0 B | mean_missing 0.5275, full_runs 45 |
+| `caching.reuse_streak_cap` | large | reuse while the check passes | 8.13 ms | reference | 8.31 ms | 130.0 KiB | 172.0 KiB | mean_missing 118.651, full_runs 1 |
+| `caching.reuse_streak_cap` | large | full after 8 reuses | 115 ms | 14.09 (see facts) | 116 ms | 226.4 KiB | 88.0 KiB | mean_missing 0.602667, full_runs 167 |
 | `caching.reverse_dependencies` | small | check at each hit | 6.7 ms | reference | 6.69 ms | 82.9 KiB | 0 B | computed 98, versions_compared 74000 |
 | `caching.reverse_dependencies` | small | drop at each change | 2.48 ms | 0.37 | 2.48 ms | 194.3 KiB | 32.0 KiB | computed 98, versions_compared 0 |
 | `caching.reverse_dependencies` | medium | check at each hit | 92.4 ms | reference | 92.3 ms | 912.8 KiB | 684.0 KiB | computed 747, versions_compared 989875 |
@@ -239,12 +239,12 @@ technique is not its speed but the observed facts.
 | `caching.rolling_prefix` | medium | new end only | 7.57 ms | 0.18 | 7.56 ms | 2.2 MiB | 1.8 MiB | messages_processed 60 |
 | `caching.rolling_prefix` | large | whole history | 121 ms | reference | 122 ms | 669.3 KiB | 696.0 KiB | messages_processed 5050 |
 | `caching.rolling_prefix` | large | new end only | 18.5 ms | 0.15 | 18.6 ms | 5.9 MiB | 5.5 MiB | messages_processed 100 |
-| `caching.scoped_keys` | small | joined text | 915 us | reference | 914 us | 79.0 KiB | 0 B | pairs_mixed_up 7 |
-| `caching.scoped_keys` | small | scoped, typed key | 4.41 ms | 4.82 (see facts) | 4.42 ms | 103.9 KiB | 160.0 KiB | pairs_mixed_up 0 |
-| `caching.scoped_keys` | medium | joined text | 6.38 ms | reference | 6.36 ms | 381.2 KiB | 444.0 KiB | pairs_mixed_up 7 |
-| `caching.scoped_keys` | medium | scoped, typed key | 32.7 ms | 5.12 (see facts) | 32.7 ms | 495.4 KiB | 544.0 KiB | pairs_mixed_up 0 |
-| `caching.scoped_keys` | large | joined text | 18.6 ms | reference | 19.2 ms | 555.0 KiB | 536.0 KiB | pairs_mixed_up 7 |
-| `caching.scoped_keys` | large | scoped, typed key | 102 ms | 5.47 (see facts) | 105 ms | 684.0 KiB | 888.0 KiB | pairs_mixed_up 0 |
+| `caching.scoped_keys` | small | joined text | 1.03 ms | reference | 1.05 ms | 79.0 KiB | 0 B | pairs_mixed_up 7 |
+| `caching.scoped_keys` | small | scoped, typed key | 5.12 ms | 4.95 (see facts) | 5.12 ms | 103.9 KiB | 36.0 KiB | pairs_mixed_up 0 |
+| `caching.scoped_keys` | medium | joined text | 7.08 ms | reference | 7.19 ms | 381.2 KiB | 224.0 KiB | pairs_mixed_up 7 |
+| `caching.scoped_keys` | medium | scoped, typed key | 36.9 ms | 5.21 (see facts) | 37 ms | 495.4 KiB | 540.0 KiB | pairs_mixed_up 0 |
+| `caching.scoped_keys` | large | joined text | 21.1 ms | reference | 21 ms | 555.0 KiB | 380.0 KiB | pairs_mixed_up 7 |
+| `caching.scoped_keys` | large | scoped, typed key | 115 ms | 5.43 (see facts) | 115 ms | 684.0 KiB | 656.0 KiB | pairs_mixed_up 0 |
 | `caching.seasonal_retention` | small | decay | 2.4 ms | reference | 2.4 ms | 76.5 KiB | 88.0 KiB | hits 570, share_of_hits 0.396 |
 | `caching.seasonal_retention` | small | decay and season | 15.8 ms | 6.56 (see facts) | 15.8 ms | 177.8 KiB | 112.0 KiB | hits 607, share_of_hits 0.422 |
 | `caching.seasonal_retention` | medium | decay | 10 ms | reference | 10 ms | 282.0 KiB | 376.0 KiB | hits 2388, share_of_hits 0.398 |
@@ -263,12 +263,12 @@ technique is not its speed but the observed facts.
 | `caching.single_flight` | medium | single flight | 6.28 ms | 0.12 | 6.38 ms | 1.4 MiB | 1.9 MiB | computed 10 |
 | `caching.single_flight` | large | everyone computes | 86.1 ms | reference | 88.3 ms | 1.9 MiB | 2.5 MiB | computed 1000 |
 | `caching.single_flight` | large | single flight | 12.7 ms | 0.15 | 12.9 ms | 2.9 MiB | 3.4 MiB | computed 10 |
-| `caching.source_checked_hits` | small | one cache for each caller | 3.16 ms | reference | 3.16 ms | 144.9 KiB | 96.0 KiB | computed 231 |
-| `caching.source_checked_hits` | small | shared, checked | 2.84 ms | 0.90 | 2.87 ms | 136.4 KiB | 68.0 KiB | computed 60 |
-| `caching.source_checked_hits` | medium | one cache for each caller | 32.9 ms | reference | 33.4 ms | 1.3 MiB | 1.3 MiB | computed 2312 |
-| `caching.source_checked_hits` | medium | shared, checked | 21.8 ms | 0.66 | 21.9 ms | 447.7 KiB | 536.0 KiB | computed 122 |
-| `caching.source_checked_hits` | large | one cache for each caller | 262 ms | reference | 273 ms | 9.3 MiB | 9.5 MiB | computed 18491 |
-| `caching.source_checked_hits` | large | shared, checked | 121 ms | 0.46 | 128 ms | 747.4 KiB | 828.0 KiB | computed 139 |
+| `caching.source_checked_hits` | small | one cache for each caller | 3.57 ms | reference | 4.9 ms | 144.9 KiB | 108.0 KiB | computed 231 |
+| `caching.source_checked_hits` | small | shared, checked | 3.27 ms | 0.92 | 4.53 ms | 136.4 KiB | 88.0 KiB | computed 60 |
+| `caching.source_checked_hits` | medium | one cache for each caller | 41.7 ms | reference | 47.1 ms | 1.3 MiB | 1.1 MiB | computed 2312 |
+| `caching.source_checked_hits` | medium | shared, checked | 32.1 ms | 0.77 | 36.6 ms | 447.7 KiB | 412.0 KiB | computed 122 |
+| `caching.source_checked_hits` | large | one cache for each caller | 314 ms | reference | 334 ms | 9.3 MiB | 9.8 MiB | computed 18491 |
+| `caching.source_checked_hits` | large | shared, checked | 155 ms | 0.49 | 155 ms | 747.4 KiB | 732.0 KiB | computed 139 |
 | `caching.stable_part_cache` | small | whole result, 30 s | 2.73 ms | reference | 2.75 ms | 31.4 KiB | 68.0 KiB | old_answers 0.22, decisions 79 |
 | `caching.stable_part_cache` | small | decision only | 973 us | 0.36 (see facts) | 977 us | 37.6 KiB | 196.0 KiB | old_answers 0, decisions 20 |
 | `caching.stable_part_cache` | medium | whole result, 30 s | 21.7 ms | reference | 21.8 ms | 327.4 KiB | 388.0 KiB | old_answers 0.164667, decisions 623 |
@@ -293,12 +293,12 @@ technique is not its speed but the observed facts.
 | `caching.streamed_key` | medium | stream fields | 6.92 ms | 0.42 | 6.93 ms | 423.8 KiB | 292.0 KiB | different_keys 3 |
 | `caching.streamed_key` | large | copy, dump, hash | 68.2 ms | reference | 68.6 ms | 5.6 MiB | 7.1 MiB | different_keys 3 |
 | `caching.streamed_key` | large | stream fields | 27.1 ms | 0.40 | 27.5 ms | 424.8 KiB | 204.0 KiB | different_keys 3 |
-| `caching.ttl_cache` | small | dictionary with expiry | 489 us | reference | 510 us | 107.0 KiB | 0 B | most_entries 524, computed 621 |
-| `caching.ttl_cache` | small | bounded, 128 entries | 1.65 ms | 3.37 (see facts) | 1.65 ms | 105.2 KiB | 164.0 KiB | most_entries 128, computed 624 |
-| `caching.ttl_cache` | medium | dictionary with expiry | 5.7 ms | reference | 5.72 ms | 1.2 MiB | 1.2 MiB | most_entries 5126, computed 6655 |
-| `caching.ttl_cache` | medium | bounded, 128 entries | 17.5 ms | 3.08 (see facts) | 17.6 ms | 565.4 KiB | 440.0 KiB | most_entries 128, computed 6664 |
-| `caching.ttl_cache` | large | dictionary with expiry | 65.9 ms | reference | 66 ms | 11.4 MiB | 13.2 MiB | most_entries 52014, computed 67715 |
-| `caching.ttl_cache` | large | bounded, 128 entries | 182 ms | 2.76 (see facts) | 182 ms | 5.0 MiB | 5.3 MiB | most_entries 128, computed 67724 |
+| `caching.ttl_cache` | small | dictionary with expiry | 871 us | reference | 1.26 ms | 107.0 KiB | 0 B | most_entries 524, computed 621 |
+| `caching.ttl_cache` | small | bounded, 128 entries | 3.17 ms | 3.64 (see facts) | 3.61 ms | 105.2 KiB | 0 B | most_entries 128, computed 624 |
+| `caching.ttl_cache` | medium | dictionary with expiry | 7.83 ms | reference | 7.96 ms | 1.2 MiB | 880.0 KiB | most_entries 5126, computed 6655 |
+| `caching.ttl_cache` | medium | bounded, 128 entries | 23.6 ms | 3.02 (see facts) | 23.4 ms | 565.4 KiB | 264.0 KiB | most_entries 128, computed 6664 |
+| `caching.ttl_cache` | large | dictionary with expiry | 78 ms | reference | 77.3 ms | 11.4 MiB | 12.4 MiB | most_entries 52014, computed 67715 |
+| `caching.ttl_cache` | large | bounded, 128 entries | 227 ms | 2.91 (see facts) | 227 ms | 5.0 MiB | 5.3 MiB | most_entries 128, computed 67724 |
 | `caching.unknown_id_refresh` | small | reload for each unknown id | 4.45 ms | reference | 4.44 ms | 35.5 KiB | 312.0 KiB | loads 168, accepted_share 0.8 |
 | `caching.unknown_id_refresh` | small | reload with a pause | 3.74 ms | 0.84 (see facts) | 3.76 ms | 35.6 KiB | 268.0 KiB | loads 6, accepted_share 0.8 |
 | `caching.unknown_id_refresh` | medium | reload for each unknown id | 22 ms | reference | 22.1 ms | 82.0 KiB | 328.0 KiB | loads 808, accepted_share 0.8 |
@@ -326,48 +326,48 @@ technique is not its speed but the observed facts.
 | `concurrency.adaptive_limit` | large | fixed, 32 | 81.6 ms | reference | 81.8 ms | 8.5 MiB | 9.4 MiB | refused 2400, simulated_s 27.5 |
 | `concurrency.adaptive_limit` | large | fixed, 8 | 61.1 ms | 0.75 (see facts) | 61.7 ms | 8.5 MiB | 9.1 MiB | refused 0, simulated_s 50 |
 | `concurrency.adaptive_limit` | large | adaptive | 60.5 ms | 0.74 (see facts) | 60.8 ms | 7.7 MiB | 8.1 MiB | refused 268, simulated_s 27.5 |
-| `concurrency.awaited_pressure` | small | one counter | 5.77 ms | reference | 5.82 ms | 235.3 KiB | 356.0 KiB | bulk_done_after_s 68.2, request_wait_ms 550 |
-| `concurrency.awaited_pressure` | small | awaited and unawaited apart | 5.45 ms | 0.94 (see facts) | 5.64 ms | 241.0 KiB | 344.0 KiB | bulk_done_after_s 44.2, request_wait_ms 1200 |
-| `concurrency.awaited_pressure` | medium | one counter | 26.4 ms | reference | 26.6 ms | 1.1 MiB | 1.2 MiB | bulk_done_after_s 328.3, request_wait_ms 433 |
-| `concurrency.awaited_pressure` | medium | awaited and unawaited apart | 26 ms | 0.98 (see facts) | 26 ms | 1.1 MiB | 1.3 MiB | bulk_done_after_s 214.7, request_wait_ms 1200 |
-| `concurrency.awaited_pressure` | large | one counter | 135 ms | reference | 135 ms | 5.4 MiB | 5.8 MiB | bulk_done_after_s 1635.3, request_wait_ms 406 |
-| `concurrency.awaited_pressure` | large | awaited and unawaited apart | 133 ms | 0.99 (see facts) | 133 ms | 5.4 MiB | 5.8 MiB | bulk_done_after_s 1067.2, request_wait_ms 1200 |
-| `concurrency.backlog_cap` | small | no cap on waiting | 470 us | reference | 470 us | 19.0 KiB | 160.0 KiB | expired_share 0.577465, urgent_served 5, most_waiting 74 |
-| `concurrency.backlog_cap` | small | capped at the door | 81.7 ms | 173.84 (see facts) | 16.8 ms | 29.3 KiB | 1.2 MiB | expired_share 0.166667, urgent_served 12, most_waiting 14 |
-| `concurrency.backlog_cap` | medium | no cap on waiting | 2.97 ms | reference | 2.99 ms | 25.5 KiB | 0 B | expired_share 0.565217, urgent_served 8, most_waiting 82 |
-| `concurrency.backlog_cap` | medium | capped at the door | 149 ms | 50.28 (see facts) | 47.4 ms | 45.2 KiB | 1.1 MiB | expired_share 0.0384615, urgent_served 72, most_waiting 14 |
-| `concurrency.backlog_cap` | large | no cap on waiting | 9.68 ms | reference | 9.71 ms | 31.8 KiB | 96.0 KiB | expired_share 0.545248, urgent_served 23, most_waiting 81 |
-| `concurrency.backlog_cap` | large | capped at the door | 741 ms | 76.60 (see facts) | 148 ms | 91.9 KiB | 1.1 MiB | expired_share 0.0118577, urgent_served 247, most_waiting 14 |
+| `concurrency.awaited_pressure` | small | one counter | 6.62 ms | reference | 6.65 ms | 235.3 KiB | 472.0 KiB | bulk_done_after_s 68.2, request_wait_ms 550 |
+| `concurrency.awaited_pressure` | small | awaited and unawaited apart | 6.31 ms | 0.95 (see facts) | 6.27 ms | 241.0 KiB | 472.0 KiB | bulk_done_after_s 44.2, request_wait_ms 1200 |
+| `concurrency.awaited_pressure` | medium | one counter | 30.9 ms | reference | 30.8 ms | 1.1 MiB | 1.3 MiB | bulk_done_after_s 328.3, request_wait_ms 433 |
+| `concurrency.awaited_pressure` | medium | awaited and unawaited apart | 30.5 ms | 0.99 (see facts) | 30.2 ms | 1.1 MiB | 1.2 MiB | bulk_done_after_s 214.7, request_wait_ms 1200 |
+| `concurrency.awaited_pressure` | large | one counter | 155 ms | reference | 155 ms | 5.4 MiB | 5.8 MiB | bulk_done_after_s 1635.3, request_wait_ms 406 |
+| `concurrency.awaited_pressure` | large | awaited and unawaited apart | 155 ms | 1.00 (see facts) | 156 ms | 5.4 MiB | 5.6 MiB | bulk_done_after_s 1067.2, request_wait_ms 1200 |
+| `concurrency.backlog_cap` | small | no cap on waiting | 549 us | reference | 545 us | 19.0 KiB | 0 B | expired_share 0.577465, urgent_served 5, most_waiting 74 |
+| `concurrency.backlog_cap` | small | capped at the door | 73.9 ms | 134.59 (see facts) | 16.2 ms | 29.2 KiB | 1.2 MiB | expired_share 0.166667, urgent_served 12, most_waiting 14 |
+| `concurrency.backlog_cap` | medium | no cap on waiting | 3.51 ms | reference | 3.47 ms | 25.5 KiB | 0 B | expired_share 0.565217, urgent_served 8, most_waiting 82 |
+| `concurrency.backlog_cap` | medium | capped at the door | 123 ms | 35.02 (see facts) | 38.6 ms | 45.2 KiB | 1.2 MiB | expired_share 0.0384615, urgent_served 72, most_waiting 14 |
+| `concurrency.backlog_cap` | large | no cap on waiting | 11.4 ms | reference | 11.4 ms | 31.8 KiB | 56.0 KiB | expired_share 0.545248, urgent_served 23, most_waiting 81 |
+| `concurrency.backlog_cap` | large | capped at the door | 301 ms | 26.27 (see facts) | 116 ms | 91.9 KiB | 1.2 MiB | expired_share 0.0118577, urgent_served 247, most_waiting 14 |
 | `concurrency.batch_collector` | small | a call per item | 8.73 ms | reference | 8.89 ms | 478.6 KiB | 848.0 KiB | calls 300, simulated_s 0.380636 |
 | `concurrency.batch_collector` | small | collected | 5.71 ms | 0.65 (see facts) | 5.73 ms | 444.6 KiB | 764.0 KiB | calls 28, simulated_s 0.157657 |
 | `concurrency.batch_collector` | medium | a call per item | 90.1 ms | reference | 90.6 ms | 4.4 MiB | 6.2 MiB | calls 3000, simulated_s 3.78871 |
 | `concurrency.batch_collector` | medium | collected | 58.3 ms | 0.65 (see facts) | 58.6 ms | 4.3 MiB | 5.1 MiB | calls 271, simulated_s 1.50968 |
 | `concurrency.batch_collector` | large | a call per item | 184 ms | reference | 185 ms | 8.7 MiB | 12.2 MiB | calls 6000, simulated_s 7.57691 |
 | `concurrency.batch_collector` | large | collected | 117 ms | 0.64 (see facts) | 118 ms | 8.5 MiB | 10.2 MiB | calls 546, simulated_s 3.0073 |
-| `concurrency.best_first_budget` | small | breadth first | 780 us | reference | 784 us | 60.9 KiB | 216.0 KiB | relevant_found 15, of_relevant 173 |
-| `concurrency.best_first_budget` | small | best first | 1.42 ms | 1.82 (see facts) | 1.43 ms | 101.0 KiB | 484.0 KiB | relevant_found 99, of_relevant 173 |
-| `concurrency.best_first_budget` | medium | breadth first | 8.24 ms | reference | 8.33 ms | 773.1 KiB | 752.0 KiB | relevant_found 172, of_relevant 1635 |
-| `concurrency.best_first_budget` | medium | best first | 18.1 ms | 2.20 (see facts) | 18.6 ms | 1.1 MiB | 912.0 KiB | relevant_found 995, of_relevant 1635 |
-| `concurrency.best_first_budget` | large | breadth first | 34.4 ms | reference | 36.1 ms | 2.7 MiB | 1.7 MiB | relevant_found 401, of_relevant 4896 |
-| `concurrency.best_first_budget` | large | best first | 76.2 ms | 2.22 (see facts) | 77 ms | 4.1 MiB | 2.2 MiB | relevant_found 2988, of_relevant 4896 |
-| `concurrency.bounded_executor` | small | plain pool | 5.56 ms | reference | 10.4 ms | 5.9 MiB | 5.7 MiB | peak_waiting 91 |
-| `concurrency.bounded_executor` | small | bounded, 4 waiting | 19.2 ms | 3.45 (see facts) | 25 ms | 552.6 KiB | 788.0 KiB | peak_waiting 3 |
-| `concurrency.bounded_executor` | small | bounded, 32 waiting | 18.6 ms | 3.35 (see facts) | 23.5 ms | 2.3 MiB | 2.1 MiB | peak_waiting 2 |
-| `concurrency.bounded_executor` | medium | plain pool | 30.7 ms | reference | 75.5 ms | 59.8 MiB | 52.2 MiB | peak_waiting 410 |
-| `concurrency.bounded_executor` | medium | bounded, 4 waiting | 38 ms | 1.24 (see facts) | 84.4 ms | 1.1 MiB | 1.0 MiB | peak_waiting 4 |
-| `concurrency.bounded_executor` | medium | bounded, 32 waiting | 34.1 ms | 1.11 (see facts) | 80.4 ms | 4.5 MiB | 4.4 MiB | peak_waiting 32 |
-| `concurrency.bounded_executor` | large | plain pool | 207 ms | reference | 423 ms | 338.9 MiB | 280.1 MiB | peak_waiting 1173 |
-| `concurrency.bounded_executor` | large | bounded, 4 waiting | 99.8 ms | 0.48 (see facts) | 354 ms | 2.2 MiB | 3.1 MiB | peak_waiting 4 |
-| `concurrency.bounded_executor` | large | bounded, 32 waiting | 98.9 ms | 0.48 (see facts) | 354 ms | 9.0 MiB | 9.3 MiB | peak_waiting 32 |
-| `concurrency.bounded_pipeline` | small | endless queue | 2.95 ms | reference | 2.95 ms | 859.7 KiB | 992.0 KiB | peak_queued 49, peak_open 100 |
-| `concurrency.bounded_pipeline` | small | limited, ordered | 3.01 ms | 1.02 (see facts) | 3.03 ms | 221.5 KiB | 508.0 KiB | peak_queued 8, peak_open 12 |
-| `concurrency.bounded_pipeline` | small | limited, any order | 3 ms | 1.01 (see facts) | 2.98 ms | 221.3 KiB | 416.0 KiB | peak_queued 8, peak_open 12 |
-| `concurrency.bounded_pipeline` | medium | endless queue | 35.8 ms | reference | 36.6 ms | 15.5 MiB | 15.7 MiB | peak_queued 249, peak_open 500 |
-| `concurrency.bounded_pipeline` | medium | limited, ordered | 31.4 ms | 0.88 (see facts) | 32.3 ms | 828.9 KiB | 852.0 KiB | peak_queued 8, peak_open 12 |
-| `concurrency.bounded_pipeline` | medium | limited, any order | 31.9 ms | 0.89 (see facts) | 33.1 ms | 828.7 KiB | 948.0 KiB | peak_queued 8, peak_open 12 |
-| `concurrency.bounded_pipeline` | large | endless queue | 216 ms | reference | 217 ms | 92.3 MiB | 92.7 MiB | peak_queued 1500, peak_open 3000 |
-| `concurrency.bounded_pipeline` | large | limited, ordered | 183 ms | 0.85 (see facts) | 184 ms | 1.1 MiB | 1.3 MiB | peak_queued 8, peak_open 12 |
-| `concurrency.bounded_pipeline` | large | limited, any order | 185 ms | 0.86 (see facts) | 186 ms | 1.1 MiB | 1.2 MiB | peak_queued 8, peak_open 12 |
+| `concurrency.best_first_budget` | small | breadth first | 932 us | reference | 939 us | 60.9 KiB | 180.0 KiB | relevant_found 15, of_relevant 173 |
+| `concurrency.best_first_budget` | small | best first | 1.73 ms | 1.85 (see facts) | 1.72 ms | 101.0 KiB | 408.0 KiB | relevant_found 99, of_relevant 173 |
+| `concurrency.best_first_budget` | medium | breadth first | 9.32 ms | reference | 9.44 ms | 773.1 KiB | 600.0 KiB | relevant_found 172, of_relevant 1635 |
+| `concurrency.best_first_budget` | medium | best first | 19.9 ms | 2.13 (see facts) | 20.1 ms | 1.1 MiB | 768.0 KiB | relevant_found 995, of_relevant 1635 |
+| `concurrency.best_first_budget` | large | breadth first | 36 ms | reference | 37.2 ms | 2.7 MiB | 1.6 MiB | relevant_found 401, of_relevant 4896 |
+| `concurrency.best_first_budget` | large | best first | 82 ms | 2.28 (see facts) | 83.8 ms | 4.1 MiB | 2.2 MiB | relevant_found 2988, of_relevant 4896 |
+| `concurrency.bounded_executor` | small | plain pool | 7.9 ms | reference | 13 ms | 5.9 MiB | 5.2 MiB | peak_waiting 92 |
+| `concurrency.bounded_executor` | small | bounded, 4 waiting | 18 ms | 2.28 (see facts) | 23.7 ms | 542.3 KiB | 380.0 KiB | peak_waiting 4 |
+| `concurrency.bounded_executor` | small | bounded, 32 waiting | 19.2 ms | 2.43 (see facts) | 24.4 ms | 2.3 MiB | 392.0 KiB | peak_waiting 4 |
+| `concurrency.bounded_executor` | medium | plain pool | 33.1 ms | reference | 82.7 ms | 59.8 MiB | 57.7 MiB | peak_waiting 457 |
+| `concurrency.bounded_executor` | medium | bounded, 4 waiting | 48.8 ms | 1.47 (see facts) | 98.2 ms | 1.1 MiB | 416.0 KiB | peak_waiting 4 |
+| `concurrency.bounded_executor` | medium | bounded, 32 waiting | 39.9 ms | 1.20 (see facts) | 87.4 ms | 4.5 MiB | 4.1 MiB | peak_waiting 32 |
+| `concurrency.bounded_executor` | large | plain pool | 236 ms | reference | 489 ms | 307.9 MiB | 326.2 MiB | peak_waiting 1324 |
+| `concurrency.bounded_executor` | large | bounded, 4 waiting | 116 ms | 0.49 (see facts) | 414 ms | 2.2 MiB | 2.0 MiB | peak_waiting 4 |
+| `concurrency.bounded_executor` | large | bounded, 32 waiting | 115 ms | 0.49 (see facts) | 415 ms | 9.0 MiB | 8.9 MiB | peak_waiting 32 |
+| `concurrency.bounded_pipeline` | small | endless queue | 3.25 ms | reference | 3.23 ms | 859.7 KiB | 788.0 KiB | peak_queued 49, peak_open 100 |
+| `concurrency.bounded_pipeline` | small | limited, ordered | 3.37 ms | 1.04 (see facts) | 3.41 ms | 221.5 KiB | 308.0 KiB | peak_queued 8, peak_open 12 |
+| `concurrency.bounded_pipeline` | small | limited, any order | 3.37 ms | 1.04 (see facts) | 3.37 ms | 221.3 KiB | 372.0 KiB | peak_queued 8, peak_open 12 |
+| `concurrency.bounded_pipeline` | medium | endless queue | 37.5 ms | reference | 37.8 ms | 15.5 MiB | 15.6 MiB | peak_queued 249, peak_open 500 |
+| `concurrency.bounded_pipeline` | medium | limited, ordered | 33.3 ms | 0.89 (see facts) | 33.3 ms | 828.9 KiB | 916.0 KiB | peak_queued 8, peak_open 12 |
+| `concurrency.bounded_pipeline` | medium | limited, any order | 33.2 ms | 0.88 (see facts) | 33.3 ms | 828.7 KiB | 936.0 KiB | peak_queued 8, peak_open 12 |
+| `concurrency.bounded_pipeline` | large | endless queue | 226 ms | reference | 225 ms | 92.3 MiB | 92.4 MiB | peak_queued 1500, peak_open 3000 |
+| `concurrency.bounded_pipeline` | large | limited, ordered | 195 ms | 0.86 (see facts) | 197 ms | 1.1 MiB | 1.0 MiB | peak_queued 8, peak_open 12 |
+| `concurrency.bounded_pipeline` | large | limited, any order | 194 ms | 0.86 (see facts) | 195 ms | 1.1 MiB | 952.0 KiB | peak_queued 8, peak_open 12 |
 | `concurrency.bulk_windows` | small | whenever there is work | 50.7 us | reference | 50.5 us | 12.0 KiB | 0 B | pieces_in_busy_hours 132, done_after_hours 50 |
 | `concurrency.bulk_windows` | small | nights and weekends | 914 us | 18.04 (see facts) | 923 us | 15.1 KiB | 80.0 KiB | pieces_in_busy_hours 0, done_after_hours 118 |
 | `concurrency.bulk_windows` | medium | whenever there is work | 484 us | reference | 483 us | 119.4 KiB | 96.0 KiB | pieces_in_busy_hours 900, done_after_hours 500 |
@@ -437,42 +437,42 @@ technique is not its speed but the observed facts.
 | `concurrency.cooperative_slices` | large | slices of 5 ms | 41.2 ms | 1.14 (see facts) | 41.3 ms | 7.9 MiB | 8.2 MiB | longest_gap_ms 5.095 |
 | `concurrency.cooperative_slices` | large | slices of 1 ms | 41.4 ms | 1.14 (see facts) | 41.5 ms | 7.9 MiB | 8.4 MiB | longest_gap_ms 1.014 |
 | `concurrency.cooperative_slices` | large | a pause each item | 120 ms | 3.32 (see facts) | 120 ms | 7.9 MiB | 8.2 MiB | longest_gap_ms 0.115 |
-| `concurrency.cost_estimate` | small | by size in bytes | 5.86 ms | reference | 5.86 ms | 2.9 MiB | 1.8 MiB | misjudged 1, correction 1 |
-| `concurrency.cost_estimate` | small | by unpacked size | 6.05 ms | 1.03 (see facts) | 6.16 ms | 2.9 MiB | 1.8 MiB | misjudged 0, correction 1 |
-| `concurrency.cost_estimate` | small | weight wrong, learning | 6.02 ms | 1.03 (see facts) | 6.05 ms | 2.9 MiB | 1.5 MiB | misjudged 1, correction 2.07 |
-| `concurrency.cost_estimate` | medium | by size in bytes | 39.7 ms | reference | 41.7 ms | 3.2 MiB | 1.0 MiB | misjudged 9, correction 1 |
-| `concurrency.cost_estimate` | medium | by unpacked size | 40.6 ms | 1.02 (see facts) | 40.6 ms | 3.2 MiB | 976.0 KiB | misjudged 0, correction 1 |
-| `concurrency.cost_estimate` | medium | weight wrong, learning | 40 ms | 1.01 (see facts) | 40.1 ms | 3.2 MiB | 844.0 KiB | misjudged 1, correction 2.5 |
-| `concurrency.cost_estimate` | large | by size in bytes | 108 ms | reference | 108 ms | 3.1 MiB | 1.4 MiB | misjudged 42, correction 1 |
-| `concurrency.cost_estimate` | large | by unpacked size | 111 ms | 1.03 (see facts) | 112 ms | 3.1 MiB | 1.2 MiB | misjudged 0, correction 1 |
-| `concurrency.cost_estimate` | large | weight wrong, learning | 112 ms | 1.03 (see facts) | 113 ms | 3.1 MiB | 1.3 MiB | misjudged 0, correction 2.5 |
+| `concurrency.cost_estimate` | small | by size in bytes | 5.29 ms | reference | 5.41 ms | 2.9 MiB | 624.0 KiB | misjudged 1, correction 1 |
+| `concurrency.cost_estimate` | small | by unpacked size | 5.85 ms | 1.11 (see facts) | 5.78 ms | 2.9 MiB | 480.0 KiB | misjudged 0, correction 1 |
+| `concurrency.cost_estimate` | small | weight wrong, learning | 5.71 ms | 1.08 (see facts) | 5.84 ms | 2.9 MiB | 596.0 KiB | misjudged 1, correction 2.07 |
+| `concurrency.cost_estimate` | medium | by size in bytes | 43.1 ms | reference | 42.8 ms | 3.2 MiB | 704.0 KiB | misjudged 9, correction 1 |
+| `concurrency.cost_estimate` | medium | by unpacked size | 43.7 ms | 1.01 (see facts) | 44.3 ms | 3.2 MiB | 708.0 KiB | misjudged 0, correction 1 |
+| `concurrency.cost_estimate` | medium | weight wrong, learning | 43.3 ms | 1.00 (see facts) | 45.3 ms | 3.2 MiB | 856.0 KiB | misjudged 1, correction 2.5 |
+| `concurrency.cost_estimate` | large | by size in bytes | 119 ms | reference | 119 ms | 3.1 MiB | 992.0 KiB | misjudged 42, correction 1 |
+| `concurrency.cost_estimate` | large | by unpacked size | 123 ms | 1.03 (see facts) | 124 ms | 3.1 MiB | 1.1 MiB | misjudged 0, correction 1 |
+| `concurrency.cost_estimate` | large | weight wrong, learning | 123 ms | 1.03 (see facts) | 123 ms | 3.1 MiB | 1.3 MiB | misjudged 0, correction 2.5 |
 | `concurrency.cost_weighted_limit` | small | one per request | 785 us | reference | 788 us | 8.7 KiB | 4.0 KiB | reads_refused 0.911667, work_admitted 173 |
 | `concurrency.cost_weighted_limit` | small | units by cost | 1.44 ms | 1.83 (see facts) | 1.44 ms | 9.8 KiB | 0 B | reads_refused 0.065, work_admitted 651 |
 | `concurrency.cost_weighted_limit` | medium | one per request | 8.06 ms | reference | 8.04 ms | 79.4 KiB | 0 B | reads_refused 0.922333, work_admitted 1856 |
 | `concurrency.cost_weighted_limit` | medium | units by cost | 14.9 ms | 1.85 (see facts) | 14.9 ms | 80.4 KiB | 72.0 KiB | reads_refused 0.0821667, work_admitted 6057 |
 | `concurrency.cost_weighted_limit` | large | one per request | 91.6 ms | reference | 91.7 ms | 737.9 KiB | 396.0 KiB | reads_refused 0.920133, work_admitted 16922 |
 | `concurrency.cost_weighted_limit` | large | units by cost | 161 ms | 1.76 (see facts) | 162 ms | 738.9 KiB | 472.0 KiB | reads_refused 0.0812333, work_admitted 60056 |
-| `concurrency.debounced_job` | small | a run per commit | 2.23 ms | reference | 2.4 ms | 54.6 KiB | 372.0 KiB | runs 60 |
-| `concurrency.debounced_job` | small | a run per window | 1.71 ms | 0.77 | 1.73 ms | 46.3 KiB | 268.0 KiB | runs 28 |
-| `concurrency.debounced_job` | medium | a run per commit | 28.9 ms | reference | 29 ms | 147.1 KiB | 540.0 KiB | runs 400 |
-| `concurrency.debounced_job` | medium | a run per window | 21 ms | 0.73 | 21 ms | 144.3 KiB | 600.0 KiB | runs 234 |
-| `concurrency.debounced_job` | large | a run per commit | 68.6 ms | reference | 68.7 ms | 217.2 KiB | 456.0 KiB | runs 700 |
-| `concurrency.debounced_job` | large | a run per window | 47.5 ms | 0.69 | 48.1 ms | 211.3 KiB | 504.0 KiB | runs 406 |
+| `concurrency.debounced_job` | small | a run per commit | 2.58 ms | reference | 2.6 ms | 54.6 KiB | 316.0 KiB | runs 60 |
+| `concurrency.debounced_job` | small | a run per window | 1.97 ms | 0.76 | 1.99 ms | 46.3 KiB | 380.0 KiB | runs 28 |
+| `concurrency.debounced_job` | medium | a run per commit | 34.9 ms | reference | 35.2 ms | 147.1 KiB | 384.0 KiB | runs 400 |
+| `concurrency.debounced_job` | medium | a run per window | 25.3 ms | 0.73 | 25.5 ms | 144.1 KiB | 476.0 KiB | runs 234 |
+| `concurrency.debounced_job` | large | a run per commit | 81 ms | reference | 81.6 ms | 217.2 KiB | 452.0 KiB | runs 700 |
+| `concurrency.debounced_job` | large | a run per window | 56.1 ms | 0.69 | 56.6 ms | 211.5 KiB | 492.0 KiB | runs 406 |
 | `concurrency.dedicated_thread` | small | lock around each call | 7.1 ms | reference | 7.93 ms | 44.9 KiB | 1.4 MiB | threads_seen 8 |
 | `concurrency.dedicated_thread` | small | owner thread | 20.9 ms | 2.94 (see facts) | 24.3 ms | 80.3 KiB | 1.4 MiB | threads_seen 1 |
 | `concurrency.dedicated_thread` | medium | lock around each call | 29.5 ms | reference | 32.8 ms | 175.1 KiB | 1.6 MiB | threads_seen 9 |
 | `concurrency.dedicated_thread` | medium | owner thread | 91.1 ms | 3.09 (see facts) | 110 ms | 190.6 KiB | 1.5 MiB | threads_seen 1 |
 | `concurrency.dedicated_thread` | large | lock around each call | 72.9 ms | reference | 81 ms | 384.1 KiB | 1.7 MiB | threads_seen 9 |
 | `concurrency.dedicated_thread` | large | owner thread | 223 ms | 3.06 (see facts) | 271 ms | 393.8 KiB | 1.9 MiB | threads_seen 1 |
-| `concurrency.dependency_graph` | small | in series | 1.22 ms | reference | 1.23 ms | 35.6 KiB | 252.0 KiB | simulated_s 55.4844 |
-| `concurrency.dependency_graph` | small | when ready, 4 at a time | 2.74 ms | 2.24 (see facts) | 2.76 ms | 43.2 KiB | 384.0 KiB | simulated_s 16.2002 |
-| `concurrency.dependency_graph` | small | when ready | 2.62 ms | 2.15 (see facts) | 2.63 ms | 75.5 KiB | 424.0 KiB | simulated_s 10.2267 |
-| `concurrency.dependency_graph` | medium | in series | 6.63 ms | reference | 6.68 ms | 226.1 KiB | 608.0 KiB | simulated_s 261.94 |
-| `concurrency.dependency_graph` | medium | when ready, 4 at a time | 13.9 ms | 2.10 (see facts) | 14 ms | 254.3 KiB | 532.0 KiB | simulated_s 66.0458 |
-| `concurrency.dependency_graph` | medium | when ready | 13.7 ms | 2.06 (see facts) | 13.8 ms | 577.6 KiB | 928.0 KiB | simulated_s 11.7729 |
-| `concurrency.dependency_graph` | large | in series | 20 ms | reference | 20 ms | 707.3 KiB | 1.1 MiB | simulated_s 793.99 |
-| `concurrency.dependency_graph` | large | when ready, 4 at a time | 42.1 ms | 2.11 (see facts) | 42.3 ms | 822.7 KiB | 1.2 MiB | simulated_s 203.513 |
-| `concurrency.dependency_graph` | large | when ready | 43.1 ms | 2.16 (see facts) | 45.9 ms | 1.7 MiB | 2.4 MiB | simulated_s 27.526 |
+| `concurrency.dependency_graph` | small | in series | 1.4 ms | reference | 1.41 ms | 35.8 KiB | 352.0 KiB | simulated_s 55.4844 |
+| `concurrency.dependency_graph` | small | when ready, 4 at a time | 3.09 ms | 2.21 (see facts) | 3.14 ms | 43.2 KiB | 156.0 KiB | simulated_s 16.2002 |
+| `concurrency.dependency_graph` | small | when ready | 3 ms | 2.15 (see facts) | 3.03 ms | 75.5 KiB | 264.0 KiB | simulated_s 10.2267 |
+| `concurrency.dependency_graph` | medium | in series | 7.91 ms | reference | 7.96 ms | 226.1 KiB | 568.0 KiB | simulated_s 261.94 |
+| `concurrency.dependency_graph` | medium | when ready, 4 at a time | 16.1 ms | 2.03 (see facts) | 15.9 ms | 254.3 KiB | 516.0 KiB | simulated_s 66.0458 |
+| `concurrency.dependency_graph` | medium | when ready | 15.8 ms | 2.00 (see facts) | 15.8 ms | 577.6 KiB | 852.0 KiB | simulated_s 11.7729 |
+| `concurrency.dependency_graph` | large | in series | 23.7 ms | reference | 24 ms | 707.2 KiB | 1.0 MiB | simulated_s 793.99 |
+| `concurrency.dependency_graph` | large | when ready, 4 at a time | 49.7 ms | 2.10 (see facts) | 50.7 ms | 822.7 KiB | 1.1 MiB | simulated_s 203.513 |
+| `concurrency.dependency_graph` | large | when ready | 50 ms | 2.11 (see facts) | 50.6 ms | 1.7 MiB | 2.3 MiB | simulated_s 27.526 |
 | `concurrency.detached_scope` | small | inherits the request's context | 1.46 ms | reference | 1.47 ms | 154.7 KiB | 396.0 KiB | background_work_done 0, seconds_booked_per_request 1.1 |
 | `concurrency.detached_scope` | small | detached, with an owner | 2.28 ms | 1.56 (see facts) | 2.29 ms | 210.2 KiB | 492.0 KiB | background_work_done 50, seconds_booked_per_request 0.2 |
 | `concurrency.detached_scope` | medium | inherits the request's context | 13.9 ms | reference | 14 ms | 1.4 MiB | 1.6 MiB | background_work_done 0, seconds_booked_per_request 1.1 |
@@ -542,12 +542,12 @@ technique is not its speed but the observed facts.
 | `concurrency.follower_recompute` | large | shared await | 53.6 ms | reference | 54.4 ms | 10.0 MiB | 12.2 MiB | computations 1000, let_down 1750 |
 | `concurrency.follower_recompute` | large | everybody computes | 76.5 ms | 1.43 (see facts) | 76.3 ms | 12.6 MiB | 14.3 MiB | computations 8000, let_down 0 |
 | `concurrency.follower_recompute` | large | guarded | 102 ms | 1.91 (see facts) | 104 ms | 17.9 MiB | 20.5 MiB | computations 1250, let_down 0 |
-| `concurrency.gate_before_pool` | small | wait in the pool | 5.06 ms | reference | 5.08 ms | 308.9 KiB | 668.0 KiB | gate_wait_s 0, pool_wait_s 79.5633, total_wait_s 79.5633, simulated_s 10.3966 |
-| `concurrency.gate_before_pool` | small | gate, then pool | 5.32 ms | 1.05 (see facts) | 5.33 ms | 314.3 KiB | 660.0 KiB | gate_wait_s 79.5633, pool_wait_s 0, total_wait_s 79.5633, simulated_s 10.3966 |
-| `concurrency.gate_before_pool` | medium | wait in the pool | 25.9 ms | reference | 25.9 ms | 1.5 MiB | 1.8 MiB | gate_wait_s 0, pool_wait_s 941.176, total_wait_s 941.176, simulated_s 50.972 |
-| `concurrency.gate_before_pool` | medium | gate, then pool | 27.2 ms | 1.05 (see facts) | 27.4 ms | 1.5 MiB | 1.9 MiB | gate_wait_s 941.176, pool_wait_s 0, total_wait_s 941.176, simulated_s 50.972 |
-| `concurrency.gate_before_pool` | large | wait in the pool | 107 ms | reference | 112 ms | 5.8 MiB | 6.7 MiB | gate_wait_s 0, pool_wait_s 3407.78, total_wait_s 3407.78, simulated_s 200.552 |
-| `concurrency.gate_before_pool` | large | gate, then pool | 111 ms | 1.04 (see facts) | 112 ms | 5.8 MiB | 6.6 MiB | gate_wait_s 3407.78, pool_wait_s 0, total_wait_s 3407.78, simulated_s 200.552 |
+| `concurrency.gate_before_pool` | small | wait in the pool | 5.94 ms | reference | 5.85 ms | 308.9 KiB | 624.0 KiB | gate_wait_s 0, pool_wait_s 79.5633, total_wait_s 79.5633, simulated_s 10.3966 |
+| `concurrency.gate_before_pool` | small | gate, then pool | 6.05 ms | 1.02 (see facts) | 6.15 ms | 314.3 KiB | 672.0 KiB | gate_wait_s 79.5633, pool_wait_s 0, total_wait_s 79.5633, simulated_s 10.3966 |
+| `concurrency.gate_before_pool` | medium | wait in the pool | 29 ms | reference | 28.8 ms | 1.5 MiB | 2.0 MiB | gate_wait_s 0, pool_wait_s 941.176, total_wait_s 941.176, simulated_s 50.972 |
+| `concurrency.gate_before_pool` | medium | gate, then pool | 30.1 ms | 1.04 (see facts) | 30.4 ms | 1.5 MiB | 1.9 MiB | gate_wait_s 941.176, pool_wait_s 0, total_wait_s 941.176, simulated_s 50.972 |
+| `concurrency.gate_before_pool` | large | wait in the pool | 125 ms | reference | 128 ms | 5.8 MiB | 6.2 MiB | gate_wait_s 0, pool_wait_s 3407.78, total_wait_s 3407.78, simulated_s 200.552 |
+| `concurrency.gate_before_pool` | large | gate, then pool | 128 ms | 1.03 (see facts) | 126 ms | 5.8 MiB | 6.2 MiB | gate_wait_s 3407.78, pool_wait_s 0, total_wait_s 3407.78, simulated_s 200.552 |
 | `concurrency.group_verdict` | small | judge all | 8.31 ms | reference | 8.32 ms | 21.1 KiB | 180.0 KiB | judge_calls 600, wrong_elsewhere 0 |
 | `concurrency.group_verdict` | small | judge a sample | 7.08 ms | 0.85 | 7.08 ms | 24.0 KiB | 116.0 KiB | judge_calls 411, wrong_elsewhere 0 |
 | `concurrency.group_verdict` | medium | judge all | 24.6 ms | reference | 24.6 ms | 44.8 KiB | 100.0 KiB | judge_calls 1800, wrong_elsewhere 0 |
@@ -608,12 +608,12 @@ technique is not its speed but the observed facts.
 | `concurrency.latest_only` | medium | latest only | 11.2 ms | 0.56 | 11.2 ms | 18.5 KiB | 256.0 KiB | right_at_the_end 1, work_steps 682, published 44 |
 | `concurrency.latest_only` | large | run all | 74.6 ms | reference | 75.4 ms | 31.4 KiB | 476.0 KiB | right_at_the_end 0.313333, work_steps 6000, published 1200 |
 | `concurrency.latest_only` | large | latest only | 40.3 ms | 0.54 | 40.4 ms | 18.6 KiB | 428.0 KiB | right_at_the_end 1, work_steps 2420, published 165 |
-| `concurrency.layered_limits` | small | widest first | 6.05 ms | reference | 6.07 ms | 114.7 KiB | 0 B | ordinary_allowed 0.285, flood_allowed 0.00725 |
-| `concurrency.layered_limits` | small | narrowest first | 8.69 ms | 1.43 (see facts) | 8.75 ms | 112.4 KiB | 0 B | ordinary_allowed 1, flood_allowed 0.00725 |
-| `concurrency.layered_limits` | medium | widest first | 16.5 ms | reference | 16.6 ms | 257.3 KiB | 188.0 KiB | ordinary_allowed 0.18375, flood_allowed 0.00408333 |
-| `concurrency.layered_limits` | medium | narrowest first | 24.4 ms | 1.48 (see facts) | 25.6 ms | 268.0 KiB | 84.0 KiB | ordinary_allowed 1, flood_allowed 0.00408333 |
-| `concurrency.layered_limits` | large | widest first | 43.2 ms | reference | 43.2 ms | 596.9 KiB | 0 B | ordinary_allowed 0.13875, flood_allowed 0.00278125 |
-| `concurrency.layered_limits` | large | narrowest first | 63.7 ms | 1.47 (see facts) | 64.6 ms | 613.7 KiB | 400.0 KiB | ordinary_allowed 1, flood_allowed 0.00278125 |
+| `concurrency.layered_limits` | small | widest first | 7.54 ms | reference | 7.59 ms | 114.7 KiB | 88.0 KiB | ordinary_allowed 0.285, flood_allowed 0.00725 |
+| `concurrency.layered_limits` | small | narrowest first | 10.3 ms | 1.36 (see facts) | 10.4 ms | 112.4 KiB | 104.0 KiB | ordinary_allowed 1, flood_allowed 0.00725 |
+| `concurrency.layered_limits` | medium | widest first | 20.4 ms | reference | 20.6 ms | 257.3 KiB | 100.0 KiB | ordinary_allowed 0.18375, flood_allowed 0.00408333 |
+| `concurrency.layered_limits` | medium | narrowest first | 30.3 ms | 1.48 (see facts) | 30.6 ms | 268.0 KiB | 108.0 KiB | ordinary_allowed 1, flood_allowed 0.00408333 |
+| `concurrency.layered_limits` | large | widest first | 54.9 ms | reference | 56.3 ms | 596.9 KiB | 40.0 KiB | ordinary_allowed 0.13875, flood_allowed 0.00278125 |
+| `concurrency.layered_limits` | large | narrowest first | 78.6 ms | 1.43 (see facts) | 78.4 ms | 613.7 KiB | 408.0 KiB | ordinary_allowed 1, flood_allowed 0.00278125 |
 | `concurrency.learned_quota` | small | guess 30 | 4.53 ms | reference | 4.55 ms | 48.9 KiB | 392.0 KiB | sent 401, refused 2, simulated_min 11.3485 |
 | `concurrency.learned_quota` | small | learn | 4.54 ms | 1.00 (see facts) | 4.55 ms | 49.3 KiB | 464.0 KiB | sent 406, refused 7, simulated_min 3.40444 |
 | `concurrency.learned_quota` | medium | guess 30 | 22 ms | reference | 22.2 ms | 123.0 KiB | 412.0 KiB | sent 2018, refused 19, simulated_min 60.3487 |
@@ -635,12 +635,12 @@ technique is not its speed but the observed facts.
 | `concurrency.library_thread_caps` | medium | share of the cores | 29.6 ms | 0.87 (see facts) | 58 ms | 106.5 KiB | 444.0 KiB | library_threads 8 |
 | `concurrency.library_thread_caps` | large | environment as it is | 166 ms | reference | 330 ms | 535.4 KiB | 1.0 MiB | library_threads 40 |
 | `concurrency.library_thread_caps` | large | share of the cores | 164 ms | 0.99 (see facts) | 332 ms | 458.3 KiB | 840.0 KiB | library_threads 8 |
-| `concurrency.load_dependent_effort` | small | fixed effort | 2.92 ms | reference | 2.93 ms | 41.0 KiB | 188.0 KiB | refused 32, full_effort 1, p95_wait_s 4.76732 |
-| `concurrency.load_dependent_effort` | small | by load | 3.69 ms | 1.26 (see facts) | 3.7 ms | 30.1 KiB | 180.0 KiB | refused 0, full_effort 0.18, p95_wait_s 1.2 |
-| `concurrency.load_dependent_effort` | medium | fixed effort | 18.4 ms | reference | 18.4 ms | 55.0 KiB | 424.0 KiB | refused 352, full_effort 1, p95_wait_s 4.77798 |
-| `concurrency.load_dependent_effort` | medium | by load | 26.7 ms | 1.45 (see facts) | 26.7 ms | 60.2 KiB | 300.0 KiB | refused 0, full_effort 0.19375, p95_wait_s 1.2 |
-| `concurrency.load_dependent_effort` | large | fixed effort | 86.3 ms | reference | 86.6 ms | 125.9 KiB | 416.0 KiB | refused 1784, full_effort 1, p95_wait_s 4.78489 |
-| `concurrency.load_dependent_effort` | large | by load | 127 ms | 1.47 (see facts) | 131 ms | 193.2 KiB | 524.0 KiB | refused 3, full_effort 0.195647, p95_wait_s 1.2 |
+| `concurrency.load_dependent_effort` | small | fixed effort | 3.3 ms | reference | 3.3 ms | 39.5 KiB | 348.0 KiB | refused 32, full_effort 1, p95_wait_s 4.76732 |
+| `concurrency.load_dependent_effort` | small | by load | 4.09 ms | 1.24 (see facts) | 4.09 ms | 30.1 KiB | 452.0 KiB | refused 0, full_effort 0.18, p95_wait_s 1.2 |
+| `concurrency.load_dependent_effort` | medium | fixed effort | 19.6 ms | reference | 19.9 ms | 56.0 KiB | 412.0 KiB | refused 352, full_effort 1, p95_wait_s 4.77798 |
+| `concurrency.load_dependent_effort` | medium | by load | 28.8 ms | 1.47 (see facts) | 28.4 ms | 60.8 KiB | 400.0 KiB | refused 0, full_effort 0.19375, p95_wait_s 1.2 |
+| `concurrency.load_dependent_effort` | large | fixed effort | 95.3 ms | reference | 94.7 ms | 125.9 KiB | 388.0 KiB | refused 1784, full_effort 1, p95_wait_s 4.78489 |
+| `concurrency.load_dependent_effort` | large | by load | 138 ms | 1.44 (see facts) | 139 ms | 194.2 KiB | 588.0 KiB | refused 3, full_effort 0.195647, p95_wait_s 1.2 |
 | `concurrency.loops_apart` | small | loops in every replica | 667 us | reference | 672 us | 39.7 KiB | 396.0 KiB | rounds_run 48 |
 | `concurrency.loops_apart` | small | one owner by lease | 40.4 ms | 60.64 (see facts) | 9.32 ms | 101.7 KiB | 1.6 MiB | rounds_run 12 |
 | `concurrency.loops_apart` | medium | loops in every replica | 1.25 ms | reference | 1.24 ms | 46.8 KiB | 284.0 KiB | rounds_run 160 |
@@ -674,18 +674,18 @@ technique is not its speed but the observed facts.
 | `concurrency.overflow_route` | medium | overflow | 29.3 ms | 0.79 (see facts) | 29.3 ms | 2.9 MiB | 3.4 MiB | longest_call_s 5.2, simulated_s 100.2, failed 28, by_preferred 370 |
 | `concurrency.overflow_route` | large | wait for the preferred | 94.2 ms | reference | 94.5 ms | 7.3 MiB | 8.8 MiB | longest_call_s 586, simulated_s 835, failed 560, by_preferred 5000 |
 | `concurrency.overflow_route` | large | overflow | 75.5 ms | 0.80 (see facts) | 75.6 ms | 7.1 MiB | 8.3 MiB | longest_call_s 5.2, simulated_s 250.2, failed 63, by_preferred 946 |
-| `concurrency.owned_tasks` | small | create and forget | 1.68 ms | reference | 1.69 ms | 266.9 KiB | 508.0 KiB | finished 160, errors_reported 0, left_behind 20 |
-| `concurrency.owned_tasks` | small | task owner | 1.61 ms | 0.96 (see facts) | 1.65 ms | 300.2 KiB | 624.0 KiB | finished 160, errors_reported 20, left_behind 0 |
-| `concurrency.owned_tasks` | medium | create and forget | 16.8 ms | reference | 16.8 ms | 2.6 MiB | 3.3 MiB | finished 1600, errors_reported 0, left_behind 200 |
-| `concurrency.owned_tasks` | medium | task owner | 17.3 ms | 1.03 (see facts) | 17.3 ms | 3.0 MiB | 3.8 MiB | finished 1600, errors_reported 200, left_behind 0 |
-| `concurrency.owned_tasks` | large | create and forget | 91.2 ms | reference | 92.8 ms | 13.1 MiB | 15.9 MiB | finished 8000, errors_reported 0, left_behind 1000 |
-| `concurrency.owned_tasks` | large | task owner | 96.9 ms | 1.06 (see facts) | 98.1 ms | 14.8 MiB | 17.5 MiB | finished 8000, errors_reported 1000, left_behind 0 |
-| `concurrency.pipelined_pieces` | small | the whole first | 2.32 ms | reference | 2.37 ms | 24.8 KiB | 304.0 KiB | first_piece_after_s 9.14, done_after_s 12.62, stage_calls 21 |
-| `concurrency.pipelined_pieces` | small | piece by piece | 3.18 ms | 1.37 (see facts) | 3.22 ms | 27.0 KiB | 296.0 KiB | first_piece_after_s 0.62, done_after_s 9.252, stage_calls 30 |
-| `concurrency.pipelined_pieces` | medium | the whole first | 10.7 ms | reference | 10.8 ms | 78.3 KiB | 300.0 KiB | first_piece_after_s 42.58, done_after_s 60.644, stage_calls 98 |
-| `concurrency.pipelined_pieces` | medium | piece by piece | 14.3 ms | 1.33 (see facts) | 14.3 ms | 78.5 KiB | 508.0 KiB | first_piece_after_s 0.62, done_after_s 42.52, stage_calls 124 |
-| `concurrency.pipelined_pieces` | large | the whole first | 44.1 ms | reference | 44.6 ms | 286.0 KiB | 460.0 KiB | first_piece_after_s 170.26, done_after_s 246.72, stage_calls 420 |
-| `concurrency.pipelined_pieces` | large | piece by piece | 58.4 ms | 1.33 (see facts) | 60.1 ms | 286.3 KiB | 324.0 KiB | first_piece_after_s 0.62, done_after_s 170.252, stage_calls 543 |
+| `concurrency.owned_tasks` | small | create and forget | 1.92 ms | reference | 1.91 ms | 266.9 KiB | 528.0 KiB | finished 160, errors_reported 0, left_behind 20 |
+| `concurrency.owned_tasks` | small | task owner | 1.86 ms | 0.97 (see facts) | 1.83 ms | 300.2 KiB | 640.0 KiB | finished 160, errors_reported 20, left_behind 0 |
+| `concurrency.owned_tasks` | medium | create and forget | 19.3 ms | reference | 19.5 ms | 2.6 MiB | 3.2 MiB | finished 1600, errors_reported 0, left_behind 200 |
+| `concurrency.owned_tasks` | medium | task owner | 19.6 ms | 1.01 (see facts) | 19.8 ms | 3.0 MiB | 3.6 MiB | finished 1600, errors_reported 200, left_behind 0 |
+| `concurrency.owned_tasks` | large | create and forget | 106 ms | reference | 107 ms | 13.1 MiB | 15.6 MiB | finished 8000, errors_reported 0, left_behind 1000 |
+| `concurrency.owned_tasks` | large | task owner | 111 ms | 1.05 (see facts) | 111 ms | 14.8 MiB | 17.3 MiB | finished 8000, errors_reported 1000, left_behind 0 |
+| `concurrency.pipelined_pieces` | small | the whole first | 2.8 ms | reference | 2.84 ms | 24.8 KiB | 332.0 KiB | first_piece_after_s 9.14, done_after_s 12.62, stage_calls 21 |
+| `concurrency.pipelined_pieces` | small | piece by piece | 3.81 ms | 1.36 (see facts) | 3.81 ms | 26.8 KiB | 308.0 KiB | first_piece_after_s 0.62, done_after_s 9.252, stage_calls 30 |
+| `concurrency.pipelined_pieces` | medium | the whole first | 12.6 ms | reference | 12.9 ms | 78.3 KiB | 332.0 KiB | first_piece_after_s 42.58, done_after_s 60.644, stage_calls 98 |
+| `concurrency.pipelined_pieces` | medium | piece by piece | 16.7 ms | 1.33 (see facts) | 16.7 ms | 78.5 KiB | 304.0 KiB | first_piece_after_s 0.62, done_after_s 42.52, stage_calls 124 |
+| `concurrency.pipelined_pieces` | large | the whole first | 52.8 ms | reference | 52.8 ms | 286.0 KiB | 392.0 KiB | first_piece_after_s 170.26, done_after_s 246.72, stage_calls 420 |
+| `concurrency.pipelined_pieces` | large | piece by piece | 68.8 ms | 1.30 (see facts) | 69.6 ms | 286.3 KiB | 328.0 KiB | first_piece_after_s 0.62, done_after_s 170.252, stage_calls 543 |
 | `concurrency.plateau_stop` | small | 40 rounds | 443 us | reference | 443 us | 5.2 KiB | 32.0 KiB | rounds 40, failures_left 105 |
 | `concurrency.plateau_stop` | small | stop on a plateau | 206 us | 0.47 | 209 us | 9.2 KiB | 4.0 KiB | rounds 7, failures_left 19 |
 | `concurrency.plateau_stop` | medium | 40 rounds | 4.8 ms | reference | 4.84 ms | 19.3 KiB | 0 B | rounds 40, failures_left 1029 |
@@ -830,12 +830,12 @@ technique is not its speed but the observed facts.
 | `concurrency.two_lanes` | medium | lanes of 2 + 2 | 13.8 ms | 1.11 (see facts) | 13.8 ms | 575.6 KiB | 884.0 KiB | light_median 512, light_worst 1047, all_done 2410, escalated 8 |
 | `concurrency.two_lanes` | large | one lane of 4 | 52.9 ms | reference | 53.2 ms | 2.7 MiB | 3.2 MiB | light_median 3560, light_worst 6800, all_done 7168, escalated 0 |
 | `concurrency.two_lanes` | large | lanes of 2 + 2 | 57.6 ms | 1.09 (see facts) | 57.9 ms | 2.7 MiB | 3.3 MiB | light_median 2390, light_worst 4828, all_done 9521, escalated 27 |
-| `concurrency.visible_cpu_override` | small | pool sized by the host | 23.3 ms | reference | 15.7 ms | 195.2 KiB | 528.0 KiB | threads 32, peak_waiting 8, longest_wait_ms 6 |
-| `concurrency.visible_cpu_override` | small | pool sized by the container | 41.6 ms | 1.79 (see facts) | 9.74 ms | 99.0 KiB | 300.0 KiB | threads 6, peak_waiting 34, longest_wait_ms 31.5 |
-| `concurrency.visible_cpu_override` | medium | pool sized by the host | 34.4 ms | reference | 22.8 ms | 297.1 KiB | 512.0 KiB | threads 32, peak_waiting 68, longest_wait_ms 16.5 |
-| `concurrency.visible_cpu_override` | medium | pool sized by the container | 95.6 ms | 2.78 (see facts) | 19.1 ms | 206.5 KiB | 392.0 KiB | threads 6, peak_waiting 94, longest_wait_ms 85.9 |
-| `concurrency.visible_cpu_override` | large | pool sized by the host | 67.9 ms | reference | 47.5 ms | 656.1 KiB | 712.0 KiB | threads 32, peak_waiting 268, longest_wait_ms 48.1 |
-| `concurrency.visible_cpu_override` | large | pool sized by the container | 273 ms | 4.02 (see facts) | 54.9 ms | 565.7 KiB | 468.0 KiB | threads 6, peak_waiting 294, longest_wait_ms 258.1 |
+| `concurrency.visible_cpu_override` | small | pool sized by the host | 23.8 ms | reference | 15.1 ms | 195.2 KiB | 480.0 KiB | threads 32, peak_waiting 8, longest_wait_ms 6.1 |
+| `concurrency.visible_cpu_override` | small | pool sized by the container | 41.2 ms | 1.73 (see facts) | 10.1 ms | 99.0 KiB | 332.0 KiB | threads 6, peak_waiting 34, longest_wait_ms 31.7 |
+| `concurrency.visible_cpu_override` | medium | pool sized by the host | 34.9 ms | reference | 22.5 ms | 296.1 KiB | 496.0 KiB | threads 32, peak_waiting 68, longest_wait_ms 16.2 |
+| `concurrency.visible_cpu_override` | medium | pool sized by the container | 94.8 ms | 2.72 (see facts) | 19.4 ms | 206.5 KiB | 260.0 KiB | threads 6, peak_waiting 94, longest_wait_ms 85.3 |
+| `concurrency.visible_cpu_override` | large | pool sized by the host | 71 ms | reference | 48 ms | 655.1 KiB | 640.0 KiB | threads 32, peak_waiting 268, longest_wait_ms 47.6 |
+| `concurrency.visible_cpu_override` | large | pool sized by the container | 273 ms | 3.84 (see facts) | 53.3 ms | 565.7 KiB | 484.0 KiB | threads 6, peak_waiting 294, longest_wait_ms 258.1 |
 | `concurrency.waiting_room` | small | let everybody in | 13.8 ms | reference | 14 ms | 160.3 KiB | 476.0 KiB | finished 28, refused_early 0, failed_midway 52, wasted_work_s 42.3809 |
 | `concurrency.waiting_room` | small | waiting room | 3.87 ms | 0.28 (see facts) | 3.93 ms | 146.1 KiB | 516.0 KiB | finished 72, refused_early 8, failed_midway 0, wasted_work_s 0 |
 | `concurrency.waiting_room` | medium | let everybody in | 36.2 ms | reference | 36.4 ms | 336.2 KiB | 640.0 KiB | finished 27, refused_early 0, failed_midway 173, wasted_work_s 102.578 |
@@ -848,21 +848,21 @@ technique is not its speed but the observed facts.
 | `concurrency.warm_child` | medium | a warm child | 42.2 ms | 0.24 | 1.2 ms | 65.7 KiB | 216.0 KiB | - |
 | `concurrency.warm_child` | large | a process per job | 283 ms | reference | 4.28 ms | 94.0 KiB | 0 B | - |
 | `concurrency.warm_child` | large | a warm child | 43.7 ms | 0.15 | 1.44 ms | 65.7 KiB | 200.0 KiB | - |
-| `concurrency.yield_to_foreground` | small | always 1 | 10.1 ms | reference | 10.1 ms | 87.0 KiB | 412.0 KiB | bulk_done_after_s 30, live_call_ms 200 |
-| `concurrency.yield_to_foreground` | small | always 8 | 3.09 ms | 0.31 (see facts) | 3.24 ms | 99.2 KiB | 516.0 KiB | bulk_done_after_s 4, live_call_ms 780 |
-| `concurrency.yield_to_foreground` | small | follows the live calls | 10.9 ms | 1.09 (see facts) | 10.9 ms | 101.9 KiB | 540.0 KiB | bulk_done_after_s 20.5, live_call_ms 235.467 |
-| `concurrency.yield_to_foreground` | medium | always 1 | 31.3 ms | reference | 31.4 ms | 338.7 KiB | 720.0 KiB | bulk_done_after_s 150, live_call_ms 200 |
-| `concurrency.yield_to_foreground` | medium | always 8 | 12.3 ms | 0.39 (see facts) | 12.3 ms | 352.0 KiB | 620.0 KiB | bulk_done_after_s 19, live_call_ms 900 |
-| `concurrency.yield_to_foreground` | medium | follows the live calls | 13.6 ms | 0.44 (see facts) | 13.8 ms | 356.6 KiB | 728.0 KiB | bulk_done_after_s 35.5, live_call_ms 231.41 |
-| `concurrency.yield_to_foreground` | large | always 1 | 106 ms | reference | 108 ms | 1.3 MiB | 1.6 MiB | bulk_done_after_s 600, live_call_ms 200 |
-| `concurrency.yield_to_foreground` | large | always 8 | 26.7 ms | 0.25 (see facts) | 27.1 ms | 1.3 MiB | 1.7 MiB | bulk_done_after_s 75, live_call_ms 890.103 |
-| `concurrency.yield_to_foreground` | large | follows the live calls | 32 ms | 0.30 (see facts) | 32 ms | 1.3 MiB | 1.6 MiB | bulk_done_after_s 108.5, live_call_ms 219.244 |
-| `database.batch_insert` | small | commit per row | 7.17 ms | reference | 3.19 ms | 75.9 KiB | 232.0 KiB | commits 200 |
-| `database.batch_insert` | small | one transaction | 839 us | 0.12 | 673 us | 76.4 KiB | 360.0 KiB | commits 1 |
-| `database.batch_insert` | medium | commit per row | 52.3 ms | reference | 24.1 ms | 597.9 KiB | 772.0 KiB | commits 1500 |
-| `database.batch_insert` | medium | one transaction | 5.68 ms | 0.11 | 4.99 ms | 590.2 KiB | 820.0 KiB | commits 1 |
-| `database.batch_insert` | large | commit per row | 205 ms | reference | 100 ms | 2.3 MiB | 3.5 MiB | commits 6000 |
-| `database.batch_insert` | large | one transaction | 22.9 ms | 0.11 | 20.7 ms | 2.3 MiB | 3.4 MiB | commits 1 |
+| `concurrency.yield_to_foreground` | small | always 1 | 11.3 ms | reference | 11.4 ms | 86.8 KiB | 348.0 KiB | bulk_done_after_s 30, live_call_ms 200 |
+| `concurrency.yield_to_foreground` | small | always 8 | 3.59 ms | 0.32 (see facts) | 3.62 ms | 99.2 KiB | 436.0 KiB | bulk_done_after_s 4, live_call_ms 780 |
+| `concurrency.yield_to_foreground` | small | follows the live calls | 12.7 ms | 1.12 (see facts) | 12.8 ms | 101.9 KiB | 532.0 KiB | bulk_done_after_s 20.5, live_call_ms 235.467 |
+| `concurrency.yield_to_foreground` | medium | always 1 | 36.4 ms | reference | 35.8 ms | 338.7 KiB | 696.0 KiB | bulk_done_after_s 150, live_call_ms 200 |
+| `concurrency.yield_to_foreground` | medium | always 8 | 13.9 ms | 0.38 (see facts) | 13.9 ms | 352.0 KiB | 768.0 KiB | bulk_done_after_s 19, live_call_ms 900 |
+| `concurrency.yield_to_foreground` | medium | follows the live calls | 15.8 ms | 0.43 (see facts) | 15.8 ms | 356.6 KiB | 752.0 KiB | bulk_done_after_s 35.5, live_call_ms 231.41 |
+| `concurrency.yield_to_foreground` | large | always 1 | 124 ms | reference | 124 ms | 1.3 MiB | 1.6 MiB | bulk_done_after_s 600, live_call_ms 200 |
+| `concurrency.yield_to_foreground` | large | always 8 | 31.1 ms | 0.25 (see facts) | 31 ms | 1.3 MiB | 1.7 MiB | bulk_done_after_s 75, live_call_ms 890.103 |
+| `concurrency.yield_to_foreground` | large | follows the live calls | 37.1 ms | 0.30 (see facts) | 37 ms | 1.3 MiB | 1.6 MiB | bulk_done_after_s 108.5, live_call_ms 219.244 |
+| `database.batch_insert` | small | commit per row | 6.54 ms | reference | 3.05 ms | 75.9 KiB | 76.0 KiB | commits 200 |
+| `database.batch_insert` | small | one transaction | 904 us | 0.14 | 739 us | 76.4 KiB | 124.0 KiB | commits 1 |
+| `database.batch_insert` | medium | commit per row | 52.6 ms | reference | 23.8 ms | 597.9 KiB | 752.0 KiB | commits 1500 |
+| `database.batch_insert` | medium | one transaction | 5.97 ms | 0.11 | 5.13 ms | 590.2 KiB | 712.0 KiB | commits 1 |
+| `database.batch_insert` | large | commit per row | 672 ms | reference | 126 ms | 2.3 MiB | 3.0 MiB | commits 6000 |
+| `database.batch_insert` | large | one transaction | 42.4 ms | 0.06 | 23.1 ms | 2.3 MiB | 3.0 MiB | commits 1 |
 | `database.batched_cursor` | small | fetchall | 4.68 ms | reference | 4.69 ms | 1.3 MiB | 604.0 KiB | rows_held 2000 |
 | `database.batched_cursor` | small | batches of 500 | 4.71 ms | 1.01 (see facts) | 4.71 ms | 692.4 KiB | 0 B | rows_held 500 |
 | `database.batched_cursor` | medium | fetchall | 48.4 ms | reference | 48.3 ms | 13.5 MiB | 13.3 MiB | rows_held 20000 |
@@ -875,15 +875,15 @@ technique is not its speed but the observed facts.
 | `database.bounded_lock_wait` | medium | short waits | 224 ms | 1.02 (see facts) | 36.1 ms | 22.0 KiB | 0 B | longest_read_ms 6.3111, reads 182 |
 | `database.bounded_lock_wait` | large | wait for the lock | 616 ms | reference | 3.91 ms | 20.1 KiB | 176.0 KiB | longest_read_ms 605.83, reads 2 |
 | `database.bounded_lock_wait` | large | short waits | 618 ms | 1.00 (see facts) | 98.4 ms | 22.2 KiB | 0 B | longest_read_ms 6.24038, reads 586 |
-| `database.bulk_copy` | small | executemany | 8.76 ms | reference | 3.08 ms | 34.2 KiB | 84.0 KiB | - |
-| `database.bulk_copy` | small | copy, text | 8.46 ms | 0.97 | 1.18 ms | 25.4 KiB | 0 B | - |
-| `database.bulk_copy` | small | copy, binary | 8.39 ms | 0.96 | 1.05 ms | 26.1 KiB | 0 B | - |
-| `database.bulk_copy` | medium | executemany | 32.7 ms | reference | 25.1 ms | 105.8 KiB | 128.0 KiB | - |
-| `database.bulk_copy` | medium | copy, text | 14.5 ms | 0.44 | 3.15 ms | 44.1 KiB | 284.0 KiB | - |
-| `database.bulk_copy` | medium | copy, binary | 14.6 ms | 0.45 | 1.84 ms | 45.6 KiB | 0 B | - |
-| `database.bulk_copy` | large | executemany | 70.9 ms | reference | 62.2 ms | 114.4 KiB | 304.0 KiB | - |
-| `database.bulk_copy` | large | copy, text | 24.5 ms | 0.35 | 9.29 ms | 46.5 KiB | 536.0 KiB | - |
-| `database.bulk_copy` | large | copy, binary | 22.4 ms | 0.32 | 3.43 ms | 45.7 KiB | 360.0 KiB | - |
+| `database.bulk_copy` | small | executemany | 8.86 ms | reference | 2.97 ms | 34.2 KiB | 52.0 KiB | - |
+| `database.bulk_copy` | small | copy, text | 8.39 ms | 0.95 | 1.23 ms | 26.3 KiB | 184.0 KiB | - |
+| `database.bulk_copy` | small | copy, binary | 9.58 ms | 1.08 | 1.3 ms | 26.1 KiB | 0 B | - |
+| `database.bulk_copy` | medium | executemany | 33.6 ms | reference | 27.8 ms | 110.5 KiB | 0 B | - |
+| `database.bulk_copy` | medium | copy, text | 14.4 ms | 0.43 | 3.63 ms | 44.4 KiB | 0 B | - |
+| `database.bulk_copy` | medium | copy, binary | 14.3 ms | 0.43 | 1.68 ms | 45.6 KiB | 64.0 KiB | - |
+| `database.bulk_copy` | large | executemany | 86.5 ms | reference | 74 ms | 114.6 KiB | 92.0 KiB | - |
+| `database.bulk_copy` | large | copy, text | 26.1 ms | 0.30 | 10 ms | 45.0 KiB | 164.0 KiB | - |
+| `database.bulk_copy` | large | copy, binary | 25.3 ms | 0.29 | 4.27 ms | 45.7 KiB | 128.0 KiB | - |
 | `database.bulk_update` | small | one by one | 804 us | reference | 807 us | 18.6 KiB | 88.0 KiB | statements 500 |
 | `database.bulk_update` | small | joined list | 1.03 ms | 1.28 (see facts) | 1.03 ms | 127.1 KiB | 380.0 KiB | statements 5 |
 | `database.bulk_update` | medium | one by one | 8.21 ms | reference | 8.22 ms | 18.8 KiB | 392.0 KiB | statements 5000 |
@@ -905,24 +905,24 @@ technique is not its speed but the observed facts.
 | `database.checkout_check` | large | no check | 23.7 ms | reference | 23.7 ms | 444.5 KiB | 832.0 KiB | failed_calls 100, extra_statements 0 |
 | `database.checkout_check` | large | check every time | 50.7 ms | 2.14 (see facts) | 50.8 ms | 531.7 KiB | 676.0 KiB | failed_calls 0, extra_statements 4100 |
 | `database.checkout_check` | large | check after 30 s idle | 27.3 ms | 1.15 (see facts) | 27.3 ms | 531.7 KiB | 836.0 KiB | failed_calls 0, extra_statements 100 |
-| `database.choose_then_open` | small | join, then cut | 1.04 ms | reference | 1.04 ms | 39.0 KiB | 160.0 KiB | vm_steps 36000 |
-| `database.choose_then_open` | small | cut, then join | 302 us | 0.29 | 307 us | 39.6 KiB | 320.0 KiB | vm_steps 24000 |
-| `database.choose_then_open` | medium | join, then cut | 5.32 ms | reference | 5.61 ms | 39.4 KiB | 324.0 KiB | vm_steps 175000 |
-| `database.choose_then_open` | medium | cut, then join | 1.42 ms | 0.27 | 1.43 ms | 40.0 KiB | 320.0 KiB | vm_steps 121000 |
-| `database.choose_then_open` | large | join, then cut | 19 ms | reference | 19 ms | 39.0 KiB | 148.0 KiB | vm_steps 523000 |
-| `database.choose_then_open` | large | cut, then join | 4.36 ms | 0.23 | 4.45 ms | 39.5 KiB | 4.0 KiB | vm_steps 360000 |
+| `database.choose_then_open` | small | join, then cut | 1.21 ms | reference | 1.23 ms | 39.0 KiB | 160.0 KiB | vm_steps 36000 |
+| `database.choose_then_open` | small | cut, then join | 381 us | 0.31 | 379 us | 39.6 KiB | 156.0 KiB | vm_steps 24000 |
+| `database.choose_then_open` | medium | join, then cut | 6 ms | reference | 5.92 ms | 39.4 KiB | 324.0 KiB | vm_steps 175000 |
+| `database.choose_then_open` | medium | cut, then join | 1.64 ms | 0.27 | 1.62 ms | 40.0 KiB | 28.0 KiB | vm_steps 121000 |
+| `database.choose_then_open` | large | join, then cut | 18.1 ms | reference | 18.3 ms | 39.0 KiB | 0 B | vm_steps 523000 |
+| `database.choose_then_open` | large | cut, then join | 4.81 ms | 0.26 | 4.85 ms | 39.5 KiB | 0 B | vm_steps 360000 |
 | `database.clean_return` | small | trust | 1.12 ms | reference | 1.15 ms | 20.9 KiB | 944.0 KiB | surprises 11, discarded 0 |
 | `database.clean_return` | small | proven clean | 4.61 ms | 4.11 (see facts) | 4.7 ms | 32.4 KiB | 1.2 MiB | surprises 0, discarded 0 |
 | `database.clean_return` | medium | trust | 8.56 ms | reference | 8.8 ms | 63.7 KiB | 1.1 MiB | surprises 11, discarded 0 |
 | `database.clean_return` | medium | proven clean | 39 ms | 4.56 (see facts) | 38.9 ms | 71.1 KiB | 1.3 MiB | surprises 0, discarded 0 |
 | `database.clean_return` | large | trust | 24.5 ms | reference | 24.6 ms | 143.7 KiB | 1.2 MiB | surprises 11, discarded 0 |
 | `database.clean_return` | large | proven clean | 112 ms | 4.59 (see facts) | 113 ms | 147.7 KiB | 1.1 MiB | surprises 0, discarded 0 |
-| `database.commit_visibility_mark` | small | highest number | 95 ms | reference | 12.9 ms | 154.0 KiB | 312.0 KiB | rows_missed 15 |
-| `database.commit_visibility_mark` | small | snapshot mark | 119 ms | 1.25 (see facts) | 16.3 ms | 154.3 KiB | 152.0 KiB | rows_missed 0 |
-| `database.commit_visibility_mark` | medium | highest number | 356 ms | reference | 44.3 ms | 154.0 KiB | 0 B | rows_missed 38 |
-| `database.commit_visibility_mark` | medium | snapshot mark | 467 ms | 1.31 (see facts) | 58.5 ms | 154.2 KiB | 132.0 KiB | rows_missed 0 |
-| `database.commit_visibility_mark` | large | highest number | 1.05 s | reference | 141 ms | 164.1 KiB | 64.0 KiB | rows_missed 135 |
-| `database.commit_visibility_mark` | large | snapshot mark | 1.39 s | 1.33 (see facts) | 191 ms | 166.4 KiB | 0 B | rows_missed 0 |
+| `database.commit_visibility_mark` | small | highest number | 105 ms | reference | 14.5 ms | 154.0 KiB | 0 B | rows_missed 15 |
+| `database.commit_visibility_mark` | small | snapshot mark | 119 ms | 1.14 (see facts) | 17.1 ms | 154.3 KiB | 0 B | rows_missed 0 |
+| `database.commit_visibility_mark` | medium | highest number | 364 ms | reference | 46.9 ms | 154.0 KiB | 240.0 KiB | rows_missed 38 |
+| `database.commit_visibility_mark` | medium | snapshot mark | 484 ms | 1.33 (see facts) | 62.6 ms | 154.2 KiB | 0 B | rows_missed 0 |
+| `database.commit_visibility_mark` | large | highest number | 1.2 s | reference | 154 ms | 164.1 KiB | 192.0 KiB | rows_missed 135 |
+| `database.commit_visibility_mark` | large | snapshot mark | 1.53 s | 1.28 (see facts) | 198 ms | 166.4 KiB | 12.0 KiB | rows_missed 0 |
 | `database.condition_not_keys` | small | expanded keys | 2.76 ms | reference | 2.76 ms | 280.5 KiB | 360.0 KiB | values_moved 2979 |
 | `database.condition_not_keys` | small | condition | 39 us | 0.01 | 39.2 us | 4.0 KiB | 176.0 KiB | values_moved 35 |
 | `database.condition_not_keys` | medium | expanded keys | 32.2 ms | reference | 33.1 ms | 2.8 MiB | 2.1 MiB | values_moved 29979 |
@@ -941,12 +941,12 @@ technique is not its speed but the observed facts.
 | `database.convert_without_exceptions` | medium | ask first | 12.2 ms | 0.31 | 174 us | 3.7 KiB | 32.0 KiB | - |
 | `database.convert_without_exceptions` | large | catch the error | 187 ms | reference | 356 us | 3.7 KiB | 48.0 KiB | - |
 | `database.convert_without_exceptions` | large | ask first | 56 ms | 0.30 | 269 us | 3.7 KiB | 0 B | - |
-| `database.copy_pipe` | small | select, insert | 18.8 ms | reference | 6.4 ms | 135.2 KiB | 376.0 KiB | - |
-| `database.copy_pipe` | small | binary pipe | 13.7 ms | 0.73 | 1.84 ms | 79.7 KiB | 0 B | - |
-| `database.copy_pipe` | medium | select, insert | 88.1 ms | reference | 50.7 ms | 963.7 KiB | 1.1 MiB | - |
-| `database.copy_pipe` | medium | binary pipe | 34.4 ms | 0.39 | 6.63 ms | 414.6 KiB | 0 B | - |
-| `database.copy_pipe` | large | select, insert | 316 ms | reference | 203 ms | 973.6 KiB | 1.1 MiB | - |
-| `database.copy_pipe` | large | binary pipe | 102 ms | 0.32 | 21 ms | 415.0 KiB | 228.0 KiB | - |
+| `database.copy_pipe` | small | select, insert | 23.6 ms | reference | 7.67 ms | 135.2 KiB | 0 B | - |
+| `database.copy_pipe` | small | binary pipe | 15.7 ms | 0.66 | 2.18 ms | 79.7 KiB | 0 B | - |
+| `database.copy_pipe` | medium | select, insert | 102 ms | reference | 69.2 ms | 963.8 KiB | 0 B | - |
+| `database.copy_pipe` | medium | binary pipe | 37.5 ms | 0.37 | 7.66 ms | 414.6 KiB | 0 B | - |
+| `database.copy_pipe` | large | select, insert | 384 ms | reference | 280 ms | 972.9 KiB | 0 B | - |
+| `database.copy_pipe` | large | binary pipe | 104 ms | 0.27 | 28.9 ms | 415.0 KiB | 380.0 KiB | - |
 | `database.custom_plan` | small | automatic | 15.3 ms | reference | 1.02 ms | 10.2 KiB | 0 B | generic_plans 5 |
 | `database.custom_plan` | small | custom plan | 7.55 ms | 0.49 | 1.56 ms | 15.9 KiB | 112.0 KiB | generic_plans 0 |
 | `database.custom_plan` | medium | automatic | 42.9 ms | reference | 1.34 ms | 10.2 KiB | 156.0 KiB | generic_plans 5 |
@@ -974,12 +974,12 @@ technique is not its speed but the observed facts.
 | `database.delta_counter` | large | recount | 46.5 ms | reference | 46.8 ms | 22.4 KiB | 0 B | vm_steps 4.8103e+06 |
 | `database.delta_counter` | large | one row per key | 592 us | 0.01 | 594 us | 22.5 KiB | 96.0 KiB | vm_steps 8400 |
 | `database.delta_counter` | large | total and deltas | 707 us | 0.02 | 713 us | 22.8 KiB | 0 B | vm_steps 12800 |
-| `database.diff_write` | small | replace all | 3.77 ms | reference | 2.54 ms | 143.3 KiB | 0 B | rows_written 1200 |
-| `database.diff_write` | small | write changes | 2.37 ms | 0.63 (see facts) | 1.96 ms | 294.8 KiB | 308.0 KiB | rows_written 16 |
-| `database.diff_write` | medium | replace all | 23 ms | reference | 17.5 ms | 1.0 MiB | 1.1 MiB | rows_written 8000 |
-| `database.diff_write` | medium | write changes | 15.3 ms | 0.67 (see facts) | 13.1 ms | 2.0 MiB | 2.6 MiB | rows_written 84 |
-| `database.diff_write` | large | replace all | 99.1 ms | reference | 80.5 ms | 3.6 MiB | 2.2 MiB | rows_written 32000 |
-| `database.diff_write` | large | write changes | 67.8 ms | 0.68 (see facts) | 58.9 ms | 8.2 MiB | 7.5 MiB | rows_written 324 |
+| `database.diff_write` | small | replace all | 4.2 ms | reference | 2.91 ms | 143.3 KiB | 148.0 KiB | rows_written 1200 |
+| `database.diff_write` | small | write changes | 2.86 ms | 0.68 (see facts) | 2.42 ms | 294.8 KiB | 232.0 KiB | rows_written 16 |
+| `database.diff_write` | medium | replace all | 27.6 ms | reference | 21.3 ms | 1.0 MiB | 960.0 KiB | rows_written 8000 |
+| `database.diff_write` | medium | write changes | 19.2 ms | 0.70 (see facts) | 16.2 ms | 2.0 MiB | 2.6 MiB | rows_written 84 |
+| `database.diff_write` | large | replace all | 118 ms | reference | 98.1 ms | 3.6 MiB | 2.5 MiB | rows_written 32000 |
+| `database.diff_write` | large | write changes | 75.8 ms | 0.64 (see facts) | 66.8 ms | 8.2 MiB | 7.6 MiB | rows_written 324 |
 | `database.dirty_refresh` | small | every time | 5.65 ms | reference | 5.66 ms | 14.5 KiB | 40.0 KiB | refreshes 80 |
 | `database.dirty_refresh` | small | after a change | 455 us | 0.08 | 462 us | 22.5 KiB | 60.0 KiB | refreshes 2 |
 | `database.dirty_refresh` | medium | every time | 41.7 ms | reference | 42 ms | 14.5 KiB | 16.0 KiB | refreshes 80 |
@@ -1010,12 +1010,12 @@ technique is not its speed but the observed facts.
 | `database.fenced_write` | medium | lock checked | 84.1 ms | 1.91 (see facts) | 16.4 ms | 17.8 KiB | 0 B | late_writes 0 |
 | `database.fenced_write` | large | lock assumed | 183 ms | reference | 34.3 ms | 19.3 KiB | 300.0 KiB | late_writes 1 |
 | `database.fenced_write` | large | lock checked | 320 ms | 1.75 (see facts) | 60.8 ms | 22.6 KiB | 244.0 KiB | late_writes 0 |
-| `database.force_keyed_probe` | small | planner's choice | 4.65 ms | reference | 180 us | 6.3 KiB | 0 B | - |
-| `database.force_keyed_probe` | small | probe by key | 4.11 ms | 0.88 | 490 us | 8.7 KiB | 0 B | - |
-| `database.force_keyed_probe` | medium | planner's choice | 12.2 ms | reference | 220 us | 6.3 KiB | 8.0 KiB | - |
-| `database.force_keyed_probe` | medium | probe by key | 4.08 ms | 0.33 | 473 us | 8.7 KiB | 0 B | - |
-| `database.force_keyed_probe` | large | planner's choice | 31.2 ms | reference | 289 us | 6.3 KiB | 0 B | - |
-| `database.force_keyed_probe` | large | probe by key | 4.14 ms | 0.13 | 482 us | 8.7 KiB | 0 B | - |
+| `database.force_keyed_probe` | small | planner's choice | 5.2 ms | reference | 212 us | 6.3 KiB | 0 B | - |
+| `database.force_keyed_probe` | small | probe by key | 4.09 ms | 0.79 | 507 us | 8.7 KiB | 0 B | - |
+| `database.force_keyed_probe` | medium | planner's choice | 14.7 ms | reference | 314 us | 6.3 KiB | 0 B | - |
+| `database.force_keyed_probe` | medium | probe by key | 4.06 ms | 0.28 | 536 us | 8.7 KiB | 0 B | - |
+| `database.force_keyed_probe` | large | planner's choice | 37.6 ms | reference | 335 us | 6.3 KiB | 0 B | - |
+| `database.force_keyed_probe` | large | probe by key | 4.11 ms | 0.11 | 493 us | 8.7 KiB | 0 B | - |
 | `database.foreign_key_index` | small | no index | 1.28 ms | reference | 1.28 ms | 1.8 KiB | 0 B | vm_steps 120200 |
 | `database.foreign_key_index` | small | index on reference | 25.6 us | 0.02 | 25.7 us | 1.6 KiB | 0 B | vm_steps 300 |
 | `database.foreign_key_index` | medium | no index | 12.9 ms | reference | 12.8 ms | 1.8 KiB | 0 B | vm_steps 1.2002e+06 |
@@ -1040,12 +1040,12 @@ technique is not its speed but the observed facts.
 | `database.idle_transaction_limit` | medium | limit | 160 ms | 0.28 (see facts) | 14.3 ms | 22.5 KiB | 272.0 KiB | gave_up 0, mean_wait_ms 51.9609 |
 | `database.idle_transaction_limit` | large | no limit | 999 ms | reference | 22.7 ms | 24.0 KiB | 0 B | gave_up 3, mean_wait_ms 307.31 |
 | `database.idle_transaction_limit` | large | limit | 252 ms | 0.25 (see facts) | 23.5 ms | 22.6 KiB | 0 B | gave_up 0, mean_wait_ms 51.4194 |
-| `database.implied_condition` | small | function alone | 3.56 ms | reference | 3.61 ms | 34.3 KiB | 0 B | function_calls 4000 |
-| `database.implied_condition` | small | with a band | 185 us | 0.05 | 187 us | 3.5 KiB | 0 B | function_calls 164 |
-| `database.implied_condition` | medium | function alone | 33.9 ms | reference | 33.9 ms | 350.9 KiB | 8.0 KiB | function_calls 40000 |
-| `database.implied_condition` | medium | with a band | 2.07 ms | 0.06 | 2.11 ms | 22.1 KiB | 0 B | function_calls 1777 |
-| `database.implied_condition` | large | function alone | 169 ms | reference | 169 ms | 1.6 MiB | 0 B | function_calls 200000 |
-| `database.implied_condition` | large | with a band | 12.4 ms | 0.07 | 13.3 ms | 120.0 KiB | 164.0 KiB | function_calls 9148 |
+| `database.implied_condition` | small | function alone | 4.63 ms | reference | 4.61 ms | 34.3 KiB | 120.0 KiB | function_calls 4000 |
+| `database.implied_condition` | small | with a band | 236 us | 0.05 | 241 us | 3.5 KiB | 4.0 KiB | function_calls 164 |
+| `database.implied_condition` | medium | function alone | 48.2 ms | reference | 47.9 ms | 350.9 KiB | 4.0 KiB | function_calls 40000 |
+| `database.implied_condition` | medium | with a band | 2.81 ms | 0.06 | 2.86 ms | 22.1 KiB | 0 B | function_calls 1777 |
+| `database.implied_condition` | large | function alone | 218 ms | reference | 223 ms | 1.6 MiB | 16.0 KiB | function_calls 200000 |
+| `database.implied_condition` | large | with a band | 15.4 ms | 0.07 | 15.4 ms | 120.0 KiB | 108.0 KiB | function_calls 9148 |
 | `database.index_after_load` | small | indexes in place | 5.17 ms | reference | 5.19 ms | 3.4 KiB | 0 B | - |
 | `database.index_after_load` | small | load, then index | 3.82 ms | 0.74 | 3.82 ms | 6.8 KiB | 0 B | - |
 | `database.index_after_load` | medium | indexes in place | 30.9 ms | reference | 30.9 ms | 3.4 KiB | 1.3 MiB | - |
@@ -1064,12 +1064,12 @@ technique is not its speed but the observed facts.
 | `database.keyset_pages` | medium | keyset | 639 us | 0.05 | 640 us | 107.0 KiB | 0 B | vm_steps 7000 |
 | `database.keyset_pages` | large | offset | 48.1 ms | reference | 48.4 ms | 97.7 KiB | 0 B | vm_steps 5.995e+06 |
 | `database.keyset_pages` | large | keyset | 701 us | 0.01 | 704 us | 107.5 KiB | 0 B | vm_steps 7000 |
-| `database.larger_pool` | small | n connections | 9.69 ms | reference | 9.76 ms | 161.3 KiB | 392.0 KiB | simulated_s 2.11, queries_per_s 38, waited_in_pool_s 39.3, server_work_s 8.08, statements_at_a_time 4, opened 4 |
-| `database.larger_pool` | small | up to 2n | 13.1 ms | 1.36 (see facts) | 13.5 ms | 163.6 KiB | 324.0 KiB | simulated_s 2.11, queries_per_s 37.9, waited_in_pool_s 34.6, server_work_s 8.24, statements_at_a_time 8, opened 12 |
-| `database.larger_pool` | medium | n connections | 31.1 ms | reference | 31.1 ms | 393.2 KiB | 0 B | simulated_s 6.25, queries_per_s 38.4, waited_in_pool_s 130.2, server_work_s 24.76, statements_at_a_time 4, opened 4 |
-| `database.larger_pool` | medium | up to 2n | 41.3 ms | 1.33 (see facts) | 41.4 ms | 395.1 KiB | 0 B | simulated_s 6.37, queries_per_s 37.7, waited_in_pool_s 130.1, server_work_s 25.27, statements_at_a_time 8, opened 14 |
-| `database.larger_pool` | large | n connections | 105 ms | reference | 105 ms | 1.2 MiB | 1.2 MiB | simulated_s 20.29, queries_per_s 39.4, waited_in_pool_s 419.4, server_work_s 80.19, statements_at_a_time 4, opened 4 |
-| `database.larger_pool` | large | up to 2n | 139 ms | 1.32 (see facts) | 139 ms | 1.2 MiB | 1.4 MiB | simulated_s 20.6, queries_per_s 38.8, waited_in_pool_s 462.3, server_work_s 81.85, statements_at_a_time 8, opened 26 |
+| `database.larger_pool` | small | n connections | 12.5 ms | reference | 12.6 ms | 161.3 KiB | 240.0 KiB | simulated_s 2.11, queries_per_s 38, waited_in_pool_s 39.3, server_work_s 8.08, statements_at_a_time 4, opened 4 |
+| `database.larger_pool` | small | up to 2n | 16.8 ms | 1.34 (see facts) | 16.8 ms | 163.6 KiB | 256.0 KiB | simulated_s 2.11, queries_per_s 37.9, waited_in_pool_s 34.6, server_work_s 8.24, statements_at_a_time 8, opened 12 |
+| `database.larger_pool` | medium | n connections | 39.2 ms | reference | 39.2 ms | 393.2 KiB | 428.0 KiB | simulated_s 6.25, queries_per_s 38.4, waited_in_pool_s 130.2, server_work_s 24.76, statements_at_a_time 4, opened 4 |
+| `database.larger_pool` | medium | up to 2n | 51.9 ms | 1.33 (see facts) | 51.8 ms | 395.1 KiB | 448.0 KiB | simulated_s 6.37, queries_per_s 37.7, waited_in_pool_s 130.1, server_work_s 25.27, statements_at_a_time 8, opened 14 |
+| `database.larger_pool` | large | n connections | 131 ms | reference | 133 ms | 1.2 MiB | 1.4 MiB | simulated_s 20.29, queries_per_s 39.4, waited_in_pool_s 419.4, server_work_s 80.19, statements_at_a_time 4, opened 4 |
+| `database.larger_pool` | large | up to 2n | 174 ms | 1.33 (see facts) | 175 ms | 1.2 MiB | 1.2 MiB | simulated_s 20.6, queries_per_s 38.8, waited_in_pool_s 462.3, server_work_s 81.85, statements_at_a_time 8, opened 26 |
 | `database.late_bound_groups` | small | expanded records | 1.24 ms | reference | 1.25 ms | 265.4 KiB | 72.0 KiB | records_rewritten_per_change 14.375 |
 | `database.late_bound_groups` | small | group names | 244 us | 0.20 (see facts) | 247 us | 6.4 KiB | 4.0 KiB | records_rewritten_per_change 0 |
 | `database.late_bound_groups` | medium | expanded records | 14.9 ms | reference | 15 ms | 2.6 MiB | 1.6 MiB | records_rewritten_per_change 173.875 |
@@ -1094,24 +1094,24 @@ technique is not its speed but the observed facts.
 | `database.lock_session` | medium | one lock session | 38.7 ms | 5.52 (see facts) | 10.6 ms | 101.8 KiB | 0 B | connections 1 |
 | `database.lock_session` | large | lock per connection | 17.1 ms | reference | 16.5 ms | 609.9 KiB | 92.0 KiB | connections 60 |
 | `database.lock_session` | large | one lock session | 116 ms | 6.79 (see facts) | 32.2 ms | 274.1 KiB | 280.0 KiB | connections 1 |
-| `database.membership_probe` | small | load all rights | 991 us | reference | 991 us | 241.9 KiB | 108.0 KiB | vm_steps 15010 |
-| `database.membership_probe` | small | ask per candidate | 15.4 us | 0.02 | 15.5 us | 1.3 KiB | 0 B | vm_steps 160 |
-| `database.membership_probe` | medium | load all rights | 10.1 ms | reference | 10.2 ms | 3.1 MiB | 3.0 MiB | vm_steps 150190 |
-| `database.membership_probe` | medium | ask per candidate | 20.2 us | 0.00 | 20.4 us | 1.3 KiB | 0 B | vm_steps 210 |
-| `database.membership_probe` | large | load all rights | 86.6 ms | reference | 91.2 ms | 17.2 MiB | 17.4 MiB | vm_steps 1.20091e+06 |
-| `database.membership_probe` | large | ask per candidate | 22.4 us | 0.00 | 22.5 us | 1.3 KiB | 160.0 KiB | vm_steps 220 |
+| `database.membership_probe` | small | load all rights | 1.3 ms | reference | 1.3 ms | 241.9 KiB | 64.0 KiB | vm_steps 15010 |
+| `database.membership_probe` | small | ask per candidate | 19.8 us | 0.02 | 19.4 us | 1.3 KiB | 0 B | vm_steps 160 |
+| `database.membership_probe` | medium | load all rights | 13 ms | reference | 12.8 ms | 3.1 MiB | 3.1 MiB | vm_steps 150190 |
+| `database.membership_probe` | medium | ask per candidate | 25.9 us | 0.00 | 25.9 us | 1.3 KiB | 44.0 KiB | vm_steps 210 |
+| `database.membership_probe` | large | load all rights | 109 ms | reference | 108 ms | 17.2 MiB | 17.4 MiB | vm_steps 1.20091e+06 |
+| `database.membership_probe` | large | ask per candidate | 28.5 us | 0.00 | 28.1 us | 1.3 KiB | 8.0 KiB | vm_steps 220 |
 | `database.once_per_group` | small | once per row | 2.74 ms | reference | 2.77 ms | 65.1 KiB | 48.0 KiB | function_calls 480 |
 | `database.once_per_group` | small | once per parent | 305 us | 0.11 | 306 us | 61.6 KiB | 140.0 KiB | function_calls 12 |
 | `database.once_per_group` | medium | once per row | 20.8 ms | reference | 20.7 ms | 482.3 KiB | 508.0 KiB | function_calls 3200 |
 | `database.once_per_group` | medium | once per parent | 2.25 ms | 0.11 | 2.26 ms | 458.1 KiB | 344.0 KiB | function_calls 80 |
 | `database.once_per_group` | large | once per row | 74.6 ms | reference | 74.6 ms | 1.8 MiB | 2.0 MiB | function_calls 12000 |
 | `database.once_per_group` | large | once per parent | 9.33 ms | 0.13 | 9.31 ms | 1.7 MiB | 2.1 MiB | function_calls 300 |
-| `database.one_connection_job` | small | borrow per step | 2.07 ms | reference | 2.07 ms | 109.0 KiB | 424.0 KiB | simulated_s 0.87, jobs_at_a_time 18, short_query_wait_s 0.003, overlaps 0 |
-| `database.one_connection_job` | small | hold for the job | 1.71 ms | 0.83 (see facts) | 1.72 ms | 94.3 KiB | 308.0 KiB | simulated_s 2.54, jobs_at_a_time 4, short_query_wait_s 0.206, overlaps 0 |
-| `database.one_connection_job` | medium | borrow per step | 8.5 ms | reference | 8.52 ms | 490.3 KiB | 584.0 KiB | simulated_s 0.99, jobs_at_a_time 90, short_query_wait_s 0.015, overlaps 0 |
-| `database.one_connection_job` | medium | hold for the job | 7.16 ms | 0.84 (see facts) | 7.2 ms | 394.2 KiB | 476.0 KiB | simulated_s 11.78, jobs_at_a_time 4, short_query_wait_s 1.089, overlaps 0 |
-| `database.one_connection_job` | large | borrow per step | 35 ms | reference | 36.3 ms | 1.9 MiB | 1.9 MiB | simulated_s 2.33, jobs_at_a_time 360, short_query_wait_s 0.162, overlaps 0 |
-| `database.one_connection_job` | large | hold for the job | 28.3 ms | 0.81 (see facts) | 30.4 ms | 1.5 MiB | 1.5 MiB | simulated_s 45.38, jobs_at_a_time 4, short_query_wait_s 4.449, overlaps 0 |
+| `database.one_connection_job` | small | borrow per step | 2.48 ms | reference | 2.51 ms | 109.0 KiB | 280.0 KiB | simulated_s 0.87, jobs_at_a_time 18, short_query_wait_s 0.003, overlaps 0 |
+| `database.one_connection_job` | small | hold for the job | 2.11 ms | 0.85 (see facts) | 2.1 ms | 94.3 KiB | 208.0 KiB | simulated_s 2.54, jobs_at_a_time 4, short_query_wait_s 0.206, overlaps 0 |
+| `database.one_connection_job` | medium | borrow per step | 10.6 ms | reference | 10.6 ms | 490.3 KiB | 320.0 KiB | simulated_s 0.99, jobs_at_a_time 90, short_query_wait_s 0.015, overlaps 0 |
+| `database.one_connection_job` | medium | hold for the job | 9.26 ms | 0.87 (see facts) | 9.32 ms | 394.2 KiB | 496.0 KiB | simulated_s 11.78, jobs_at_a_time 4, short_query_wait_s 1.089, overlaps 0 |
+| `database.one_connection_job` | large | borrow per step | 41.6 ms | reference | 41.5 ms | 1.9 MiB | 2.0 MiB | simulated_s 2.33, jobs_at_a_time 360, short_query_wait_s 0.162, overlaps 0 |
+| `database.one_connection_job` | large | hold for the job | 34.9 ms | 0.84 (see facts) | 35 ms | 1.5 MiB | 1.6 MiB | simulated_s 45.38, jobs_at_a_time 4, short_query_wait_s 4.449, overlaps 0 |
 | `database.online_index` | small | create if not exists | 11.5 ms | reference | 1.4 ms | 14.7 KiB | 140.0 KiB | longest_write_ms 4.21825, writes 3 |
 | `database.online_index` | small | ensure_index | 18.8 ms | 1.63 (see facts) | 3.58 ms | 18.8 KiB | 0 B | longest_write_ms 2.14817, writes 18 |
 | `database.online_index` | medium | create if not exists | 42 ms | reference | 1.68 ms | 14.7 KiB | 0 B | longest_write_ms 32.5724, writes 3 |
@@ -1127,39 +1127,39 @@ technique is not its speed but the observed facts.
 | `database.out_of_line_values` | large | server decides | 224 ms | reference | 1.2 ms | 17.6 KiB | 0 B | narrow_pages 324, wide_pages 7703 |
 | `database.out_of_line_values` | large | apart | 156 ms | 0.70 (see facts) | 1.07 ms | 17.4 KiB | 240.0 KiB | narrow_pages 104, wide_pages 13247 |
 | `database.out_of_line_values` | large | apart, compressed | 257 ms | 1.15 (see facts) | 1.14 ms | 17.4 KiB | 0 B | narrow_pages 104, wide_pages 11268 |
-| `database.owner_labels` | small | anonymous | 41.5 ms | reference | 11.7 ms | 23.1 KiB | 140.0 KiB | owners_told_apart 0 |
-| `database.owner_labels` | small | labelled | 41.9 ms | 1.01 (see facts) | 11.6 ms | 24.4 KiB | 0 B | owners_told_apart 3 |
-| `database.owner_labels` | medium | anonymous | 77.7 ms | reference | 21.7 ms | 31.5 KiB | 44.0 KiB | owners_told_apart 0 |
-| `database.owner_labels` | medium | labelled | 79.1 ms | 1.02 (see facts) | 22 ms | 34.2 KiB | 52.0 KiB | owners_told_apart 6 |
-| `database.owner_labels` | large | anonymous | 156 ms | reference | 43.2 ms | 54.7 KiB | 136.0 KiB | owners_told_apart 0 |
-| `database.owner_labels` | large | labelled | 156 ms | 1.00 (see facts) | 45.2 ms | 63.0 KiB | 104.0 KiB | owners_told_apart 12 |
-| `database.parallel_snapshot` | small | one reader | 145 ms | reference | 24 ms | 18.2 KiB | 180.0 KiB | - |
-| `database.parallel_snapshot` | small | 4 readers | 72.3 ms | 0.50 | 51.5 ms | 64.3 KiB | 356.0 KiB | - |
-| `database.parallel_snapshot` | medium | one reader | 1.91 s | reference | 292 ms | 18.2 KiB | 268.0 KiB | - |
-| `database.parallel_snapshot` | medium | 4 readers | 587 ms | 0.31 | 499 ms | 64.9 KiB | 144.0 KiB | - |
-| `database.parallel_snapshot` | large | one reader | 6.49 s | reference | 956 ms | 18.2 KiB | 28.0 KiB | - |
-| `database.parallel_snapshot` | large | 4 readers | 1.94 s | 0.30 | 1.78 s | 63.6 KiB | 76.0 KiB | - |
+| `database.owner_labels` | small | anonymous | 40.7 ms | reference | 11.7 ms | 23.1 KiB | 152.0 KiB | owners_told_apart 0 |
+| `database.owner_labels` | small | labelled | 41.9 ms | 1.03 (see facts) | 11.9 ms | 24.4 KiB | 344.0 KiB | owners_told_apart 3 |
+| `database.owner_labels` | medium | anonymous | 82.2 ms | reference | 28.1 ms | 31.5 KiB | 144.0 KiB | owners_told_apart 0 |
+| `database.owner_labels` | medium | labelled | 100 ms | 1.22 (see facts) | 30.7 ms | 34.2 KiB | 0 B | owners_told_apart 6 |
+| `database.owner_labels` | large | anonymous | 175 ms | reference | 53.2 ms | 54.7 KiB | 0 B | owners_told_apart 0 |
+| `database.owner_labels` | large | labelled | 180 ms | 1.03 (see facts) | 49.6 ms | 63.0 KiB | 16.0 KiB | owners_told_apart 12 |
+| `database.parallel_snapshot` | small | one reader | 106 ms | reference | 30.4 ms | 18.2 KiB | 144.0 KiB | - |
+| `database.parallel_snapshot` | small | 4 readers | 90.7 ms | 0.85 | 69.9 ms | 63.7 KiB | 204.0 KiB | - |
+| `database.parallel_snapshot` | medium | one reader | 1.1 s | reference | 366 ms | 18.2 KiB | 156.0 KiB | - |
+| `database.parallel_snapshot` | medium | 4 readers | 815 ms | 0.74 | 846 ms | 65.1 KiB | 480.0 KiB | - |
+| `database.parallel_snapshot` | large | one reader | 3.91 s | reference | 1.38 s | 18.2 KiB | 0 B | - |
+| `database.parallel_snapshot` | large | 4 readers | 3.12 s | 0.80 | 3.25 s | 64.5 KiB | 288.0 KiB | - |
 | `database.parent_once` | small | flat join | 10 ms | reference | 10.1 ms | 11.5 MiB | 11.1 MiB | parent_characters 5.8053e+06 |
 | `database.parent_once` | small | parents once | 901 us | 0.09 | 903 us | 672.9 KiB | 664.0 KiB | parent_characters 193510 |
 | `database.parent_once` | medium | flat join | 72.4 ms | reference | 72.8 ms | 86.1 MiB | 86.6 MiB | parent_characters 4.35477e+07 |
 | `database.parent_once` | medium | parents once | 7.85 ms | 0.11 | 7.89 ms | 5.1 MiB | 5.0 MiB | parent_characters 1.45159e+06 |
 | `database.parent_once` | large | flat join | 271 ms | reference | 274 ms | 430.5 MiB | 432.5 MiB | parent_characters 2.17767e+08 |
 | `database.parent_once` | large | parents once | 45.3 ms | 0.17 | 45.7 ms | 26.4 MiB | 27.3 MiB | parent_characters 7.25889e+06 |
-| `database.partial_index` | small | no index | 193 us | reference | 198 us | 3.2 KiB | 0 B | index_pages 0, rows 18 |
-| `database.partial_index` | small | full index | 7.5 us | 0.04 | 7.53 us | 3.2 KiB | 0 B | index_pages 19, rows 18 |
-| `database.partial_index` | small | partial index | 7.05 us | 0.04 | 7.31 us | 3.3 KiB | 0 B | index_pages 1, rows 18 |
-| `database.partial_index` | medium | no index | 1.16 ms | reference | 1.15 ms | 10.6 KiB | 0 B | index_pages 0, rows 77 |
-| `database.partial_index` | medium | full index | 25.1 us | 0.02 | 25.4 us | 10.6 KiB | 0 B | index_pages 89, rows 77 |
-| `database.partial_index` | medium | partial index | 23.5 us | 0.02 | 23.5 us | 10.8 KiB | 156.0 KiB | index_pages 1, rows 77 |
-| `database.partial_index` | large | no index | 5.26 ms | reference | 5.57 ms | 30.5 KiB | 0 B | index_pages 0, rows 235 |
-| `database.partial_index` | large | full index | 73.3 us | 0.01 | 73.5 us | 30.5 KiB | 8.0 KiB | index_pages 287, rows 235 |
-| `database.partial_index` | large | partial index | 68.8 us | 0.01 | 68.8 us | 30.7 KiB | 0 B | index_pages 1, rows 235 |
-| `database.peek_before_claim` | small | claim every tick | 15.9 ms | reference | 5.56 ms | 6.9 KiB | 204.0 KiB | connections 20, claiming_statements 20, claimed 1 |
-| `database.peek_before_claim` | small | ask first | 11 ms | 0.69 | 1.44 ms | 8.4 KiB | 152.0 KiB | connections 1, claiming_statements 1, claimed 1 |
-| `database.peek_before_claim` | medium | claim every tick | 36 ms | reference | 14 ms | 7.0 KiB | 100.0 KiB | connections 60, claiming_statements 60, claimed 3 |
-| `database.peek_before_claim` | medium | ask first | 22.5 ms | 0.62 | 2.25 ms | 12.2 KiB | 120.0 KiB | connections 1, claiming_statements 3, claimed 3 |
-| `database.peek_before_claim` | large | claim every tick | 83.4 ms | reference | 32.7 ms | 7.4 KiB | 116.0 KiB | connections 140, claiming_statements 140, claimed 7 |
-| `database.peek_before_claim` | large | ask first | 51.8 ms | 0.62 | 6.14 ms | 19.8 KiB | 72.0 KiB | connections 1, claiming_statements 7, claimed 7 |
+| `database.partial_index` | small | no index | 292 us | reference | 288 us | 3.2 KiB | 0 B | index_pages 0, rows 18 |
+| `database.partial_index` | small | full index | 11.9 us | 0.04 | 11.7 us | 3.2 KiB | 0 B | index_pages 19, rows 18 |
+| `database.partial_index` | small | partial index | 11.3 us | 0.04 | 11.4 us | 3.3 KiB | 160.0 KiB | index_pages 1, rows 18 |
+| `database.partial_index` | medium | no index | 1.47 ms | reference | 1.54 ms | 10.6 KiB | 0 B | index_pages 0, rows 77 |
+| `database.partial_index` | medium | full index | 38.4 us | 0.03 | 37.7 us | 10.6 KiB | 4.0 KiB | index_pages 89, rows 77 |
+| `database.partial_index` | medium | partial index | 36.4 us | 0.02 | 35.7 us | 10.8 KiB | 164.0 KiB | index_pages 1, rows 77 |
+| `database.partial_index` | large | no index | 5.51 ms | reference | 5.56 ms | 30.5 KiB | 0 B | index_pages 0, rows 235 |
+| `database.partial_index` | large | full index | 112 us | 0.02 | 110 us | 30.5 KiB | 120.0 KiB | index_pages 287, rows 235 |
+| `database.partial_index` | large | partial index | 104 us | 0.02 | 104 us | 30.7 KiB | 152.0 KiB | index_pages 1, rows 235 |
+| `database.peek_before_claim` | small | claim every tick | 16.7 ms | reference | 5.79 ms | 6.9 KiB | 44.0 KiB | connections 20, claiming_statements 20, claimed 1 |
+| `database.peek_before_claim` | small | ask first | 10.9 ms | 0.65 | 1.32 ms | 8.4 KiB | 0 B | connections 1, claiming_statements 1, claimed 1 |
+| `database.peek_before_claim` | medium | claim every tick | 31.1 ms | reference | 12.6 ms | 7.0 KiB | 0 B | connections 60, claiming_statements 60, claimed 3 |
+| `database.peek_before_claim` | medium | ask first | 21.5 ms | 0.69 | 2.34 ms | 12.2 KiB | 0 B | connections 1, claiming_statements 3, claimed 3 |
+| `database.peek_before_claim` | large | claim every tick | 84.3 ms | reference | 38.4 ms | 412.7 KiB | 76.0 KiB | connections 140, claiming_statements 140, claimed 7 |
+| `database.peek_before_claim` | large | ask first | 44.6 ms | 0.53 | 4.2 ms | 19.8 KiB | 0 B | connections 1, claiming_statements 7, claimed 7 |
 | `database.per_table_maintenance` | small | a fifth | 88.2 ms | reference | 7.2 ms | 8.4 KiB | 28.0 KiB | cleanings 4, bloat 0.127 |
 | `database.per_table_maintenance` | small | a fiftieth | 114 ms | 1.29 (see facts) | 9.32 ms | 8.5 KiB | 40.0 KiB | cleanings 20, bloat 0.035 |
 | `database.per_table_maintenance` | medium | a fifth | 166 ms | reference | 7.92 ms | 8.4 KiB | 76.0 KiB | cleanings 4, bloat 0.128 |
@@ -1172,18 +1172,18 @@ technique is not its speed but the observed facts.
 | `database.pipelined_writes` | medium | pipeline | 11.2 ms | 0.13 | 5.06 ms | 289.4 KiB | 348.0 KiB | - |
 | `database.pipelined_writes` | large | row by row | 276 ms | reference | 36.2 ms | 10.4 KiB | 116.0 KiB | - |
 | `database.pipelined_writes` | large | pipeline | 19.4 ms | 0.07 | 12.2 ms | 830.5 KiB | 808.0 KiB | - |
-| `database.policy_after_index` | small | policy scan | 5.16 ms | reference | 530 us | 7.0 KiB | 8.0 KiB | rows 3 |
-| `database.policy_after_index` | small | index, then policy | 3.61 ms | 0.70 | 469 us | 5.2 KiB | 40.0 KiB | rows 3 |
-| `database.policy_after_index` | medium | policy scan | 24 ms | reference | 697 us | 7.8 KiB | 108.0 KiB | rows 7 |
-| `database.policy_after_index` | medium | index, then policy | 3.6 ms | 0.15 | 413 us | 6.0 KiB | 0 B | rows 7 |
-| `database.policy_after_index` | large | policy scan | 72.9 ms | reference | 897 us | 10.3 KiB | 48.0 KiB | rows 19 |
-| `database.policy_after_index` | large | index, then policy | 3.88 ms | 0.05 | 419 us | 8.4 KiB | 108.0 KiB | rows 19 |
-| `database.pool_busy` | small | one error for all | 14.6 ms | reference | 4.02 ms | 112.1 KiB | 452.0 KiB | refused 40, said_busy 0, said_down 0 |
-| `database.pool_busy` | small | busy or down | 14.6 ms | 1.00 (see facts) | 3.96 ms | 112.8 KiB | 528.0 KiB | refused 40, said_busy 20, said_down 20 |
-| `database.pool_busy` | medium | one error for all | 35.2 ms | reference | 32.6 ms | 2.3 MiB | 2.4 MiB | refused 1000, said_busy 0, said_down 0 |
-| `database.pool_busy` | medium | busy or down | 36.5 ms | 1.04 (see facts) | 35.8 ms | 2.3 MiB | 2.3 MiB | refused 1000, said_busy 500, said_down 500 |
-| `database.pool_busy` | large | one error for all | 100 ms | reference | 103 ms | 6.7 MiB | 8.1 MiB | refused 3000, said_busy 0, said_down 0 |
-| `database.pool_busy` | large | busy or down | 105 ms | 1.05 (see facts) | 107 ms | 6.8 MiB | 7.4 MiB | refused 3000, said_busy 1500, said_down 1500 |
+| `database.policy_after_index` | small | policy scan | 5.61 ms | reference | 593 us | 7.0 KiB | 0 B | rows 3 |
+| `database.policy_after_index` | small | index, then policy | 3.69 ms | 0.66 | 464 us | 5.2 KiB | 0 B | rows 3 |
+| `database.policy_after_index` | medium | policy scan | 31.1 ms | reference | 891 us | 7.8 KiB | 0 B | rows 7 |
+| `database.policy_after_index` | medium | index, then policy | 3.76 ms | 0.12 | 469 us | 6.0 KiB | 0 B | rows 7 |
+| `database.policy_after_index` | large | policy scan | 92 ms | reference | 1.07 ms | 10.3 KiB | 0 B | rows 19 |
+| `database.policy_after_index` | large | index, then policy | 4.02 ms | 0.04 | 495 us | 8.4 KiB | 56.0 KiB | rows 19 |
+| `database.pool_busy` | small | one error for all | 12.9 ms | reference | 2.97 ms | 112.1 KiB | 368.0 KiB | refused 40, said_busy 0, said_down 0 |
+| `database.pool_busy` | small | busy or down | 14.3 ms | 1.11 (see facts) | 3.55 ms | 112.8 KiB | 520.0 KiB | refused 40, said_busy 20, said_down 20 |
+| `database.pool_busy` | medium | one error for all | 42 ms | reference | 40.6 ms | 2.3 MiB | 2.4 MiB | refused 1000, said_busy 0, said_down 0 |
+| `database.pool_busy` | medium | busy or down | 41.7 ms | 0.99 (see facts) | 41.3 ms | 2.3 MiB | 2.5 MiB | refused 1000, said_busy 500, said_down 500 |
+| `database.pool_busy` | large | one error for all | 125 ms | reference | 125 ms | 6.7 MiB | 6.9 MiB | refused 3000, said_busy 0, said_down 0 |
+| `database.pool_busy` | large | busy or down | 131 ms | 1.05 (see facts) | 131 ms | 6.8 MiB | 7.8 MiB | refused 3000, said_busy 1500, said_down 1500 |
 | `database.precompute_on_write` | small | join per query | 2.32 ms | reference | 2.33 ms | 44.4 KiB | 0 B | vm_steps 136000 |
 | `database.precompute_on_write` | small | links by triggers | 305 us | 0.13 | 308 us | 43.8 KiB | 48.0 KiB | vm_steps 3600 |
 | `database.precompute_on_write` | medium | join per query | 23.8 ms | reference | 24 ms | 323.2 KiB | 4.0 KiB | vm_steps 1.3186e+06 |
@@ -1196,24 +1196,24 @@ technique is not its speed but the observed facts.
 | `database.project_keys` | medium | two keys | 16.5 ms | 0.33 | 16.5 ms | 600.7 KiB | 164.0 KiB | characters_fetched 33946 |
 | `database.project_keys` | large | whole document | 199 ms | reference | 200 ms | 2.1 MiB | 2.0 MiB | characters_fetched 2.36105e+07 |
 | `database.project_keys` | large | two keys | 66.4 ms | 0.33 | 66.4 ms | 2.4 MiB | 2.2 MiB | characters_fetched 139118 |
-| `database.purpose_locks` | small | lock the parent | 75.8 ms | reference | 12.9 ms | 93.4 KiB | 32.0 KiB | side_by_side 1 |
-| `database.purpose_locks` | small | lock the purpose | 32.2 ms | 0.42 | 24.9 ms | 100.7 KiB | 268.0 KiB | side_by_side 4 |
-| `database.purpose_locks` | medium | lock the parent | 413 ms | reference | 51.8 ms | 99.3 KiB | 420.0 KiB | side_by_side 1 |
-| `database.purpose_locks` | medium | lock the purpose | 119 ms | 0.29 | 75.6 ms | 109.9 KiB | 364.0 KiB | side_by_side 4 |
-| `database.purpose_locks` | large | lock the parent | 1.33 s | reference | 155 ms | 99.6 KiB | 108.0 KiB | side_by_side 1 |
-| `database.purpose_locks` | large | lock the purpose | 358 ms | 0.27 | 219 ms | 110.2 KiB | 312.0 KiB | side_by_side 4 |
+| `database.purpose_locks` | small | lock the parent | 78.2 ms | reference | 14.1 ms | 92.5 KiB | 0 B | side_by_side 1 |
+| `database.purpose_locks` | small | lock the purpose | 32.3 ms | 0.41 | 23.5 ms | 101.4 KiB | 172.0 KiB | side_by_side 4 |
+| `database.purpose_locks` | medium | lock the parent | 416 ms | reference | 51.4 ms | 100.3 KiB | 260.0 KiB | side_by_side 1 |
+| `database.purpose_locks` | medium | lock the purpose | 138 ms | 0.33 | 96.1 ms | 109.8 KiB | 128.0 KiB | side_by_side 4 |
+| `database.purpose_locks` | large | lock the parent | 1.31 s | reference | 152 ms | 99.6 KiB | 144.0 KiB | side_by_side 1 |
+| `database.purpose_locks` | large | lock the purpose | 427 ms | 0.33 | 315 ms | 109.8 KiB | 84.0 KiB | side_by_side 4 |
 | `database.rank_in_database` | small | rank in Python | 6.18 ms | reference | 6.24 ms | 4.1 MiB | 4.1 MiB | - |
 | `database.rank_in_database` | small | rank in SQL | 1.15 ms | 0.19 | 1.16 ms | 251.2 KiB | 728.0 KiB | - |
 | `database.rank_in_database` | medium | rank in Python | 48.5 ms | reference | 48.6 ms | 30.7 MiB | 30.6 MiB | - |
 | `database.rank_in_database` | medium | rank in SQL | 8.74 ms | 0.18 | 8.83 ms | 1.8 MiB | 2.3 MiB | - |
 | `database.rank_in_database` | large | rank in Python | 269 ms | reference | 282 ms | 153.4 MiB | 153.7 MiB | - |
 | `database.rank_in_database` | large | rank in SQL | 57.1 ms | 0.21 | 57.5 ms | 9.2 MiB | 9.4 MiB | - |
-| `database.relation_reads` | small | one ratio | 21.7 ms | reference | 2.92 ms | 5.0 KiB | 216.0 KiB | relations_named 0 |
-| `database.relation_reads` | small | per relation | 26.4 ms | 1.21 (see facts) | 3.76 ms | 10.0 KiB | 32.0 KiB | relations_named 1 |
-| `database.relation_reads` | medium | one ratio | 21.8 ms | reference | 2.86 ms | 5.0 KiB | 0 B | relations_named 0 |
-| `database.relation_reads` | medium | per relation | 28.5 ms | 1.30 (see facts) | 3.48 ms | 10.1 KiB | 0 B | relations_named 1 |
-| `database.relation_reads` | large | one ratio | 26.5 ms | reference | 3.04 ms | 5.0 KiB | 0 B | relations_named 0 |
-| `database.relation_reads` | large | per relation | 32.5 ms | 1.23 (see facts) | 3.58 ms | 10.1 KiB | 0 B | relations_named 1 |
+| `database.relation_reads` | small | one ratio | 24.4 ms | reference | 3.28 ms | 5.0 KiB | 256.0 KiB | relations_named 0 |
+| `database.relation_reads` | small | per relation | 32.8 ms | 1.35 (see facts) | 4.18 ms | 10.0 KiB | 124.0 KiB | relations_named 1 |
+| `database.relation_reads` | medium | one ratio | 29.9 ms | reference | 3.74 ms | 5.0 KiB | 0 B | relations_named 0 |
+| `database.relation_reads` | medium | per relation | 33.3 ms | 1.11 (see facts) | 4.05 ms | 10.1 KiB | 0 B | relations_named 1 |
+| `database.relation_reads` | large | one ratio | 31.2 ms | reference | 3.35 ms | 5.0 KiB | 0 B | relations_named 0 |
+| `database.relation_reads` | large | per relation | 39.8 ms | 1.27 (see facts) | 4.24 ms | 10.1 KiB | 0 B | relations_named 1 |
 | `database.reproducible_cap` | small | limit alone | 191 us | reference | 191 us | 15.9 KiB | 24.0 KiB | different_answers 2 |
 | `database.reproducible_cap` | small | unique last key | 314 us | 1.64 (see facts) | 315 us | 17.9 KiB | 0 B | different_answers 1 |
 | `database.reproducible_cap` | medium | limit alone | 1.04 ms | reference | 1.06 ms | 16.3 KiB | 0 B | different_answers 3 |
@@ -1268,36 +1268,36 @@ technique is not its speed but the observed facts.
 | `database.shared_listener` | medium | one hub | 54.4 ms | 1.01 (see facts) | 19.6 ms | 73.1 KiB | 48.0 KiB | connections 1, wake_ups 40 |
 | `database.shared_listener` | large | listener each | 80.8 ms | reference | 26.7 ms | 125.0 KiB | 0 B | connections 30, wake_ups 40 |
 | `database.shared_listener` | large | one hub | 78.2 ms | 0.97 (see facts) | 25 ms | 139.5 KiB | 0 B | connections 1, wake_ups 42 |
-| `database.shared_spacing` | small | timer per process | 37.3 us | reference | 37.3 us | 5.2 KiB | 4.0 KiB | too_close 38 |
-| `database.shared_spacing` | small | one row for all | 585 us | 15.68 (see facts) | 610 us | 11.9 KiB | 4.0 KiB | too_close 0 |
-| `database.shared_spacing` | medium | timer per process | 339 us | reference | 339 us | 17.8 KiB | 0 B | too_close 398 |
-| `database.shared_spacing` | medium | one row for all | 5.84 ms | 17.21 (see facts) | 5.83 ms | 83.2 KiB | 0 B | too_close 0 |
-| `database.shared_spacing` | large | timer per process | 1.67 ms | reference | 1.67 ms | 75.7 KiB | 320.0 KiB | too_close 1998 |
-| `database.shared_spacing` | large | one row for all | 29.4 ms | 17.65 (see facts) | 29.3 ms | 143.9 KiB | 740.0 KiB | too_close 0 |
+| `database.shared_spacing` | small | timer per process | 53.6 us | reference | 53.1 us | 5.2 KiB | 12.0 KiB | too_close 38 |
+| `database.shared_spacing` | small | one row for all | 742 us | 13.84 (see facts) | 744 us | 11.9 KiB | 148.0 KiB | too_close 0 |
+| `database.shared_spacing` | medium | timer per process | 474 us | reference | 476 us | 17.8 KiB | 0 B | too_close 398 |
+| `database.shared_spacing` | medium | one row for all | 7.28 ms | 15.35 (see facts) | 7.28 ms | 83.2 KiB | 236.0 KiB | too_close 0 |
+| `database.shared_spacing` | large | timer per process | 2.39 ms | reference | 2.4 ms | 75.7 KiB | 44.0 KiB | too_close 1998 |
+| `database.shared_spacing` | large | one row for all | 36.8 ms | 15.40 (see facts) | 37.7 ms | 143.9 KiB | 288.0 KiB | too_close 0 |
 | `database.short_hold` | small | held for the job | 8.21 ms | reference | 1.42 ms | 26.3 KiB | 404.0 KiB | idle_but_held 2, checkouts 6 |
 | `database.short_hold` | small | held per step | 3.33 ms | 0.41 | 1.08 ms | 32.3 KiB | 420.0 KiB | idle_but_held 0, checkouts 12 |
 | `database.short_hold` | medium | held for the job | 26.6 ms | reference | 4.3 ms | 115.9 KiB | 380.0 KiB | idle_but_held 4, checkouts 40 |
 | `database.short_hold` | medium | held per step | 4.91 ms | 0.18 | 2.64 ms | 152.7 KiB | 412.0 KiB | idle_but_held 0, checkouts 80 |
 | `database.short_hold` | large | held for the job | 52.6 ms | reference | 9.31 ms | 430.7 KiB | 684.0 KiB | idle_but_held 8, checkouts 160 |
 | `database.short_hold` | large | held per step | 6.19 ms | 0.12 | 5.15 ms | 579.2 KiB | 768.0 KiB | idle_but_held 0, checkouts 320 |
-| `database.side_table` | small | in the wide row | 21.6 ms | reference | 3.2 ms | 15.3 KiB | 0 B | log_bytes 774592 |
-| `database.side_table` | small | side table | 19.3 ms | 0.89 | 2.12 ms | 17.4 KiB | 0 B | log_bytes 41232 |
-| `database.side_table` | medium | in the wide row | 61.3 ms | reference | 37.7 ms | 445.2 KiB | 412.0 KiB | log_bytes 1.64388e+07 |
-| `database.side_table` | medium | side table | 45.4 ms | 0.74 | 28.7 ms | 446.0 KiB | 504.0 KiB | log_bytes 3.65447e+06 |
-| `database.side_table` | large | in the wide row | 193 ms | reference | 138 ms | 1.7 MiB | 1.5 MiB | log_bytes 6.17588e+07 |
-| `database.side_table` | large | side table | 152 ms | 0.79 | 122 ms | 1.7 MiB | 1.8 MiB | log_bytes 3.289e+07 |
-| `database.single_roundtrip_setup` | small | one by one | 40.6 ms | reference | 9.86 ms | 30.4 KiB | 0 B | setup_statements 14 |
-| `database.single_roundtrip_setup` | small | together | 29.1 ms | 0.72 | 8.27 ms | 30.1 KiB | 208.0 KiB | setup_statements 2 |
-| `database.single_roundtrip_setup` | medium | one by one | 118 ms | reference | 29.1 ms | 33.4 KiB | 0 B | setup_statements 42 |
-| `database.single_roundtrip_setup` | medium | together | 84.7 ms | 0.72 | 24.6 ms | 33.3 KiB | 184.0 KiB | setup_statements 6 |
-| `database.single_roundtrip_setup` | large | one by one | 302 ms | reference | 70.2 ms | 36.8 KiB | 0 B | setup_statements 105 |
-| `database.single_roundtrip_setup` | large | together | 205 ms | 0.68 | 57.4 ms | 36.7 KiB | 196.0 KiB | setup_statements 15 |
-| `database.single_snapshot_reads` | small | one connection each | 1.46 ms | reference | 1.45 ms | 12.4 KiB | 340.0 KiB | connections 12, disagreeing_pages 3 |
-| `database.single_snapshot_reads` | small | one transaction | 879 us | 0.60 (see facts) | 911 us | 12.4 KiB | 160.0 KiB | connections 3, disagreeing_pages 0 |
-| `database.single_snapshot_reads` | medium | one connection each | 3.99 ms | reference | 4.02 ms | 12.4 KiB | 24.0 KiB | connections 12, disagreeing_pages 3 |
-| `database.single_snapshot_reads` | medium | one transaction | 3.39 ms | 0.85 (see facts) | 3.4 ms | 12.4 KiB | 72.0 KiB | connections 3, disagreeing_pages 0 |
-| `database.single_snapshot_reads` | large | one connection each | 15.1 ms | reference | 15.1 ms | 12.4 KiB | 88.0 KiB | connections 12, disagreeing_pages 3 |
-| `database.single_snapshot_reads` | large | one transaction | 14.1 ms | 0.94 (see facts) | 14.2 ms | 12.4 KiB | 96.0 KiB | connections 3, disagreeing_pages 0 |
+| `database.side_table` | small | in the wide row | 16.3 ms | reference | 2.61 ms | 15.3 KiB | 0 B | log_bytes 774592 |
+| `database.side_table` | small | side table | 16.1 ms | 0.98 | 1.99 ms | 17.4 KiB | 0 B | log_bytes 41232 |
+| `database.side_table` | medium | in the wide row | 63.7 ms | reference | 35.7 ms | 445.2 KiB | 476.0 KiB | log_bytes 1.64388e+07 |
+| `database.side_table` | medium | side table | 44.2 ms | 0.69 | 27.7 ms | 446.0 KiB | 412.0 KiB | log_bytes 3.65447e+06 |
+| `database.side_table` | large | in the wide row | 515 ms | reference | 154 ms | 1.7 MiB | 1.9 MiB | log_bytes 6.17588e+07 |
+| `database.side_table` | large | side table | 374 ms | 0.73 | 133 ms | 1.7 MiB | 1.7 MiB | log_bytes 3.289e+07 |
+| `database.single_roundtrip_setup` | small | one by one | 42.2 ms | reference | 10.1 ms | 30.4 KiB | 108.0 KiB | setup_statements 14 |
+| `database.single_roundtrip_setup` | small | together | 29.4 ms | 0.70 | 8.37 ms | 30.1 KiB | 0 B | setup_statements 2 |
+| `database.single_roundtrip_setup` | medium | one by one | 133 ms | reference | 31.2 ms | 33.4 KiB | 200.0 KiB | setup_statements 42 |
+| `database.single_roundtrip_setup` | medium | together | 90 ms | 0.67 | 25.8 ms | 33.3 KiB | 4.0 KiB | setup_statements 6 |
+| `database.single_roundtrip_setup` | large | one by one | 353 ms | reference | 80 ms | 36.8 KiB | 0 B | setup_statements 105 |
+| `database.single_roundtrip_setup` | large | together | 229 ms | 0.65 | 63.5 ms | 36.6 KiB | 0 B | setup_statements 15 |
+| `database.single_snapshot_reads` | small | one connection each | 1.77 ms | reference | 1.82 ms | 12.4 KiB | 68.0 KiB | connections 12, disagreeing_pages 3 |
+| `database.single_snapshot_reads` | small | one transaction | 1.1 ms | 0.62 (see facts) | 1.09 ms | 12.4 KiB | 56.0 KiB | connections 3, disagreeing_pages 0 |
+| `database.single_snapshot_reads` | medium | one connection each | 5.12 ms | reference | 5.19 ms | 12.4 KiB | 116.0 KiB | connections 12, disagreeing_pages 3 |
+| `database.single_snapshot_reads` | medium | one transaction | 4.44 ms | 0.87 (see facts) | 4.46 ms | 12.4 KiB | 80.0 KiB | connections 3, disagreeing_pages 0 |
+| `database.single_snapshot_reads` | large | one connection each | 20 ms | reference | 19.8 ms | 12.4 KiB | 156.0 KiB | connections 12, disagreeing_pages 3 |
+| `database.single_snapshot_reads` | large | one transaction | 18.6 ms | 0.93 (see facts) | 18.4 ms | 12.4 KiB | 128.0 KiB | connections 3, disagreeing_pages 0 |
 | `database.skip_applied_setup` | small | run all again | 129 us | reference | 129 us | 12.8 KiB | 136.0 KiB | write_locks 5, statements 100 |
 | `database.skip_applied_setup` | small | compare first | 183 us | 1.42 (see facts) | 186 us | 14.6 KiB | 20.0 KiB | write_locks 0, statements 0 |
 | `database.skip_applied_setup` | medium | run all again | 531 us | reference | 534 us | 18.5 KiB | 4.0 KiB | write_locks 5, statements 500 |
@@ -1364,12 +1364,12 @@ technique is not its speed but the observed facts.
 | `database.trial_in_transaction` | medium | trial and rollback | 72.6 ms | 1.41 (see facts) | 9.01 ms | 22.6 KiB | 0 B | change_seen_by_others 0 |
 | `database.trial_in_transaction` | large | change live, then undo | 144 ms | reference | 4.42 ms | 18.0 KiB | 60.0 KiB | change_seen_by_others 1 |
 | `database.trial_in_transaction` | large | trial and rollback | 166 ms | 1.15 (see facts) | 9.97 ms | 23.7 KiB | 0 B | change_seen_by_others 0 |
-| `database.unused_index` | small | keep all | 10.3 ms | reference | 456 us | 4.3 KiB | 0 B | indexes 6 |
-| `database.unused_index` | small | drop unused | 4.66 ms | 0.45 | 396 us | 4.7 KiB | 0 B | indexes 1 |
-| `database.unused_index` | medium | keep all | 67.4 ms | reference | 678 us | 4.3 KiB | 28.0 KiB | indexes 6 |
-| `database.unused_index` | medium | drop unused | 16.6 ms | 0.25 | 475 us | 4.7 KiB | 52.0 KiB | indexes 1 |
-| `database.unused_index` | large | keep all | 433 ms | reference | 899 us | 4.3 KiB | 80.0 KiB | indexes 6 |
-| `database.unused_index` | large | drop unused | 84 ms | 0.19 | 695 us | 4.7 KiB | 0 B | indexes 1 |
+| `database.unused_index` | small | keep all | 10.6 ms | reference | 518 us | 4.3 KiB | 228.0 KiB | indexes 6 |
+| `database.unused_index` | small | drop unused | 4.7 ms | 0.44 | 430 us | 4.7 KiB | 0 B | indexes 1 |
+| `database.unused_index` | medium | keep all | 78.4 ms | reference | 823 us | 4.3 KiB | 436.0 KiB | indexes 6 |
+| `database.unused_index` | medium | drop unused | 19 ms | 0.24 | 646 us | 4.7 KiB | 44.0 KiB | indexes 1 |
+| `database.unused_index` | large | keep all | 497 ms | reference | 1.04 ms | 4.3 KiB | 100.0 KiB | indexes 6 |
+| `database.unused_index` | large | drop unused | 100 ms | 0.20 | 841 us | 4.7 KiB | 0 B | indexes 1 |
 | `database.warm_minimum` | small | on demand | 3.47 ms | reference | 3.48 ms | 28.3 KiB | 156.0 KiB | first_burst_s 0.43, later_bursts_s 0.4, idle_connection_s 300, opened 6 |
 | `database.warm_minimum` | small | all warm | 3.83 ms | 1.11 (see facts) | 3.85 ms | 80.3 KiB | 80.0 KiB | first_burst_s 0.4, later_bursts_s 0.4, idle_connection_s 2068, opened 40 |
 | `database.warm_minimum` | medium | on demand | 25.4 ms | reference | 25.4 ms | 37.0 KiB | 128.0 KiB | first_burst_s 0.43, later_bursts_s 0.4, idle_connection_s 2400, opened 6 |
@@ -1412,12 +1412,12 @@ technique is not its speed but the observed facts.
 | `documents.equal_first` | medium | equality first | 5.79 ms | 0.23 | 5.81 ms | 31.2 KiB | 0 B | pairs 10, equal 8 |
 | `documents.equal_first` | large | always the matcher | 131 ms | reference | 132 ms | 66.2 KiB | 60.0 KiB | pairs 10, equal 8 |
 | `documents.equal_first` | large | equality first | 41.1 ms | 0.31 | 41.2 ms | 65.6 KiB | 64.0 KiB | pairs 10, equal 8 |
-| `documents.incremental_blocks` | small | whole text each time | 1.5 ms | reference | 1.55 ms | 14.1 KiB | 84.0 KiB | steps 71, checked_characters 30451 |
-| `documents.incremental_blocks` | small | open block only | 454 us | 0.30 | 454 us | 11.5 KiB | 0 B | steps 71, checked_characters 8623 |
-| `documents.incremental_blocks` | medium | whole text each time | 16.7 ms | reference | 16.7 ms | 34.0 KiB | 132.0 KiB | steps 239, checked_characters 341372 |
-| `documents.incremental_blocks` | medium | open block only | 1.7 ms | 0.10 | 1.7 ms | 28.2 KiB | 24.0 KiB | steps 239, checked_characters 32698 |
-| `documents.incremental_blocks` | large | whole text each time | 91.6 ms | reference | 92 ms | 72.6 KiB | 64.0 KiB | steps 562, checked_characters 1.8826e+06 |
-| `documents.incremental_blocks` | large | open block only | 4.14 ms | 0.05 | 4.34 ms | 63.3 KiB | 40.0 KiB | steps 562, checked_characters 75357 |
+| `documents.incremental_blocks` | small | whole text each time | 1.83 ms | reference | 1.82 ms | 14.1 KiB | 0 B | steps 71, checked_characters 30451 |
+| `documents.incremental_blocks` | small | open block only | 567 us | 0.31 | 562 us | 11.5 KiB | 0 B | steps 71, checked_characters 8623 |
+| `documents.incremental_blocks` | medium | whole text each time | 20.7 ms | reference | 20.4 ms | 34.0 KiB | 32.0 KiB | steps 239, checked_characters 341372 |
+| `documents.incremental_blocks` | medium | open block only | 2.11 ms | 0.10 | 2.12 ms | 28.2 KiB | 36.0 KiB | steps 239, checked_characters 32698 |
+| `documents.incremental_blocks` | large | whole text each time | 110 ms | reference | 108 ms | 72.6 KiB | 132.0 KiB | steps 562, checked_characters 1.8826e+06 |
+| `documents.incremental_blocks` | large | open block only | 4.64 ms | 0.04 | 4.71 ms | 63.3 KiB | 52.0 KiB | steps 562, checked_characters 75357 |
 | `documents.native_channel_order` | small | render BGR, convert | 7.97 ms | reference | 8.19 ms | 3.5 MiB | 3.8 MiB | pixel_bytes 2.17971e+06 |
 | `documents.native_channel_order` | small | render RGB | 6.91 ms | 0.87 | 6.94 ms | 2.1 MiB | 2.8 MiB | pixel_bytes 2.17971e+06 |
 | `documents.native_channel_order` | medium | render BGR, convert | 42.6 ms | reference | 42.6 ms | 31.2 MiB | 37.7 MiB | pixel_bytes 1.95858e+07 |
@@ -1439,18 +1439,18 @@ technique is not its speed but the observed facts.
 | `documents.page_window` | large | all pages first | 156 ms | reference | 157 ms | 20.7 MiB | 20.2 MiB | peak_images 14 |
 | `documents.page_window` | large | window of 1 | 153 ms | 0.98 (see facts) | 151 ms | 3.3 MiB | 4.3 MiB | peak_images 1 |
 | `documents.page_window` | large | window of 3 | 122 ms | 0.78 (see facts) | 152 ms | 6.1 MiB | 6.9 MiB | peak_images 3 |
-| `documents.render_on_need` | small | render every page | 9.04 ms | reference | 9.07 ms | 767.3 KiB | 3.3 MiB | pages 5, rendered 5 |
-| `documents.render_on_need` | small | render if needed | 5.87 ms | 0.65 | 5.87 ms | 397.8 KiB | 1.8 MiB | pages 5, rendered 2 |
-| `documents.render_on_need` | medium | render every page | 26.2 ms | reference | 26.2 ms | 805.3 KiB | 8.1 MiB | pages 15, rendered 15 |
-| `documents.render_on_need` | medium | render if needed | 17.9 ms | 0.68 | 17.8 ms | 434.2 KiB | 3.9 MiB | pages 15, rendered 6 |
-| `documents.render_on_need` | large | render every page | 84.1 ms | reference | 85.6 ms | 924.8 KiB | 23.9 MiB | pages 50, rendered 50 |
-| `documents.render_on_need` | large | render if needed | 57 ms | 0.68 | 58.8 ms | 547.8 KiB | 9.4 MiB | pages 50, rendered 20 |
-| `documents.repetition_stop` | small | read to the end | 214 us | reference | 216 us | 73.5 KiB | 52.0 KiB | characters_read 12000, loops 0 |
-| `documents.repetition_stop` | small | stop at the loop | 2.49 ms | 11.61 (see facts) | 2.49 ms | 75.3 KiB | 156.0 KiB | characters_read 9010, loops 1 |
-| `documents.repetition_stop` | medium | read to the end | 1.17 ms | reference | 1.17 ms | 363.5 KiB | 208.0 KiB | characters_read 60000, loops 0 |
-| `documents.repetition_stop` | medium | stop at the loop | 14.5 ms | 12.42 (see facts) | 14.5 ms | 340.8 KiB | 192.0 KiB | characters_read 43455, loops 1 |
-| `documents.repetition_stop` | large | read to the end | 6.18 ms | reference | 6.35 ms | 1.8 MiB | 1.2 MiB | characters_read 300000, loops 0 |
-| `documents.repetition_stop` | large | stop at the loop | 75 ms | 12.13 (see facts) | 75.3 ms | 1.6 MiB | 1.3 MiB | characters_read 215395, loops 1 |
+| `documents.render_on_need` | small | render every page | 10.3 ms | reference | 10.2 ms | 767.3 KiB | 3.5 MiB | pages 5, rendered 5 |
+| `documents.render_on_need` | small | render if needed | 6.48 ms | 0.63 | 6.4 ms | 397.8 KiB | 2.2 MiB | pages 5, rendered 2 |
+| `documents.render_on_need` | medium | render every page | 28.7 ms | reference | 28.8 ms | 805.3 KiB | 8.7 MiB | pages 15, rendered 15 |
+| `documents.render_on_need` | medium | render if needed | 20.1 ms | 0.70 | 19.9 ms | 434.2 KiB | 4.7 MiB | pages 15, rendered 6 |
+| `documents.render_on_need` | large | render every page | 95.3 ms | reference | 95.2 ms | 925.0 KiB | 24.4 MiB | pages 50, rendered 50 |
+| `documents.render_on_need` | large | render if needed | 63.2 ms | 0.66 | 63.2 ms | 547.8 KiB | 9.2 MiB | pages 50, rendered 20 |
+| `documents.repetition_stop` | small | read to the end | 269 us | reference | 265 us | 73.5 KiB | 88.0 KiB | characters_read 12000, loops 0 |
+| `documents.repetition_stop` | small | stop at the loop | 2.92 ms | 10.86 (see facts) | 2.89 ms | 75.3 KiB | 64.0 KiB | characters_read 9010, loops 1 |
+| `documents.repetition_stop` | medium | read to the end | 1.47 ms | reference | 1.47 ms | 363.5 KiB | 40.0 KiB | characters_read 60000, loops 0 |
+| `documents.repetition_stop` | medium | stop at the loop | 16.7 ms | 11.33 (see facts) | 16.7 ms | 340.8 KiB | 208.0 KiB | characters_read 43455, loops 1 |
+| `documents.repetition_stop` | large | read to the end | 7.37 ms | reference | 7.29 ms | 1.8 MiB | 1.2 MiB | characters_read 300000, loops 0 |
+| `documents.repetition_stop` | large | stop at the loop | 89.9 ms | 12.21 (see facts) | 90.2 ms | 1.6 MiB | 1.2 MiB | characters_read 215395, loops 1 |
 | `documents.resume_on_remainder` | small | all again | 8.37 ms | reference | 8.39 ms | 31.9 KiB | 4.0 KiB | runs 16, pages_processed 320 |
 | `documents.resume_on_remainder` | small | the rest only | 3.68 ms | 0.44 | 3.69 ms | 30.5 KiB | 0 B | runs 13, pages_processed 139 |
 | `documents.resume_on_remainder` | medium | all again | 55.3 ms | reference | 55.4 ms | 97.7 KiB | 124.0 KiB | runs 35, pages_processed 2100 |
@@ -1538,39 +1538,39 @@ technique is not its speed but the observed facts.
 | `imaging.pixel_key` | medium | hash of the pixels | 79.1 ms | 11.93 | 79.3 ms | 3.1 MiB | 16.0 KiB | files 12, repeats_found 8 |
 | `imaging.pixel_key` | large | hash of the file | 16.2 ms | reference | 16.3 ms | 1.8 KiB | 88.0 KiB | files 12, repeats_found 0 |
 | `imaging.pixel_key` | large | hash of the pixels | 184 ms | 11.35 | 187 ms | 7.5 MiB | 360.0 KiB | files 12, repeats_found 8 |
-| `imaging.skip_conversion` | small | always convert | 4.77 ms | reference | 4.86 ms | 2.5 KiB | 5.8 MiB | new_images 12 |
-| `imaging.skip_conversion` | small | only if needed | 342 us | 0.07 | 343 us | 924 B | 0 B | new_images 1 |
-| `imaging.skip_conversion` | medium | always convert | 23 ms | reference | 23.2 ms | 2.5 KiB | 20.7 MiB | new_images 12 |
-| `imaging.skip_conversion` | medium | only if needed | 1.44 ms | 0.06 | 1.49 ms | 924 B | 0 B | new_images 1 |
-| `imaging.skip_conversion` | large | always convert | 90.8 ms | reference | 91.7 ms | 2.5 KiB | 83.0 MiB | new_images 12 |
-| `imaging.skip_conversion` | large | only if needed | 5.61 ms | 0.06 | 5.64 ms | 924 B | 0 B | new_images 1 |
+| `imaging.skip_conversion` | small | always convert | 4.87 ms | reference | 4.99 ms | 2.5 KiB | 5.7 MiB | new_images 12 |
+| `imaging.skip_conversion` | small | only if needed | 380 us | 0.08 | 379 us | 924 B | 4.0 KiB | new_images 1 |
+| `imaging.skip_conversion` | medium | always convert | 22.5 ms | reference | 22.5 ms | 2.5 KiB | 20.8 MiB | new_images 12 |
+| `imaging.skip_conversion` | medium | only if needed | 1.5 ms | 0.07 | 1.48 ms | 924 B | 156.0 KiB | new_images 1 |
+| `imaging.skip_conversion` | large | always convert | 94.6 ms | reference | 96.6 ms | 2.5 KiB | 83.2 MiB | new_images 12 |
+| `imaging.skip_conversion` | large | only if needed | 6.08 ms | 0.06 | 6.08 ms | 924 B | 4.0 KiB | new_images 1 |
 | `imaging.thumbnail_draft` | small | full decode | 6.52 ms | reference | 6.52 ms | 83.0 KiB | 0 B | preview_width 60 |
 | `imaging.thumbnail_draft` | small | reduced decode | 2.84 ms | 0.44 | 2.85 ms | 83.3 KiB | 4.0 KiB | preview_width 60 |
 | `imaging.thumbnail_draft` | medium | full decode | 77.6 ms | reference | 78.3 ms | 134.0 KiB | 316.0 KiB | preview_width 141 |
 | `imaging.thumbnail_draft` | medium | reduced decode | 31.3 ms | 0.40 | 31.9 ms | 134.3 KiB | 0 B | preview_width 141 |
 | `imaging.thumbnail_draft` | large | full decode | 108 ms | reference | 108 ms | 134.0 KiB | 0 B | preview_width 240 |
 | `imaging.thumbnail_draft` | large | reduced decode | 42.7 ms | 0.40 | 42.9 ms | 134.3 KiB | 0 B | preview_width 240 |
-| `indexing.affected_only` | small | all jobs | 3.23 ms | reference | 3.24 ms | 35.1 KiB | 0 B | jobs_run 220 |
-| `indexing.affected_only` | small | affected jobs | 1.56 ms | 0.48 | 1.55 ms | 26.8 KiB | 12.0 KiB | jobs_run 49 |
-| `indexing.affected_only` | medium | all jobs | 26.3 ms | reference | 26.4 ms | 193.6 KiB | 0 B | jobs_run 1600 |
-| `indexing.affected_only` | medium | affected jobs | 5.52 ms | 0.21 | 5.71 ms | 131.4 KiB | 60.0 KiB | jobs_run 130 |
-| `indexing.affected_only` | large | all jobs | 148 ms | reference | 148 ms | 571.8 KiB | 588.0 KiB | jobs_run 4800 |
-| `indexing.affected_only` | large | affected jobs | 22.9 ms | 0.16 | 23.1 ms | 380.4 KiB | 280.0 KiB | jobs_run 343 |
-| `indexing.block_max_topk` | small | score every match | 1.65 ms | reference | 1.66 ms | 217.8 KiB | 264.0 KiB | documents_scored 4402 |
-| `indexing.block_max_topk` | small | blocks of 32 | 1.65 ms | 1.00 | 1.65 ms | 24.8 KiB | 0 B | documents_scored 3241 |
-| `indexing.block_max_topk` | small | blocks of 128 | 1.21 ms | 0.74 | 1.21 ms | 21.0 KiB | 8.0 KiB | documents_scored 4188 |
-| `indexing.block_max_topk` | medium | score every match | 25.9 ms | reference | 25.7 ms | 1.7 MiB | 1.7 MiB | documents_scored 36637 |
-| `indexing.block_max_topk` | medium | blocks of 32 | 6.15 ms | 0.24 | 6.33 ms | 45.0 KiB | 0 B | documents_scored 14608 |
-| `indexing.block_max_topk` | medium | blocks of 128 | 8 ms | 0.31 | 8.31 ms | 27.4 KiB | 0 B | documents_scored 33313 |
-| `indexing.block_max_topk` | large | score every match | 23.7 ms | reference | 23.9 ms | 2.6 MiB | 3.2 MiB | documents_scored 33372 |
-| `indexing.block_max_topk` | large | blocks of 32 | 9.7 ms | 0.41 | 9.73 ms | 75.4 KiB | 84.0 KiB | documents_scored 13664 |
-| `indexing.block_max_topk` | large | blocks of 128 | 9.45 ms | 0.40 | 9.96 ms | 29.6 KiB | 68.0 KiB | documents_scored 31583 |
-| `indexing.bound_cascade` | small | compare all | 7.62 ms | reference | 7.65 ms | 11.2 KiB | 0 B | exact_comparisons 375 |
-| `indexing.bound_cascade` | small | bounds first | 1.24 ms | 0.16 | 1.24 ms | 93.9 KiB | 0 B | exact_comparisons 11 |
-| `indexing.bound_cascade` | medium | compare all | 36 ms | reference | 36.1 ms | 11.5 KiB | 40.0 KiB | exact_comparisons 1950 |
-| `indexing.bound_cascade` | medium | bounds first | 3.53 ms | 0.10 | 3.72 ms | 193.6 KiB | 0 B | exact_comparisons 10 |
-| `indexing.bound_cascade` | large | compare all | 89.8 ms | reference | 90 ms | 12.6 KiB | 28.0 KiB | exact_comparisons 5250 |
-| `indexing.bound_cascade` | large | bounds first | 5.42 ms | 0.06 | 5.43 ms | 292.2 KiB | 68.0 KiB | exact_comparisons 19 |
+| `indexing.affected_only` | small | all jobs | 3.53 ms | reference | 3.6 ms | 35.1 KiB | 4.0 KiB | jobs_run 220 |
+| `indexing.affected_only` | small | affected jobs | 1.66 ms | 0.47 | 1.67 ms | 26.8 KiB | 156.0 KiB | jobs_run 49 |
+| `indexing.affected_only` | medium | all jobs | 56.3 ms | reference | 53.1 ms | 193.6 KiB | 0 B | jobs_run 1600 |
+| `indexing.affected_only` | medium | affected jobs | 10.1 ms | 0.18 | 11.3 ms | 131.4 KiB | 108.0 KiB | jobs_run 130 |
+| `indexing.affected_only` | large | all jobs | 178 ms | reference | 179 ms | 571.8 KiB | 396.0 KiB | jobs_run 4800 |
+| `indexing.affected_only` | large | affected jobs | 28.1 ms | 0.16 | 27.9 ms | 380.4 KiB | 500.0 KiB | jobs_run 343 |
+| `indexing.block_max_topk` | small | score every match | 1.86 ms | reference | 1.94 ms | 217.8 KiB | 128.0 KiB | documents_scored 4402 |
+| `indexing.block_max_topk` | small | blocks of 32 | 2.04 ms | 1.09 | 2.04 ms | 24.8 KiB | 0 B | documents_scored 3241 |
+| `indexing.block_max_topk` | small | blocks of 128 | 1.42 ms | 0.76 | 1.42 ms | 21.0 KiB | 0 B | documents_scored 4188 |
+| `indexing.block_max_topk` | medium | score every match | 25.5 ms | reference | 26 ms | 1.7 MiB | 1.7 MiB | documents_scored 36637 |
+| `indexing.block_max_topk` | medium | blocks of 32 | 6.58 ms | 0.26 | 6.76 ms | 45.0 KiB | 0 B | documents_scored 14608 |
+| `indexing.block_max_topk` | medium | blocks of 128 | 8.98 ms | 0.35 | 9.25 ms | 27.4 KiB | 0 B | documents_scored 33313 |
+| `indexing.block_max_topk` | large | score every match | 26.6 ms | reference | 26.2 ms | 2.6 MiB | 3.2 MiB | documents_scored 33372 |
+| `indexing.block_max_topk` | large | blocks of 32 | 11.3 ms | 0.42 | 11.5 ms | 75.4 KiB | 48.0 KiB | documents_scored 13664 |
+| `indexing.block_max_topk` | large | blocks of 128 | 11.2 ms | 0.42 | 11.5 ms | 29.6 KiB | 104.0 KiB | documents_scored 31583 |
+| `indexing.bound_cascade` | small | compare all | 9.2 ms | reference | 9.24 ms | 11.2 KiB | 0 B | exact_comparisons 375 |
+| `indexing.bound_cascade` | small | bounds first | 1.46 ms | 0.16 | 1.45 ms | 93.9 KiB | 132.0 KiB | exact_comparisons 11 |
+| `indexing.bound_cascade` | medium | compare all | 44.7 ms | reference | 43.8 ms | 11.5 KiB | 0 B | exact_comparisons 1950 |
+| `indexing.bound_cascade` | medium | bounds first | 4.18 ms | 0.09 | 4.16 ms | 193.6 KiB | 0 B | exact_comparisons 10 |
+| `indexing.bound_cascade` | large | compare all | 109 ms | reference | 111 ms | 12.6 KiB | 0 B | exact_comparisons 5250 |
+| `indexing.bound_cascade` | large | bounds first | 6.45 ms | 0.06 | 6.4 ms | 292.2 KiB | 0 B | exact_comparisons 19 |
 | `indexing.boundary_ties` | small | cut at k | 7.84 us | reference | 7.89 us | 3.8 KiB | 0 B | different_answers 8, rows_read 200 |
 | `indexing.boundary_ties` | small | order everything | 3.34 ms | 425.84 (see facts) | 3.34 ms | 191.0 KiB | 240.0 KiB | different_answers 1, rows_read 16000 |
 | `indexing.boundary_ties` | small | read on through the tie | 140 us | 17.91 (see facts) | 140 us | 12.1 KiB | 20.0 KiB | different_answers 1, rows_read 304 |
@@ -1580,14 +1580,14 @@ technique is not its speed but the observed facts.
 | `indexing.boundary_ties` | large | cut at k | 7.99 us | reference | 8.01 us | 3.8 KiB | 0 B | different_answers 8, rows_read 200 |
 | `indexing.boundary_ties` | large | order everything | 250 ms | 31243.30 (see facts) | 250 ms | 5.5 MiB | 5.0 MiB | different_answers 1, rows_read 480000 |
 | `indexing.boundary_ties` | large | read on through the tie | 1.5 ms | 187.37 (see facts) | 1.51 ms | 76.1 KiB | 160.0 KiB | different_answers 1, rows_read 2520 |
-| `indexing.bounded_mismatch` | small | count all | 1.08 ms | reference | 1.1 ms | 1.9 KiB | 0 B | within_the_limit 17 |
-| `indexing.bounded_mismatch` | small | stop when decided | 202 us | 0.19 | 202 us | 2.0 KiB | 76.0 KiB | within_the_limit 17 |
-| `indexing.bounded_mismatch` | medium | count all | 27.2 ms | reference | 27.2 ms | 41.1 KiB | 0 B | within_the_limit 461 |
-| `indexing.bounded_mismatch` | medium | stop when decided | 4.82 ms | 0.18 | 4.85 ms | 41.3 KiB | 0 B | within_the_limit 461 |
-| `indexing.bounded_mismatch` | large | count all | 108 ms | reference | 112 ms | 169.2 KiB | 88.0 KiB | within_the_limit 1778 |
-| `indexing.bounded_mismatch` | large | stop when decided | 19.4 ms | 0.18 | 19.7 ms | 169.4 KiB | 228.0 KiB | within_the_limit 1778 |
-| `indexing.bounded_mismatch` | near_copies | count all | 27.1 ms | reference | 27.2 ms | 41.1 KiB | 0 B | within_the_limit 4499 |
-| `indexing.bounded_mismatch` | near_copies | stop when decided | 25.1 ms | 0.93 | 25.2 ms | 41.3 KiB | 20.0 KiB | within_the_limit 4499 |
+| `indexing.bounded_mismatch` | small | count all | 1.33 ms | reference | 1.32 ms | 1.9 KiB | 4.0 KiB | within_the_limit 17 |
+| `indexing.bounded_mismatch` | small | stop when decided | 233 us | 0.18 | 232 us | 2.0 KiB | 0 B | within_the_limit 17 |
+| `indexing.bounded_mismatch` | medium | count all | 32.8 ms | reference | 32.9 ms | 41.1 KiB | 0 B | within_the_limit 461 |
+| `indexing.bounded_mismatch` | medium | stop when decided | 5.84 ms | 0.18 | 5.86 ms | 41.3 KiB | 60.0 KiB | within_the_limit 461 |
+| `indexing.bounded_mismatch` | large | count all | 127 ms | reference | 126 ms | 169.2 KiB | 52.0 KiB | within_the_limit 1778 |
+| `indexing.bounded_mismatch` | large | stop when decided | 22.3 ms | 0.18 | 22.4 ms | 169.4 KiB | 52.0 KiB | within_the_limit 1778 |
+| `indexing.bounded_mismatch` | near_copies | count all | 32.7 ms | reference | 32.5 ms | 41.1 KiB | 80.0 KiB | within_the_limit 4499 |
+| `indexing.bounded_mismatch` | near_copies | stop when decided | 30.4 ms | 0.93 | 30.4 ms | 41.3 KiB | 20.0 KiB | within_the_limit 4499 |
 | `indexing.calibrated_gate` | small | always | 5.65 ms | reference | 5.66 ms | 3.8 KiB | 0 B | stage_runs 80, useful_missed 0 |
 | `indexing.calibrated_gate` | small | calibrated gate | 3.02 ms | 0.53 | 3.02 ms | 4.2 KiB | 0 B | stage_runs 42, useful_missed 1 |
 | `indexing.calibrated_gate` | medium | always | 141 ms | reference | 141 ms | 52.0 KiB | 48.0 KiB | stage_runs 2000, useful_missed 0 |
@@ -1612,15 +1612,15 @@ technique is not its speed but the observed facts.
 | `indexing.decode_once` | medium | decode once | 6.36 ms | 0.16 | 6.39 ms | 49.8 KiB | 12.0 KiB | decodes 100 |
 | `indexing.decode_once` | large | decode for each term | 100 ms | reference | 101 ms | 45.6 KiB | 44.0 KiB | decodes 2000 |
 | `indexing.decode_once` | large | decode once | 16 ms | 0.16 | 16 ms | 61.2 KiB | 8.0 KiB | decodes 250 |
-| `indexing.deletion_index` | small | scan | 2.1 ms | reference | 2.1 ms | 2.2 KiB | 0 B | words_found 26 |
-| `indexing.deletion_index` | small | index, built each time | 2.53 ms | 1.21 | 2.53 ms | 1.2 MiB | 752.0 KiB | words_found 26 |
-| `indexing.deletion_index` | small | index, kept | 63.6 us | 0.03 | 64 us | 3.1 KiB | 56.0 KiB | words_found 26 |
-| `indexing.deletion_index` | medium | scan | 21.9 ms | reference | 21.9 ms | 2.5 KiB | 160.0 KiB | words_found 60 |
-| `indexing.deletion_index` | medium | index, built each time | 34.3 ms | 1.57 | 34.5 ms | 11.0 MiB | 12.2 MiB | words_found 60 |
-| `indexing.deletion_index` | medium | index, kept | 90.3 us | 0.00 | 90.6 us | 3.6 KiB | 48.0 KiB | words_found 60 |
-| `indexing.deletion_index` | large | scan | 62.7 ms | reference | 62.8 ms | 2.8 KiB | 0 B | words_found 94 |
-| `indexing.deletion_index` | large | index, built each time | 173 ms | 2.75 | 174 ms | 33.6 MiB | 37.7 MiB | words_found 94 |
-| `indexing.deletion_index` | large | index, kept | 139 us | 0.00 | 145 us | 5.9 KiB | 0 B | words_found 94 |
+| `indexing.deletion_index` | small | scan | 2.48 ms | reference | 2.48 ms | 2.2 KiB | 0 B | words_found 26 |
+| `indexing.deletion_index` | small | index, built each time | 3.02 ms | 1.22 | 2.98 ms | 1.2 MiB | 716.0 KiB | words_found 26 |
+| `indexing.deletion_index` | small | index, kept | 77.4 us | 0.03 | 75.9 us | 3.1 KiB | 0 B | words_found 26 |
+| `indexing.deletion_index` | medium | scan | 26 ms | reference | 25.5 ms | 2.5 KiB | 4.0 KiB | words_found 60 |
+| `indexing.deletion_index` | medium | index, built each time | 38.7 ms | 1.49 | 39.3 ms | 11.0 MiB | 11.6 MiB | words_found 60 |
+| `indexing.deletion_index` | medium | index, kept | 105 us | 0.00 | 106 us | 3.6 KiB | 0 B | words_found 60 |
+| `indexing.deletion_index` | large | scan | 75.4 ms | reference | 74.8 ms | 2.8 KiB | 0 B | words_found 94 |
+| `indexing.deletion_index` | large | index, built each time | 192 ms | 2.55 | 192 ms | 33.6 MiB | 37.5 MiB | words_found 94 |
+| `indexing.deletion_index` | large | index, kept | 169 us | 0.00 | 167 us | 5.9 KiB | 0 B | words_found 94 |
 | `indexing.distinct_first` | small | every occurrence | 4.25 ms | reference | 4.24 ms | 115.5 KiB | 132.0 KiB | different_results 793 |
 | `indexing.distinct_first` | small | different values only | 896 us | 0.21 | 895 us | 115.8 KiB | 120.0 KiB | different_results 793 |
 | `indexing.distinct_first` | medium | every occurrence | 41.4 ms | reference | 41.4 ms | 208.7 KiB | 148.0 KiB | different_results 1384 |
@@ -1629,12 +1629,12 @@ technique is not its speed but the observed facts.
 | `indexing.distinct_first` | large | different values only | 6.58 ms | 0.05 | 6.61 ms | 211.5 KiB | 76.0 KiB | different_results 1392 |
 | `indexing.distinct_first` | all_different | every occurrence | 23.8 ms | reference | 24 ms | 2.7 MiB | 3.1 MiB | different_results 20000 |
 | `indexing.distinct_first` | all_different | different values only | 24.6 ms | 1.03 | 24.5 ms | 2.7 MiB | 3.1 MiB | different_results 20000 |
-| `indexing.empty_match_pattern` | small | every part optional | 1.68 ms | reference | 1.72 ms | 133.0 KiB | 104.0 KiB | substitutions 6494, characters_left 6446 |
-| `indexing.empty_match_pattern` | small | at least one part | 35.7 us | 0.02 | 35.8 us | 28.4 KiB | 44.0 KiB | substitutions 47, characters_left 6446 |
-| `indexing.empty_match_pattern` | medium | every part optional | 14.3 ms | reference | 14.4 ms | 1.3 MiB | 1.0 MiB | substitutions 57337, characters_left 56871 |
-| `indexing.empty_match_pattern` | medium | at least one part | 340 us | 0.02 | 344 us | 254.8 KiB | 68.0 KiB | substitutions 465, characters_left 56871 |
-| `indexing.empty_match_pattern` | large | every part optional | 85 ms | reference | 85.2 ms | 8.4 MiB | 7.3 MiB | substitutions 336719, characters_left 334310 |
-| `indexing.empty_match_pattern` | large | at least one part | 2.09 ms | 0.02 | 2.09 ms | 1.4 MiB | 624.0 KiB | substitutions 2408, characters_left 334310 |
+| `indexing.empty_match_pattern` | small | every part optional | 2.08 ms | reference | 2.09 ms | 133.0 KiB | 0 B | substitutions 6494, characters_left 6446 |
+| `indexing.empty_match_pattern` | small | at least one part | 41.7 us | 0.02 | 42.1 us | 28.4 KiB | 16.0 KiB | substitutions 47, characters_left 6446 |
+| `indexing.empty_match_pattern` | medium | every part optional | 17.8 ms | reference | 17.8 ms | 1.3 MiB | 1.0 MiB | substitutions 57337, characters_left 56871 |
+| `indexing.empty_match_pattern` | medium | at least one part | 403 us | 0.02 | 403 us | 254.8 KiB | 4.0 KiB | substitutions 465, characters_left 56871 |
+| `indexing.empty_match_pattern` | large | every part optional | 110 ms | reference | 110 ms | 8.4 MiB | 7.0 MiB | substitutions 336719, characters_left 334310 |
+| `indexing.empty_match_pattern` | large | at least one part | 2.54 ms | 0.02 | 2.54 ms | 1.4 MiB | 620.0 KiB | substitutions 2408, characters_left 334310 |
 | `indexing.exclusion_filter` | small | always include | 906 us | reference | 907 us | 438.6 KiB | 376.0 KiB | sent_bytes 48056 |
 | `indexing.exclusion_filter` | small | the shorter list | 287 us | 0.32 | 286 us | 144.8 KiB | 92.0 KiB | sent_bytes 536 |
 | `indexing.exclusion_filter` | medium | always include | 10.3 ms | reference | 10.4 ms | 5.9 MiB | 6.5 MiB | sent_bytes 480056 |
@@ -1731,15 +1731,15 @@ technique is not its speed but the observed facts.
 | `indexing.prepared_query` | large | each pair from scratch | 112 ms | reference | 112 ms | 923.6 KiB | 984.0 KiB | - |
 | `indexing.prepared_query` | large | query prepared | 53.6 ms | 0.48 | 53.7 ms | 923.7 KiB | 1.1 MiB | - |
 | `indexing.prepared_query` | large | query and texts prepared | 13 ms | 0.12 | 13 ms | 921.7 KiB | 916.0 KiB | - |
-| `indexing.rare_terms_first` | small | all terms | 972 us | reference | 975 us | 124.4 KiB | 52.0 KiB | recall 1, documents_scored 3366 |
-| `indexing.rare_terms_first` | small | until 20 candidates | 193 us | 0.20 | 194 us | 15.9 KiB | 0 B | recall 0.57, documents_scored 351 |
-| `indexing.rare_terms_first` | small | until 500 candidates | 1.43 ms | 1.47 | 1.43 ms | 88.1 KiB | 0 B | recall 1, documents_scored 3366 |
-| `indexing.rare_terms_first` | medium | all terms | 9.17 ms | reference | 9.16 ms | 647.6 KiB | 552.0 KiB | recall 1, documents_scored 18112 |
-| `indexing.rare_terms_first` | medium | until 20 candidates | 868 us | 0.09 | 910 us | 43.9 KiB | 0 B | recall 0.8, documents_scored 1864 |
-| `indexing.rare_terms_first` | medium | until 500 candidates | 2.99 ms | 0.33 | 3.06 ms | 151.9 KiB | 0 B | recall 1, documents_scored 6699 |
-| `indexing.rare_terms_first` | large | all terms | 57.8 ms | reference | 57.8 ms | 3.1 MiB | 2.6 MiB | recall 1, documents_scored 83454 |
-| `indexing.rare_terms_first` | large | until 20 candidates | 3.53 ms | 0.06 | 3.58 ms | 163.8 KiB | 0 B | recall 0.86, documents_scored 7296 |
-| `indexing.rare_terms_first` | large | until 500 candidates | 3.45 ms | 0.06 | 3.56 ms | 163.8 KiB | 0 B | recall 0.86, documents_scored 7296 |
+| `indexing.rare_terms_first` | small | all terms | 1.16 ms | reference | 1.16 ms | 124.4 KiB | 112.0 KiB | recall 1, documents_scored 3366 |
+| `indexing.rare_terms_first` | small | until 20 candidates | 251 us | 0.22 | 248 us | 15.9 KiB | 0 B | recall 0.57, documents_scored 351 |
+| `indexing.rare_terms_first` | small | until 500 candidates | 1.71 ms | 1.47 | 1.81 ms | 88.1 KiB | 32.0 KiB | recall 1, documents_scored 3366 |
+| `indexing.rare_terms_first` | medium | all terms | 8.76 ms | reference | 8.77 ms | 647.6 KiB | 680.0 KiB | recall 1, documents_scored 18112 |
+| `indexing.rare_terms_first` | medium | until 20 candidates | 1.04 ms | 0.12 | 1.04 ms | 43.9 KiB | 16.0 KiB | recall 0.8, documents_scored 1864 |
+| `indexing.rare_terms_first` | medium | until 500 candidates | 3.51 ms | 0.40 | 3.57 ms | 151.9 KiB | 0 B | recall 1, documents_scored 6699 |
+| `indexing.rare_terms_first` | large | all terms | 68.3 ms | reference | 69.5 ms | 3.1 MiB | 2.7 MiB | recall 1, documents_scored 83454 |
+| `indexing.rare_terms_first` | large | until 20 candidates | 5 ms | 0.07 | 5.29 ms | 163.8 KiB | 0 B | recall 0.86, documents_scored 7296 |
+| `indexing.rare_terms_first` | large | until 500 candidates | 5.08 ms | 0.07 | 5.45 ms | 163.8 KiB | 40.0 KiB | recall 0.86, documents_scored 7296 |
 | `indexing.reduced_precision_scan` | small | exact scan of the store | 1.95 ms | reference | 1.95 ms | 287.1 KiB | 0 B | recall 1, vectors_read 1200, bytes_held 0 |
 | `indexing.reduced_precision_scan` | small | narrow, pool of 20 | 1.89 ms | 0.97 | 1.89 ms | 28.2 KiB | 0 B | recall 1, vectors_read 80, bytes_held 28800 |
 | `indexing.reduced_precision_scan` | small | narrow, pool of 40 | 2.32 ms | 1.19 | 2.33 ms | 50.0 KiB | 0 B | recall 1, vectors_read 160, bytes_held 28800 |
@@ -1755,24 +1755,24 @@ technique is not its speed but the observed facts.
 | `indexing.repeated_block_filter` | medium | without furniture | 54.6 ms | 0.81 | 54.6 ms | 561.2 KiB | 452.0 KiB | lines_stored 2097, characters_stored 108961 |
 | `indexing.repeated_block_filter` | large | all lines | 286 ms | reference | 292 ms | 3.1 MiB | 2.9 MiB | lines_stored 16597, characters_stored 569236 |
 | `indexing.repeated_block_filter` | large | without furniture | 236 ms | 0.82 | 237 ms | 2.2 MiB | 2.4 MiB | lines_stored 9097, characters_stored 473871 |
-| `indexing.selectivity_choice` | small | always probe | 233 us | reference | 233 us | 3.6 KiB | 0 B | scans 0, lookups 10 |
-| `indexing.selectivity_choice` | small | always scan | 1.62 ms | 6.96 | 1.61 ms | 2.3 KiB | 124.0 KiB | scans 10, lookups 10 |
-| `indexing.selectivity_choice` | small | chosen by share | 39.5 us | 0.17 | 39.8 us | 5.1 KiB | 80.0 KiB | scans 2, lookups 10 |
-| `indexing.selectivity_choice` | medium | always probe | 1.65 ms | reference | 1.66 ms | 4.7 KiB | 0 B | scans 0, lookups 10 |
-| `indexing.selectivity_choice` | medium | always scan | 5.86 ms | 3.54 | 5.83 ms | 2.8 KiB | 60.0 KiB | scans 10, lookups 10 |
-| `indexing.selectivity_choice` | medium | chosen by share | 126 us | 0.08 | 127 us | 5.7 KiB | 0 B | scans 3, lookups 10 |
-| `indexing.selectivity_choice` | large | always probe | 6.29 ms | reference | 6.62 ms | 5.1 KiB | 96.0 KiB | scans 0, lookups 10 |
-| `indexing.selectivity_choice` | large | always scan | 7.76 ms | 1.23 | 7.85 ms | 2.9 KiB | 72.0 KiB | scans 10, lookups 10 |
-| `indexing.selectivity_choice` | large | chosen by share | 324 us | 0.05 | 325 us | 6.1 KiB | 96.0 KiB | scans 3, lookups 10 |
-| `indexing.skip_unchanged` | small | process everything | 8.57 ms | reference | 8.52 ms | 383.2 KiB | 312.0 KiB | processed 50 |
-| `indexing.skip_unchanged` | small | manifest, a few changed | 11.1 ms | 1.29 | 1.9 ms | 308.8 KiB | 172.0 KiB | processed 2 |
-| `indexing.skip_unchanged` | small | manifest, nothing changed | 293 us | 0.03 | 295 us | 17.2 KiB | 40.0 KiB | processed 0 |
-| `indexing.skip_unchanged` | medium | process everything | 47.6 ms | reference | 47.9 ms | 816.4 KiB | 172.0 KiB | processed 300 |
-| `indexing.skip_unchanged` | medium | manifest, a few changed | 14.6 ms | 0.31 | 5.16 ms | 356.7 KiB | 208.0 KiB | processed 7 |
-| `indexing.skip_unchanged` | medium | manifest, nothing changed | 1.34 ms | 0.03 | 1.35 ms | 83.2 KiB | 32.0 KiB | processed 0 |
-| `indexing.skip_unchanged` | large | process everything | 161 ms | reference | 161 ms | 2.0 MiB | 0 B | processed 1000 |
-| `indexing.skip_unchanged` | large | manifest, a few changed | 20.3 ms | 0.13 | 10.6 ms | 502.3 KiB | 156.0 KiB | processed 21 |
-| `indexing.skip_unchanged` | large | manifest, nothing changed | 4.33 ms | 0.03 | 4.39 ms | 284.4 KiB | 0 B | processed 0 |
+| `indexing.selectivity_choice` | small | always probe | 285 us | reference | 287 us | 3.6 KiB | 0 B | scans 0, lookups 10 |
+| `indexing.selectivity_choice` | small | always scan | 1.73 ms | 6.08 | 1.73 ms | 2.3 KiB | 72.0 KiB | scans 10, lookups 10 |
+| `indexing.selectivity_choice` | small | chosen by share | 47.3 us | 0.17 | 48.2 us | 5.1 KiB | 136.0 KiB | scans 2, lookups 10 |
+| `indexing.selectivity_choice` | medium | always probe | 1.77 ms | reference | 1.84 ms | 4.7 KiB | 32.0 KiB | scans 0, lookups 10 |
+| `indexing.selectivity_choice` | medium | always scan | 6.36 ms | 3.60 | 6.42 ms | 2.8 KiB | 0 B | scans 10, lookups 10 |
+| `indexing.selectivity_choice` | medium | chosen by share | 137 us | 0.08 | 136 us | 5.7 KiB | 128.0 KiB | scans 3, lookups 10 |
+| `indexing.selectivity_choice` | large | always probe | 6.95 ms | reference | 7.4 ms | 5.1 KiB | 68.0 KiB | scans 0, lookups 10 |
+| `indexing.selectivity_choice` | large | always scan | 8.36 ms | 1.20 | 8.87 ms | 2.9 KiB | 44.0 KiB | scans 10, lookups 10 |
+| `indexing.selectivity_choice` | large | chosen by share | 327 us | 0.05 | 329 us | 6.1 KiB | 136.0 KiB | scans 3, lookups 10 |
+| `indexing.skip_unchanged` | small | process everything | 11.1 ms | reference | 10.7 ms | 383.2 KiB | 16.0 KiB | processed 50 |
+| `indexing.skip_unchanged` | small | manifest, a few changed | 11.5 ms | 1.03 | 1.98 ms | 308.8 KiB | 148.0 KiB | processed 2 |
+| `indexing.skip_unchanged` | small | manifest, nothing changed | 375 us | 0.03 | 365 us | 17.2 KiB | 44.0 KiB | processed 0 |
+| `indexing.skip_unchanged` | medium | process everything | 51.4 ms | reference | 54.5 ms | 816.4 KiB | 0 B | processed 300 |
+| `indexing.skip_unchanged` | medium | manifest, a few changed | 14.5 ms | 0.28 | 4.59 ms | 356.7 KiB | 120.0 KiB | processed 7 |
+| `indexing.skip_unchanged` | medium | manifest, nothing changed | 1.47 ms | 0.03 | 1.52 ms | 83.2 KiB | 0 B | processed 0 |
+| `indexing.skip_unchanged` | large | process everything | 181 ms | reference | 185 ms | 2.0 MiB | 0 B | processed 1000 |
+| `indexing.skip_unchanged` | large | manifest, a few changed | 20.5 ms | 0.11 | 10.6 ms | 502.3 KiB | 0 B | processed 21 |
+| `indexing.skip_unchanged` | large | manifest, nothing changed | 4.87 ms | 0.03 | 4.91 ms | 284.4 KiB | 4.0 KiB | processed 0 |
 | `indexing.sparse_model` | small | dict from JSON, load and score | 2.55 ms | reference | 2.56 ms | 833.9 KiB | 604.0 KiB | file_bytes 204461 |
 | `indexing.sparse_model` | small | typed arrays, load and score | 319 us | 0.12 | 324 us | 85.2 KiB | 0 B | file_bytes 80028 |
 | `indexing.sparse_model` | small | dict, score only | 29.3 us | 0.01 | 29.5 us | 960 B | 64.0 KiB | file_bytes 204461 |
@@ -1854,66 +1854,66 @@ technique is not its speed but the observed facts.
 | `io.cheap_then_full` | medium | cheap first | 24.4 ms | 0.37 | 24.5 ms | 3.7 MiB | 3.7 MiB | pages 400, full_calls 100 |
 | `io.cheap_then_full` | large | always full | 251 ms | reference | 251 ms | 13.6 MiB | 13.5 MiB | pages 1500, full_calls 1500 |
 | `io.cheap_then_full` | large | cheap first | 92.8 ms | 0.37 | 93.4 ms | 13.7 MiB | 13.6 MiB | pages 1500, full_calls 375 |
-| `io.chunked_copy` | small | read whole | 1.81 ms | reference | 1.89 ms | 1.0 MiB | 0 B | stored_bytes 1.04858e+06 |
-| `io.chunked_copy` | small | in blocks | 1.9 ms | 1.05 | 1.92 ms | 523.5 KiB | 160.0 KiB | stored_bytes 1.04858e+06 |
-| `io.chunked_copy` | medium | read whole | 28.5 ms | reference | 28.5 ms | 16.0 MiB | 0 B | stored_bytes 1.67772e+07 |
-| `io.chunked_copy` | medium | in blocks | 27.2 ms | 0.95 | 27.2 ms | 523.5 KiB | 160.0 KiB | stored_bytes 1.67772e+07 |
-| `io.chunked_copy` | large | read whole | 272 ms | reference | 282 ms | 128.0 MiB | 0 B | stored_bytes 1.34218e+08 |
-| `io.chunked_copy` | large | in blocks | 219 ms | 0.80 | 230 ms | 523.5 KiB | 4.0 KiB | stored_bytes 1.34218e+08 |
-| `io.client_reuse` | small | connection per request | 7.01 ms | reference | 7.29 ms | 42.3 KiB | 532.0 KiB | connections 10 |
-| `io.client_reuse` | small | pool | 3.13 ms | 0.45 | 3.12 ms | 43.7 KiB | 564.0 KiB | connections 1 |
-| `io.client_reuse` | medium | connection per request | 67.2 ms | reference | 69.8 ms | 116.5 KiB | 768.0 KiB | connections 100 |
-| `io.client_reuse` | medium | pool | 22.1 ms | 0.33 | 22.6 ms | 129.5 KiB | 668.0 KiB | connections 1 |
-| `io.client_reuse` | large | connection per request | 202 ms | reference | 214 ms | 254.1 KiB | 772.0 KiB | connections 300 |
-| `io.client_reuse` | large | pool | 65.6 ms | 0.32 | 69.2 ms | 256.8 KiB | 628.0 KiB | connections 1 |
+| `io.chunked_copy` | small | read whole | 11.4 ms | reference | 3.99 ms | 1.0 MiB | 0 B | stored_bytes 1.04858e+06 |
+| `io.chunked_copy` | small | in blocks | 9.2 ms | 0.81 | 3.66 ms | 523.5 KiB | 4.0 KiB | stored_bytes 1.04858e+06 |
+| `io.chunked_copy` | medium | read whole | 95.4 ms | reference | 38.1 ms | 16.0 MiB | 0 B | stored_bytes 1.67772e+07 |
+| `io.chunked_copy` | medium | in blocks | 127 ms | 1.33 | 34.9 ms | 523.5 KiB | 64.0 KiB | stored_bytes 1.67772e+07 |
+| `io.chunked_copy` | large | read whole | 273 ms | reference | 279 ms | 128.0 MiB | 0 B | stored_bytes 1.34218e+08 |
+| `io.chunked_copy` | large | in blocks | 227 ms | 0.83 | 228 ms | 523.5 KiB | 0 B | stored_bytes 1.34218e+08 |
+| `io.client_reuse` | small | connection per request | 7.59 ms | reference | 8.41 ms | 42.4 KiB | 0 B | connections 10 |
+| `io.client_reuse` | small | pool | 3.21 ms | 0.42 | 3.37 ms | 43.6 KiB | 0 B | connections 1 |
+| `io.client_reuse` | medium | connection per request | 69.9 ms | reference | 75.6 ms | 115.5 KiB | 4.0 KiB | connections 100 |
+| `io.client_reuse` | medium | pool | 23 ms | 0.33 | 24.4 ms | 128.2 KiB | 0 B | connections 1 |
+| `io.client_reuse` | large | connection per request | 212 ms | reference | 230 ms | 255.8 KiB | 160.0 KiB | connections 300 |
+| `io.client_reuse` | large | pool | 66.2 ms | 0.31 | 72 ms | 258.1 KiB | 4.0 KiB | connections 1 |
 | `io.close_cut_stream` | small | bare loop | 2.15 ms | reference | 2.15 ms | 324.3 KiB | 648.0 KiB | most_streams_open 200 |
 | `io.close_cut_stream` | small | closed at once | 821 us | 0.38 (see facts) | 819 us | 27.6 KiB | 396.0 KiB | most_streams_open 1 |
 | `io.close_cut_stream` | medium | bare loop | 20.4 ms | reference | 21 ms | 3.3 MiB | 4.2 MiB | most_streams_open 2000 |
 | `io.close_cut_stream` | medium | closed at once | 7.43 ms | 0.36 (see facts) | 7.45 ms | 360.0 KiB | 796.0 KiB | most_streams_open 1 |
 | `io.close_cut_stream` | large | bare loop | 95.3 ms | reference | 95.3 ms | 16.6 MiB | 19.0 MiB | most_streams_open 10000 |
 | `io.close_cut_stream` | large | closed at once | 37.6 ms | 0.39 (see facts) | 38 ms | 1.8 MiB | 2.2 MiB | most_streams_open 1 |
-| `io.coalesced_writes` | small | each at once | 1.98 ms | reference | 1.13 ms | 277.8 KiB | 432.0 KiB | sends 300, bytes 2152 |
-| `io.coalesced_writes` | small | joined | 1.44 ms | 0.73 | 686 us | 277.9 KiB | 344.0 KiB | sends 1, bytes 2152 |
-| `io.coalesced_writes` | medium | each at once | 6.43 ms | reference | 5.05 ms | 296.0 KiB | 304.0 KiB | sends 3000, bytes 20805 |
-| `io.coalesced_writes` | medium | joined | 2.11 ms | 0.33 | 1.27 ms | 296.2 KiB | 424.0 KiB | sends 2, bytes 20805 |
-| `io.coalesced_writes` | large | each at once | 23.6 ms | reference | 21.9 ms | 377.0 KiB | 420.0 KiB | sends 15000, bytes 103665 |
-| `io.coalesced_writes` | large | joined | 5.25 ms | 0.22 | 3.54 ms | 377.7 KiB | 344.0 KiB | sends 7, bytes 103665 |
-| `io.conditional_fetch` | small | always download | 14.4 ms | reference | 15.5 ms | 862.7 KiB | 1.4 MiB | sent_by_server 801084 |
-| `io.conditional_fetch` | small | ask first | 14 ms | 0.98 | 14.7 ms | 574.1 KiB | 1.0 MiB | sent_by_server 450993 |
-| `io.conditional_fetch` | medium | always download | 50.7 ms | reference | 53.6 ms | 4.7 MiB | 5.5 MiB | sent_by_server 4.80298e+06 |
-| `io.conditional_fetch` | medium | ask first | 49.6 ms | 0.98 | 54.9 ms | 2.8 MiB | 3.8 MiB | sent_by_server 2.70268e+06 |
-| `io.conditional_fetch` | large | always download | 126 ms | reference | 133 ms | 15.5 MiB | 16.5 MiB | sent_by_server 1.6005e+07 |
-| `io.conditional_fetch` | large | ask first | 119 ms | 0.95 | 124 ms | 8.5 MiB | 9.3 MiB | sent_by_server 8.4045e+06 |
+| `io.coalesced_writes` | small | each at once | 1.72 ms | reference | 1.06 ms | 277.8 KiB | 400.0 KiB | sends 300, bytes 2152 |
+| `io.coalesced_writes` | small | joined | 1.58 ms | 0.92 | 673 us | 277.9 KiB | 432.0 KiB | sends 1, bytes 2152 |
+| `io.coalesced_writes` | medium | each at once | 6.22 ms | reference | 4.95 ms | 296.0 KiB | 404.0 KiB | sends 3000, bytes 20805 |
+| `io.coalesced_writes` | medium | joined | 1.93 ms | 0.31 | 1.18 ms | 296.2 KiB | 352.0 KiB | sends 2, bytes 20805 |
+| `io.coalesced_writes` | large | each at once | 27.6 ms | reference | 26.2 ms | 377.0 KiB | 460.0 KiB | sends 15000, bytes 103665 |
+| `io.coalesced_writes` | large | joined | 5.59 ms | 0.20 | 4.15 ms | 377.8 KiB | 528.0 KiB | sends 7, bytes 103665 |
+| `io.conditional_fetch` | small | always download | 14.2 ms | reference | 16.1 ms | 871.5 KiB | 0 B | sent_by_server 801084 |
+| `io.conditional_fetch` | small | ask first | 14.1 ms | 0.99 | 15.6 ms | 573.8 KiB | 0 B | sent_by_server 450993 |
+| `io.conditional_fetch` | medium | always download | 54 ms | reference | 57.5 ms | 4.8 MiB | 2.3 MiB | sent_by_server 4.80298e+06 |
+| `io.conditional_fetch` | medium | ask first | 50.7 ms | 0.94 | 53.7 ms | 2.8 MiB | 0 B | sent_by_server 2.70268e+06 |
+| `io.conditional_fetch` | large | always download | 119 ms | reference | 128 ms | 15.7 MiB | 13.8 MiB | sent_by_server 1.6005e+07 |
+| `io.conditional_fetch` | large | ask first | 109 ms | 0.91 | 118 ms | 8.5 MiB | 6.3 MiB | sent_by_server 8.4045e+06 |
 | `io.decide_before_download` | small | fetch, then filter | 7.59 ms | reference | 8.06 ms | 1.3 MiB | 1.5 MiB | sent_by_server 1.27027e+06, requests 10 |
 | `io.decide_before_download` | small | decide, then fetch | 4.34 ms | 0.57 | 4.48 ms | 141.4 KiB | 720.0 KiB | sent_by_server 164757, requests 6 |
 | `io.decide_before_download` | medium | fetch, then filter | 43.4 ms | reference | 45.5 ms | 1.2 MiB | 2.3 MiB | sent_by_server 5.40693e+06, requests 60 |
 | `io.decide_before_download` | medium | decide, then fetch | 42.2 ms | 0.97 | 44 ms | 250.5 KiB | 988.0 KiB | sent_by_server 1.26249e+06, requests 59 |
 | `io.decide_before_download` | large | fetch, then filter | 86.3 ms | reference | 91.4 ms | 1.3 MiB | 2.8 MiB | sent_by_server 1.27429e+07, requests 120 |
 | `io.decide_before_download` | large | decide, then fetch | 85.3 ms | 0.99 | 88.4 ms | 304.3 KiB | 940.0 KiB | sent_by_server 2.29117e+06, requests 120 |
-| `io.direct_transfer` | small | through the application | 8.44 ms | reference | 10.7 ms | 410.7 KiB | 1.1 MiB | bytes_through_application 200160 |
-| `io.direct_transfer` | small | signed links | 8.45 ms | 1.00 (see facts) | 10.6 ms | 248.8 KiB | 1.5 MiB | bytes_through_application 728 |
-| `io.direct_transfer` | medium | through the application | 77.9 ms | reference | 126 ms | 21.1 MiB | 24.8 MiB | bytes_through_application 2.00008e+07 |
-| `io.direct_transfer` | medium | signed links | 49.7 ms | 0.64 (see facts) | 71.7 ms | 19.2 MiB | 20.8 MiB | bytes_through_application 3640 |
-| `io.direct_transfer` | large | through the application | 161 ms | reference | 289 ms | 72.7 MiB | 90.1 MiB | bytes_through_application 6.40007e+07 |
-| `io.direct_transfer` | large | signed links | 64.8 ms | 0.40 (see facts) | 106 ms | 61.1 MiB | 78.1 MiB | bytes_through_application 2912 |
-| `io.duplicate_addresses` | small | every address | 24.7 ms | reference | 29.7 ms | 859.7 KiB | 816.0 KiB | fetches 101, different_contents 40 |
-| `io.duplicate_addresses` | small | one per content | 16.4 ms | 0.66 | 19 ms | 440.8 KiB | 888.0 KiB | fetches 48, different_contents 40 |
-| `io.duplicate_addresses` | medium | every address | 76.7 ms | reference | 79 ms | 2.7 MiB | 3.3 MiB | fetches 345, different_contents 120 |
-| `io.duplicate_addresses` | medium | one per content | 47.8 ms | 0.62 | 48.1 ms | 1.1 MiB | 1.5 MiB | fetches 143, different_contents 120 |
-| `io.duplicate_addresses` | large | every address | 243 ms | reference | 250 ms | 8.3 MiB | 8.3 MiB | fetches 1086, different_contents 400 |
-| `io.duplicate_addresses` | large | one per content | 146 ms | 0.60 | 156 ms | 3.6 MiB | 4.0 MiB | fetches 446, different_contents 400 |
+| `io.direct_transfer` | small | through the application | 8.59 ms | reference | 11.7 ms | 399.3 KiB | 284.0 KiB | bytes_through_application 200160 |
+| `io.direct_transfer` | small | signed links | 8.63 ms | 1.01 (see facts) | 11.3 ms | 248.2 KiB | 0 B | bytes_through_application 728 |
+| `io.direct_transfer` | medium | through the application | 85 ms | reference | 142 ms | 20.2 MiB | 25.3 MiB | bytes_through_application 2.00008e+07 |
+| `io.direct_transfer` | medium | signed links | 53.6 ms | 0.63 (see facts) | 81.2 ms | 19.2 MiB | 21.9 MiB | bytes_through_application 3640 |
+| `io.direct_transfer` | large | through the application | 175 ms | reference | 322 ms | 65.2 MiB | 94.2 MiB | bytes_through_application 6.40007e+07 |
+| `io.direct_transfer` | large | signed links | 68.8 ms | 0.39 (see facts) | 108 ms | 61.1 MiB | 75.7 MiB | bytes_through_application 2912 |
+| `io.duplicate_addresses` | small | every address | 24.3 ms | reference | 26.4 ms | 859.2 KiB | 0 B | fetches 101, different_contents 40 |
+| `io.duplicate_addresses` | small | one per content | 16.3 ms | 0.67 | 16.8 ms | 451.1 KiB | 0 B | fetches 48, different_contents 40 |
+| `io.duplicate_addresses` | medium | every address | 81 ms | reference | 86.7 ms | 2.7 MiB | 0 B | fetches 345, different_contents 120 |
+| `io.duplicate_addresses` | medium | one per content | 49.1 ms | 0.61 | 53 ms | 1.1 MiB | 0 B | fetches 143, different_contents 120 |
+| `io.duplicate_addresses` | large | every address | 258 ms | reference | 276 ms | 8.3 MiB | 4.2 MiB | fetches 1086, different_contents 400 |
+| `io.duplicate_addresses` | large | one per content | 151 ms | 0.59 | 167 ms | 3.6 MiB | 0 B | fetches 446, different_contents 400 |
 | `io.event_stream` | small | each chunk by itself | 1.82 ms | reference | 1.84 ms | 327.2 KiB | 0 B | events 300, broken_when_cut 38 |
 | `io.event_stream` | small | state kept | 2.71 ms | 1.49 (see facts) | 2.71 ms | 329.4 KiB | 176.0 KiB | events 300, broken_when_cut 0 |
 | `io.event_stream` | medium | each chunk by itself | 19 ms | reference | 19 ms | 3.3 MiB | 860.0 KiB | events 3000, broken_when_cut 394 |
 | `io.event_stream` | medium | state kept | 27.8 ms | 1.47 (see facts) | 27.9 ms | 3.3 MiB | 1.2 MiB | events 3000, broken_when_cut 0 |
 | `io.event_stream` | large | each chunk by itself | 135 ms | reference | 136 ms | 23.2 MiB | 11.2 MiB | events 20000, broken_when_cut 2646 |
 | `io.event_stream` | large | state kept | 195 ms | 1.44 (see facts) | 195 ms | 23.3 MiB | 11.1 MiB | events 20000, broken_when_cut 0 |
-| `io.flat_middleware` | small | task and queue per layer | 3.7 ms | reference | 3.72 ms | 562.4 KiB | 708.0 KiB | tasks_created 80 |
-| `io.flat_middleware` | small | receive and send wrapped | 324 us | 0.09 | 339 us | 64.7 KiB | 236.0 KiB | tasks_created 0 |
-| `io.flat_middleware` | medium | task and queue per layer | 28.1 ms | reference | 28.2 ms | 805.6 KiB | 964.0 KiB | tasks_created 240 |
-| `io.flat_middleware` | medium | receive and send wrapped | 1.27 ms | 0.04 | 1.27 ms | 305.7 KiB | 624.0 KiB | tasks_created 0 |
-| `io.flat_middleware` | large | task and queue per layer | 124 ms | reference | 124 ms | 1.7 MiB | 1.9 MiB | tasks_created 400 |
-| `io.flat_middleware` | large | receive and send wrapped | 4.62 ms | 0.04 | 4.62 ms | 1.2 MiB | 1.6 MiB | tasks_created 0 |
+| `io.flat_middleware` | small | task and queue per layer | 4.56 ms | reference | 4.49 ms | 562.4 KiB | 688.0 KiB | tasks_created 80 |
+| `io.flat_middleware` | small | receive and send wrapped | 423 us | 0.09 | 426 us | 64.7 KiB | 276.0 KiB | tasks_created 0 |
+| `io.flat_middleware` | medium | task and queue per layer | 35.2 ms | reference | 35.4 ms | 805.6 KiB | 1000.0 KiB | tasks_created 240 |
+| `io.flat_middleware` | medium | receive and send wrapped | 1.66 ms | 0.05 | 1.68 ms | 305.7 KiB | 688.0 KiB | tasks_created 0 |
+| `io.flat_middleware` | large | task and queue per layer | 155 ms | reference | 155 ms | 1.7 MiB | 2.0 MiB | tasks_created 400 |
+| `io.flat_middleware` | large | receive and send wrapped | 6.14 ms | 0.04 | 6.22 ms | 1.2 MiB | 1.4 MiB | tasks_created 0 |
 | `io.hold_back` | small | check at the end | 577 us | reference | 579 us | 52.7 KiB | 116.0 KiB | most_characters_held 5926 |
 | `io.hold_back` | small | hold back the end | 1.85 ms | 3.21 (see facts) | 1.9 ms | 82.3 KiB | 44.0 KiB | most_characters_held 20 |
 | `io.hold_back` | medium | check at the end | 6.08 ms | reference | 6.09 ms | 503.2 KiB | 352.0 KiB | most_characters_held 59154 |
@@ -1932,12 +1932,12 @@ technique is not its speed but the observed facts.
 | `io.idle_before_peer` | medium | client waits less | 39.2 ms | 1.18 (see facts) | 39.7 ms | 57.7 KiB | 540.0 KiB | lost_requests 0, connections 41 |
 | `io.idle_before_peer` | large | client waits longer | 85.7 ms | reference | 84.6 ms | 73.3 KiB | 736.0 KiB | lost_requests 70, connections 71 |
 | `io.idle_before_peer` | large | client waits less | 93.7 ms | 1.09 (see facts) | 93.6 ms | 71.9 KiB | 708.0 KiB | lost_requests 0, connections 94 |
-| `io.immutable_assets` | small | ask about every file | 6.97 ms | reference | 7.24 ms | 97.0 KiB | 512.0 KiB | requests 28, sent_by_server 15956 |
-| `io.immutable_assets` | small | digest in the name | 3.54 ms | 0.51 (see facts) | 3.83 ms | 90.2 KiB | 560.0 KiB | requests 12, sent_by_server 16520 |
-| `io.immutable_assets` | medium | ask about every file | 30.9 ms | reference | 36 ms | 2.6 MiB | 2.7 MiB | requests 114, sent_by_server 375654 |
-| `io.immutable_assets` | medium | digest in the name | 10.4 ms | 0.33 (see facts) | 11.6 ms | 2.6 MiB | 3.0 MiB | requests 26, sent_by_server 385955 |
-| `io.immutable_assets` | large | ask about every file | 112 ms | reference | 117 ms | 10.1 MiB | 10.0 MiB | requests 460, sent_by_server 971502 |
-| `io.immutable_assets` | large | digest in the name | 28.5 ms | 0.25 (see facts) | 30.2 ms | 10.1 MiB | 10.3 MiB | requests 57, sent_by_server 943636 |
+| `io.immutable_assets` | small | ask about every file | 7.08 ms | reference | 7.28 ms | 97.1 KiB | 0 B | requests 28, sent_by_server 15956 |
+| `io.immutable_assets` | small | digest in the name | 3.51 ms | 0.50 (see facts) | 3.62 ms | 90.4 KiB | 0 B | requests 12, sent_by_server 16520 |
+| `io.immutable_assets` | medium | ask about every file | 30.2 ms | reference | 32.1 ms | 2.6 MiB | 0 B | requests 114, sent_by_server 375654 |
+| `io.immutable_assets` | medium | digest in the name | 10.3 ms | 0.34 (see facts) | 10.4 ms | 2.6 MiB | 0 B | requests 26, sent_by_server 385955 |
+| `io.immutable_assets` | large | ask about every file | 114 ms | reference | 124 ms | 10.1 MiB | 8.6 MiB | requests 460, sent_by_server 971502 |
+| `io.immutable_assets` | large | digest in the name | 28.8 ms | 0.25 (see facts) | 30.5 ms | 10.1 MiB | 8.7 MiB | requests 57, sent_by_server 943636 |
 | `io.layer_order` | small | one copy, then install | 949 us | reference | 962 us | 147.9 KiB | 264.0 KiB | rebuilt_steps 107, shipped_mb 3791.5 |
 | `io.layer_order` | small | dependencies first | 1.03 ms | 1.08 (see facts) | 1.03 ms | 142.3 KiB | 376.0 KiB | rebuilt_steps 88, shipped_mb 191.5 |
 | `io.layer_order` | medium | one copy, then install | 10.6 ms | reference | 10.6 ms | 1.7 MiB | 1.6 MiB | rebuilt_steps 507, shipped_mb 18270.6 |
@@ -1950,15 +1950,15 @@ technique is not its speed but the observed facts.
 | `io.link_unchanged` | medium | link what stays | 1.27 ms | 0.07 | 1.09 ms | 14.5 KiB | 0 B | bytes_written 14, bytes_shared 3.35544e+07 |
 | `io.link_unchanged` | large | copy everything | 64 ms | reference | 64.7 ms | 16.4 KiB | 0 B | bytes_written 1.25829e+08, bytes_shared 0 |
 | `io.link_unchanged` | large | link what stays | 1.38 ms | 0.02 | 1.19 ms | 14.8 KiB | 0 B | bytes_written 14, bytes_shared 1.25829e+08 |
-| `io.negotiate_compact` | small | take the default | 2.05 ms | reference | 2.14 ms | 402.0 KiB | 912.0 KiB | received 113083, requests 1 |
-| `io.negotiate_compact` | small | ask for compact | 746 us | 0.36 | 785 us | 32.9 KiB | 692.0 KiB | received 5120, requests 1 |
-| `io.negotiate_compact` | small | asked, not honoured | 2.09 ms | 1.02 | 2.18 ms | 403.7 KiB | 944.0 KiB | received 113083, requests 1 |
-| `io.negotiate_compact` | medium | take the default | 26.8 ms | reference | 27.3 ms | 7.5 MiB | 6.8 MiB | received 2.26155e+06, requests 1 |
-| `io.negotiate_compact` | medium | ask for compact | 822 us | 0.03 | 876 us | 226.4 KiB | 4.0 KiB | received 102400, requests 1 |
-| `io.negotiate_compact` | medium | asked, not honoured | 27.1 ms | 1.01 | 29 ms | 7.5 MiB | 6.8 MiB | received 2.26155e+06, requests 1 |
-| `io.negotiate_compact` | large | take the default | 98.7 ms | reference | 102 ms | 30.0 MiB | 21.2 MiB | received 9.04747e+06, requests 1 |
-| `io.negotiate_compact` | large | ask for compact | 980 us | 0.01 | 1.06 ms | 834.6 KiB | 0 B | received 409600, requests 1 |
-| `io.negotiate_compact` | large | asked, not honoured | 101 ms | 1.02 | 104 ms | 30.0 MiB | 17.8 MiB | received 9.04747e+06, requests 1 |
+| `io.negotiate_compact` | small | take the default | 2.18 ms | reference | 2.36 ms | 402.4 KiB | 4.0 KiB | received 113083, requests 1 |
+| `io.negotiate_compact` | small | ask for compact | 762 us | 0.35 | 797 us | 33.2 KiB | 0 B | received 5120, requests 1 |
+| `io.negotiate_compact` | small | asked, not honoured | 2.2 ms | 1.01 | 2.45 ms | 403.4 KiB | 152.0 KiB | received 113083, requests 1 |
+| `io.negotiate_compact` | medium | take the default | 31 ms | reference | 31.8 ms | 7.5 MiB | 6.8 MiB | received 2.26155e+06, requests 1 |
+| `io.negotiate_compact` | medium | ask for compact | 874 us | 0.03 | 938 us | 226.4 KiB | 132.0 KiB | received 102400, requests 1 |
+| `io.negotiate_compact` | medium | asked, not honoured | 32.6 ms | 1.05 | 33.3 ms | 7.5 MiB | 6.7 MiB | received 2.26155e+06, requests 1 |
+| `io.negotiate_compact` | large | take the default | 123 ms | reference | 124 ms | 30.0 MiB | 25.0 MiB | received 9.04747e+06, requests 1 |
+| `io.negotiate_compact` | large | ask for compact | 1.03 ms | 0.01 | 1.17 ms | 834.8 KiB | 4.0 KiB | received 409600, requests 1 |
+| `io.negotiate_compact` | large | asked, not honoured | 121 ms | 0.99 | 124 ms | 30.0 MiB | 25.0 MiB | received 9.04747e+06, requests 1 |
 | `io.opt_in_parts` | small | everything | 4.68 ms | reference | 4.7 ms | 416.3 KiB | 132.0 KiB | parts_built 50, bytes_sent 405210 |
 | `io.opt_in_parts` | small | what is asked for | 1.5 ms | 0.32 | 1.51 ms | 264.0 KiB | 172.0 KiB | parts_built 29, bytes_sent 120380 |
 | `io.opt_in_parts` | medium | everything | 71.5 ms | reference | 71.5 ms | 2.2 MiB | 2.5 MiB | parts_built 200, bytes_sent 6.03544e+06 |
@@ -1974,15 +1974,15 @@ technique is not its speed but the observed facts.
 | `io.overlap_window` | large | since the last time | 4.18 ms | reference | 4.21 ms | 804.3 KiB | 644.0 KiB | missed 1083, rows_read 11022, ids_kept 0 |
 | `io.overlap_window` | large | read all, keep all ids | 98.6 ms | 23.56 (see facts) | 100 ms | 2.8 MiB | 2.7 MiB | missed 0, rows_read 675602, ids_kept 12000 |
 | `io.overlap_window` | large | overlap window | 41.8 ms | 9.99 (see facts) | 42.2 ms | 970.1 KiB | 712.0 KiB | missed 0, rows_read 71507, ids_kept 601 |
-| `io.parallel_members` | small | one by one | 19 ms | reference | 19 ms | 304.4 KiB | 0 B | archive_bytes 103460 |
-| `io.parallel_members` | small | 1 worker | 19.5 ms | 1.03 | 19.9 ms | 362.5 KiB | 0 B | archive_bytes 103460 |
-| `io.parallel_members` | small | 4 workers | 7.44 ms | 0.39 | 20.6 ms | 1.2 MiB | 520.0 KiB | archive_bytes 103460 |
-| `io.parallel_members` | medium | one by one | 145 ms | reference | 150 ms | 686.9 KiB | 328.0 KiB | archive_bytes 695771 |
-| `io.parallel_members` | medium | 1 worker | 146 ms | 1.01 | 148 ms | 714.8 KiB | 1012.0 KiB | archive_bytes 695771 |
-| `io.parallel_members` | medium | 4 workers | 42.6 ms | 0.29 | 149 ms | 1.7 MiB | 2.1 MiB | archive_bytes 695771 |
-| `io.parallel_members` | large | one by one | 451 ms | reference | 453 ms | 2.0 MiB | 772.0 KiB | archive_bytes 2.10359e+06 |
-| `io.parallel_members` | large | 1 worker | 453 ms | 1.01 | 462 ms | 2.0 MiB | 2.2 MiB | archive_bytes 2.10359e+06 |
-| `io.parallel_members` | large | 4 workers | 129 ms | 0.29 | 462 ms | 3.0 MiB | 4.7 MiB | archive_bytes 2.10359e+06 |
+| `io.parallel_members` | small | one by one | 20 ms | reference | 20.3 ms | 304.3 KiB | 4.0 KiB | archive_bytes 103460 |
+| `io.parallel_members` | small | 1 worker | 21.1 ms | 1.06 | 22 ms | 362.5 KiB | 0 B | archive_bytes 103460 |
+| `io.parallel_members` | small | 4 workers | 7.63 ms | 0.38 | 21.5 ms | 1.2 MiB | 212.0 KiB | archive_bytes 103460 |
+| `io.parallel_members` | medium | one by one | 150 ms | reference | 151 ms | 686.9 KiB | 156.0 KiB | archive_bytes 695771 |
+| `io.parallel_members` | medium | 1 worker | 150 ms | 0.99 | 154 ms | 714.7 KiB | 888.0 KiB | archive_bytes 695771 |
+| `io.parallel_members` | medium | 4 workers | 45.3 ms | 0.30 | 160 ms | 1.7 MiB | 2.2 MiB | archive_bytes 695771 |
+| `io.parallel_members` | large | one by one | 467 ms | reference | 476 ms | 2.0 MiB | 856.0 KiB | archive_bytes 2.10359e+06 |
+| `io.parallel_members` | large | 1 worker | 465 ms | 1.00 | 472 ms | 2.0 MiB | 1.9 MiB | archive_bytes 2.10359e+06 |
+| `io.parallel_members` | large | 4 workers | 143 ms | 0.31 | 503 ms | 3.1 MiB | 4.6 MiB | archive_bytes 2.10359e+06 |
 | `io.peer_gone` | small | work on all | 6.34 ms | reference | 6.34 ms | 602.4 KiB | 184.0 KiB | worked_on 10, useful 5 |
 | `io.peer_gone` | small | look first | 3.07 ms | 0.49 | 3.09 ms | 579.2 KiB | 192.0 KiB | worked_on 5, useful 5 |
 | `io.peer_gone` | medium | work on all | 27.9 ms | reference | 28.1 ms | 754.9 KiB | 284.0 KiB | worked_on 40, useful 20 |
@@ -2001,18 +2001,18 @@ technique is not its speed but the observed facts.
 | `io.replayable_body` | medium | hold small ones | 76.3 ms | 0.98 | 76.3 ms | 170.6 KiB | 140.0 KiB | uploads 400, sources_made 433 |
 | `io.replayable_body` | large | stream only | 238 ms | reference | 239 ms | 145.0 KiB | 176.0 KiB | uploads 1200, sources_made 1788 |
 | `io.replayable_body` | large | hold small ones | 237 ms | 0.99 | 237 ms | 258.2 KiB | 180.0 KiB | uploads 1200, sources_made 1306 |
-| `io.resumable_upload` | small | start over | 12.7 ms | reference | 5.83 ms | 393.3 KiB | 0 B | bytes_sent 3.21126e+06 |
-| `io.resumable_upload` | small | resume | 10.2 ms | 0.80 (see facts) | 3.78 ms | 514.9 KiB | 0 B | bytes_sent 1.04858e+06 |
-| `io.resumable_upload` | medium | start over | 34.1 ms | reference | 24.2 ms | 393.3 KiB | 0 B | bytes_sent 2.59523e+07 |
-| `io.resumable_upload` | medium | resume | 25.5 ms | 0.75 (see facts) | 15.2 ms | 515.2 KiB | 0 B | bytes_sent 8.38861e+06 |
-| `io.resumable_upload` | large | start over | 733 ms | reference | 192 ms | 393.1 KiB | 160.0 KiB | bytes_sent 2.07946e+08 |
-| `io.resumable_upload` | large | resume | 187 ms | 0.25 (see facts) | 108 ms | 515.2 KiB | 0 B | bytes_sent 6.71089e+07 |
-| `io.resume_position` | small | from the beginning | 4.8 ms | reference | 4.83 ms | 1.7 MiB | 160.0 KiB | lines_delivered 18000, lines_kept 4000 |
-| `io.resume_position` | small | from the saved position | 48.5 ms | 10.12 | 8.13 ms | 1.7 MiB | 0 B | lines_delivered 4000, lines_kept 4000 |
-| `io.resume_position` | medium | from the beginning | 54 ms | reference | 54.2 ms | 16.7 MiB | 0 B | lines_delivered 180000, lines_kept 40000 |
-| `io.resume_position` | medium | from the saved position | 67.2 ms | 1.25 | 31.1 ms | 7.5 MiB | 0 B | lines_delivered 40000, lines_kept 40000 |
-| `io.resume_position` | large | from the beginning | 192 ms | reference | 190 ms | 47.8 MiB | 8.0 KiB | lines_delivered 540000, lines_kept 120000 |
-| `io.resume_position` | large | from the saved position | 175 ms | 0.91 | 94.6 ms | 22.0 MiB | 392.0 KiB | lines_delivered 120000, lines_kept 120000 |
+| `io.resumable_upload` | small | start over | 11.1 ms | reference | 5.5 ms | 393.3 KiB | 0 B | bytes_sent 3.21126e+06 |
+| `io.resumable_upload` | small | resume | 10.8 ms | 0.97 (see facts) | 3.94 ms | 514.9 KiB | 4.0 KiB | bytes_sent 1.04858e+06 |
+| `io.resumable_upload` | medium | start over | 29.1 ms | reference | 25.1 ms | 393.3 KiB | 168.0 KiB | bytes_sent 2.59523e+07 |
+| `io.resumable_upload` | medium | resume | 18.3 ms | 0.63 (see facts) | 14.3 ms | 515.2 KiB | 0 B | bytes_sent 8.38861e+06 |
+| `io.resumable_upload` | large | start over | 480 ms | reference | 196 ms | 393.1 KiB | 0 B | bytes_sent 2.07946e+08 |
+| `io.resumable_upload` | large | resume | 149 ms | 0.31 (see facts) | 110 ms | 515.2 KiB | 0 B | bytes_sent 6.71089e+07 |
+| `io.resume_position` | small | from the beginning | 5.32 ms | reference | 5.22 ms | 1.7 MiB | 0 B | lines_delivered 18000, lines_kept 4000 |
+| `io.resume_position` | small | from the saved position | 57.6 ms | 10.82 | 9.71 ms | 1.7 MiB | 0 B | lines_delivered 4000, lines_kept 4000 |
+| `io.resume_position` | medium | from the beginning | 57.3 ms | reference | 58.3 ms | 16.7 MiB | 4.0 KiB | lines_delivered 180000, lines_kept 40000 |
+| `io.resume_position` | medium | from the saved position | 72.6 ms | 1.27 | 30.8 ms | 7.5 MiB | 4.0 KiB | lines_delivered 40000, lines_kept 40000 |
+| `io.resume_position` | large | from the beginning | 196 ms | reference | 195 ms | 47.8 MiB | 4.0 KiB | lines_delivered 540000, lines_kept 120000 |
+| `io.resume_position` | large | from the saved position | 182 ms | 0.93 | 95.8 ms | 22.0 MiB | 0 B | lines_delivered 120000, lines_kept 120000 |
 | `io.revisit_interval` | small | every 24 h | 5.1 ms | reference | 5.13 ms | 26.2 KiB | 0 B | visits 3000, most_in_one_hour 50, stale_share 0.0715 |
 | `io.revisit_interval` | small | 4 h to 14 days | 4.17 ms | 0.82 (see facts) | 4.21 ms | 93.1 KiB | 12.0 KiB | visits 1552, most_in_one_hour 14, stale_share 0.057 |
 | `io.revisit_interval` | medium | every 24 h | 54.7 ms | reference | 54.7 ms | 131.2 KiB | 96.0 KiB | visits 30000, most_in_one_hour 500, stale_share 0.1145 |
@@ -2040,12 +2040,12 @@ technique is not its speed but the observed facts.
 | `io.streamed_archive` | large | whole in memory | 518 ms | reference | 521 ms | 10.3 MiB | 2.8 MiB | archive_bytes 7.63606e+06, largest_piece 7.63606e+06 |
 | `io.streamed_archive` | large | while sending | 386 ms | 0.75 | 387 ms | 2.6 MiB | 4.0 KiB | archive_bytes 7.63457e+06, largest_piece 99822 |
 | `io.streamed_archive` | large | while sending, compress all | 519 ms | 1.00 | 522 ms | 3.1 MiB | 4.0 KiB | archive_bytes 7.63641e+06, largest_piece 114993 |
-| `io.trusted_change_list` | small | fetch everything | 3.68 ms | reference | 3.85 ms | 27.4 KiB | 116.0 KiB | fetches 1600 |
-| `io.trusted_change_list` | small | trust proven dates | 8.92 ms | 2.42 (see facts) | 9.07 ms | 40.9 KiB | 0 B | fetches 1361 |
-| `io.trusted_change_list` | medium | fetch everything | 37 ms | reference | 37.8 ms | 101.7 KiB | 120.0 KiB | fetches 16000 |
-| `io.trusted_change_list` | medium | trust proven dates | 79.2 ms | 2.14 (see facts) | 79.3 ms | 142.5 KiB | 16.0 KiB | fetches 9056 |
-| `io.trusted_change_list` | large | fetch everything | 112 ms | reference | 112 ms | 188.8 KiB | 112.0 KiB | fetches 48000 |
-| `io.trusted_change_list` | large | trust proven dates | 238 ms | 2.14 (see facts) | 239 ms | 255.6 KiB | 152.0 KiB | fetches 25646 |
+| `io.trusted_change_list` | small | fetch everything | 4.03 ms | reference | 4.04 ms | 27.4 KiB | 0 B | fetches 1600 |
+| `io.trusted_change_list` | small | trust proven dates | 10.6 ms | 2.63 (see facts) | 10.7 ms | 39.1 KiB | 68.0 KiB | fetches 1361 |
+| `io.trusted_change_list` | medium | fetch everything | 42.5 ms | reference | 42.6 ms | 101.7 KiB | 20.0 KiB | fetches 16000 |
+| `io.trusted_change_list` | medium | trust proven dates | 91 ms | 2.14 (see facts) | 92.4 ms | 143.0 KiB | 40.0 KiB | fetches 9056 |
+| `io.trusted_change_list` | large | fetch everything | 129 ms | reference | 130 ms | 188.8 KiB | 100.0 KiB | fetches 48000 |
+| `io.trusted_change_list` | large | trust proven dates | 295 ms | 2.29 (see facts) | 295 ms | 255.9 KiB | 92.0 KiB | fetches 25646 |
 | `io.windowed_fetch` | small | one by one | 15.7 ms | reference | 2.06 ms | 9.6 KiB | 396.0 KiB | most_objects_held 1 |
 | `io.windowed_fetch` | small | window of 8 | 3.4 ms | 0.22 | 1.15 ms | 18.5 KiB | 524.0 KiB | most_objects_held 6 |
 | `io.windowed_fetch` | medium | one by one | 61.5 ms | reference | 7.72 ms | 12.6 KiB | 468.0 KiB | most_objects_held 1 |
@@ -2064,12 +2064,12 @@ technique is not its speed but the observed facts.
 | `measurement.allocation_failure_sweep` | medium | sweep | 21.8 ms | 131.83 (see facts) | 21.9 ms | 66.5 KiB | 0 B | weak_found 3, of 3 |
 | `measurement.allocation_failure_sweep` | large | two tests | 620 us | reference | 623 us | 147.0 KiB | 192.0 KiB | weak_found 0, of 3 |
 | `measurement.allocation_failure_sweep` | large | sweep | 167 ms | 269.18 (see facts) | 167 ms | 263.1 KiB | 160.0 KiB | weak_found 3, of 3 |
-| `measurement.allocation_profile` | small | getsizeof | 195 us | reference | 196 us | 1.0 MiB | 656.0 KiB | error_pct 99.2 |
-| `measurement.allocation_profile` | small | traced | 9.31 ms | 47.66 (see facts) | 9.42 ms | 1.0 MiB | 1.3 MiB | error_pct 0 |
-| `measurement.allocation_profile` | medium | getsizeof | 2.11 ms | reference | 2.13 ms | 10.2 MiB | 9.9 MiB | error_pct 99.2 |
-| `measurement.allocation_profile` | medium | traced | 62.6 ms | 29.60 (see facts) | 62.6 ms | 10.3 MiB | 16.0 MiB | error_pct 0 |
-| `measurement.allocation_profile` | large | getsizeof | 4.2 ms | reference | 4.35 ms | 20.3 MiB | 20.5 MiB | error_pct 99.2 |
-| `measurement.allocation_profile` | large | traced | 123 ms | 29.36 (see facts) | 123 ms | 20.7 MiB | 32.6 MiB | error_pct 0 |
+| `measurement.allocation_profile` | small | getsizeof | 255 us | reference | 250 us | 1.0 MiB | 0 B | error_pct 99.2 |
+| `measurement.allocation_profile` | small | traced | 11.2 ms | 43.77 (see facts) | 11.5 ms | 1.0 MiB | 496.0 KiB | error_pct 0 |
+| `measurement.allocation_profile` | medium | getsizeof | 2.64 ms | reference | 2.69 ms | 10.2 MiB | 8.9 MiB | error_pct 99.2 |
+| `measurement.allocation_profile` | medium | traced | 77.6 ms | 29.40 (see facts) | 78.8 ms | 10.3 MiB | 14.7 MiB | error_pct 0 |
+| `measurement.allocation_profile` | large | getsizeof | 5.34 ms | reference | 5.34 ms | 20.3 MiB | 19.4 MiB | error_pct 99.2 |
+| `measurement.allocation_profile` | large | traced | 150 ms | 28.20 (see facts) | 151 ms | 20.7 MiB | 31.8 MiB | error_pct 0 |
 | `measurement.arm_state_reset` | small | back to back | 1.98 ms | reference | 1.97 ms | 7.3 KiB | 0 B | rows_read_first_arm 750, rows_read_last_arm 1250 |
 | `measurement.arm_state_reset` | small | fresh state | 3.44 ms | 1.74 (see facts) | 3.38 ms | 266.9 KiB | 512.0 KiB | rows_read_first_arm 750, rows_read_last_arm 750 |
 | `measurement.arm_state_reset` | medium | back to back | 33.3 ms | reference | 33.5 ms | 7.3 KiB | 228.0 KiB | rows_read_first_arm 15000, rows_read_last_arm 30000 |
@@ -2118,36 +2118,36 @@ technique is not its speed but the observed facts.
 | `measurement.context_across_queue` | medium | identity stored with the job | 38.5 ms | 1.55 (see facts) | 38.7 ms | 3.4 MiB | 3.4 MiB | attempts_joined_to_request 1, queue_wait_spans 3042 |
 | `measurement.context_across_queue` | large | new root in the worker | 98.3 ms | reference | 98.4 ms | 8.7 MiB | 9.3 MiB | attempts_joined_to_request 0, queue_wait_spans 0 |
 | `measurement.context_across_queue` | large | identity stored with the job | 154 ms | 1.57 (see facts) | 155 ms | 13.0 MiB | 13.8 MiB | attempts_joined_to_request 1, queue_wait_spans 11920 |
-| `measurement.cost_per_success` | small | total / requests | 5.4 us | reference | 5.42 us | 2.2 KiB | 0 B | worst_error_pct 84.78 |
-| `measurement.cost_per_success` | small | per success | 714 us | 132.24 (see facts) | 714 us | 3.5 KiB | 72.0 KiB | worst_error_pct 0 |
-| `measurement.cost_per_success` | medium | total / requests | 22.6 us | reference | 23.4 us | 7.8 KiB | 64.0 KiB | worst_error_pct 71.72 |
-| `measurement.cost_per_success` | medium | per success | 16.4 ms | 727.03 (see facts) | 16.3 ms | 11.9 KiB | 0 B | worst_error_pct 0 |
-| `measurement.cost_per_success` | large | total / requests | 22.9 us | reference | 22.9 us | 7.8 KiB | 0 B | worst_error_pct 65.07 |
-| `measurement.cost_per_success` | large | per success | 155 ms | 6784.29 (see facts) | 156 ms | 48.7 KiB | 60.0 KiB | worst_error_pct 0 |
+| `measurement.cost_per_success` | small | total / requests | 6.77 us | reference | 6.73 us | 2.2 KiB | 0 B | worst_error_pct 84.78 |
+| `measurement.cost_per_success` | small | per success | 876 us | 129.45 (see facts) | 893 us | 3.5 KiB | 52.0 KiB | worst_error_pct 0 |
+| `measurement.cost_per_success` | medium | total / requests | 27.7 us | reference | 27.9 us | 7.8 KiB | 0 B | worst_error_pct 71.72 |
+| `measurement.cost_per_success` | medium | per success | 19.6 ms | 707.79 (see facts) | 19.6 ms | 11.9 KiB | 0 B | worst_error_pct 0 |
+| `measurement.cost_per_success` | large | total / requests | 29.1 us | reference | 28.9 us | 7.8 KiB | 104.0 KiB | worst_error_pct 65.07 |
+| `measurement.cost_per_success` | large | per success | 202 ms | 6918.45 (see facts) | 199 ms | 48.7 KiB | 52.0 KiB | worst_error_pct 0 |
 | `measurement.cpu_and_wall` | small | one look at the clock | 1.21 ms | reference | 1.21 ms | 1.1 KiB | 0 B | worst_error_pct 0.5, kinds_told 0 |
 | `measurement.cpu_and_wall` | small | calibrated loops | 58.2 ms | 48.16 (see facts) | 58.2 ms | 1.7 KiB | 0 B | worst_error_pct 0.2, kinds_told 2 |
 | `measurement.cpu_and_wall` | medium | one look at the clock | 5.21 ms | reference | 5.21 ms | 1.1 KiB | 0 B | worst_error_pct 0.6, kinds_told 0 |
 | `measurement.cpu_and_wall` | medium | calibrated loops | 619 ms | 118.81 (see facts) | 619 ms | 1.7 KiB | 0 B | worst_error_pct 0.4, kinds_told 2 |
 | `measurement.cpu_and_wall` | large | one look at the clock | 32.4 ms | reference | 2.17 ms | 1.1 KiB | 0 B | worst_error_pct 0.8, kinds_told 0 |
 | `measurement.cpu_and_wall` | large | calibrated loops | 1.32 s | 40.86 (see facts) | 293 ms | 1.7 KiB | 4.0 KiB | worst_error_pct 1.3, kinds_told 2 |
-| `measurement.deferred_work_window` | small | until it returns | 295 us | reference | 305 us | 20.1 KiB | 104.0 KiB | cost_found_pct 26.5 |
-| `measurement.deferred_work_window` | small | until it settles | 5.55 ms | 18.81 (see facts) | 5.66 ms | 20.8 KiB | 0 B | cost_found_pct 100 |
-| `measurement.deferred_work_window` | medium | until it returns | 2.86 ms | reference | 2.87 ms | 189.9 KiB | 280.0 KiB | cost_found_pct 26.9 |
-| `measurement.deferred_work_window` | medium | until it settles | 54.7 ms | 19.11 (see facts) | 54.8 ms | 190.6 KiB | 312.0 KiB | cost_found_pct 100 |
-| `measurement.deferred_work_window` | large | until it returns | 14.3 ms | reference | 14.3 ms | 970.2 KiB | 1.2 MiB | cost_found_pct 26.9 |
-| `measurement.deferred_work_window` | large | until it settles | 275 ms | 19.26 (see facts) | 276 ms | 970.9 KiB | 1.2 MiB | cost_found_pct 100 |
+| `measurement.deferred_work_window` | small | until it returns | 372 us | reference | 372 us | 20.1 KiB | 0 B | cost_found_pct 26.5 |
+| `measurement.deferred_work_window` | small | until it settles | 7.06 ms | 19.00 (see facts) | 7.02 ms | 20.8 KiB | 16.0 KiB | cost_found_pct 100 |
+| `measurement.deferred_work_window` | medium | until it returns | 3.72 ms | reference | 3.67 ms | 189.9 KiB | 264.0 KiB | cost_found_pct 26.9 |
+| `measurement.deferred_work_window` | medium | until it settles | 69.2 ms | 18.59 (see facts) | 69.6 ms | 190.6 KiB | 324.0 KiB | cost_found_pct 100 |
+| `measurement.deferred_work_window` | large | until it returns | 17.8 ms | reference | 17.5 ms | 970.2 KiB | 1.0 MiB | cost_found_pct 26.9 |
+| `measurement.deferred_work_window` | large | until it settles | 343 ms | 19.22 (see facts) | 354 ms | 970.9 KiB | 1.0 MiB | cost_found_pct 100 |
 | `measurement.differential_test` | small | examples by hand | 13.1 us | reference | 13.3 us | 2.8 KiB | 0 B | mistakes_found 0, of 5 |
 | `measurement.differential_test` | small | generated inputs | 6.52 ms | 495.67 (see facts) | 6.66 ms | 15.2 KiB | 0 B | mistakes_found 5, of 5 |
 | `measurement.differential_test` | medium | examples by hand | 13.1 us | reference | 13.2 us | 2.8 KiB | 96.0 KiB | mistakes_found 0, of 5 |
 | `measurement.differential_test` | medium | generated inputs | 33.2 ms | 2522.06 (see facts) | 33.1 ms | 15.2 KiB | 0 B | mistakes_found 5, of 5 |
 | `measurement.differential_test` | large | examples by hand | 13.1 us | reference | 13.1 us | 2.8 KiB | 0 B | mistakes_found 0, of 5 |
 | `measurement.differential_test` | large | generated inputs | 199 ms | 15228.63 (see facts) | 199 ms | 15.2 KiB | 44.0 KiB | mistakes_found 5, of 5 |
-| `measurement.direct_counters` | small | a question for each object | 1.21 ms | reference | 1.22 ms | 62.1 KiB | 104.0 KiB | files_read 40 |
-| `measurement.direct_counters` | small | files in one pass | 109 us | 0.09 | 110 us | 71.5 KiB | 16.0 KiB | files_read 20 |
-| `measurement.direct_counters` | medium | a question for each object | 10.2 ms | reference | 10.5 ms | 191.3 KiB | 0 B | files_read 320 |
-| `measurement.direct_counters` | medium | files in one pass | 867 us | 0.08 | 893 us | 110.8 KiB | 68.0 KiB | files_read 160 |
-| `measurement.direct_counters` | large | a question for each object | 50.3 ms | reference | 50.3 ms | 603.3 KiB | 344.0 KiB | files_read 1600 |
-| `measurement.direct_counters` | large | files in one pass | 4.49 ms | 0.09 | 4.48 ms | 294.8 KiB | 168.0 KiB | files_read 800 |
+| `measurement.direct_counters` | small | a question for each object | 1.66 ms | reference | 1.63 ms | 62.0 KiB | 0 B | files_read 40 |
+| `measurement.direct_counters` | small | files in one pass | 147 us | 0.09 | 143 us | 71.5 KiB | 40.0 KiB | files_read 20 |
+| `measurement.direct_counters` | medium | a question for each object | 11.2 ms | reference | 11.6 ms | 190.1 KiB | 164.0 KiB | files_read 320 |
+| `measurement.direct_counters` | medium | files in one pass | 1.01 ms | 0.09 | 1.02 ms | 110.8 KiB | 104.0 KiB | files_read 160 |
+| `measurement.direct_counters` | large | a question for each object | 57.5 ms | reference | 57.3 ms | 609.3 KiB | 428.0 KiB | files_read 1600 |
+| `measurement.direct_counters` | large | files in one pass | 5.05 ms | 0.09 | 5.14 ms | 294.8 KiB | 140.0 KiB | files_read 800 |
 | `measurement.durations_from_events` | small | timer in memory | 677 us | reference | 676 us | 179.2 KiB | 48.0 KiB | lost 379, unfinished 0, of 2000 |
 | `measurement.durations_from_events` | small | stored events | 1.58 ms | 2.33 (see facts) | 1.58 ms | 149.8 KiB | 60.0 KiB | lost 0, unfinished 49, of 2000 |
 | `measurement.durations_from_events` | medium | timer in memory | 7.29 ms | reference | 7.32 ms | 1.1 MiB | 1.2 MiB | lost 3982, unfinished 0, of 20000 |
@@ -2187,12 +2187,12 @@ technique is not its speed but the observed facts.
 | `measurement.free_when_off` | large | build, then drop | 128 ms | reference | 128 ms | 839.9 KiB | 92.0 KiB | records_built 50000, attributes_formatted 50000 |
 | `measurement.free_when_off` | large | free when off | 28.3 ms | 0.22 | 28.4 ms | 825.5 KiB | 88.0 KiB | records_built 0, attributes_formatted 0 |
 | `measurement.free_when_off` | large | no trace points | 9.8 ms | 0.08 | 9.83 ms | 824.7 KiB | 88.0 KiB | records_built 0, attributes_formatted 0 |
-| `measurement.fresh_process_run` | small | same process | 23.4 ms | reference | 24.1 ms | 48.0 MiB | 48.0 MiB | last_job_mib 0 |
-| `measurement.fresh_process_run` | small | new process | 232 ms | 9.91 (see facts) | 3.09 ms | 62.5 KiB | 196.0 KiB | last_job_mib 7.9 |
-| `measurement.fresh_process_run` | medium | same process | 73.1 ms | reference | 76.5 ms | 128.0 MiB | 128.0 MiB | last_job_mib 0 |
-| `measurement.fresh_process_run` | medium | new process | 283 ms | 3.87 (see facts) | 3.42 ms | 62.5 KiB | 104.0 KiB | last_job_mib 31.7 |
-| `measurement.fresh_process_run` | large | same process | 148 ms | reference | 147 ms | 256.0 MiB | 256.0 MiB | last_job_mib 0 |
-| `measurement.fresh_process_run` | large | new process | 382 ms | 2.59 (see facts) | 3.31 ms | 62.3 KiB | 124.0 KiB | last_job_mib 63.8 |
+| `measurement.fresh_process_run` | small | same process | 23.4 ms | reference | 23.6 ms | 48.0 MiB | 47.8 MiB | last_job_mib 0 |
+| `measurement.fresh_process_run` | small | new process | 283 ms | 12.11 (see facts) | 3.56 ms | 62.5 KiB | 280.0 KiB | last_job_mib 7.8 |
+| `measurement.fresh_process_run` | medium | same process | 73.2 ms | reference | 76.8 ms | 128.0 MiB | 127.8 MiB | last_job_mib 0 |
+| `measurement.fresh_process_run` | medium | new process | 282 ms | 3.85 (see facts) | 2.8 ms | 62.5 KiB | 48.0 KiB | last_job_mib 31.8 |
+| `measurement.fresh_process_run` | large | same process | 146 ms | reference | 158 ms | 256.0 MiB | 255.8 MiB | last_job_mib 0 |
+| `measurement.fresh_process_run` | large | new process | 383 ms | 2.62 (see facts) | 3.41 ms | 62.3 KiB | 152.0 KiB | last_job_mib 63.7 |
 | `measurement.idle_attribution` | small | one total | 581 us | reference | 581 us | 13.7 KiB | 0 B | explained_pct 0, health_checks_priced 0 |
 | `measurement.idle_attribution` | small | by owner | 3.07 ms | 5.27 (see facts) | 3.08 ms | 22.3 KiB | 60.0 KiB | explained_pct 97, health_checks_priced 200 |
 | `measurement.idle_attribution` | medium | one total | 2.88 ms | reference | 2.89 ms | 64.4 KiB | 56.0 KiB | explained_pct 0, health_checks_priced 0 |
@@ -2226,12 +2226,12 @@ technique is not its speed but the observed facts.
 | `measurement.job_peak` | large | process maximum | 50.5 ms | reference | 50.5 ms | 1.1 MiB | 960.0 KiB | wrong 19974, unknown 0, of 20000 |
 | `measurement.job_peak` | large | mark per job | 61 ms | 1.21 (see facts) | 61.2 ms | 1.7 MiB | 1.5 MiB | wrong 0, unknown 0, of 20000 |
 | `measurement.job_peak` | large | no reset here | 58.1 ms | 1.15 (see facts) | 58.3 ms | 1.1 MiB | 848.0 KiB | wrong 0, unknown 19993, of 20000 |
-| `measurement.kill_evidence` | small | exit code | 920 ns | reference | 920 ns | 592 B | 32.0 KiB | wrong 3, unknown 0, of 6 |
-| `measurement.kill_evidence` | small | kernel's counters | 2.2 ms | 2389.22 (see facts) | 2.18 ms | 8.7 KiB | 0 B | wrong 0, unknown 1, of 6 |
-| `measurement.kill_evidence` | medium | exit code | 2.38 us | reference | 2.39 us | 856 B | 0 B | wrong 15, unknown 0, of 30 |
-| `measurement.kill_evidence` | medium | kernel's counters | 11.4 ms | 4796.81 (see facts) | 11.4 ms | 8.9 KiB | 84.0 KiB | wrong 0, unknown 5, of 30 |
-| `measurement.kill_evidence` | large | exit code | 9.22 us | reference | 9.25 us | 1.9 KiB | 36.0 KiB | wrong 75, unknown 0, of 150 |
-| `measurement.kill_evidence` | large | kernel's counters | 55.5 ms | 6015.83 (see facts) | 56.1 ms | 415.1 KiB | 276.0 KiB | wrong 0, unknown 25, of 150 |
+| `measurement.kill_evidence` | small | exit code | 1.16 us | reference | 1.17 us | 592 B | 20.0 KiB | wrong 3, unknown 0, of 6 |
+| `measurement.kill_evidence` | small | kernel's counters | 2.49 ms | 2152.84 (see facts) | 2.45 ms | 8.8 KiB | 84.0 KiB | wrong 0, unknown 1, of 6 |
+| `measurement.kill_evidence` | medium | exit code | 3.12 us | reference | 3.13 us | 856 B | 36.0 KiB | wrong 15, unknown 0, of 30 |
+| `measurement.kill_evidence` | medium | kernel's counters | 12.4 ms | 3968.60 (see facts) | 12.2 ms | 8.9 KiB | 0 B | wrong 0, unknown 5, of 30 |
+| `measurement.kill_evidence` | large | exit code | 12.6 us | reference | 12.9 us | 1.9 KiB | 112.0 KiB | wrong 75, unknown 0, of 150 |
+| `measurement.kill_evidence` | large | kernel's counters | 62.8 ms | 4991.40 (see facts) | 63.5 ms | 9.9 KiB | 280.0 KiB | wrong 0, unknown 25, of 150 |
 | `measurement.label_budget` | small | any label | 1.09 ms | reference | 1.09 ms | 152.8 KiB | 264.0 KiB | series 3330, counted 10000 |
 | `measurement.label_budget` | small | label budget | 2.41 ms | 2.21 (see facts) | 2.42 ms | 5.2 KiB | 0 B | series 51, counted 10000 |
 | `measurement.label_budget` | medium | any label | 12.3 ms | reference | 12.3 ms | 1.3 MiB | 492.0 KiB | series 33514, counted 100000 |
@@ -2256,12 +2256,12 @@ technique is not its speed but the observed facts.
 | `measurement.live_objects` | medium | weak references | 23.3 ms | 1.10 (see facts) | 23.5 ms | 1007.4 KiB | 1.3 MiB | counted 2002, alive 2002, drift 0 |
 | `measurement.live_objects` | large | up and down by hand | 63 ms | reference | 63.3 ms | 577.0 KiB | 504.0 KiB | counted 6605, alive 6068, drift 537 |
 | `measurement.live_objects` | large | weak references | 69.2 ms | 1.10 (see facts) | 69.4 ms | 3.0 MiB | 2.9 MiB | counted 6068, alive 6068, drift 0 |
-| `measurement.live_reference_gate` | small | stored floor | 1.08 ms | reference | 1.13 ms | 11.3 KiB | 156.0 KiB | wrong_verdicts 18, sessions_after_a_change 50 |
-| `measurement.live_reference_gate` | small | live reference | 1.84 ms | 1.70 (see facts) | 1.85 ms | 12.1 KiB | 0 B | wrong_verdicts 0, sessions_after_a_change 50 |
-| `measurement.live_reference_gate` | medium | stored floor | 10.9 ms | reference | 10.9 ms | 99.6 KiB | 0 B | wrong_verdicts 244, sessions_after_a_change 500 |
-| `measurement.live_reference_gate` | medium | live reference | 18.5 ms | 1.70 (see facts) | 18.5 ms | 100.7 KiB | 68.0 KiB | wrong_verdicts 1, sessions_after_a_change 500 |
-| `measurement.live_reference_gate` | large | stored floor | 54.3 ms | reference | 54.5 ms | 492.0 KiB | 272.0 KiB | wrong_verdicts 1285, sessions_after_a_change 2500 |
-| `measurement.live_reference_gate` | large | live reference | 92.8 ms | 1.71 (see facts) | 93.1 ms | 493.2 KiB | 308.0 KiB | wrong_verdicts 3, sessions_after_a_change 2500 |
+| `measurement.live_reference_gate` | small | stored floor | 1.14 ms | reference | 1.14 ms | 11.3 KiB | 0 B | wrong_verdicts 18, sessions_after_a_change 50 |
+| `measurement.live_reference_gate` | small | live reference | 2.15 ms | 1.89 (see facts) | 2.16 ms | 12.1 KiB | 0 B | wrong_verdicts 0, sessions_after_a_change 50 |
+| `measurement.live_reference_gate` | medium | stored floor | 11.4 ms | reference | 11.4 ms | 99.6 KiB | 0 B | wrong_verdicts 244, sessions_after_a_change 500 |
+| `measurement.live_reference_gate` | medium | live reference | 20.9 ms | 1.84 (see facts) | 20.7 ms | 100.7 KiB | 0 B | wrong_verdicts 1, sessions_after_a_change 500 |
+| `measurement.live_reference_gate` | large | stored floor | 58.5 ms | reference | 58.9 ms | 492.0 KiB | 272.0 KiB | wrong_verdicts 1285, sessions_after_a_change 2500 |
+| `measurement.live_reference_gate` | large | live reference | 108 ms | 1.85 (see facts) | 109 ms | 493.2 KiB | 260.0 KiB | wrong_verdicts 3, sessions_after_a_change 2500 |
 | `measurement.lock_release_probe` | small | guess from the language | 1.34 us | reference | 1.35 us | 944 B | 128.0 KiB | wrong_answers 0, of 2 |
 | `measurement.lock_release_probe` | small | try it out | 412 ms | 308821.15 (see facts) | 251 ms | 5.8 KiB | 0 B | wrong_answers 0, of 2 |
 | `measurement.lock_release_probe` | medium | guess from the language | 1.63 us | reference | 1.64 us | 944 B | 160.0 KiB | wrong_answers 1, of 3 |
@@ -2289,12 +2289,12 @@ technique is not its speed but the observed facts.
 | `measurement.mergeable_histogram` | large | mean of p95 | 26.3 ms | reference | 26.3 ms | 236.0 KiB | 156.0 KiB | error_pct 491.66 |
 | `measurement.mergeable_histogram` | large | merged histograms | 85.9 ms | 3.27 (see facts) | 87.6 ms | 148.4 KiB | 0 B | error_pct 0.67 |
 | `measurement.mergeable_histogram` | large | all values in one place | 36.6 ms | 1.40 (see facts) | 37.2 ms | 3.6 MiB | 232.0 KiB | error_pct 0 |
-| `measurement.mirrored_order` | small | all A, then all B | 535 us | reference | 540 us | 3.1 KiB | 0 B | error_pct 23.2 |
-| `measurement.mirrored_order` | small | mirrored pairs | 696 us | 1.30 (see facts) | 698 us | 104.7 KiB | 100.0 KiB | error_pct 0 |
-| `measurement.mirrored_order` | medium | all A, then all B | 5.25 ms | reference | 5.34 ms | 3.1 KiB | 80.0 KiB | error_pct 23.19 |
-| `measurement.mirrored_order` | medium | mirrored pairs | 7.18 ms | 1.37 (see facts) | 7.55 ms | 1023.0 KiB | 884.0 KiB | error_pct 0 |
-| `measurement.mirrored_order` | large | all A, then all B | 53.3 ms | reference | 53.8 ms | 3.1 KiB | 0 B | error_pct 23.19 |
-| `measurement.mirrored_order` | large | mirrored pairs | 71.6 ms | 1.34 (see facts) | 73.5 ms | 9.9 MiB | 13.2 MiB | error_pct 0 |
+| `measurement.mirrored_order` | small | all A, then all B | 689 us | reference | 694 us | 3.1 KiB | 0 B | error_pct 23.2 |
+| `measurement.mirrored_order` | small | mirrored pairs | 869 us | 1.26 (see facts) | 876 us | 104.7 KiB | 0 B | error_pct 0 |
+| `measurement.mirrored_order` | medium | all A, then all B | 6.86 ms | reference | 6.94 ms | 3.1 KiB | 8.0 KiB | error_pct 23.19 |
+| `measurement.mirrored_order` | medium | mirrored pairs | 8.93 ms | 1.30 (see facts) | 8.95 ms | 1023.0 KiB | 680.0 KiB | error_pct 0 |
+| `measurement.mirrored_order` | large | all A, then all B | 69.4 ms | reference | 68.5 ms | 3.1 KiB | 0 B | error_pct 23.19 |
+| `measurement.mirrored_order` | large | mirrored pairs | 93.8 ms | 1.35 (see facts) | 94.5 ms | 9.9 MiB | 12.4 MiB | error_pct 0 |
 | `measurement.mutation_check` | small | the test passes | 2.03 us | reference | 2.03 us | 56.5 KiB | 12.0 KiB | weak_check_misses 0, thorough_check_misses 0 |
 | `measurement.mutation_check` | small | planted faults | 346 ms | 170199.74 (see facts) | 12.8 ms | 191.9 KiB | 1.9 MiB | weak_check_misses 2, thorough_check_misses 0 |
 | `measurement.mutation_check` | medium | the test passes | 2.29 us | reference | 2.29 us | 80.4 KiB | 8.0 KiB | weak_check_misses 0, thorough_check_misses 0 |
@@ -2325,12 +2325,12 @@ technique is not its speed but the observed facts.
 | `measurement.observer_cost` | medium | with, without, empty | 9.78 ms | 8.56 (see facts) | 9.77 ms | 24.9 KiB | 160.0 KiB | instrument_error_pct 0 |
 | `measurement.observer_cost` | large | one timing | 5.68 ms | reference | 5.65 ms | 56.4 KiB | 160.0 KiB | instrument_error_pct 100 |
 | `measurement.observer_cost` | large | with, without, empty | 49.3 ms | 8.68 (see facts) | 49.3 ms | 95.1 KiB | 0 B | instrument_error_pct 0 |
-| `measurement.oldest_waiting` | small | look at all | 2.9 ms | reference | 2.94 ms | 64.6 KiB | 0 B | - |
-| `measurement.oldest_waiting` | small | kept in order | 495 us | 0.17 | 499 us | 71.6 KiB | 0 B | - |
-| `measurement.oldest_waiting` | medium | look at all | 46.5 ms | reference | 46.4 ms | 231.5 KiB | 0 B | - |
-| `measurement.oldest_waiting` | medium | kept in order | 1.25 ms | 0.03 | 1.25 ms | 294.6 KiB | 0 B | - |
-| `measurement.oldest_waiting` | large | look at all | 287 ms | reference | 288 ms | 807.7 KiB | 488.0 KiB | - |
-| `measurement.oldest_waiting` | large | kept in order | 3.15 ms | 0.01 | 3.15 ms | 1.2 MiB | 764.0 KiB | - |
+| `measurement.oldest_waiting` | small | look at all | 3.64 ms | reference | 3.65 ms | 64.6 KiB | 0 B | - |
+| `measurement.oldest_waiting` | small | kept in order | 613 us | 0.17 | 611 us | 71.6 KiB | 232.0 KiB | - |
+| `measurement.oldest_waiting` | medium | look at all | 56.5 ms | reference | 56.3 ms | 231.5 KiB | 168.0 KiB | - |
+| `measurement.oldest_waiting` | medium | kept in order | 1.5 ms | 0.03 | 1.47 ms | 294.6 KiB | 164.0 KiB | - |
+| `measurement.oldest_waiting` | large | look at all | 351 ms | reference | 353 ms | 807.7 KiB | 644.0 KiB | - |
+| `measurement.oldest_waiting` | large | kept in order | 3.85 ms | 0.01 | 3.82 ms | 1.2 MiB | 536.0 KiB | - |
 | `measurement.open_loop` | small | next after the answer | 8.61 ms | reference | 8.72 ms | 23.5 KiB | 376.0 KiB | p99_s 1, worst_s 51 |
 | `measurement.open_loop` | small | on schedule | 16.6 ms | 1.93 (see facts) | 16.9 ms | 71.9 KiB | 380.0 KiB | p99_s 49, worst_s 51 |
 | `measurement.open_loop` | medium | next after the answer | 23.7 ms | reference | 24 ms | 74.3 KiB | 352.0 KiB | p99_s 1, worst_s 251 |
@@ -2394,12 +2394,12 @@ technique is not its speed but the observed facts.
 | `measurement.reference_work` | medium | reference work around it | 16.9 ms | 3.61 (see facts) | 16.9 ms | 612.3 KiB | 520.0 KiB | accepted_runs 2771, worst_error_pct 5.3, extra_work_pct 2 |
 | `measurement.reference_work` | large | trust every run | 18.7 ms | reference | 19 ms | 2.5 MiB | 2.6 MiB | accepted_runs 20000, worst_error_pct 66.7, extra_work_pct 0 |
 | `measurement.reference_work` | large | reference work around it | 67.7 ms | 3.63 (see facts) | 67.5 ms | 2.4 MiB | 2.5 MiB | accepted_runs 11013, worst_error_pct 5.3, extra_work_pct 2 |
-| `measurement.repeat_share_sweep` | small | one workload | 619 us | reference | 619 us | 15.6 KiB | 0 B | wrong_advice 2, users_unlike_the_workload 5 |
-| `measurement.repeat_share_sweep` | small | sweep | 2.54 ms | 4.10 (see facts) | 2.58 ms | 20.3 KiB | 164.0 KiB | wrong_advice 0, users_unlike_the_workload 5 |
-| `measurement.repeat_share_sweep` | medium | one workload | 2.46 ms | reference | 2.47 ms | 19.1 KiB | 108.0 KiB | wrong_advice 8, users_unlike_the_workload 20 |
-| `measurement.repeat_share_sweep` | medium | sweep | 10.2 ms | 4.13 (see facts) | 10.3 ms | 23.8 KiB | 0 B | wrong_advice 0, users_unlike_the_workload 20 |
-| `measurement.repeat_share_sweep` | large | one workload | 7.56 ms | reference | 7.8 ms | 26.3 KiB | 0 B | wrong_advice 16, users_unlike_the_workload 60 |
-| `measurement.repeat_share_sweep` | large | sweep | 30.2 ms | 4.00 (see facts) | 30.6 ms | 28.9 KiB | 156.0 KiB | wrong_advice 0, users_unlike_the_workload 60 |
+| `measurement.repeat_share_sweep` | small | one workload | 742 us | reference | 744 us | 15.6 KiB | 0 B | wrong_advice 2, users_unlike_the_workload 5 |
+| `measurement.repeat_share_sweep` | small | sweep | 3.02 ms | 4.07 (see facts) | 3 ms | 20.3 KiB | 0 B | wrong_advice 0, users_unlike_the_workload 5 |
+| `measurement.repeat_share_sweep` | medium | one workload | 2.95 ms | reference | 2.93 ms | 19.1 KiB | 4.0 KiB | wrong_advice 8, users_unlike_the_workload 20 |
+| `measurement.repeat_share_sweep` | medium | sweep | 11.7 ms | 3.97 (see facts) | 11.9 ms | 23.8 KiB | 0 B | wrong_advice 0, users_unlike_the_workload 20 |
+| `measurement.repeat_share_sweep` | large | one workload | 8.97 ms | reference | 9.02 ms | 26.3 KiB | 4.0 KiB | wrong_advice 16, users_unlike_the_workload 60 |
+| `measurement.repeat_share_sweep` | large | sweep | 35.9 ms | 4.00 (see facts) | 35.6 ms | 28.9 KiB | 60.0 KiB | wrong_advice 0, users_unlike_the_workload 60 |
 | `measurement.replay_stages` | small | whole pipeline | 9.13 ms | reference | 9.14 ms | 131.2 KiB | 88.0 KiB | searches 40, settings_compared 4 |
 | `measurement.replay_stages` | small | recorded search | 3.92 ms | 0.43 | 3.91 ms | 160.0 KiB | 288.0 KiB | searches 10, settings_compared 4 |
 | `measurement.replay_stages` | medium | whole pipeline | 76.8 ms | reference | 77.2 ms | 483.4 KiB | 516.0 KiB | searches 320, settings_compared 8 |
@@ -2412,12 +2412,12 @@ technique is not its speed but the observed facts.
 | `measurement.request_switch` | medium | one program | 74.6 ms | 1.66 (see facts) | 74.4 ms | 1.9 MiB | 1.9 MiB | programs_built 1, documents_loaded_twice 0 |
 | `measurement.request_switch` | large | two builds | 123 ms | reference | 124 ms | 4.7 MiB | 4.3 MiB | programs_built 2, documents_loaded_twice 200 |
 | `measurement.request_switch` | large | one program | 214 ms | 1.74 (see facts) | 219 ms | 3.6 MiB | 3.3 MiB | programs_built 1, documents_loaded_twice 0 |
-| `measurement.rerun_purity_check` | small | fresh process each | 161 ms | reference | 4.27 ms | 39.7 KiB | 1.3 MiB | leaks_found 0 |
-| `measurement.rerun_purity_check` | small | twice in one process | 12.7 us | 0.00 (see facts) | 13.3 us | 4.6 KiB | 0 B | leaks_found 1 |
-| `measurement.rerun_purity_check` | medium | fresh process each | 161 ms | reference | 4.5 ms | 64.5 KiB | 1.5 MiB | leaks_found 0 |
-| `measurement.rerun_purity_check` | medium | twice in one process | 183 us | 0.00 (see facts) | 184 us | 135.7 KiB | 0 B | leaks_found 1 |
-| `measurement.rerun_purity_check` | large | fresh process each | 178 ms | reference | 8.81 ms | 1.5 MiB | 2.6 MiB | leaks_found 0 |
-| `measurement.rerun_purity_check` | large | twice in one process | 9.13 ms | 0.05 (see facts) | 10.2 ms | 6.2 MiB | 5.6 MiB | leaks_found 1 |
+| `measurement.rerun_purity_check` | small | fresh process each | 224 ms | reference | 4.88 ms | 39.4 KiB | 524.0 KiB | leaks_found 0 |
+| `measurement.rerun_purity_check` | small | twice in one process | 13.1 us | 0.00 (see facts) | 13.4 us | 4.6 KiB | 28.0 KiB | leaks_found 1 |
+| `measurement.rerun_purity_check` | medium | fresh process each | 226 ms | reference | 4.93 ms | 64.3 KiB | 648.0 KiB | leaks_found 0 |
+| `measurement.rerun_purity_check` | medium | twice in one process | 207 us | 0.00 (see facts) | 205 us | 135.7 KiB | 0 B | leaks_found 1 |
+| `measurement.rerun_purity_check` | large | fresh process each | 237 ms | reference | 8.51 ms | 1.5 MiB | 2.4 MiB | leaks_found 0 |
+| `measurement.rerun_purity_check` | large | twice in one process | 9.48 ms | 0.04 (see facts) | 9.97 ms | 6.2 MiB | 5.4 MiB | leaks_found 1 |
 | `measurement.retained_memory` | small | resident memory grew | 169 us | reference | 168 us | 55.5 KiB | 56.0 KiB | leaks_missed 200, false_alarms 200 |
 | `measurement.retained_memory` | small | compare the owners | 3.05 ms | 18.06 (see facts) | 3.06 ms | 143.3 KiB | 104.0 KiB | leaks_missed 0, false_alarms 0 |
 | `measurement.retained_memory` | medium | resident memory grew | 1.91 ms | reference | 1.91 ms | 535.8 KiB | 364.0 KiB | leaks_missed 2000, false_alarms 2000 |
@@ -2430,18 +2430,18 @@ technique is not its speed but the observed facts.
 | `measurement.ring_samples` | medium | folding rings | 47.8 ms | 6.29 (see facts) | 47.8 ms | 253.1 KiB | 120.0 KiB | rows_kept 1125 |
 | `measurement.ring_samples` | large | growing list | 23.4 ms | reference | 23.6 ms | 14.5 MiB | 16.0 MiB | rows_kept 150000 |
 | `measurement.ring_samples` | large | folding rings | 140 ms | 5.99 (see facts) | 141 ms | 310.9 KiB | 120.0 KiB | rows_kept 1375 |
-| `measurement.rolled_back_write` | small | toy copy of 100 rows | 301 us | reference | 313 us | 16.4 KiB | 48.0 KiB | rows_changed 100 |
-| `measurement.rolled_back_write` | small | real data, rolled back | 3.76 ms | 12.47 (see facts) | 4.01 ms | 1.8 KiB | 160.0 KiB | rows_changed 5000 |
-| `measurement.rolled_back_write` | medium | toy copy of 100 rows | 287 us | reference | 288 us | 17.9 KiB | 0 B | rows_changed 100 |
-| `measurement.rolled_back_write` | medium | real data, rolled back | 41.6 ms | 145.18 (see facts) | 41.6 ms | 1.5 KiB | 1.8 MiB | rows_changed 50000 |
-| `measurement.rolled_back_write` | large | toy copy of 100 rows | 294 us | reference | 295 us | 16.1 KiB | 252.0 KiB | rows_changed 100 |
-| `measurement.rolled_back_write` | large | real data, rolled back | 182 ms | 620.21 (see facts) | 182 ms | 1.5 KiB | 6.2 MiB | rows_changed 200000 |
-| `measurement.run_gate` | small | accept every run | 57.4 us | reference | 57.4 us | 4.9 KiB | 0 B | disturbed_runs_accepted 100, good_runs 200 |
-| `measurement.run_gate` | small | check conditions | 656 us | 11.43 (see facts) | 651 us | 5.4 KiB | 0 B | disturbed_runs_accepted 0, good_runs 200 |
-| `measurement.run_gate` | medium | accept every run | 552 us | reference | 545 us | 42.0 KiB | 148.0 KiB | disturbed_runs_accepted 1000, good_runs 2000 |
-| `measurement.run_gate` | medium | check conditions | 6.39 ms | 11.57 (see facts) | 6.38 ms | 33.7 KiB | 104.0 KiB | disturbed_runs_accepted 0, good_runs 2000 |
-| `measurement.run_gate` | large | accept every run | 5.84 ms | reference | 6.06 ms | 431.2 KiB | 396.0 KiB | disturbed_runs_accepted 10000, good_runs 20000 |
-| `measurement.run_gate` | large | check conditions | 65.6 ms | 11.24 (see facts) | 65.3 ms | 360.8 KiB | 220.0 KiB | disturbed_runs_accepted 0, good_runs 20000 |
+| `measurement.rolled_back_write` | small | toy copy of 100 rows | 373 us | reference | 379 us | 16.1 KiB | 0 B | rows_changed 100 |
+| `measurement.rolled_back_write` | small | real data, rolled back | 4.42 ms | 11.83 (see facts) | 4.46 ms | 1.5 KiB | 0 B | rows_changed 5000 |
+| `measurement.rolled_back_write` | medium | toy copy of 100 rows | 358 us | reference | 354 us | 17.3 KiB | 0 B | rows_changed 100 |
+| `measurement.rolled_back_write` | medium | real data, rolled back | 49.3 ms | 137.84 (see facts) | 49.6 ms | 1.5 KiB | 1.6 MiB | rows_changed 50000 |
+| `measurement.rolled_back_write` | large | toy copy of 100 rows | 356 us | reference | 359 us | 16.1 KiB | 140.0 KiB | rows_changed 100 |
+| `measurement.rolled_back_write` | large | real data, rolled back | 217 ms | 608.75 (see facts) | 219 ms | 2.8 KiB | 6.3 MiB | rows_changed 200000 |
+| `measurement.run_gate` | small | accept every run | 65.2 us | reference | 64.9 us | 4.9 KiB | 0 B | disturbed_runs_accepted 100, good_runs 200 |
+| `measurement.run_gate` | small | check conditions | 760 us | 11.67 (see facts) | 776 us | 5.4 KiB | 4.0 KiB | disturbed_runs_accepted 0, good_runs 200 |
+| `measurement.run_gate` | medium | accept every run | 663 us | reference | 660 us | 42.0 KiB | 28.0 KiB | disturbed_runs_accepted 1000, good_runs 2000 |
+| `measurement.run_gate` | medium | check conditions | 7.8 ms | 11.77 (see facts) | 7.79 ms | 33.7 KiB | 0 B | disturbed_runs_accepted 0, good_runs 2000 |
+| `measurement.run_gate` | large | accept every run | 6.82 ms | reference | 7.06 ms | 431.2 KiB | 308.0 KiB | disturbed_runs_accepted 10000, good_runs 20000 |
+| `measurement.run_gate` | large | check conditions | 76.8 ms | 11.26 (see facts) | 75.5 ms | 360.8 KiB | 180.0 KiB | disturbed_runs_accepted 0, good_runs 20000 |
 | `measurement.sampled_phases` | small | time all phases | 10.1 ms | reference | 10 ms | 4.6 KiB | 20.0 KiB | detailed_calls 300, of 300 |
 | `measurement.sampled_phases` | small | one call in 10 | 4.76 ms | 0.47 | 4.76 ms | 8.6 KiB | 0 B | detailed_calls 30, of 300 |
 | `measurement.sampled_phases` | small | one call in 100 | 4.11 ms | 0.41 | 4.12 ms | 8.6 KiB | 0 B | detailed_calls 3, of 300 |
@@ -2466,12 +2466,12 @@ technique is not its speed but the observed facts.
 | `measurement.share_within_target` | medium | share of all requests | 6.56 ms | 1.56 (see facts) | 6.57 ms | 992 B | 56.0 KiB | waited_for_pct 80.3, cut_off_pct 80.3 |
 | `measurement.share_within_target` | large | share of successes | 42.9 ms | reference | 42.9 ms | 7.8 MiB | 7.3 MiB | waited_for_pct 80.9, cut_off_pct 93.5 |
 | `measurement.share_within_target` | large | share of all requests | 64.8 ms | 1.51 (see facts) | 65 ms | 992 B | 0 B | waited_for_pct 80.1, cut_off_pct 80.1 |
-| `measurement.slot_time_capacity` | small | from latency | 46.9 us | reference | 47 us | 2.8 KiB | 0 B | mean_error_pct 90.3 |
-| `measurement.slot_time_capacity` | small | from held slots | 1.62 ms | 34.66 (see facts) | 1.62 ms | 9.0 KiB | 0 B | mean_error_pct 0.3 |
-| `measurement.slot_time_capacity` | medium | from latency | 161 us | reference | 172 us | 5.9 KiB | 0 B | mean_error_pct 87.2 |
-| `measurement.slot_time_capacity` | medium | from held slots | 3.91 ms | 24.28 (see facts) | 3.93 ms | 13.2 KiB | 0 B | mean_error_pct 0.2 |
-| `measurement.slot_time_capacity` | large | from latency | 413 us | reference | 428 us | 13.4 KiB | 136.0 KiB | mean_error_pct 87.7 |
-| `measurement.slot_time_capacity` | large | from held slots | 9.71 ms | 23.50 (see facts) | 9.75 ms | 20.9 KiB | 0 B | mean_error_pct 0.2 |
+| `measurement.slot_time_capacity` | small | from latency | 53.8 us | reference | 54.2 us | 2.8 KiB | 28.0 KiB | mean_error_pct 90.3 |
+| `measurement.slot_time_capacity` | small | from held slots | 1.89 ms | 35.05 (see facts) | 1.87 ms | 9.0 KiB | 0 B | mean_error_pct 0.3 |
+| `measurement.slot_time_capacity` | medium | from latency | 168 us | reference | 171 us | 5.9 KiB | 0 B | mean_error_pct 87.2 |
+| `measurement.slot_time_capacity` | medium | from held slots | 4.7 ms | 27.99 (see facts) | 4.73 ms | 13.2 KiB | 164.0 KiB | mean_error_pct 0.2 |
+| `measurement.slot_time_capacity` | large | from latency | 430 us | reference | 430 us | 13.4 KiB | 0 B | mean_error_pct 87.7 |
+| `measurement.slot_time_capacity` | large | from held slots | 11.3 ms | 26.23 (see facts) | 11.3 ms | 20.9 KiB | 0 B | mean_error_pct 0.2 |
 | `measurement.soak_runner` | small | list, written last | 751 us | reference | 761 us | 58.8 KiB | 344.0 KiB | kept_after_break 0, of 90 |
 | `measurement.soak_runner` | small | one line each | 2.2 ms | 2.93 (see facts) | 2.21 ms | 92.5 KiB | 188.0 KiB | kept_after_break 90, of 90 |
 | `measurement.soak_runner` | medium | list, written last | 4.79 ms | reference | 4.94 ms | 511.2 KiB | 636.0 KiB | kept_after_break 0, of 900 |
@@ -2511,12 +2511,12 @@ technique is not its speed but the observed facts.
 | `measurement.stall_sampler` | medium | stall sampler | 162 ms | 1.01 (see facts) | 162 ms | 252.8 KiB | 400.0 KiB | function_named 1, found_ms 140.9, stall_ms 150 |
 | `measurement.stall_sampler` | large | late callback | 343 ms | reference | 343 ms | 957.5 KiB | 1.3 MiB | function_named 0, found_ms 295.4, stall_ms 300 |
 | `measurement.stall_sampler` | large | stall sampler | 344 ms | 1.00 (see facts) | 347 ms | 966.8 KiB | 1.2 MiB | function_named 1, found_ms 289.3, stall_ms 300 |
-| `measurement.stand_in_service` | small | fixed reply at once | 3.78 ms | reference | 3.8 ms | 45.4 KiB | 212.0 KiB | refusals_seen 0, requests 100 |
-| `measurement.stand_in_service` | small | latency and limits | 7.65 ms | 2.03 (see facts) | 8.12 ms | 82.7 KiB | 316.0 KiB | refusals_seen 84, requests 100 |
-| `measurement.stand_in_service` | medium | fixed reply at once | 7.98 ms | reference | 8.01 ms | 108.1 KiB | 496.0 KiB | refusals_seen 0, requests 500 |
-| `measurement.stand_in_service` | medium | latency and limits | 26.6 ms | 3.33 (see facts) | 26.8 ms | 137.5 KiB | 500.0 KiB | refusals_seen 440, requests 500 |
-| `measurement.stand_in_service` | large | fixed reply at once | 24.2 ms | reference | 24.3 ms | 349.7 KiB | 644.0 KiB | refusals_seen 0, requests 2000 |
-| `measurement.stand_in_service` | large | latency and limits | 97.4 ms | 4.02 (see facts) | 98.6 ms | 380.9 KiB | 816.0 KiB | refusals_seen 1788, requests 2000 |
+| `measurement.stand_in_service` | small | fixed reply at once | 4.04 ms | reference | 4.08 ms | 45.4 KiB | 264.0 KiB | refusals_seen 0, requests 100 |
+| `measurement.stand_in_service` | small | latency and limits | 7.85 ms | 1.94 (see facts) | 8.07 ms | 82.7 KiB | 324.0 KiB | refusals_seen 84, requests 100 |
+| `measurement.stand_in_service` | medium | fixed reply at once | 9.26 ms | reference | 9.45 ms | 108.1 KiB | 500.0 KiB | refusals_seen 0, requests 500 |
+| `measurement.stand_in_service` | medium | latency and limits | 29.2 ms | 3.16 (see facts) | 30.3 ms | 137.5 KiB | 416.0 KiB | refusals_seen 440, requests 500 |
+| `measurement.stand_in_service` | large | fixed reply at once | 27.7 ms | reference | 28.1 ms | 349.8 KiB | 744.0 KiB | refusals_seen 0, requests 2000 |
+| `measurement.stand_in_service` | large | latency and limits | 105 ms | 3.81 (see facts) | 107 ms | 380.9 KiB | 544.0 KiB | refusals_seen 1788, requests 2000 |
 | `measurement.stratified_estimate` | small | uniform sample | 126 us | reference | 126 us | 31.6 KiB | 48.0 KiB | rare_cases_measured 9, rate_pct 2 |
 | `measurement.stratified_estimate` | small | stratified | 108 us | 0.86 (see facts) | 109 us | 21.7 KiB | 52.0 KiB | rare_cases_measured 150, rate_pct 2.88 |
 | `measurement.stratified_estimate` | medium | uniform sample | 116 us | reference | 116 us | 32.1 KiB | 4.0 KiB | rare_cases_measured 5, rate_pct 1 |
@@ -2568,12 +2568,12 @@ technique is not its speed but the observed facts.
 | `measurement.treatment_readback` | medium | read back | 16.8 ms | 1.48 (see facts) | 16.6 ms | 380.3 KiB | 212.0 KiB | wrong_arms_accepted 0, sound_arms 3000 |
 | `measurement.treatment_readback` | large | set and trust | 116 ms | reference | 115 ms | 4.3 MiB | 4.4 MiB | wrong_arms_accepted 10000, sound_arms 30000 |
 | `measurement.treatment_readback` | large | read back | 170 ms | 1.47 (see facts) | 170 ms | 3.7 MiB | 3.9 MiB | wrong_arms_accepted 0, sound_arms 30000 |
-| `measurement.unchanged_control` | small | raw ratio | 115 us | reference | 115 us | 6.6 KiB | 0 B | wrong_verdicts 19, comparisons_with_drift 30 |
-| `measurement.unchanged_control` | small | adjusted ratio | 871 us | 7.57 (see facts) | 878 us | 7.5 KiB | 136.0 KiB | wrong_verdicts 0, comparisons_with_drift 30 |
-| `measurement.unchanged_control` | medium | raw ratio | 1.23 ms | reference | 1.24 ms | 59.9 KiB | 0 B | wrong_verdicts 188, comparisons_with_drift 300 |
-| `measurement.unchanged_control` | medium | adjusted ratio | 8.79 ms | 7.12 (see facts) | 8.83 ms | 60.8 KiB | 0 B | wrong_verdicts 0, comparisons_with_drift 300 |
-| `measurement.unchanged_control` | large | raw ratio | 13.3 ms | reference | 14 ms | 595.1 KiB | 640.0 KiB | wrong_verdicts 1969, comparisons_with_drift 3000 |
-| `measurement.unchanged_control` | large | adjusted ratio | 86.5 ms | 6.50 (see facts) | 86.4 ms | 596.0 KiB | 580.0 KiB | wrong_verdicts 0, comparisons_with_drift 3000 |
+| `measurement.unchanged_control` | small | raw ratio | 131 us | reference | 131 us | 6.6 KiB | 0 B | wrong_verdicts 19, comparisons_with_drift 30 |
+| `measurement.unchanged_control` | small | adjusted ratio | 969 us | 7.38 (see facts) | 982 us | 7.5 KiB | 0 B | wrong_verdicts 0, comparisons_with_drift 30 |
+| `measurement.unchanged_control` | medium | raw ratio | 1.45 ms | reference | 1.44 ms | 59.9 KiB | 36.0 KiB | wrong_verdicts 188, comparisons_with_drift 300 |
+| `measurement.unchanged_control` | medium | adjusted ratio | 10 ms | 6.92 (see facts) | 10 ms | 60.8 KiB | 72.0 KiB | wrong_verdicts 0, comparisons_with_drift 300 |
+| `measurement.unchanged_control` | large | raw ratio | 15.4 ms | reference | 15.4 ms | 595.1 KiB | 436.0 KiB | wrong_verdicts 1969, comparisons_with_drift 3000 |
+| `measurement.unchanged_control` | large | adjusted ratio | 98.9 ms | 6.43 (see facts) | 99.3 ms | 596.0 KiB | 548.0 KiB | wrong_verdicts 0, comparisons_with_drift 3000 |
 | `measurement.underfill_counter` | small | alarm if empty | 5.35 ms | reference | 5.3 ms | 231.9 KiB | 4.0 KiB | underfilled 644, counted 213 |
 | `measurement.underfill_counter` | small | one check in 10 | 6.29 ms | 1.18 (see facts) | 6.26 ms | 232.5 KiB | 0 B | underfilled 644, counted 688 |
 | `measurement.underfill_counter` | small | every check | 14.4 ms | 2.70 (see facts) | 14.1 ms | 232.6 KiB | 0 B | underfilled 644, counted 644 |
@@ -2661,42 +2661,42 @@ technique is not its speed but the observed facts.
 | `memory.fewer_arenas` | large | 1 arena | 295 ms | 0.49 (see facts) | 536 us | 65.7 KiB | 120.0 KiB | retained_bytes 5.32972e+07 |
 | `memory.fewer_arenas` | large | 2 arenas | 313 ms | 0.52 (see facts) | 555 us | 65.7 KiB | 196.0 KiB | retained_bytes 9.29997e+07 |
 | `memory.fewer_arenas` | large | 4 arenas | 338 ms | 0.56 (see facts) | 567 us | 65.7 KiB | 72.0 KiB | retained_bytes 1.72524e+08 |
-| `memory.heap_trim` | small | all at once | 2.66 ms | reference | 2.69 ms | 7.5 MiB | 7.1 MiB | retained_bytes 5.92691e+06 |
-| `memory.heap_trim` | small | all at once, trimmed | 4.85 ms | 1.83 (see facts) | 4.87 ms | 7.5 MiB | 6.9 MiB | retained_bytes 135168 |
-| `memory.heap_trim` | small | in chunks | 2.53 ms | 0.95 (see facts) | 2.51 ms | 1.9 MiB | 1.8 MiB | retained_bytes 28672 |
-| `memory.heap_trim` | medium | all at once | 18.4 ms | reference | 18.9 ms | 37.5 MiB | 37.5 MiB | retained_bytes 3.77446e+07 |
-| `memory.heap_trim` | medium | all at once, trimmed | 28.1 ms | 1.53 (see facts) | 28.2 ms | 37.5 MiB | 37.3 MiB | retained_bytes 1.06086e+06 |
-| `memory.heap_trim` | medium | in chunks | 12.9 ms | 0.70 (see facts) | 12.8 ms | 2.0 MiB | 1.7 MiB | retained_bytes 118784 |
-| `memory.heap_trim` | large | all at once | 101 ms | reference | 92 ms | 150.0 MiB | 151.3 MiB | retained_bytes 1.56713e+08 |
-| `memory.heap_trim` | large | all at once, trimmed | 95.5 ms | 0.95 (see facts) | 97.1 ms | 150.0 MiB | 151.3 MiB | retained_bytes 4.51379e+06 |
-| `memory.heap_trim` | large | in chunks | 51.4 ms | 0.51 (see facts) | 51.4 ms | 2.2 MiB | 2.0 MiB | retained_bytes 421888 |
+| `memory.heap_trim` | small | all at once | 2.78 ms | reference | 2.82 ms | 7.5 MiB | 6.3 MiB | retained_bytes 5.92282e+06 |
+| `memory.heap_trim` | small | all at once, trimmed | 5.02 ms | 1.81 (see facts) | 5.14 ms | 7.5 MiB | 6.0 MiB | retained_bytes 139264 |
+| `memory.heap_trim` | small | in chunks | 2.58 ms | 0.93 (see facts) | 2.57 ms | 1.9 MiB | 956.0 KiB | retained_bytes 28672 |
+| `memory.heap_trim` | medium | all at once | 17 ms | reference | 17.4 ms | 37.5 MiB | 36.6 MiB | retained_bytes 3.77446e+07 |
+| `memory.heap_trim` | medium | all at once, trimmed | 26.2 ms | 1.54 (see facts) | 26.5 ms | 37.5 MiB | 36.5 MiB | retained_bytes 1.06496e+06 |
+| `memory.heap_trim` | medium | in chunks | 13 ms | 0.76 (see facts) | 13.1 ms | 2.0 MiB | 912.0 KiB | retained_bytes 122880 |
+| `memory.heap_trim` | large | all at once | 100 ms | reference | 88.8 ms | 150.0 MiB | 150.3 MiB | retained_bytes 1.56717e+08 |
+| `memory.heap_trim` | large | all at once, trimmed | 91.8 ms | 0.92 (see facts) | 92.7 ms | 150.0 MiB | 150.2 MiB | retained_bytes 4.46874e+06 |
+| `memory.heap_trim` | large | in chunks | 53.1 ms | 0.53 (see facts) | 52.9 ms | 2.2 MiB | 1.2 MiB | retained_bytes 421888 |
 | `memory.hide_optional_import` | small | load what is there | 1.83 ms | reference | 1.86 ms | 1.5 MiB | 1.6 MiB | modules_loaded 5 |
 | `memory.hide_optional_import` | small | hide the package | 119 us | 0.06 | 118 us | 44.4 KiB | 124.0 KiB | modules_loaded 1 |
 | `memory.hide_optional_import` | medium | load what is there | 19.4 ms | reference | 19.3 ms | 20.3 MiB | 21.1 MiB | modules_loaded 12 |
 | `memory.hide_optional_import` | medium | hide the package | 115 us | 0.01 | 116 us | 44.3 KiB | 104.0 KiB | modules_loaded 1 |
 | `memory.hide_optional_import` | large | load what is there | 88.2 ms | reference | 88.4 ms | 124.8 MiB | 128.9 MiB | modules_loaded 22 |
 | `memory.hide_optional_import` | large | hide the package | 117 us | 0.00 | 116 us | 44.3 KiB | 0 B | modules_loaded 1 |
-| `memory.in_place_edits` | small | copy for each step | 2.96 ms | reference | 2.94 ms | 1.4 MiB | 1.3 MiB | - |
-| `memory.in_place_edits` | small | one copy | 1.5 ms | 0.51 | 1.49 ms | 1.3 MiB | 1.3 MiB | - |
-| `memory.in_place_edits` | small | handed over | 1.37 ms | 0.46 | 1.37 ms | 777.1 KiB | 620.0 KiB | - |
-| `memory.in_place_edits` | medium | copy for each step | 53.6 ms | reference | 53.6 ms | 14.4 MiB | 14.2 MiB | - |
-| `memory.in_place_edits` | medium | one copy | 23.4 ms | 0.44 | 23.6 ms | 13.0 MiB | 12.6 MiB | - |
-| `memory.in_place_edits` | medium | handed over | 18 ms | 0.34 | 18.8 ms | 7.8 MiB | 7.8 MiB | - |
-| `memory.in_place_edits` | large | copy for each step | 226 ms | reference | 230 ms | 43.2 MiB | 43.9 MiB | - |
-| `memory.in_place_edits` | large | one copy | 76.6 ms | 0.34 | 77.8 ms | 39.0 MiB | 39.7 MiB | - |
-| `memory.in_place_edits` | large | handed over | 65.4 ms | 0.29 | 64 ms | 23.3 MiB | 24.5 MiB | - |
-| `memory.lazy_bodies` | small | read all | 1.25 ms | reference | 1.13 ms | 1.3 MiB | 940.0 KiB | held_bytes 1.31639e+06 |
-| `memory.lazy_bodies` | small | read on demand | 650 us | 0.52 | 651 us | 208.5 KiB | 84.0 KiB | held_bytes 201688 |
-| `memory.lazy_bodies` | medium | read all | 17.4 ms | reference | 17.4 ms | 25.1 MiB | 24.2 MiB | held_bytes 2.62436e+07 |
-| `memory.lazy_bodies` | medium | read on demand | 2.98 ms | 0.17 | 2.95 ms | 806.1 KiB | 0 B | held_bytes 807896 |
-| `memory.lazy_bodies` | large | read all | 42.2 ms | reference | 44.2 ms | 62.7 MiB | 61.9 MiB | held_bytes 6.56071e+07 |
-| `memory.lazy_bodies` | large | read on demand | 6.68 ms | 0.16 | 6.72 ms | 844.7 KiB | 0 B | held_bytes 836494 |
-| `memory.lazy_import` | small | import at the top | 1.33 ms | reference | 1.33 ms | 363.8 KiB | 488.0 KiB | libraries_loaded 5 |
-| `memory.lazy_import` | small | lazy import | 360 us | 0.27 | 360 us | 81.1 KiB | 112.0 KiB | libraries_loaded 1 |
-| `memory.lazy_import` | medium | import at the top | 15.8 ms | reference | 16.4 ms | 7.5 MiB | 8.1 MiB | libraries_loaded 10 |
-| `memory.lazy_import` | medium | lazy import | 1.65 ms | 0.10 | 1.7 ms | 774.8 KiB | 820.0 KiB | libraries_loaded 1 |
-| `memory.lazy_import` | large | import at the top | 183 ms | reference | 185 ms | 60.2 MiB | 64.5 MiB | libraries_loaded 20 |
-| `memory.lazy_import` | large | lazy import | 7.71 ms | 0.04 | 7.95 ms | 3.0 MiB | 3.5 MiB | libraries_loaded 1 |
+| `memory.in_place_edits` | small | copy for each step | 2.88 ms | reference | 2.92 ms | 1.4 MiB | 1.2 MiB | - |
+| `memory.in_place_edits` | small | one copy | 1.53 ms | 0.53 | 1.56 ms | 1.3 MiB | 1.1 MiB | - |
+| `memory.in_place_edits` | small | handed over | 1.29 ms | 0.45 | 1.3 ms | 777.1 KiB | 664.0 KiB | - |
+| `memory.in_place_edits` | medium | copy for each step | 49.5 ms | reference | 52 ms | 14.4 MiB | 14.1 MiB | - |
+| `memory.in_place_edits` | medium | one copy | 21.9 ms | 0.44 | 21.7 ms | 13.0 MiB | 12.5 MiB | - |
+| `memory.in_place_edits` | medium | handed over | 16.9 ms | 0.34 | 17.2 ms | 7.8 MiB | 7.8 MiB | - |
+| `memory.in_place_edits` | large | copy for each step | 236 ms | reference | 234 ms | 43.2 MiB | 44.0 MiB | - |
+| `memory.in_place_edits` | large | one copy | 85.1 ms | 0.36 | 87.7 ms | 39.0 MiB | 39.5 MiB | - |
+| `memory.in_place_edits` | large | handed over | 66.9 ms | 0.28 | 67.1 ms | 23.3 MiB | 24.1 MiB | - |
+| `memory.lazy_bodies` | small | read all | 1.18 ms | reference | 1.19 ms | 1.3 MiB | 76.0 KiB | held_bytes 1.31639e+06 |
+| `memory.lazy_bodies` | small | read on demand | 771 us | 0.65 | 783 us | 208.5 KiB | 28.0 KiB | held_bytes 201688 |
+| `memory.lazy_bodies` | medium | read all | 18.3 ms | reference | 17.7 ms | 25.1 MiB | 24.0 MiB | held_bytes 2.62436e+07 |
+| `memory.lazy_bodies` | medium | read on demand | 3.37 ms | 0.18 | 3.61 ms | 806.1 KiB | 0 B | held_bytes 807896 |
+| `memory.lazy_bodies` | large | read all | 45.9 ms | reference | 46.5 ms | 62.7 MiB | 62.0 MiB | held_bytes 6.56071e+07 |
+| `memory.lazy_bodies` | large | read on demand | 8.05 ms | 0.18 | 7.99 ms | 844.7 KiB | 160.0 KiB | held_bytes 836494 |
+| `memory.lazy_import` | small | import at the top | 1.39 ms | reference | 1.41 ms | 363.8 KiB | 328.0 KiB | libraries_loaded 5 |
+| `memory.lazy_import` | small | lazy import | 370 us | 0.27 | 375 us | 81.1 KiB | 148.0 KiB | libraries_loaded 1 |
+| `memory.lazy_import` | medium | import at the top | 17.6 ms | reference | 17.6 ms | 7.4 MiB | 7.6 MiB | libraries_loaded 10 |
+| `memory.lazy_import` | medium | lazy import | 1.9 ms | 0.11 | 1.91 ms | 774.9 KiB | 720.0 KiB | libraries_loaded 1 |
+| `memory.lazy_import` | large | import at the top | 186 ms | reference | 186 ms | 60.2 MiB | 64.1 MiB | libraries_loaded 20 |
+| `memory.lazy_import` | large | lazy import | 9.11 ms | 0.05 | 9.32 ms | 3.0 MiB | 3.2 MiB | libraries_loaded 1 |
 | `memory.light_registry` | small | registry of classes | 1.3 ms | reference | 1.31 ms | 371.9 KiB | 396.0 KiB | plugins_loaded 5 |
 | `memory.light_registry` | small | registry of references | 249 us | 0.19 | 255 us | 82.6 KiB | 108.0 KiB | plugins_loaded 1 |
 | `memory.light_registry` | medium | registry of classes | 13.8 ms | reference | 14.3 ms | 7.5 MiB | 8.1 MiB | plugins_loaded 10 |
@@ -2729,24 +2729,24 @@ technique is not its speed but the observed facts.
 | `memory.overlay_view` | medium | overlay view | 8.89 ms | 0.72 | 9.08 ms | 188.8 KiB | 336.0 KiB | - |
 | `memory.overlay_view` | large | copy and update | 112 ms | reference | 113 ms | 558.4 KiB | 480.0 KiB | - |
 | `memory.overlay_view` | large | overlay view | 25.8 ms | 0.23 | 26.4 ms | 375.7 KiB | 272.0 KiB | - |
-| `memory.packed_pairs` | small | list of tuples | 1.89 ms | reference | 1.9 ms | 609.5 KiB | 380.0 KiB | held_bytes 533880 |
-| `memory.packed_pairs` | small | packed | 1.97 ms | 1.04 (see facts) | 1.98 ms | 260.4 KiB | 120.0 KiB | held_bytes 40192 |
-| `memory.packed_pairs` | medium | list of tuples | 15.5 ms | reference | 15.5 ms | 3.6 MiB | 2.9 MiB | held_bytes 3.17764e+06 |
-| `memory.packed_pairs` | medium | packed | 14.3 ms | 0.92 (see facts) | 14.4 ms | 1.6 MiB | 564.0 KiB | held_bytes 240192 |
-| `memory.packed_pairs` | large | list of tuples | 104 ms | reference | 108 ms | 14.3 MiB | 12.2 MiB | held_bytes 1.26815e+07 |
-| `memory.packed_pairs` | large | packed | 64.6 ms | 0.62 (see facts) | 64.7 ms | 6.4 MiB | 2.5 MiB | held_bytes 960192 |
+| `memory.packed_pairs` | small | list of tuples | 2.12 ms | reference | 2.17 ms | 609.5 KiB | 460.0 KiB | held_bytes 533880 |
+| `memory.packed_pairs` | small | packed | 2.25 ms | 1.06 (see facts) | 2.23 ms | 260.4 KiB | 44.0 KiB | held_bytes 40192 |
+| `memory.packed_pairs` | medium | list of tuples | 16.2 ms | reference | 16.2 ms | 3.6 MiB | 2.7 MiB | held_bytes 3.17764e+06 |
+| `memory.packed_pairs` | medium | packed | 16.9 ms | 1.04 (see facts) | 17.1 ms | 1.6 MiB | 532.0 KiB | held_bytes 240192 |
+| `memory.packed_pairs` | large | list of tuples | 96.1 ms | reference | 103 ms | 14.3 MiB | 12.0 MiB | held_bytes 1.26815e+07 |
+| `memory.packed_pairs` | large | packed | 69.4 ms | 0.72 (see facts) | 69.7 ms | 6.4 MiB | 2.4 MiB | held_bytes 960192 |
 | `memory.shared_strings` | small | separate strings | 1.34 ms | reference | 1.35 ms | 1.2 MiB | 1.3 MiB | held_bytes 1.26159e+06 |
 | `memory.shared_strings` | small | pool | 2.13 ms | 1.59 (see facts) | 2.15 ms | 632.6 KiB | 660.0 KiB | held_bytes 640377 |
 | `memory.shared_strings` | medium | separate strings | 17.5 ms | reference | 17.5 ms | 12.1 MiB | 13.0 MiB | held_bytes 1.26381e+07 |
 | `memory.shared_strings` | medium | pool | 20.9 ms | 1.20 (see facts) | 21 ms | 6.0 MiB | 6.6 MiB | held_bytes 6.30787e+06 |
 | `memory.shared_strings` | large | separate strings | 91.3 ms | reference | 91.8 ms | 60.1 MiB | 66.9 MiB | held_bytes 6.30123e+07 |
 | `memory.shared_strings` | large | pool | 112 ms | 1.23 (see facts) | 112 ms | 29.9 MiB | 32.3 MiB | held_bytes 3.1319e+07 |
-| `memory.single_or_many` | small | dict of lists | 816 us | reference | 827 us | 447.3 KiB | 460.0 KiB | held_bytes 494988 |
-| `memory.single_or_many` | small | one or many | 746 us | 0.91 (see facts) | 745 us | 214.7 KiB | 84.0 KiB | held_bytes 256812 |
-| `memory.single_or_many` | medium | dict of lists | 16.4 ms | reference | 17 ms | 4.3 MiB | 4.6 MiB | held_bytes 4.90922e+06 |
-| `memory.single_or_many` | medium | one or many | 15 ms | 0.91 (see facts) | 15.7 ms | 2.1 MiB | 2.1 MiB | held_bytes 2.55538e+06 |
-| `memory.single_or_many` | large | dict of lists | 151 ms | reference | 154 ms | 17.2 MiB | 17.7 MiB | held_bytes 1.95998e+07 |
-| `memory.single_or_many` | large | one or many | 125 ms | 0.83 (see facts) | 127 ms | 8.2 MiB | 7.9 MiB | held_bytes 1.01553e+07 |
+| `memory.single_or_many` | small | dict of lists | 845 us | reference | 845 us | 447.3 KiB | 304.0 KiB | held_bytes 494988 |
+| `memory.single_or_many` | small | one or many | 802 us | 0.95 (see facts) | 810 us | 214.7 KiB | 20.0 KiB | held_bytes 256812 |
+| `memory.single_or_many` | medium | dict of lists | 14.8 ms | reference | 15.9 ms | 4.3 MiB | 4.2 MiB | held_bytes 4.90922e+06 |
+| `memory.single_or_many` | medium | one or many | 14.1 ms | 0.96 (see facts) | 15.4 ms | 2.1 MiB | 1.7 MiB | held_bytes 2.55538e+06 |
+| `memory.single_or_many` | large | dict of lists | 139 ms | reference | 141 ms | 17.2 MiB | 17.7 MiB | held_bytes 1.95998e+07 |
+| `memory.single_or_many` | large | one or many | 107 ms | 0.77 (see facts) | 107 ms | 8.2 MiB | 7.7 MiB | held_bytes 1.01553e+07 |
 | `memory.sizing` | small | one worker measured | 544 us | reference | 544 us | 162.1 KiB | 156.0 KiB | services 1000, over_their_limit 935 |
 | `memory.sizing` | small | peak workers | 939 us | 1.73 (see facts) | 940 us | 163.7 KiB | 20.0 KiB | services 1000, over_their_limit 0 |
 | `memory.sizing` | medium | one worker measured | 5.93 ms | reference | 5.95 ms | 1.6 MiB | 1.6 MiB | services 10000, over_their_limit 9344 |
@@ -2771,33 +2771,33 @@ technique is not its speed but the observed facts.
 | `memory.streamed_table` | medium | row by row | 23.4 ms | 0.85 (see facts) | 23.4 ms | 182.3 KiB | 292.0 KiB | rows 9792, output_bytes 334986 |
 | `memory.streamed_table` | large | whole table | 118 ms | reference | 118 ms | 30.2 MiB | 28.6 MiB | rows 39186, output_bytes 1.42835e+06 |
 | `memory.streamed_table` | large | row by row | 96.6 ms | 0.82 (see facts) | 97.2 ms | 182.0 KiB | 160.0 KiB | rows 39186, output_bytes 1.42835e+06 |
-| `memory.thin_work_items` | small | whole requests | 1.28 ms | reference | 1.28 ms | 2.3 MiB | 1.6 MiB | queue_bytes 2.28481e+06 |
-| `memory.thin_work_items` | small | three fields | 821 us | 0.64 (see facts) | 835 us | 72.6 KiB | 148.0 KiB | queue_bytes 52132 |
-| `memory.thin_work_items` | medium | whole requests | 10.9 ms | reference | 11.6 ms | 42.3 MiB | 41.8 MiB | queue_bytes 4.28735e+07 |
-| `memory.thin_work_items` | medium | three fields | 8.96 ms | 0.82 (see facts) | 9 ms | 769.0 KiB | 520.0 KiB | queue_bytes 521054 |
-| `memory.thin_work_items` | large | whole requests | 47.1 ms | reference | 47.2 ms | 169.3 MiB | 169.3 MiB | queue_bytes 1.7154e+08 |
-| `memory.thin_work_items` | large | three fields | 35.7 ms | 0.76 (see facts) | 35.7 ms | 3.0 MiB | 2.7 MiB | queue_bytes 2.08941e+06 |
-| `memory.zero_copy_slices` | small | bytes slices | 368 us | reference | 371 us | 2.4 MiB | 184.0 KiB | - |
-| `memory.zero_copy_slices` | small | views | 212 us | 0.58 | 214 us | 1.2 MiB | 0 B | - |
-| `memory.zero_copy_slices` | medium | bytes slices | 7.69 ms | reference | 7.84 ms | 40.9 MiB | 3.0 MiB | - |
-| `memory.zero_copy_slices` | medium | views | 2.91 ms | 0.38 | 2.88 ms | 20.4 MiB | 116.0 KiB | - |
-| `memory.zero_copy_slices` | large | bytes slices | 101 ms | reference | 101 ms | 184.8 MiB | 0 B | - |
-| `memory.zero_copy_slices` | large | views | 44.3 ms | 0.44 | 44.7 ms | 92.5 MiB | 0 B | - |
-| `native.buffer_input` | small | python, list | 765 us | reference | 785 us | 152 B | 56.0 KiB | - |
-| `native.buffer_input` | small | python, buffer | 826 us | 1.08 | 834 us | 184 B | 0 B | - |
-| `native.buffer_input` | small | native, list | 372 us | 0.49 | 370 us | 104 B | 216.0 KiB | - |
-| `native.buffer_input` | small | native, buffer | 32.9 us | 0.04 | 33.1 us | 620 B | 0 B | - |
-| `native.buffer_input` | small | native, list packed first | 713 us | 0.93 | 712 us | 391.3 KiB | 256.0 KiB | - |
-| `native.buffer_input` | medium | python, list | 7.45 ms | reference | 7.65 ms | 152 B | 96.0 KiB | - |
-| `native.buffer_input` | medium | python, buffer | 8.28 ms | 1.11 | 8.3 ms | 184 B | 0 B | - |
-| `native.buffer_input` | medium | native, list | 3.53 ms | 0.47 | 3.61 ms | 104 B | 3.7 MiB | - |
-| `native.buffer_input` | medium | native, buffer | 326 us | 0.04 | 327 us | 620 B | 32.0 KiB | - |
-| `native.buffer_input` | medium | native, list packed first | 7.07 ms | 0.95 | 7.16 ms | 3.8 MiB | 3.7 MiB | - |
-| `native.buffer_input` | large | python, list | 29.6 ms | reference | 30.5 ms | 152 B | 0 B | - |
-| `native.buffer_input` | large | python, buffer | 33.5 ms | 1.13 | 33.6 ms | 184 B | 68.0 KiB | - |
-| `native.buffer_input` | large | native, list | 14.1 ms | 0.48 | 14.3 ms | 104 B | 15.2 MiB | - |
-| `native.buffer_input` | large | native, buffer | 1.35 ms | 0.05 | 1.38 ms | 620 B | 32.0 KiB | - |
-| `native.buffer_input` | large | native, list packed first | 28 ms | 0.95 | 28.4 ms | 15.3 MiB | 15.0 MiB | - |
+| `memory.thin_work_items` | small | whole requests | 1.15 ms | reference | 1.15 ms | 2.3 MiB | 260.0 KiB | queue_bytes 2.28481e+06 |
+| `memory.thin_work_items` | small | three fields | 869 us | 0.75 (see facts) | 880 us | 72.6 KiB | 0 B | queue_bytes 52132 |
+| `memory.thin_work_items` | medium | whole requests | 10.9 ms | reference | 11 ms | 42.3 MiB | 40.7 MiB | queue_bytes 4.28735e+07 |
+| `memory.thin_work_items` | medium | three fields | 9.97 ms | 0.91 (see facts) | 9.96 ms | 769.0 KiB | 412.0 KiB | queue_bytes 521054 |
+| `memory.thin_work_items` | large | whole requests | 49.3 ms | reference | 50.2 ms | 169.3 MiB | 168.1 MiB | queue_bytes 1.7154e+08 |
+| `memory.thin_work_items` | large | three fields | 38.9 ms | 0.79 (see facts) | 39.2 ms | 3.0 MiB | 2.8 MiB | queue_bytes 2.08941e+06 |
+| `memory.zero_copy_slices` | small | bytes slices | 390 us | reference | 398 us | 2.4 MiB | 76.0 KiB | - |
+| `memory.zero_copy_slices` | small | views | 225 us | 0.58 | 228 us | 1.2 MiB | 4.0 KiB | - |
+| `memory.zero_copy_slices` | medium | bytes slices | 8.46 ms | reference | 8.42 ms | 40.9 MiB | 2.5 MiB | - |
+| `memory.zero_copy_slices` | medium | views | 3.23 ms | 0.38 | 3.22 ms | 20.4 MiB | 0 B | - |
+| `memory.zero_copy_slices` | large | bytes slices | 97.2 ms | reference | 99.6 ms | 184.8 MiB | 36.0 KiB | - |
+| `memory.zero_copy_slices` | large | views | 44.8 ms | 0.46 | 45.5 ms | 92.5 MiB | 52.0 KiB | - |
+| `native.buffer_input` | small | python, list | 934 us | reference | 933 us | 152 B | 0 B | - |
+| `native.buffer_input` | small | python, buffer | 1.04 ms | 1.11 | 1.06 ms | 184 B | 104.0 KiB | - |
+| `native.buffer_input` | small | native, list | 400 us | 0.43 | 404 us | 104 B | 360.0 KiB | - |
+| `native.buffer_input` | small | native, buffer | 33.6 us | 0.04 | 34 us | 620 B | 84.0 KiB | - |
+| `native.buffer_input` | small | native, list packed first | 844 us | 0.90 | 839 us | 391.3 KiB | 332.0 KiB | - |
+| `native.buffer_input` | medium | python, list | 9.06 ms | reference | 9.07 ms | 152 B | 44.0 KiB | - |
+| `native.buffer_input` | medium | python, buffer | 10.4 ms | 1.15 | 10.4 ms | 184 B | 0 B | - |
+| `native.buffer_input` | medium | native, list | 3.98 ms | 0.44 | 4.03 ms | 104 B | 3.6 MiB | - |
+| `native.buffer_input` | medium | native, buffer | 332 us | 0.04 | 335 us | 620 B | 56.0 KiB | - |
+| `native.buffer_input` | medium | native, list packed first | 8.57 ms | 0.95 | 8.54 ms | 3.8 MiB | 3.8 MiB | - |
+| `native.buffer_input` | large | python, list | 35.9 ms | reference | 36.4 ms | 152 B | 0 B | - |
+| `native.buffer_input` | large | python, buffer | 41 ms | 1.14 | 41.4 ms | 184 B | 72.0 KiB | - |
+| `native.buffer_input` | large | native, list | 15.7 ms | 0.44 | 15.9 ms | 104 B | 15.2 MiB | - |
+| `native.buffer_input` | large | native, buffer | 1.4 ms | 0.04 | 1.39 ms | 620 B | 0 B | - |
+| `native.buffer_input` | large | native, list packed first | 33.9 ms | 0.94 | 33.9 ms | 15.3 MiB | 15.2 MiB | - |
 | `native.coarse_call` | small | python, a call per row | 1.31 ms | reference | 1.31 ms | 63.6 KiB | 60.0 KiB | - |
 | `native.coarse_call` | small | python, one call | 1.28 ms | 0.98 | 1.28 ms | 563.8 KiB | 136.0 KiB | - |
 | `native.coarse_call` | small | native, a call per row | 775 us | 0.59 | 784 us | 63.2 KiB | 0 B | - |
@@ -2862,30 +2862,30 @@ technique is not its speed but the observed facts.
 | `native.fused_vectors` | large | python, step by step | 168 ms | reference | 168 ms | 16.3 MiB | 7.8 MiB | - |
 | `native.fused_vectors` | large | python, one pass | 113 ms | 0.67 | 113 ms | 13.7 MiB | 0 B | - |
 | `native.fused_vectors` | large | native, one call | 27.2 ms | 0.16 | 27.2 ms | 2.4 MiB | 0 B | - |
-| `native.inner_threads` | small | one thread per request | 32.5 us | reference | 32.6 us | 16.3 KiB | 160.0 KiB | - |
-| `native.inner_threads` | small | caller splits the rows | 690 us | 21.22 | 685 us | 32.1 KiB | 156.0 KiB | - |
-| `native.inner_threads` | small | threads inside the call | 148 us | 4.55 | 121 us | 16.3 KiB | 0 B | - |
-| `native.inner_threads` | medium | one thread per request | 706 us | reference | 721 us | 156.9 KiB | 0 B | - |
-| `native.inner_threads` | medium | caller splits the rows | 1.06 ms | 1.50 | 1.68 ms | 185.9 KiB | 4.0 KiB | - |
-| `native.inner_threads` | medium | threads inside the call | 380 us | 0.54 | 359 us | 156.9 KiB | 4.0 KiB | - |
-| `native.inner_threads` | large | one thread per request | 3.38 ms | reference | 3.43 ms | 625.6 KiB | 0 B | - |
-| `native.inner_threads` | large | caller splits the rows | 2.25 ms | 0.67 | 5.34 ms | 695.6 KiB | 36.0 KiB | - |
-| `native.inner_threads` | large | threads inside the call | 1.57 ms | 0.47 | 1.82 ms | 625.7 KiB | 28.0 KiB | - |
-| `native.inner_threads` | busy | one thread per request | 2.71 ms | reference | 7.6 ms | 1.2 MiB | 0 B | - |
-| `native.inner_threads` | busy | caller splits the rows | 10.8 ms | 3.98 | 16.1 ms | 1.3 MiB | 44.0 KiB | - |
-| `native.inner_threads` | busy | threads inside the call | 2.82 ms | 1.04 | 5.5 ms | 1.2 MiB | 0 B | - |
-| `native.parallel_batches` | small | threads over python | 2.84 ms | reference | 2.86 ms | 107.8 KiB | 464.0 KiB | - |
-| `native.parallel_batches` | small | python, in a row | 1.91 ms | 0.67 | 1.91 ms | 89.9 KiB | 132.0 KiB | - |
-| `native.parallel_batches` | small | native, in a row | 430 us | 0.15 | 436 us | 40.1 KiB | 16.0 KiB | - |
-| `native.parallel_batches` | small | threads over native | 841 us | 0.30 | 1.31 ms | 60.0 KiB | 152.0 KiB | - |
-| `native.parallel_batches` | medium | threads over python | 58.6 ms | reference | 58.9 ms | 3.4 MiB | 2.8 MiB | - |
-| `native.parallel_batches` | medium | python, in a row | 56.3 ms | 0.96 | 56.3 ms | 1.9 MiB | 548.0 KiB | - |
-| `native.parallel_batches` | medium | native, in a row | 13.6 ms | 0.23 | 13.6 ms | 1.2 MiB | 592.0 KiB | - |
-| `native.parallel_batches` | medium | threads over native | 4.69 ms | 0.08 | 15 ms | 1.2 MiB | 1.2 MiB | - |
-| `native.parallel_batches` | large | threads over python | 337 ms | reference | 340 ms | 13.3 MiB | 15.0 MiB | - |
-| `native.parallel_batches` | large | python, in a row | 332 ms | 0.99 | 332 ms | 9.3 MiB | 6.4 MiB | - |
-| `native.parallel_batches` | large | native, in a row | 81.7 ms | 0.24 | 84.2 ms | 7.2 MiB | 4.9 MiB | - |
-| `native.parallel_batches` | large | threads over native | 22.9 ms | 0.07 | 84.9 ms | 7.2 MiB | 6.9 MiB | - |
+| `native.inner_threads` | small | one thread per request | 34.7 us | reference | 34.9 us | 16.3 KiB | 0 B | - |
+| `native.inner_threads` | small | caller splits the rows | 681 us | 19.61 | 701 us | 32.0 KiB | 168.0 KiB | - |
+| `native.inner_threads` | small | threads inside the call | 150 us | 4.33 | 131 us | 16.3 KiB | 32.0 KiB | - |
+| `native.inner_threads` | medium | one thread per request | 732 us | reference | 746 us | 156.9 KiB | 28.0 KiB | - |
+| `native.inner_threads` | medium | caller splits the rows | 1.13 ms | 1.55 | 1.78 ms | 187.0 KiB | 0 B | - |
+| `native.inner_threads` | medium | threads inside the call | 428 us | 0.58 | 400 us | 156.9 KiB | 0 B | - |
+| `native.inner_threads` | large | one thread per request | 3.71 ms | reference | 3.67 ms | 625.6 KiB | 0 B | - |
+| `native.inner_threads` | large | caller splits the rows | 2.36 ms | 0.64 | 5.66 ms | 695.5 KiB | 0 B | - |
+| `native.inner_threads` | large | threads inside the call | 1.71 ms | 0.46 | 2.06 ms | 625.6 KiB | 4.0 KiB | - |
+| `native.inner_threads` | busy | one thread per request | 3.16 ms | reference | 8.81 ms | 1.2 MiB | 4.0 KiB | - |
+| `native.inner_threads` | busy | caller splits the rows | 12.2 ms | 3.86 | 18.7 ms | 1.3 MiB | 32.0 KiB | - |
+| `native.inner_threads` | busy | threads inside the call | 3.3 ms | 1.04 | 6.97 ms | 1.2 MiB | 0 B | - |
+| `native.parallel_batches` | small | threads over python | 2.77 ms | reference | 2.76 ms | 101.3 KiB | 284.0 KiB | - |
+| `native.parallel_batches` | small | python, in a row | 2.23 ms | 0.81 | 2.2 ms | 89.9 KiB | 116.0 KiB | - |
+| `native.parallel_batches` | small | native, in a row | 503 us | 0.18 | 502 us | 40.1 KiB | 0 B | - |
+| `native.parallel_batches` | small | threads over native | 880 us | 0.32 | 1.26 ms | 56.9 KiB | 260.0 KiB | - |
+| `native.parallel_batches` | medium | threads over python | 66 ms | reference | 66.7 ms | 3.4 MiB | 3.2 MiB | - |
+| `native.parallel_batches` | medium | python, in a row | 65.5 ms | 0.99 | 64.8 ms | 1.9 MiB | 356.0 KiB | - |
+| `native.parallel_batches` | medium | native, in a row | 16.1 ms | 0.24 | 16.2 ms | 1.2 MiB | 284.0 KiB | - |
+| `native.parallel_batches` | medium | threads over native | 5.56 ms | 0.08 | 18 ms | 1.2 MiB | 1.2 MiB | - |
+| `native.parallel_batches` | large | threads over python | 384 ms | reference | 386 ms | 13.2 MiB | 16.1 MiB | - |
+| `native.parallel_batches` | large | python, in a row | 409 ms | 1.07 | 407 ms | 9.3 MiB | 6.0 MiB | - |
+| `native.parallel_batches` | large | native, in a row | 96 ms | 0.25 | 97.5 ms | 7.2 MiB | 4.2 MiB | - |
+| `native.parallel_batches` | large | threads over native | 28.9 ms | 0.08 | 108 ms | 7.2 MiB | 6.9 MiB | - |
 | `native.per_step_calls` | small | fused | 193 us | reference | 193 us | 19.5 KiB | 0 B | - |
 | `native.per_step_calls` | small | python, three steps | 1.15 ms | 5.94 | 1.15 ms | 133.4 KiB | 64.0 KiB | - |
 | `native.per_step_calls` | small | native, three calls | 278 us | 1.44 | 280 us | 129.2 KiB | 24.0 KiB | - |
@@ -2907,34 +2907,34 @@ technique is not its speed but the observed facts.
 | `native.selective_json` | text | json.loads | 3.26 ms | reference | 3.38 ms | 1.7 MiB | 0 B | - |
 | `native.selective_json` | text | python, numbers skipped | 3.19 ms | 0.98 | 3.2 ms | 1.6 MiB | 0 B | - |
 | `native.selective_json` | text | native scan | 766 us | 0.23 | 771 us | 1.9 KiB | 8.0 KiB | - |
-| `native.word_scan` | small | regex and dictionary | 2.61 ms | reference | 2.62 ms | 271.6 KiB | 68.0 KiB | finds 2154 |
-| `native.word_scan` | small | scanner | 342 us | 0.13 | 342 us | 269.0 KiB | 52.0 KiB | finds 2154 |
-| `native.word_scan` | medium | regex and dictionary | 25.4 ms | reference | 25.5 ms | 1.3 MiB | 0 B | finds 10942 |
-| `native.word_scan` | medium | scanner | 3.55 ms | 0.14 | 3.54 ms | 1.3 MiB | 0 B | finds 10942 |
-| `native.word_scan` | large | regex and dictionary | 151 ms | reference | 151 ms | 6.9 MiB | 0 B | finds 55990 |
-| `native.word_scan` | large | scanner | 19.4 ms | 0.13 | 19.6 ms | 6.8 MiB | 0 B | finds 55990 |
-| `native.word_scan` | many_finds | regex and dictionary | 36.3 ms | reference | 36.5 ms | 11.8 MiB | 10.3 MiB | finds 96724 |
-| `native.word_scan` | many_finds | scanner | 14.6 ms | 0.40 | 14.5 ms | 14.3 MiB | 15.9 MiB | finds 96724 |
-| `native.word_scan` | other_letters | regex and dictionary | 32.2 ms | reference | 32.5 ms | 1.3 MiB | 0 B | finds 10342 |
-| `native.word_scan` | other_letters | scanner | 31.7 ms | 0.98 | 32.6 ms | 1.3 MiB | 0 B | finds 10342 |
-| `reliability.accept_then_deliver` | small | hold open | 3.77 us | reference | 3.83 us | 963 B | 68.0 KiB | answered 1, works_run 4, longest_seconds_held 10 |
-| `reliability.accept_then_deliver` | small | accept, then deliver | 106 ms | 28211.23 (see facts) | 8.01 ms | 14.3 KiB | 1.6 MiB | answered 2, works_run 2, longest_seconds_held 0 |
-| `reliability.accept_then_deliver` | medium | hold open | 8.1 us | reference | 8.13 us | 963 B | 48.0 KiB | answered 1, works_run 10, longest_seconds_held 10 |
-| `reliability.accept_then_deliver` | medium | accept, then deliver | 163 ms | 20063.38 (see facts) | 12.7 ms | 18.6 KiB | 1.7 MiB | answered 4, works_run 4, longest_seconds_held 0 |
-| `reliability.accept_then_deliver` | large | hold open | 15.4 us | reference | 15.1 us | 1.1 KiB | 0 B | answered 3, works_run 18, longest_seconds_held 10 |
-| `reliability.accept_then_deliver` | large | accept, then deliver | 286 ms | 18620.62 (see facts) | 20.8 ms | 27.4 KiB | 1.8 MiB | answered 8, works_run 8, longest_seconds_held 0 |
+| `native.word_scan` | small | regex and dictionary | 3.26 ms | reference | 3.25 ms | 271.6 KiB | 132.0 KiB | finds 2154 |
+| `native.word_scan` | small | scanner | 395 us | 0.12 | 399 us | 269.0 KiB | 140.0 KiB | finds 2154 |
+| `native.word_scan` | medium | regex and dictionary | 31.9 ms | reference | 31.8 ms | 1.3 MiB | 100.0 KiB | finds 10942 |
+| `native.word_scan` | medium | scanner | 3.92 ms | 0.12 | 3.92 ms | 1.3 MiB | 0 B | finds 10942 |
+| `native.word_scan` | large | regex and dictionary | 180 ms | reference | 182 ms | 6.9 MiB | 24.0 KiB | finds 55990 |
+| `native.word_scan` | large | scanner | 21.6 ms | 0.12 | 21.8 ms | 6.8 MiB | 0 B | finds 55990 |
+| `native.word_scan` | many_finds | regex and dictionary | 42.8 ms | reference | 43.3 ms | 11.8 MiB | 10.4 MiB | finds 96724 |
+| `native.word_scan` | many_finds | scanner | 14.9 ms | 0.35 | 15 ms | 14.3 MiB | 16.1 MiB | finds 96724 |
+| `native.word_scan` | other_letters | regex and dictionary | 38.6 ms | reference | 38.6 ms | 1.3 MiB | 48.0 KiB | finds 10342 |
+| `native.word_scan` | other_letters | scanner | 38.3 ms | 0.99 | 38.6 ms | 1.3 MiB | 0 B | finds 10342 |
+| `reliability.accept_then_deliver` | small | hold open | 4.95 us | reference | 4.86 us | 963 B | 0 B | answered 1, works_run 4, longest_seconds_held 10 |
+| `reliability.accept_then_deliver` | small | accept, then deliver | 97.9 ms | 19787.83 (see facts) | 8.1 ms | 14.3 KiB | 1.4 MiB | answered 2, works_run 2, longest_seconds_held 0 |
+| `reliability.accept_then_deliver` | medium | hold open | 10 us | reference | 10.1 us | 963 B | 296.0 KiB | answered 1, works_run 10, longest_seconds_held 10 |
+| `reliability.accept_then_deliver` | medium | accept, then deliver | 156 ms | 15532.71 (see facts) | 11.5 ms | 18.6 KiB | 1.5 MiB | answered 4, works_run 4, longest_seconds_held 0 |
+| `reliability.accept_then_deliver` | large | hold open | 18.6 us | reference | 18.3 us | 1.1 KiB | 272.0 KiB | answered 3, works_run 18, longest_seconds_held 10 |
+| `reliability.accept_then_deliver` | large | accept, then deliver | 255 ms | 13731.00 (see facts) | 23.6 ms | 27.4 KiB | 1.5 MiB | answered 8, works_run 8, longest_seconds_held 0 |
 | `reliability.after_commit` | small | effect inside | 2.23 ms | reference | 2.24 ms | 32.9 KiB | 852.0 KiB | orders 450, mails_without_order 50 |
 | `reliability.after_commit` | small | after the commit | 2.43 ms | 1.09 (see facts) | 2.43 ms | 31.9 KiB | 1020.0 KiB | orders 450, mails_without_order 0 |
 | `reliability.after_commit` | medium | effect inside | 21.7 ms | reference | 21.9 ms | 355.1 KiB | 1.3 MiB | orders 4507, mails_without_order 493 |
 | `reliability.after_commit` | medium | after the commit | 23.3 ms | 1.08 (see facts) | 23.4 ms | 337.9 KiB | 1.4 MiB | orders 4507, mails_without_order 0 |
 | `reliability.after_commit` | large | effect inside | 128 ms | reference | 128 ms | 2.1 MiB | 3.4 MiB | orders 26911, mails_without_order 3089 |
 | `reliability.after_commit` | large | after the commit | 138 ms | 1.08 (see facts) | 138 ms | 2.0 MiB | 2.9 MiB | orders 26911, mails_without_order 0 |
-| `reliability.atomic_swap` | small | rebuild in place | 1.29 ms | reference | 1.34 ms | 21.4 KiB | 112.0 KiB | files 4, good_files_after_a_failed_rebuild 0 |
-| `reliability.atomic_swap` | small | build and swap | 59.1 ms | 45.68 (see facts) | 6.58 ms | 26.6 KiB | 324.0 KiB | files 4, good_files_after_a_failed_rebuild 4 |
-| `reliability.atomic_swap` | medium | rebuild in place | 2.74 ms | reference | 2.73 ms | 58.7 KiB | 108.0 KiB | files 15, good_files_after_a_failed_rebuild 0 |
-| `reliability.atomic_swap` | medium | build and swap | 160 ms | 58.24 (see facts) | 13.6 ms | 79.4 KiB | 488.0 KiB | files 15, good_files_after_a_failed_rebuild 15 |
-| `reliability.atomic_swap` | large | rebuild in place | 6.95 ms | reference | 7.11 ms | 179.3 KiB | 132.0 KiB | files 50, good_files_after_a_failed_rebuild 0 |
-| `reliability.atomic_swap` | large | build and swap | 547 ms | 78.69 (see facts) | 40.3 ms | 247.9 KiB | 332.0 KiB | files 50, good_files_after_a_failed_rebuild 50 |
+| `reliability.atomic_swap` | small | rebuild in place | 1.56 ms | reference | 1.52 ms | 21.4 KiB | 148.0 KiB | files 4, good_files_after_a_failed_rebuild 0 |
+| `reliability.atomic_swap` | small | build and swap | 49.1 ms | 31.59 (see facts) | 5.78 ms | 26.6 KiB | 320.0 KiB | files 4, good_files_after_a_failed_rebuild 4 |
+| `reliability.atomic_swap` | medium | rebuild in place | 3.07 ms | reference | 2.99 ms | 58.7 KiB | 188.0 KiB | files 15, good_files_after_a_failed_rebuild 0 |
+| `reliability.atomic_swap` | medium | build and swap | 146 ms | 47.65 (see facts) | 13.2 ms | 79.4 KiB | 296.0 KiB | files 15, good_files_after_a_failed_rebuild 15 |
+| `reliability.atomic_swap` | large | rebuild in place | 8.12 ms | reference | 8.03 ms | 179.3 KiB | 144.0 KiB | files 50, good_files_after_a_failed_rebuild 0 |
+| `reliability.atomic_swap` | large | build and swap | 540 ms | 66.52 (see facts) | 38.8 ms | 247.7 KiB | 352.0 KiB | files 50, good_files_after_a_failed_rebuild 50 |
 | `reliability.bounded_quarantine` | small | keep all | 1.42 ms | reference | 1.4 ms | 63.5 KiB | 348.0 KiB | files_left 12, bytes_left 154822 |
 | `reliability.bounded_quarantine` | small | bounded | 1.91 ms | 1.34 (see facts) | 1.89 ms | 58.9 KiB | 220.0 KiB | files_left 7, bytes_left 87235 |
 | `reliability.bounded_quarantine` | medium | keep all | 5.22 ms | reference | 5.14 ms | 63.4 KiB | 192.0 KiB | files_left 60, bytes_left 596761 |
@@ -2974,12 +2974,12 @@ technique is not its speed but the observed facts.
 | `reliability.compatible_rollout` | large | fail late | 96.5 ms | reference | 96.6 ms | 20.4 KiB | 4.0 KiB | served 21806, half_done 3194, version_reads 0 |
 | `reliability.compatible_rollout` | large | ask every time while old | 96.6 ms | 1.00 (see facts) | 96.8 ms | 71.3 KiB | 0 B | served 21806, half_done 0, version_reads 3593 |
 | `reliability.compatible_rollout` | large | ask again at an interval | 96.2 ms | 1.00 (see facts) | 96.1 ms | 71.3 KiB | 0 B | served 21806, half_done 0, version_reads 3256 |
-| `reliability.continue_from_partial` | small | start over | 1.91 ms | reference | 1.91 ms | 10.2 KiB | 32.0 KiB | calls 10, words_produced 394 |
-| `reliability.continue_from_partial` | small | continue | 1.48 ms | 0.77 | 1.5 ms | 7.9 KiB | 196.0 KiB | calls 10, words_produced 288 |
-| `reliability.continue_from_partial` | medium | start over | 12.9 ms | reference | 13 ms | 32.4 KiB | 32.0 KiB | calls 30, words_produced 2687 |
-| `reliability.continue_from_partial` | medium | continue | 8.06 ms | 0.62 | 8.1 ms | 29.6 KiB | 136.0 KiB | calls 30, words_produced 1584 |
-| `reliability.continue_from_partial` | large | start over | 36.2 ms | reference | 36.2 ms | 71.6 KiB | 308.0 KiB | calls 40, words_produced 7485 |
-| `reliability.continue_from_partial` | large | continue | 21.5 ms | 0.59 | 22.2 ms | 66.2 KiB | 420.0 KiB | calls 40, words_produced 4192 |
+| `reliability.continue_from_partial` | small | start over | 2.25 ms | reference | 2.28 ms | 10.2 KiB | 184.0 KiB | calls 10, words_produced 394 |
+| `reliability.continue_from_partial` | small | continue | 1.73 ms | 0.77 | 1.72 ms | 7.9 KiB | 148.0 KiB | calls 10, words_produced 288 |
+| `reliability.continue_from_partial` | medium | start over | 15.5 ms | reference | 15.4 ms | 32.4 KiB | 56.0 KiB | calls 30, words_produced 2687 |
+| `reliability.continue_from_partial` | medium | continue | 9.37 ms | 0.61 | 9.34 ms | 29.6 KiB | 232.0 KiB | calls 30, words_produced 1584 |
+| `reliability.continue_from_partial` | large | start over | 44 ms | reference | 43 ms | 71.6 KiB | 188.0 KiB | calls 40, words_produced 7485 |
+| `reliability.continue_from_partial` | large | continue | 26.2 ms | 0.60 | 26.4 ms | 66.2 KiB | 244.0 KiB | calls 40, words_produced 4192 |
 | `reliability.cooldown` | small | call every time | 275 us | reference | 275 us | 8.5 KiB | 0 B | waited_s 188.3, calls_sent 300, answered 265 |
 | `reliability.cooldown` | small | breaker | 457 us | 1.66 (see facts) | 458 us | 8.9 KiB | 72.0 KiB | waited_s 42.6, calls_sent 259, answered 253 |
 | `reliability.cooldown` | medium | call every time | 2.71 ms | reference | 2.73 ms | 106.8 KiB | 0 B | waited_s 1714.2, calls_sent 3000, answered 2684 |
@@ -3010,15 +3010,15 @@ technique is not its speed but the observed facts.
 | `reliability.delta_sync` | medium | changes only | 7.32 ms | 0.40 (see facts) | 7.28 ms | 3.3 MiB | 2.6 MiB | rows_read 8897 |
 | `reliability.delta_sync` | large | list everything | 79.6 ms | reference | 80 ms | 15.1 MiB | 15.3 MiB | rows_read 296595 |
 | `reliability.delta_sync` | large | changes only | 32 ms | 0.40 (see facts) | 32.3 ms | 14.5 MiB | 14.3 MiB | rows_read 33595 |
-| `reliability.deterministic_run_log` | small | direct stream | 12.4 us | reference | 12.6 us | 2.8 KiB | 0 B | pieces_produced 278, log_writes 0 |
-| `reliability.deterministic_run_log` | small | log, every piece | 39.2 ms | 3158.75 (see facts) | 7.82 ms | 32.6 KiB | 1.2 MiB | pieces_produced 100, log_writes 100 |
-| `reliability.deterministic_run_log` | small | log, 200 characters | 37.5 ms | 3016.20 (see facts) | 4.83 ms | 12.0 KiB | 1.1 MiB | pieces_produced 100, log_writes 3 |
-| `reliability.deterministic_run_log` | medium | direct stream | 64.3 us | reference | 65.4 us | 10.7 KiB | 0 B | pieces_produced 1411, log_writes 0 |
-| `reliability.deterministic_run_log` | medium | log, every piece | 63 ms | 979.37 (see facts) | 19 ms | 68.5 KiB | 1.1 MiB | pieces_produced 500, log_writes 500 |
-| `reliability.deterministic_run_log` | medium | log, 200 characters | 35.5 ms | 551.32 (see facts) | 5.92 ms | 24.0 KiB | 1.3 MiB | pieces_produced 500, log_writes 15 |
-| `reliability.deterministic_run_log` | large | direct stream | 199 us | reference | 201 us | 30.5 KiB | 0 B | pieces_produced 4245, log_writes 0 |
-| `reliability.deterministic_run_log` | large | log, every piece | 121 ms | 606.18 (see facts) | 44.3 ms | 157.6 KiB | 1.6 MiB | pieces_produced 1500, log_writes 1500 |
-| `reliability.deterministic_run_log` | large | log, 200 characters | 38 ms | 190.77 (see facts) | 7.61 ms | 57.6 KiB | 1.4 MiB | pieces_produced 1500, log_writes 44 |
+| `reliability.deterministic_run_log` | small | direct stream | 15.7 us | reference | 15.6 us | 2.8 KiB | 48.0 KiB | pieces_produced 278, log_writes 0 |
+| `reliability.deterministic_run_log` | small | log, every piece | 36.4 ms | 2315.99 (see facts) | 7.24 ms | 32.6 KiB | 1.2 MiB | pieces_produced 100, log_writes 100 |
+| `reliability.deterministic_run_log` | small | log, 200 characters | 32.2 ms | 2053.61 (see facts) | 4.12 ms | 12.0 KiB | 1.2 MiB | pieces_produced 100, log_writes 3 |
+| `reliability.deterministic_run_log` | medium | direct stream | 86 us | reference | 85 us | 10.7 KiB | 92.0 KiB | pieces_produced 1411, log_writes 0 |
+| `reliability.deterministic_run_log` | medium | log, every piece | 64.8 ms | 754.03 (see facts) | 20.1 ms | 68.5 KiB | 1.2 MiB | pieces_produced 500, log_writes 500 |
+| `reliability.deterministic_run_log` | medium | log, 200 characters | 37.3 ms | 433.81 (see facts) | 6.25 ms | 24.0 KiB | 1.0 MiB | pieces_produced 500, log_writes 15 |
+| `reliability.deterministic_run_log` | large | direct stream | 261 us | reference | 261 us | 30.5 KiB | 60.0 KiB | pieces_produced 4245, log_writes 0 |
+| `reliability.deterministic_run_log` | large | log, every piece | 119 ms | 456.40 (see facts) | 44.3 ms | 157.6 KiB | 1.2 MiB | pieces_produced 1500, log_writes 1500 |
+| `reliability.deterministic_run_log` | large | log, 200 characters | 32.4 ms | 124.17 (see facts) | 5.94 ms | 57.6 KiB | 1.1 MiB | pieces_produced 1500, log_writes 44 |
 | `reliability.drain_without_reuse` | small | stop and retry | 126 ms | reference | 134 ms | 298.7 KiB | 1.4 MiB | orders 200, ran_twice 3, unanswered 0 |
 | `reliability.drain_without_reuse` | small | drain | 278 ms | 2.20 (see facts) | 230 ms | 412.5 KiB | 1.6 MiB | orders 200, ran_twice 0, unanswered 0 |
 | `reliability.drain_without_reuse` | medium | stop and retry | 407 ms | reference | 481 ms | 431.4 KiB | 1.6 MiB | orders 800, ran_twice 4, unanswered 0 |
@@ -3067,12 +3067,12 @@ technique is not its speed but the observed facts.
 | `reliability.guarded_slots` | medium | lease | 20.9 ms | 2.31 (see facts) | 20.9 ms | 1.3 MiB | 1.0 MiB | slots_never_given_back 0 |
 | `reliability.guarded_slots` | large | release on the last line | 46.4 ms | reference | 46.7 ms | 6.8 MiB | 6.7 MiB | slots_never_given_back 21524 |
 | `reliability.guarded_slots` | large | lease | 107 ms | 2.30 (see facts) | 106 ms | 6.8 MiB | 6.7 MiB | slots_never_given_back 0 |
-| `reliability.hand_back_unread` | small | one replica per request | 4.17 ms | reference | 4.33 ms | 41.2 KiB | 712.0 KiB | errors_to_client 2, attempts 6 |
-| `reliability.hand_back_unread` | small | hand back unread | 6.33 ms | 1.52 (see facts) | 6.31 ms | 41.6 KiB | 828.0 KiB | errors_to_client 0, attempts 8 |
-| `reliability.hand_back_unread` | medium | one replica per request | 10.6 ms | reference | 11.1 ms | 71.1 KiB | 1.1 MiB | errors_to_client 5, attempts 15 |
-| `reliability.hand_back_unread` | medium | hand back unread | 16 ms | 1.50 (see facts) | 15.8 ms | 70.7 KiB | 960.0 KiB | errors_to_client 0, attempts 20 |
-| `reliability.hand_back_unread` | large | one replica per request | 23.3 ms | reference | 24.9 ms | 165.7 KiB | 1.0 MiB | errors_to_client 10, attempts 30 |
-| `reliability.hand_back_unread` | large | hand back unread | 34.7 ms | 1.49 (see facts) | 34.8 ms | 164.7 KiB | 1.2 MiB | errors_to_client 0, attempts 40 |
+| `reliability.hand_back_unread` | small | one replica per request | 4.38 ms | reference | 4.86 ms | 42.0 KiB | 0 B | errors_to_client 2, attempts 6 |
+| `reliability.hand_back_unread` | small | hand back unread | 6.41 ms | 1.46 (see facts) | 6.4 ms | 40.8 KiB | 160.0 KiB | errors_to_client 0, attempts 8 |
+| `reliability.hand_back_unread` | medium | one replica per request | 11.3 ms | reference | 11.9 ms | 74.3 KiB | 0 B | errors_to_client 5, attempts 15 |
+| `reliability.hand_back_unread` | medium | hand back unread | 16.6 ms | 1.47 (see facts) | 16.7 ms | 72.0 KiB | 0 B | errors_to_client 0, attempts 20 |
+| `reliability.hand_back_unread` | large | one replica per request | 24.3 ms | reference | 26.7 ms | 165.3 KiB | 2.1 MiB | errors_to_client 10, attempts 30 |
+| `reliability.hand_back_unread` | large | hand back unread | 37.9 ms | 1.56 (see facts) | 38 ms | 165.0 KiB | 2.1 MiB | errors_to_client 0, attempts 40 |
 | `reliability.heartbeat_file` | small | start the application | 115 ms | reference | 706 us | 50.8 KiB | 112.0 KiB | - |
 | `reliability.heartbeat_file` | small | look at the file | 1.84 us | 0.00 | 1.84 us | 916 B | 28.0 KiB | - |
 | `reliability.heartbeat_file` | small | line of shell | 2.55 ms | 0.02 | 258 us | 61.3 KiB | 120.0 KiB | - |
@@ -3082,12 +3082,12 @@ technique is not its speed but the observed facts.
 | `reliability.heartbeat_file` | large | start the application | 461 ms | reference | 2.84 ms | 51.4 KiB | 128.0 KiB | - |
 | `reliability.heartbeat_file` | large | look at the file | 7.1 us | 0.00 | 7.35 us | 2.1 KiB | 76.0 KiB | - |
 | `reliability.heartbeat_file` | large | line of shell | 9.4 ms | 0.02 | 1.08 ms | 62.6 KiB | 0 B | - |
-| `reliability.idempotent_effects` | small | run every time | 1.13 ms | reference | 1.13 ms | 70.6 KiB | 956.0 KiB | payments 200, booked 240 |
-| `reliability.idempotent_effects` | small | effect log | 4.29 ms | 3.81 (see facts) | 4.37 ms | 97.0 KiB | 980.0 KiB | payments 200, booked 200 |
-| `reliability.idempotent_effects` | medium | run every time | 5.27 ms | reference | 5.26 ms | 282.6 KiB | 1.5 MiB | payments 1000, booked 1200 |
-| `reliability.idempotent_effects` | medium | effect log | 21.3 ms | 4.04 (see facts) | 21.5 ms | 426.2 KiB | 1.4 MiB | payments 1000, booked 1000 |
-| `reliability.idempotent_effects` | large | run every time | 20.4 ms | reference | 20.9 ms | 1.0 MiB | 2.2 MiB | payments 4000, booked 4800 |
-| `reliability.idempotent_effects` | large | effect log | 81.9 ms | 4.02 (see facts) | 82.8 ms | 1.6 MiB | 3.1 MiB | payments 4000, booked 4000 |
+| `reliability.idempotent_effects` | small | run every time | 1.47 ms | reference | 1.45 ms | 70.6 KiB | 1.2 MiB | payments 200, booked 240 |
+| `reliability.idempotent_effects` | small | effect log | 5.52 ms | 3.76 (see facts) | 5.65 ms | 97.0 KiB | 1.2 MiB | payments 200, booked 200 |
+| `reliability.idempotent_effects` | medium | run every time | 6.6 ms | reference | 6.55 ms | 282.6 KiB | 1.3 MiB | payments 1000, booked 1200 |
+| `reliability.idempotent_effects` | medium | effect log | 25.7 ms | 3.89 (see facts) | 25.7 ms | 426.2 KiB | 1.4 MiB | payments 1000, booked 1000 |
+| `reliability.idempotent_effects` | large | run every time | 25.8 ms | reference | 26.2 ms | 1.0 MiB | 2.0 MiB | payments 4000, booked 4800 |
+| `reliability.idempotent_effects` | large | effect log | 105 ms | 4.09 (see facts) | 103 ms | 1.6 MiB | 2.2 MiB | payments 4000, booked 4000 |
 | `reliability.independent_fallback` | small | next in the list | 385 us | reference | 386 us | 97.2 KiB | 48.0 KiB | sends 1000, seconds_paused 450 |
 | `reliability.independent_fallback` | small | independent | 523 us | 1.36 (see facts) | 524 us | 115.1 KiB | 0 B | sends 200, seconds_paused 0 |
 | `reliability.independent_fallback` | medium | next in the list | 3.79 ms | reference | 3.79 ms | 275.3 KiB | 160.0 KiB | sends 10000, seconds_paused 4500 |
@@ -3106,51 +3106,51 @@ technique is not its speed but the observed facts.
 | `reliability.leased_jobs` | medium | leased rows | 482 ms | 25805.29 (see facts) | 32.9 ms | 29.2 KiB | 1.3 MiB | finished 25, jobs 25 |
 | `reliability.leased_jobs` | large | queue in memory | 38.9 us | reference | 38.5 us | 11.3 KiB | 0 B | finished 34, jobs 80 |
 | `reliability.leased_jobs` | large | leased rows | 1.46 s | 37581.74 (see facts) | 96.3 ms | 31.3 KiB | 1.4 MiB | finished 80, jobs 80 |
-| `reliability.limited_child` | small | in the service | 314 us | reference | 318 us | 308.0 KiB | 124.0 KiB | - |
-| `reliability.limited_child` | small | limited child | 17.2 ms | 54.71 | 1.17 ms | 144.8 KiB | 172.0 KiB | - |
-| `reliability.limited_child` | medium | in the service | 12 ms | reference | 12 ms | 9.0 MiB | 7.6 MiB | - |
-| `reliability.limited_child` | medium | limited child | 33.3 ms | 2.76 | 1.61 ms | 145.4 KiB | 0 B | - |
-| `reliability.limited_child` | large | in the service | 66 ms | reference | 69.7 ms | 36.0 MiB | 30.7 MiB | - |
-| `reliability.limited_child` | large | limited child | 117 ms | 1.77 | 3.19 ms | 145.2 KiB | 8.0 KiB | - |
-| `reliability.local_share` | small | store only, all wait | 39.6 ms | reference | 5.46 ms | 24.6 KiB | 1.4 MiB | limit 10, at_once_with_store 10, at_once_without 0 |
-| `reliability.local_share` | small | store only, no limit | 38.4 ms | 0.97 (see facts) | 5.28 ms | 25.5 KiB | 1.4 MiB | limit 10, at_once_with_store 10, at_once_without 16 |
-| `reliability.local_share` | small | local share | 40.7 ms | 1.03 (see facts) | 5.85 ms | 29.8 KiB | 1.3 MiB | limit 10, at_once_with_store 10, at_once_without 10 |
-| `reliability.local_share` | medium | store only, all wait | 39.1 ms | reference | 8.33 ms | 27.3 KiB | 1.2 MiB | limit 10, at_once_with_store 10, at_once_without 0 |
-| `reliability.local_share` | medium | store only, no limit | 39.3 ms | 1.01 (see facts) | 8.39 ms | 28.0 KiB | 1.3 MiB | limit 10, at_once_with_store 10, at_once_without 16 |
-| `reliability.local_share` | medium | local share | 38.8 ms | 0.99 (see facts) | 8.54 ms | 31.2 KiB | 1.2 MiB | limit 10, at_once_with_store 10, at_once_without 10 |
-| `reliability.local_share` | large | store only, all wait | 47.4 ms | reference | 16.2 ms | 28.0 KiB | 1.3 MiB | limit 10, at_once_with_store 10, at_once_without 0 |
-| `reliability.local_share` | large | store only, no limit | 47.7 ms | 1.01 (see facts) | 16.9 ms | 29.5 KiB | 1.5 MiB | limit 10, at_once_with_store 10, at_once_without 16 |
-| `reliability.local_share` | large | local share | 47.2 ms | 1.00 (see facts) | 18.4 ms | 34.0 KiB | 1.3 MiB | limit 10, at_once_with_store 10, at_once_without 10 |
-| `reliability.mass_change_guard` | small | apply the difference | 570 us | reference | 576 us | 114.7 KiB | 32.0 KiB | lost_by_accident 1500, held_back 0 |
-| `reliability.mass_change_guard` | small | guard it | 1.11 ms | 1.94 (see facts) | 1.11 ms | 120.5 KiB | 0 B | lost_by_accident 0, held_back 2 |
-| `reliability.mass_change_guard` | medium | apply the difference | 19.1 ms | reference | 19.4 ms | 2.8 MiB | 2.6 MiB | lost_by_accident 35000, held_back 0 |
-| `reliability.mass_change_guard` | medium | guard it | 32.8 ms | 1.72 (see facts) | 34.1 ms | 2.9 MiB | 2.7 MiB | lost_by_accident 0, held_back 4 |
-| `reliability.mass_change_guard` | large | apply the difference | 87.4 ms | reference | 88.2 ms | 11.0 MiB | 11.2 MiB | lost_by_accident 150000, held_back 0 |
-| `reliability.mass_change_guard` | large | guard it | 152 ms | 1.74 (see facts) | 153 ms | 11.3 MiB | 11.2 MiB | lost_by_accident 0, held_back 4 |
-| `reliability.memory_admission` | small | limit on jobs | 916 us | reference | 937 us | 1023.7 KiB | 1.1 MiB | peak_share_of_limit 1.87132 |
-| `reliability.memory_admission` | small | budget in bytes | 908 us | 0.99 (see facts) | 908 us | 612.4 KiB | 928.0 KiB | peak_share_of_limit 0.988111 |
-| `reliability.memory_admission` | medium | limit on jobs | 10.5 ms | reference | 10.5 ms | 4.6 MiB | 4.9 MiB | peak_share_of_limit 2.21341 |
-| `reliability.memory_admission` | medium | budget in bytes | 4.84 ms | 0.46 (see facts) | 4.93 ms | 2.3 MiB | 2.6 MiB | peak_share_of_limit 0.995416 |
-| `reliability.memory_admission` | large | limit on jobs | 63.3 ms | reference | 58.9 ms | 9.8 MiB | 10.1 MiB | peak_share_of_limit 2.25354 |
-| `reliability.memory_admission` | large | budget in bytes | 16 ms | 0.25 (see facts) | 16.1 ms | 5.1 MiB | 5.7 MiB | peak_share_of_limit 0.999244 |
-| `reliability.mode_acknowledged` | small | flag | 1 ms | reference | 997 us | 9.6 KiB | 284.0 KiB | old_mode_writes_after_done 79, waited_s 0 |
-| `reliability.mode_acknowledged` | small | flag and answers | 1.25 ms | 1.24 (see facts) | 1.25 ms | 28.4 KiB | 1.0 MiB | old_mode_writes_after_done 0, waited_s 3.3 |
-| `reliability.mode_acknowledged` | medium | flag | 3.57 ms | reference | 3.7 ms | 14.0 KiB | 268.0 KiB | old_mode_writes_after_done 420, waited_s 0 |
-| `reliability.mode_acknowledged` | medium | flag and answers | 4.56 ms | 1.28 (see facts) | 4.59 ms | 45.0 KiB | 1.2 MiB | old_mode_writes_after_done 0, waited_s 4.5 |
-| `reliability.mode_acknowledged` | large | flag | 15.1 ms | reference | 15.1 ms | 26.0 KiB | 256.0 KiB | old_mode_writes_after_done 1941, waited_s 0 |
-| `reliability.mode_acknowledged` | large | flag and answers | 18.9 ms | 1.25 (see facts) | 18.9 ms | 98.2 KiB | 1.1 MiB | old_mode_writes_after_done 0, waited_s 4.9 |
-| `reliability.on_demand_service` | small | always on | 25.2 ms | reference | 2.13 ms | 286.0 KiB | 532.0 KiB | pauses 1, resident_pauses 1 |
-| `reliability.on_demand_service` | small | on demand | 44.5 ms | 1.76 (see facts) | 4.97 ms | 323.6 KiB | 608.0 KiB | pauses 1, resident_pauses 0 |
-| `reliability.on_demand_service` | medium | always on | 27.1 ms | reference | 3.58 ms | 293.6 KiB | 616.0 KiB | pauses 2, resident_pauses 2 |
-| `reliability.on_demand_service` | medium | on demand | 94.2 ms | 3.48 (see facts) | 11.1 ms | 345.3 KiB | 688.0 KiB | pauses 2, resident_pauses 0 |
-| `reliability.on_demand_service` | large | always on | 29.1 ms | reference | 5.16 ms | 301.9 KiB | 572.0 KiB | pauses 3, resident_pauses 3 |
-| `reliability.on_demand_service` | large | on demand | 144 ms | 4.95 (see facts) | 17.3 ms | 367.6 KiB | 548.0 KiB | pauses 3, resident_pauses 0 |
-| `reliability.oom_victim` | small | plain child | 12.1 ms | reference | 673 us | 66.9 KiB | 328.0 KiB | jobs 1, finished 0, first_in_line 0 |
-| `reliability.oom_victim` | small | expendable child | 27.3 ms | 2.25 (see facts) | 1.22 ms | 70.3 KiB | 76.0 KiB | jobs 1, finished 1, first_in_line 1 |
-| `reliability.oom_victim` | medium | plain child | 52.5 ms | reference | 1.89 ms | 67.8 KiB | 180.0 KiB | jobs 4, finished 2, first_in_line 0 |
-| `reliability.oom_victim` | medium | expendable child | 85.1 ms | 1.62 (see facts) | 3.59 ms | 71.5 KiB | 80.0 KiB | jobs 4, finished 4, first_in_line 1 |
-| `reliability.oom_victim` | large | plain child | 106 ms | reference | 3.47 ms | 69.0 KiB | 0 B | jobs 8, finished 4, first_in_line 0 |
-| `reliability.oom_victim` | large | expendable child | 172 ms | 1.63 (see facts) | 6.58 ms | 73.1 KiB | 232.0 KiB | jobs 8, finished 8, first_in_line 1 |
+| `reliability.limited_child` | small | in the service | 384 us | reference | 394 us | 308.0 KiB | 40.0 KiB | - |
+| `reliability.limited_child` | small | limited child | 17 ms | 44.36 | 1.24 ms | 144.8 KiB | 224.0 KiB | - |
+| `reliability.limited_child` | medium | in the service | 13.6 ms | reference | 13.9 ms | 9.0 MiB | 7.6 MiB | - |
+| `reliability.limited_child` | medium | limited child | 33.2 ms | 2.44 | 1.58 ms | 145.4 KiB | 0 B | - |
+| `reliability.limited_child` | large | in the service | 71.9 ms | reference | 71.5 ms | 36.0 MiB | 30.4 MiB | - |
+| `reliability.limited_child` | large | limited child | 117 ms | 1.62 | 3.39 ms | 145.1 KiB | 156.0 KiB | - |
+| `reliability.local_share` | small | store only, all wait | 34.7 ms | reference | 4.8 ms | 24.6 KiB | 1.2 MiB | limit 10, at_once_with_store 10, at_once_without 0 |
+| `reliability.local_share` | small | store only, no limit | 34 ms | 0.98 (see facts) | 4.79 ms | 25.5 KiB | 1.2 MiB | limit 10, at_once_with_store 10, at_once_without 16 |
+| `reliability.local_share` | small | local share | 37.2 ms | 1.07 (see facts) | 5.49 ms | 29.8 KiB | 1.1 MiB | limit 10, at_once_with_store 10, at_once_without 10 |
+| `reliability.local_share` | medium | store only, all wait | 41.9 ms | reference | 7.89 ms | 27.3 KiB | 1.3 MiB | limit 10, at_once_with_store 10, at_once_without 0 |
+| `reliability.local_share` | medium | store only, no limit | 41.5 ms | 0.99 (see facts) | 8.1 ms | 28.0 KiB | 1.1 MiB | limit 10, at_once_with_store 10, at_once_without 16 |
+| `reliability.local_share` | medium | local share | 41.4 ms | 0.99 (see facts) | 8.06 ms | 31.2 KiB | 1.3 MiB | limit 10, at_once_with_store 10, at_once_without 10 |
+| `reliability.local_share` | large | store only, all wait | 53.8 ms | reference | 15.8 ms | 28.0 KiB | 1.3 MiB | limit 10, at_once_with_store 10, at_once_without 0 |
+| `reliability.local_share` | large | store only, no limit | 53.9 ms | 1.00 (see facts) | 15.9 ms | 29.5 KiB | 1.1 MiB | limit 10, at_once_with_store 10, at_once_without 16 |
+| `reliability.local_share` | large | local share | 47.4 ms | 0.88 (see facts) | 15.9 ms | 34.0 KiB | 1.1 MiB | limit 10, at_once_with_store 10, at_once_without 10 |
+| `reliability.mass_change_guard` | small | apply the difference | 646 us | reference | 652 us | 114.7 KiB | 0 B | lost_by_accident 1500, held_back 0 |
+| `reliability.mass_change_guard` | small | guard it | 1.34 ms | 2.07 (see facts) | 1.33 ms | 120.5 KiB | 80.0 KiB | lost_by_accident 0, held_back 2 |
+| `reliability.mass_change_guard` | medium | apply the difference | 18.3 ms | reference | 18.3 ms | 2.8 MiB | 2.6 MiB | lost_by_accident 35000, held_back 0 |
+| `reliability.mass_change_guard` | medium | guard it | 33.9 ms | 1.86 (see facts) | 34.6 ms | 2.9 MiB | 2.8 MiB | lost_by_accident 0, held_back 4 |
+| `reliability.mass_change_guard` | large | apply the difference | 94.7 ms | reference | 94.7 ms | 11.0 MiB | 10.8 MiB | lost_by_accident 150000, held_back 0 |
+| `reliability.mass_change_guard` | large | guard it | 180 ms | 1.90 (see facts) | 180 ms | 11.3 MiB | 10.3 MiB | lost_by_accident 0, held_back 4 |
+| `reliability.memory_admission` | small | limit on jobs | 1.07 ms | reference | 1.09 ms | 1023.7 KiB | 740.0 KiB | peak_share_of_limit 1.87132 |
+| `reliability.memory_admission` | small | budget in bytes | 1.01 ms | 0.94 (see facts) | 1.04 ms | 612.4 KiB | 700.0 KiB | peak_share_of_limit 0.988111 |
+| `reliability.memory_admission` | medium | limit on jobs | 11.3 ms | reference | 11.2 ms | 4.6 MiB | 4.4 MiB | peak_share_of_limit 2.21341 |
+| `reliability.memory_admission` | medium | budget in bytes | 5.25 ms | 0.46 (see facts) | 5.35 ms | 2.3 MiB | 2.4 MiB | peak_share_of_limit 0.995416 |
+| `reliability.memory_admission` | large | limit on jobs | 67.6 ms | reference | 68.8 ms | 9.8 MiB | 9.9 MiB | peak_share_of_limit 2.25354 |
+| `reliability.memory_admission` | large | budget in bytes | 16.9 ms | 0.25 (see facts) | 17.1 ms | 5.1 MiB | 5.5 MiB | peak_share_of_limit 0.999244 |
+| `reliability.mode_acknowledged` | small | flag | 1.18 ms | reference | 1.16 ms | 9.0 KiB | 60.0 KiB | old_mode_writes_after_done 79, waited_s 0 |
+| `reliability.mode_acknowledged` | small | flag and answers | 1.54 ms | 1.30 (see facts) | 1.53 ms | 28.4 KiB | 1.1 MiB | old_mode_writes_after_done 0, waited_s 3.3 |
+| `reliability.mode_acknowledged` | medium | flag | 4.27 ms | reference | 4.1 ms | 12.7 KiB | 136.0 KiB | old_mode_writes_after_done 420, waited_s 0 |
+| `reliability.mode_acknowledged` | medium | flag and answers | 5.68 ms | 1.33 (see facts) | 5.69 ms | 45.0 KiB | 1.1 MiB | old_mode_writes_after_done 0, waited_s 4.5 |
+| `reliability.mode_acknowledged` | large | flag | 18.3 ms | reference | 17.7 ms | 25.8 KiB | 192.0 KiB | old_mode_writes_after_done 1941, waited_s 0 |
+| `reliability.mode_acknowledged` | large | flag and answers | 24.1 ms | 1.32 (see facts) | 24 ms | 98.2 KiB | 1.0 MiB | old_mode_writes_after_done 0, waited_s 4.9 |
+| `reliability.on_demand_service` | small | always on | 25.7 ms | reference | 2.22 ms | 285.9 KiB | 704.0 KiB | pauses 1, resident_pauses 1 |
+| `reliability.on_demand_service` | small | on demand | 44 ms | 1.72 (see facts) | 4.6 ms | 323.6 KiB | 632.0 KiB | pauses 1, resident_pauses 0 |
+| `reliability.on_demand_service` | medium | always on | 27.7 ms | reference | 3.43 ms | 293.7 KiB | 620.0 KiB | pauses 2, resident_pauses 2 |
+| `reliability.on_demand_service` | medium | on demand | 94.2 ms | 3.40 (see facts) | 10.1 ms | 345.5 KiB | 580.0 KiB | pauses 2, resident_pauses 0 |
+| `reliability.on_demand_service` | large | always on | 32.5 ms | reference | 5.64 ms | 301.9 KiB | 528.0 KiB | pauses 3, resident_pauses 3 |
+| `reliability.on_demand_service` | large | on demand | 143 ms | 4.41 (see facts) | 16.6 ms | 367.6 KiB | 732.0 KiB | pauses 3, resident_pauses 0 |
+| `reliability.oom_victim` | small | plain child | 12.8 ms | reference | 759 us | 66.9 KiB | 256.0 KiB | jobs 1, finished 0, first_in_line 0 |
+| `reliability.oom_victim` | small | expendable child | 28.6 ms | 2.23 (see facts) | 1.4 ms | 70.3 KiB | 56.0 KiB | jobs 1, finished 1, first_in_line 1 |
+| `reliability.oom_victim` | medium | plain child | 56.7 ms | reference | 2.12 ms | 67.8 KiB | 220.0 KiB | jobs 4, finished 2, first_in_line 0 |
+| `reliability.oom_victim` | medium | expendable child | 88.8 ms | 1.57 (see facts) | 3.68 ms | 71.3 KiB | 240.0 KiB | jobs 4, finished 4, first_in_line 1 |
+| `reliability.oom_victim` | large | plain child | 115 ms | reference | 4.18 ms | 68.8 KiB | 200.0 KiB | jobs 8, finished 4, first_in_line 0 |
+| `reliability.oom_victim` | large | expendable child | 185 ms | 1.61 (see facts) | 6.95 ms | 73.3 KiB | 188.0 KiB | jobs 8, finished 8, first_in_line 1 |
 | `reliability.outcome_ledger` | small | written at the end | 36.6 ms | reference | 5 ms | 11.6 KiB | 1.3 MiB | requests 100, in_the_books 78, cost 1395, cost_in_the_books 1127 |
 | `reliability.outcome_ledger` | small | open and close | 67.1 ms | 1.83 (see facts) | 17.1 ms | 23.3 KiB | 1.5 MiB | requests 100, in_the_books 100, cost 1395, cost_in_the_books 1395 |
 | `reliability.outcome_ledger` | medium | written at the end | 51.5 ms | reference | 16.5 ms | 21.8 KiB | 1.2 MiB | requests 1000, in_the_books 791, cost 14548, cost_in_the_books 11452 |
@@ -3169,33 +3169,33 @@ technique is not its speed but the observed facts.
 | `reliability.own_lease_recovery` | medium | own identity | 34.5 ms | 1.59 (see facts) | 34.8 ms | 117.2 KiB | 1.1 MiB | stood_still_s 0 |
 | `reliability.own_lease_recovery` | large | wait for the lease | 101 ms | reference | 101 ms | 395.5 KiB | 1.2 MiB | stood_still_s 600 |
 | `reliability.own_lease_recovery` | large | own identity | 104 ms | 1.04 (see facts) | 104 ms | 402.1 KiB | 1.7 MiB | stood_still_s 0 |
-| `reliability.park_for_decision` | small | wait inside the request | 147 us | reference | 148 us | 207.4 KiB | 300.0 KiB | peak_contexts_held 3 |
-| `reliability.park_for_decision` | small | park | 82.3 ms | 560.64 (see facts) | 6.52 ms | 134.1 KiB | 1.4 MiB | peak_contexts_held 1 |
-| `reliability.park_for_decision` | medium | wait inside the request | 455 us | reference | 462 us | 671.9 KiB | 836.0 KiB | peak_contexts_held 10 |
-| `reliability.park_for_decision` | medium | park | 186 ms | 408.27 (see facts) | 15.4 ms | 138.2 KiB | 1.6 MiB | peak_contexts_held 1 |
-| `reliability.park_for_decision` | large | wait inside the request | 1.52 ms | reference | 1.54 ms | 2.6 MiB | 2.7 MiB | peak_contexts_held 40 |
-| `reliability.park_for_decision` | large | park | 671 ms | 442.13 (see facts) | 50.9 ms | 155.4 KiB | 1.6 MiB | peak_contexts_held 1 |
+| `reliability.park_for_decision` | small | wait inside the request | 162 us | reference | 165 us | 207.4 KiB | 260.0 KiB | peak_contexts_held 3 |
+| `reliability.park_for_decision` | small | park | 87.9 ms | 540.80 (see facts) | 6.28 ms | 134.1 KiB | 1.2 MiB | peak_contexts_held 1 |
+| `reliability.park_for_decision` | medium | wait inside the request | 472 us | reference | 498 us | 671.9 KiB | 796.0 KiB | peak_contexts_held 10 |
+| `reliability.park_for_decision` | medium | park | 225 ms | 475.91 (see facts) | 15.7 ms | 138.2 KiB | 1.5 MiB | peak_contexts_held 1 |
+| `reliability.park_for_decision` | large | wait inside the request | 1.63 ms | reference | 1.66 ms | 2.6 MiB | 2.5 MiB | peak_contexts_held 40 |
+| `reliability.park_for_decision` | large | park | 637 ms | 389.70 (see facts) | 45.7 ms | 155.4 KiB | 1.4 MiB | peak_contexts_held 1 |
 | `reliability.persisted_limits` | small | in memory | 35.3 us | reference | 35.3 us | 2.7 KiB | 52.0 KiB | refused 20, delivered 300 |
 | `reliability.persisted_limits` | small | persisted | 24 ms | 681.37 (see facts) | 3.47 ms | 277.6 KiB | 320.0 KiB | refused 4, delivered 300 |
 | `reliability.persisted_limits` | medium | in memory | 520 us | reference | 535 us | 5.8 KiB | 0 B | refused 460, delivered 4000 |
 | `reliability.persisted_limits` | medium | persisted | 130 ms | 250.24 (see facts) | 18.5 ms | 291.5 KiB | 148.0 KiB | refused 23, delivered 4000 |
 | `reliability.persisted_limits` | large | in memory | 3.95 ms | reference | 3.97 ms | 10.9 KiB | 0 B | refused 3300, delivered 30000 |
 | `reliability.persisted_limits` | large | persisted | 387 ms | 97.96 (see facts) | 65.4 ms | 337.3 KiB | 168.0 KiB | refused 66, delivered 30000 |
-| `reliability.pinned_copies` | small | compare on examples | 1.97 ms | reference | 1.93 ms | 65.1 KiB | 64.0 KiB | hidden_changes_noticed 0, gross_changes_noticed 1, alarms_for_harmless_edits 0 |
-| `reliability.pinned_copies` | small | pinned fingerprints | 3.01 ms | 1.53 (see facts) | 3.11 ms | 49.2 KiB | 4.0 KiB | hidden_changes_noticed 1, gross_changes_noticed 1, alarms_for_harmless_edits 0 |
-| `reliability.pinned_copies` | medium | compare on examples | 15 ms | reference | 14.6 ms | 166.7 KiB | 68.0 KiB | hidden_changes_noticed 0, gross_changes_noticed 1, alarms_for_harmless_edits 0 |
-| `reliability.pinned_copies` | medium | pinned fingerprints | 21.5 ms | 1.44 (see facts) | 21.4 ms | 60.3 KiB | 20.0 KiB | hidden_changes_noticed 1, gross_changes_noticed 1, alarms_for_harmless_edits 0 |
-| `reliability.pinned_copies` | large | compare on examples | 49.9 ms | reference | 48.2 ms | 307.2 KiB | 24.0 KiB | hidden_changes_noticed 0, gross_changes_noticed 1, alarms_for_harmless_edits 0 |
-| `reliability.pinned_copies` | large | pinned fingerprints | 73.4 ms | 1.47 (see facts) | 73.7 ms | 80.8 KiB | 0 B | hidden_changes_noticed 1, gross_changes_noticed 1, alarms_for_harmless_edits 0 |
-| `reliability.precompiled_start` | small | compared by time | 15.2 ms | reference | 390 us | 62.3 KiB | 0 B | compiled_at_start 11 |
-| `reliability.precompiled_start` | small | checked hash | 10.1 ms | 0.66 | 382 us | 62.3 KiB | 68.0 KiB | compiled_at_start 0 |
-| `reliability.precompiled_start` | small | unchecked hash | 9.89 ms | 0.65 | 353 us | 62.3 KiB | 0 B | compiled_at_start 0 |
-| `reliability.precompiled_start` | medium | compared by time | 75.6 ms | reference | 471 us | 62.3 KiB | 4.0 KiB | compiled_at_start 61 |
-| `reliability.precompiled_start` | medium | checked hash | 15.8 ms | 0.21 | 433 us | 62.3 KiB | 0 B | compiled_at_start 0 |
-| `reliability.precompiled_start` | medium | unchecked hash | 14.9 ms | 0.20 | 379 us | 62.3 KiB | 0 B | compiled_at_start 0 |
-| `reliability.precompiled_start` | large | compared by time | 292 ms | reference | 577 us | 62.3 KiB | 0 B | compiled_at_start 201 |
-| `reliability.precompiled_start` | large | checked hash | 33.7 ms | 0.12 | 665 us | 62.3 KiB | 0 B | compiled_at_start 0 |
-| `reliability.precompiled_start` | large | unchecked hash | 30.4 ms | 0.10 | 486 us | 62.3 KiB | 0 B | compiled_at_start 0 |
+| `reliability.pinned_copies` | small | compare on examples | 2.16 ms | reference | 2.27 ms | 65.1 KiB | 80.0 KiB | hidden_changes_noticed 0, gross_changes_noticed 1, alarms_for_harmless_edits 0 |
+| `reliability.pinned_copies` | small | pinned fingerprints | 3.32 ms | 1.54 (see facts) | 3.33 ms | 49.1 KiB | 76.0 KiB | hidden_changes_noticed 1, gross_changes_noticed 1, alarms_for_harmless_edits 0 |
+| `reliability.pinned_copies` | medium | compare on examples | 17.1 ms | reference | 17 ms | 166.3 KiB | 124.0 KiB | hidden_changes_noticed 0, gross_changes_noticed 1, alarms_for_harmless_edits 0 |
+| `reliability.pinned_copies` | medium | pinned fingerprints | 25.8 ms | 1.52 (see facts) | 25.5 ms | 58.9 KiB | 0 B | hidden_changes_noticed 1, gross_changes_noticed 1, alarms_for_harmless_edits 0 |
+| `reliability.pinned_copies` | large | compare on examples | 55.7 ms | reference | 55.9 ms | 305.7 KiB | 484.0 KiB | hidden_changes_noticed 0, gross_changes_noticed 1, alarms_for_harmless_edits 0 |
+| `reliability.pinned_copies` | large | pinned fingerprints | 83.5 ms | 1.50 (see facts) | 85.1 ms | 76.4 KiB | 196.0 KiB | hidden_changes_noticed 1, gross_changes_noticed 1, alarms_for_harmless_edits 0 |
+| `reliability.precompiled_start` | small | compared by time | 15.5 ms | reference | 448 us | 62.3 KiB | 0 B | compiled_at_start 11 |
+| `reliability.precompiled_start` | small | checked hash | 10.5 ms | 0.68 | 451 us | 62.3 KiB | 0 B | compiled_at_start 0 |
+| `reliability.precompiled_start` | small | unchecked hash | 10.4 ms | 0.67 | 424 us | 62.3 KiB | 0 B | compiled_at_start 0 |
+| `reliability.precompiled_start` | medium | compared by time | 85.7 ms | reference | 589 us | 62.3 KiB | 32.0 KiB | compiled_at_start 61 |
+| `reliability.precompiled_start` | medium | checked hash | 16.7 ms | 0.19 | 537 us | 62.3 KiB | 4.0 KiB | compiled_at_start 0 |
+| `reliability.precompiled_start` | medium | unchecked hash | 15.4 ms | 0.18 | 462 us | 62.3 KiB | 68.0 KiB | compiled_at_start 0 |
+| `reliability.precompiled_start` | large | compared by time | 346 ms | reference | 624 us | 62.3 KiB | 8.0 KiB | compiled_at_start 201 |
+| `reliability.precompiled_start` | large | checked hash | 34.8 ms | 0.10 | 541 us | 62.3 KiB | 0 B | compiled_at_start 0 |
+| `reliability.precompiled_start` | large | unchecked hash | 31.8 ms | 0.09 | 505 us | 62.3 KiB | 0 B | compiled_at_start 0 |
 | `reliability.progress_heartbeat` | small | fixed timeout, short | 82.1 us | reference | 82.1 us | 1.7 KiB | 0 B | living_stopped 2, hanging_noticed_after_s 143 |
 | `reliability.progress_heartbeat` | small | fixed timeout, long | 243 us | 2.96 (see facts) | 244 us | 1.8 KiB | 0 B | living_stopped 0, hanging_noticed_after_s 1643 |
 | `reliability.progress_heartbeat` | small | pulse of the work | 2.51 ms | 30.58 (see facts) | 2.54 ms | 23.0 KiB | 0 B | living_stopped 0, hanging_noticed_after_s 33 |
@@ -3217,12 +3217,12 @@ technique is not its speed but the observed facts.
 | `reliability.regex_guard` | medium | check first | 677 us | 0.03 | 676 us | 13.1 KiB | 0 B | refused 3 |
 | `reliability.regex_guard` | large | search directly | 169 ms | reference | 169 ms | 4.8 KiB | 0 B | refused 0 |
 | `reliability.regex_guard` | large | check first | 665 us | 0.00 | 668 us | 13.1 KiB | 0 B | refused 3 |
-| `reliability.remember_refused` | small | try everything | 4.24 ms | reference | 4.29 ms | 443.0 KiB | 180.0 KiB | fetched 500, fetched_bytes 2.47587e+07 |
-| `reliability.remember_refused` | small | remember refusals | 11.6 ms | 2.75 (see facts) | 6.54 ms | 405.2 KiB | 268.0 KiB | fetched 460, fetched_bytes 8.75874e+06 |
-| `reliability.remember_refused` | medium | try everything | 40.1 ms | reference | 40.1 ms | 891.0 KiB | 1004.0 KiB | fetched 5000, fetched_bytes 2.47635e+08 |
-| `reliability.remember_refused` | medium | remember refusals | 45.6 ms | 1.14 (see facts) | 41.3 ms | 557.3 KiB | 1.1 MiB | fetched 4600, fetched_bytes 8.76346e+07 |
-| `reliability.remember_refused` | large | try everything | 199 ms | reference | 200 ms | 2.8 MiB | 2.7 MiB | fetched 25000, fetched_bytes 1.23637e+09 |
-| `reliability.remember_refused` | large | remember refusals | 199 ms | 1.00 (see facts) | 194 ms | 2.6 MiB | 2.9 MiB | fetched 23000, fetched_bytes 4.36368e+08 |
+| `reliability.remember_refused` | small | try everything | 4.33 ms | reference | 4.43 ms | 443.0 KiB | 468.0 KiB | fetched 500, fetched_bytes 2.47587e+07 |
+| `reliability.remember_refused` | small | remember refusals | 11.8 ms | 2.72 (see facts) | 6.55 ms | 405.4 KiB | 536.0 KiB | fetched 460, fetched_bytes 8.75874e+06 |
+| `reliability.remember_refused` | medium | try everything | 40.7 ms | reference | 40.9 ms | 891.0 KiB | 1.0 MiB | fetched 5000, fetched_bytes 2.47635e+08 |
+| `reliability.remember_refused` | medium | remember refusals | 46.7 ms | 1.15 (see facts) | 41.6 ms | 557.3 KiB | 1012.0 KiB | fetched 4600, fetched_bytes 8.76346e+07 |
+| `reliability.remember_refused` | large | try everything | 205 ms | reference | 208 ms | 2.8 MiB | 2.5 MiB | fetched 25000, fetched_bytes 1.23637e+09 |
+| `reliability.remember_refused` | large | remember refusals | 203 ms | 0.99 (see facts) | 204 ms | 2.6 MiB | 3.2 MiB | fetched 23000, fetched_bytes 4.36368e+08 |
 | `reliability.repeated_call_guard` | small | run each call | 1.87 ms | reference | 1.91 ms | 89.6 KiB | 0 B | calls_made 1692, steps 1692, runs_at_the_step_limit 32, facts_found 533 |
 | `reliability.repeated_call_guard` | small | guard | 12.3 ms | 6.56 (see facts) | 12.6 ms | 100.5 KiB | 136.0 KiB | calls_made 612, steps 673, runs_at_the_step_limit 0, facts_found 589 |
 | `reliability.repeated_call_guard` | medium | run each call | 18 ms | reference | 18.2 ms | 847.2 KiB | 860.0 KiB | calls_made 15886, steps 15886, runs_at_the_step_limit 291, facts_found 5311 |
@@ -3235,24 +3235,24 @@ technique is not its speed but the observed facts.
 | `reliability.replace_despite_close_error` | medium | detach first | 12.8 ms | 72.18 (see facts) | 7.68 ms | 29.5 KiB | 0 B | jobs_answered 500, helpers_opened 100 |
 | `reliability.replace_despite_close_error` | large | close, then open | 696 us | reference | 700 us | 21.5 KiB | 0 B | jobs_answered 15, helpers_opened 3 |
 | `reliability.replace_despite_close_error` | large | detach first | 51.1 ms | 73.40 (see facts) | 30.5 ms | 76.2 KiB | 0 B | jobs_answered 2000, helpers_opened 400 |
-| `reliability.restore_keeps_deletions` | small | restore all | 73.8 ms | reference | 11 ms | 182.6 KiB | 200.0 KiB | rows_restored 918, deleted_rows_back 102, deleted_files_back 2 |
-| `reliability.restore_keeps_deletions` | small | without deletions | 84.4 ms | 1.14 (see facts) | 19.4 ms | 174.0 KiB | 8.0 KiB | rows_restored 918, deleted_rows_back 0, deleted_files_back 0 |
-| `reliability.restore_keeps_deletions` | medium | restore all | 85.7 ms | reference | 25.1 ms | 892.1 KiB | 912.0 KiB | rows_restored 4590, deleted_rows_back 510, deleted_files_back 10 |
-| `reliability.restore_keeps_deletions` | medium | without deletions | 109 ms | 1.27 (see facts) | 46.4 ms | 841.5 KiB | 1.9 MiB | rows_restored 4590, deleted_rows_back 0, deleted_files_back 0 |
-| `reliability.restore_keeps_deletions` | large | restore all | 136 ms | reference | 65.3 ms | 3.7 MiB | 2.1 MiB | rows_restored 18360, deleted_rows_back 2040, deleted_files_back 40 |
-| `reliability.restore_keeps_deletions` | large | without deletions | 200 ms | 1.47 (see facts) | 135 ms | 3.5 MiB | 6.5 MiB | rows_restored 18360, deleted_rows_back 0, deleted_files_back 0 |
-| `reliability.restore_rehearsal` | small | finished and not empty | 89.3 us | reference | 89.6 us | 3.0 KiB | 200.0 KiB | damaged_backups 5, damage_noticed 0, good_backups_refused 0 |
-| `reliability.restore_rehearsal` | small | restored and compared | 12.2 ms | 137.06 (see facts) | 12.2 ms | 275.3 KiB | 200.0 KiB | damaged_backups 5, damage_noticed 5, good_backups_refused 0 |
-| `reliability.restore_rehearsal` | medium | finished and not empty | 90 us | reference | 92.7 us | 3.0 KiB | 48.0 KiB | damaged_backups 5, damage_noticed 0, good_backups_refused 0 |
-| `reliability.restore_rehearsal` | medium | restored and compared | 99.6 ms | 1107.25 (see facts) | 100 ms | 711.1 KiB | 168.0 KiB | damaged_backups 5, damage_noticed 5, good_backups_refused 0 |
-| `reliability.restore_rehearsal` | large | finished and not empty | 87.4 us | reference | 86.8 us | 3.0 KiB | 0 B | damaged_backups 5, damage_noticed 0, good_backups_refused 0 |
-| `reliability.restore_rehearsal` | large | restored and compared | 579 ms | 6626.42 (see facts) | 577 ms | 462.1 KiB | 0 B | damaged_backups 5, damage_noticed 5, good_backups_refused 0 |
-| `reliability.resumable_steps` | small | from the top | 3.14 ms | reference | 3.11 ms | 4.8 KiB | 84.0 KiB | steps_run 21 |
-| `reliability.resumable_steps` | small | step log | 122 ms | 38.94 | 10.1 ms | 12.5 KiB | 1.2 MiB | steps_run 10 |
-| `reliability.resumable_steps` | medium | from the top | 24 ms | reference | 23.7 ms | 6.4 KiB | 0 B | steps_run 31 |
-| `reliability.resumable_steps` | medium | step log | 189 ms | 7.84 | 28.2 ms | 15.1 KiB | 1.4 MiB | steps_run 14 |
-| `reliability.resumable_steps` | large | from the top | 52.4 ms | reference | 52.4 ms | 8.0 KiB | 240.0 KiB | steps_run 42 |
-| `reliability.resumable_steps` | large | step log | 331 ms | 6.33 | 57.9 ms | 17.5 KiB | 1.2 MiB | steps_run 18 |
+| `reliability.restore_keeps_deletions` | small | restore all | 77.4 ms | reference | 10.6 ms | 182.6 KiB | 236.0 KiB | rows_restored 918, deleted_rows_back 102, deleted_files_back 2 |
+| `reliability.restore_keeps_deletions` | small | without deletions | 85.4 ms | 1.10 (see facts) | 16.3 ms | 174.0 KiB | 288.0 KiB | rows_restored 918, deleted_rows_back 0, deleted_files_back 0 |
+| `reliability.restore_keeps_deletions` | medium | restore all | 80.3 ms | reference | 23.6 ms | 892.1 KiB | 832.0 KiB | rows_restored 4590, deleted_rows_back 510, deleted_files_back 10 |
+| `reliability.restore_keeps_deletions` | medium | without deletions | 106 ms | 1.32 (see facts) | 44.6 ms | 841.5 KiB | 1.8 MiB | rows_restored 4590, deleted_rows_back 0, deleted_files_back 0 |
+| `reliability.restore_keeps_deletions` | large | restore all | 125 ms | reference | 63.1 ms | 3.7 MiB | 2.7 MiB | rows_restored 18360, deleted_rows_back 2040, deleted_files_back 40 |
+| `reliability.restore_keeps_deletions` | large | without deletions | 198 ms | 1.58 (see facts) | 137 ms | 3.5 MiB | 6.6 MiB | rows_restored 18360, deleted_rows_back 0, deleted_files_back 0 |
+| `reliability.restore_rehearsal` | small | finished and not empty | 107 us | reference | 108 us | 3.0 KiB | 56.0 KiB | damaged_backups 5, damage_noticed 0, good_backups_refused 0 |
+| `reliability.restore_rehearsal` | small | restored and compared | 14 ms | 130.84 (see facts) | 14.1 ms | 275.4 KiB | 252.0 KiB | damaged_backups 5, damage_noticed 5, good_backups_refused 0 |
+| `reliability.restore_rehearsal` | medium | finished and not empty | 106 us | reference | 106 us | 3.0 KiB | 0 B | damaged_backups 5, damage_noticed 0, good_backups_refused 0 |
+| `reliability.restore_rehearsal` | medium | restored and compared | 119 ms | 1126.17 (see facts) | 118 ms | 306.1 KiB | 136.0 KiB | damaged_backups 5, damage_noticed 5, good_backups_refused 0 |
+| `reliability.restore_rehearsal` | large | finished and not empty | 103 us | reference | 104 us | 3.0 KiB | 44.0 KiB | damaged_backups 5, damage_noticed 0, good_backups_refused 0 |
+| `reliability.restore_rehearsal` | large | restored and compared | 683 ms | 6597.70 (see facts) | 679 ms | 462.3 KiB | 36.0 KiB | damaged_backups 5, damage_noticed 5, good_backups_refused 0 |
+| `reliability.resumable_steps` | small | from the top | 3.26 ms | reference | 3.4 ms | 4.8 KiB | 108.0 KiB | steps_run 21 |
+| `reliability.resumable_steps` | small | step log | 130 ms | 39.96 | 10.1 ms | 12.5 KiB | 1.2 MiB | steps_run 10 |
+| `reliability.resumable_steps` | medium | from the top | 24.7 ms | reference | 24.7 ms | 6.4 KiB | 108.0 KiB | steps_run 31 |
+| `reliability.resumable_steps` | medium | step log | 206 ms | 8.31 | 31.4 ms | 15.1 KiB | 1.1 MiB | steps_run 14 |
+| `reliability.resumable_steps` | large | from the top | 58 ms | reference | 56.4 ms | 8.0 KiB | 120.0 KiB | steps_run 42 |
+| `reliability.resumable_steps` | large | step log | 267 ms | 4.61 | 53.1 ms | 17.5 KiB | 1.2 MiB | steps_run 18 |
 | `reliability.retry_by_failure_age` | small | repeat every failure | 579 us | reference | 578 us | 35.4 KiB | 168.0 KiB | attempts 1241, during_overload 398, simulated_s 2095.04 |
 | `reliability.retry_by_failure_age` | small | repeat quick ones | 1.69 ms | 2.92 (see facts) | 1.69 ms | 36.0 KiB | 0 B | attempts 1042, during_overload 199, simulated_s 1080.14 |
 | `reliability.retry_by_failure_age` | medium | repeat every failure | 5.74 ms | reference | 5.81 ms | 334.3 KiB | 320.0 KiB | attempts 12414, during_overload 3998, simulated_s 21039.8 |
@@ -3265,12 +3265,12 @@ technique is not its speed but the observed facts.
 | `reliability.retry_policy` | medium | retry policy | 6.24 ms | 2.68 (see facts) | 6.3 ms | 174.3 KiB | 132.0 KiB | calls 4720, worst_tenth_of_a_second 279 |
 | `reliability.retry_policy` | large | fixed pause | 24.2 ms | reference | 24.3 ms | 2.0 MiB | 2.5 MiB | calls 57119, worst_tenth_of_a_second 10000 |
 | `reliability.retry_policy` | large | retry policy | 64.1 ms | 2.65 (see facts) | 64.1 ms | 1.6 MiB | 1.9 MiB | calls 47082, worst_tenth_of_a_second 2853 |
-| `reliability.room_check` | small | start and hope | 4.9 ms | reference | 2.92 ms | 4.2 KiB | 36.0 KiB | mib_written_for_nothing 2 |
-| `reliability.room_check` | small | ask first | 3.07 ms | 0.63 | 1.96 ms | 5.8 KiB | 136.0 KiB | mib_written_for_nothing 0 |
-| `reliability.room_check` | medium | start and hope | 11.7 ms | reference | 8.85 ms | 4.2 KiB | 208.0 KiB | mib_written_for_nothing 10.5 |
-| `reliability.room_check` | medium | ask first | 5.44 ms | 0.47 | 4.14 ms | 6.7 KiB | 140.0 KiB | mib_written_for_nothing 0 |
-| `reliability.room_check` | large | start and hope | 27.6 ms | reference | 20.8 ms | 4.4 KiB | 0 B | mib_written_for_nothing 15 |
-| `reliability.room_check` | large | ask first | 18.9 ms | 0.68 | 13.7 ms | 7.5 KiB | 144.0 KiB | mib_written_for_nothing 0 |
+| `reliability.room_check` | small | start and hope | 4.53 ms | reference | 2.93 ms | 4.2 KiB | 56.0 KiB | mib_written_for_nothing 2 |
+| `reliability.room_check` | small | ask first | 2.88 ms | 0.63 | 1.98 ms | 5.8 KiB | 196.0 KiB | mib_written_for_nothing 0 |
+| `reliability.room_check` | medium | start and hope | 11.7 ms | reference | 9.02 ms | 4.2 KiB | 72.0 KiB | mib_written_for_nothing 10.5 |
+| `reliability.room_check` | medium | ask first | 5.54 ms | 0.47 | 4.01 ms | 6.7 KiB | 128.0 KiB | mib_written_for_nothing 0 |
+| `reliability.room_check` | large | start and hope | 27 ms | reference | 21.3 ms | 4.4 KiB | 40.0 KiB | mib_written_for_nothing 15 |
+| `reliability.room_check` | large | ask first | 19 ms | 0.70 | 13.7 ms | 7.5 KiB | 200.0 KiB | mib_written_for_nothing 0 |
 | `reliability.schedule_slots` | small | sleep for the interval | 191 us | reference | 193 us | 4.9 KiB | 68.0 KiB | runs 6, slots 2, latest_start_s 900 |
 | `reliability.schedule_slots` | small | claim a slot | 99.2 ms | 518.11 (see facts) | 11.6 ms | 7.2 KiB | 1.2 MiB | runs 2, slots 2, latest_start_s 0 |
 | `reliability.schedule_slots` | medium | sleep for the interval | 226 us | reference | 228 us | 7.9 KiB | 140.0 KiB | runs 24, slots 8, latest_start_s 2700 |
@@ -3331,12 +3331,12 @@ technique is not its speed but the observed facts.
 | `reliability.warmup_before_ready` | medium | warm up first | 10.6 ms | 1.02 (see facts) | 9.06 ms | 12.8 MiB | 12.0 MiB | entries_built_in_first_request 0, entries_built_before_ready 100000 |
 | `reliability.warmup_before_ready` | large | ready at once | 56.6 ms | reference | 57.3 ms | 51.1 MiB | 50.4 MiB | entries_built_in_first_request 500000, entries_built_before_ready 0 |
 | `reliability.warmup_before_ready` | large | warm up first | 57 ms | 1.01 (see facts) | 55.3 ms | 51.1 MiB | 50.7 MiB | entries_built_in_first_request 0, entries_built_before_ready 500000 |
-| `reliability.write_behind` | small | write each event | 4.79 ms | reference | 1.82 ms | 18.6 KiB | 0 B | transactions 100 |
-| `reliability.write_behind` | small | write behind | 406 us | 0.08 | 327 us | 10.6 KiB | 28.0 KiB | transactions 1 |
-| `reliability.write_behind` | medium | write each event | 25.8 ms | reference | 10.2 ms | 38.3 KiB | 0 B | transactions 600 |
-| `reliability.write_behind` | medium | write behind | 940 us | 0.04 | 845 us | 25.5 KiB | 344.0 KiB | transactions 1 |
-| `reliability.write_behind` | large | write each event | 109 ms | reference | 45.6 ms | 63.5 KiB | 128.0 KiB | transactions 3000 |
-| `reliability.write_behind` | large | write behind | 3.31 ms | 0.03 | 3.39 ms | 54.1 KiB | 0 B | transactions 1 |
+| `reliability.write_behind` | small | write each event | 4.12 ms | reference | 1.73 ms | 18.6 KiB | 0 B | transactions 100 |
+| `reliability.write_behind` | small | write behind | 395 us | 0.10 | 331 us | 10.9 KiB | 0 B | transactions 1 |
+| `reliability.write_behind` | medium | write each event | 22.6 ms | reference | 9.04 ms | 38.3 KiB | 0 B | transactions 600 |
+| `reliability.write_behind` | medium | write behind | 912 us | 0.04 | 817 us | 25.5 KiB | 72.0 KiB | transactions 1 |
+| `reliability.write_behind` | large | write each event | 466 ms | reference | 57.3 ms | 63.5 KiB | 0 B | transactions 3000 |
+| `reliability.write_behind` | large | write behind | 3.74 ms | 0.01 | 3.91 ms | 54.4 KiB | 144.0 KiB | transactions 1 |
 | `serialization.ascii_shortcut` | small | all steps | 1.45 ms | reference | 1.45 ms | 179.1 KiB | 204.0 KiB | - |
 | `serialization.ascii_shortcut` | small | ASCII short cut | 229 us | 0.16 | 231 us | 178.5 KiB | 224.0 KiB | - |
 | `serialization.ascii_shortcut` | medium | all steps | 15.5 ms | reference | 15.6 ms | 1.8 MiB | 1.2 MiB | - |
@@ -3345,14 +3345,14 @@ technique is not its speed but the observed facts.
 | `serialization.ascii_shortcut` | large | ASCII short cut | 22.7 ms | 0.24 | 22.7 ms | 10.5 MiB | 4.4 MiB | - |
 | `serialization.ascii_shortcut` | no ascii | all steps | 25 ms | reference | 25 ms | 2.2 MiB | 1.4 MiB | - |
 | `serialization.ascii_shortcut` | no ascii | ASCII short cut | 19.1 ms | 0.77 | 19.1 ms | 2.2 MiB | 1.4 MiB | - |
-| `serialization.bounded_dump` | small | write all, then cut | 908 us | reference | 934 us | 400.8 KiB | 124.0 KiB | - |
-| `serialization.bounded_dump` | small | cut, then write | 161 us | 0.18 | 161 us | 35.9 KiB | 28.0 KiB | - |
-| `serialization.bounded_dump` | medium | write all, then cut | 15 ms | reference | 15 ms | 6.4 MiB | 6.6 MiB | - |
-| `serialization.bounded_dump` | medium | cut, then write | 94.8 us | 0.01 | 94.7 us | 35.9 KiB | 68.0 KiB | - |
-| `serialization.bounded_dump` | large | write all, then cut | 119 ms | reference | 120 ms | 51.5 MiB | 54.9 MiB | - |
-| `serialization.bounded_dump` | large | cut, then write | 94.3 us | 0.00 | 94.5 us | 35.9 KiB | 124.0 KiB | - |
-| `serialization.bounded_dump` | fits | write all, then cut | 2.49 ms | reference | 2.5 ms | 340.3 KiB | 208.0 KiB | - |
-| `serialization.bounded_dump` | fits | cut, then write | 3.97 ms | 1.59 | 4.02 ms | 340.4 KiB | 348.0 KiB | - |
+| `serialization.bounded_dump` | small | write all, then cut | 1.02 ms | reference | 1.05 ms | 400.8 KiB | 36.0 KiB | - |
+| `serialization.bounded_dump` | small | cut, then write | 207 us | 0.20 | 220 us | 35.9 KiB | 52.0 KiB | - |
+| `serialization.bounded_dump` | medium | write all, then cut | 22.1 ms | reference | 22.4 ms | 6.4 MiB | 6.5 MiB | - |
+| `serialization.bounded_dump` | medium | cut, then write | 156 us | 0.01 | 158 us | 35.9 KiB | 56.0 KiB | - |
+| `serialization.bounded_dump` | large | write all, then cut | 151 ms | reference | 153 ms | 51.5 MiB | 55.0 MiB | - |
+| `serialization.bounded_dump` | large | cut, then write | 120 us | 0.00 | 123 us | 35.9 KiB | 56.0 KiB | - |
+| `serialization.bounded_dump` | fits | write all, then cut | 3.22 ms | reference | 3.28 ms | 340.3 KiB | 428.0 KiB | - |
+| `serialization.bounded_dump` | fits | cut, then write | 5.33 ms | 1.66 | 5.36 ms | 340.4 KiB | 380.0 KiB | - |
 | `serialization.bulk_replace` | small | translate | 414 us | reference | 416 us | 11.2 KiB | 76.0 KiB | - |
 | `serialization.bulk_replace` | small | replace, or translate | 29.4 us | 0.07 | 29.5 us | 12.7 KiB | 136.0 KiB | - |
 | `serialization.bulk_replace` | small | always replace | 26.4 us | 0.06 | 26.6 us | 12.1 KiB | 76.0 KiB | - |
@@ -3418,12 +3418,12 @@ technique is not its speed but the observed facts.
 | `serialization.pass_through` | medium | forward if unchanged | 18.1 ms | 0.74 | 18.2 ms | 547.8 KiB | 352.0 KiB | original_bytes_sent 18 |
 | `serialization.pass_through` | large | always encode | 242 ms | reference | 243 ms | 18.6 MiB | 17.5 MiB | original_bytes_sent 0 |
 | `serialization.pass_through` | large | forward if unchanged | 176 ms | 0.73 | 177 ms | 3.5 MiB | 920.0 KiB | original_bytes_sent 36 |
-| `serialization.piecewise_dump` | small | all at once | 3.25 ms | reference | 3.25 ms | 1.1 MiB | 948.0 KiB | bytes 328507, largest_write 328507 |
-| `serialization.piecewise_dump` | small | in pieces | 2.88 ms | 0.88 (see facts) | 2.88 ms | 234.5 KiB | 152.0 KiB | bytes 328507, largest_write 42365 |
-| `serialization.piecewise_dump` | medium | all at once | 35.2 ms | reference | 36.4 ms | 10.3 MiB | 10.1 MiB | bytes 3.30428e+06, largest_write 3.30428e+06 |
-| `serialization.piecewise_dump` | medium | in pieces | 28.5 ms | 0.81 (see facts) | 28.6 ms | 235.4 KiB | 148.0 KiB | bytes 3.30428e+06, largest_write 42643 |
-| `serialization.piecewise_dump` | large | all at once | 198 ms | reference | 200 ms | 50.8 MiB | 51.8 MiB | bytes 1.65542e+07, largest_write 1.65542e+07 |
-| `serialization.piecewise_dump` | large | in pieces | 142 ms | 0.72 (see facts) | 143 ms | 235.5 KiB | 296.0 KiB | bytes 1.65542e+07, largest_write 42668 |
+| `serialization.piecewise_dump` | small | all at once | 3.75 ms | reference | 3.84 ms | 1.1 MiB | 1.1 MiB | bytes 328507, largest_write 328507 |
+| `serialization.piecewise_dump` | small | in pieces | 3.48 ms | 0.93 (see facts) | 3.46 ms | 234.5 KiB | 0 B | bytes 328507, largest_write 42365 |
+| `serialization.piecewise_dump` | medium | all at once | 39.1 ms | reference | 39.6 ms | 10.3 MiB | 10.0 MiB | bytes 3.30428e+06, largest_write 3.30428e+06 |
+| `serialization.piecewise_dump` | medium | in pieces | 35.7 ms | 0.91 (see facts) | 35.4 ms | 235.4 KiB | 156.0 KiB | bytes 3.30428e+06, largest_write 42643 |
+| `serialization.piecewise_dump` | large | all at once | 234 ms | reference | 234 ms | 50.8 MiB | 51.5 MiB | bytes 1.65542e+07, largest_write 1.65542e+07 |
+| `serialization.piecewise_dump` | large | in pieces | 170 ms | 0.73 (see facts) | 172 ms | 235.5 KiB | 224.0 KiB | bytes 1.65542e+07, largest_write 42668 |
 | `serialization.prepared_parts` | small | serializer writes all | 1.14 ms | reference | 1.14 ms | 1.1 MiB | 792.0 KiB | - |
 | `serialization.prepared_parts` | small | large members joined | 198 us | 0.17 | 200 us | 397.2 KiB | 132.0 KiB | - |
 | `serialization.prepared_parts` | medium | serializer writes all | 34.3 ms | reference | 34.5 ms | 30.5 MiB | 29.9 MiB | - |
@@ -3444,15 +3444,15 @@ technique is not its speed but the observed facts.
 | `serialization.shrink_on_refusal` | medium | shrink on refusal | 2.39 ms | 1.87 (see facts) | 2.39 ms | 52.6 KiB | 144.0 KiB | requests 100, answered 100, sent 104, cut 59 |
 | `serialization.shrink_on_refusal` | large | send once | 6.7 ms | reference | 6.89 ms | 71.6 KiB | 20.0 KiB | requests 500, answered 288, sent 500, cut 0 |
 | `serialization.shrink_on_refusal` | large | shrink on refusal | 12.2 ms | 1.82 (see facts) | 12.2 ms | 97.1 KiB | 172.0 KiB | requests 500, answered 500, sent 519, cut 281 |
-| `serialization.size_switched_check` | small | whole | 754 us | reference | 771 us | 105.6 KiB | 4.0 KiB | - |
-| `serialization.size_switched_check` | small | stream | 584 us | 0.77 | 601 us | 9.2 KiB | 0 B | - |
-| `serialization.size_switched_check` | small | switched | 433 us | 0.57 | 435 us | 349.5 KiB | 56.0 KiB | - |
-| `serialization.size_switched_check` | medium | whole | 11.3 ms | reference | 11.3 ms | 1.5 MiB | 1.0 MiB | - |
-| `serialization.size_switched_check` | medium | stream | 8.81 ms | 0.78 | 8.81 ms | 9.3 KiB | 0 B | - |
-| `serialization.size_switched_check` | medium | switched | 7.75 ms | 0.68 | 7.82 ms | 5.1 MiB | 2.8 MiB | - |
-| `serialization.size_switched_check` | large | whole | 162 ms | reference | 162 ms | 20.5 MiB | 18.3 MiB | - |
-| `serialization.size_switched_check` | large | stream | 118 ms | 0.73 | 118 ms | 9.3 KiB | 48.0 KiB | - |
-| `serialization.size_switched_check` | large | switched | 117 ms | 0.72 | 120 ms | 9.3 KiB | 0 B | - |
+| `serialization.size_switched_check` | small | whole | 943 us | reference | 948 us | 105.6 KiB | 60.0 KiB | - |
+| `serialization.size_switched_check` | small | stream | 714 us | 0.76 | 723 us | 9.2 KiB | 0 B | - |
+| `serialization.size_switched_check` | small | switched | 519 us | 0.55 | 522 us | 349.5 KiB | 32.0 KiB | - |
+| `serialization.size_switched_check` | medium | whole | 15.2 ms | reference | 14.7 ms | 1.5 MiB | 1.1 MiB | - |
+| `serialization.size_switched_check` | medium | stream | 11.3 ms | 0.74 | 11.3 ms | 9.3 KiB | 168.0 KiB | - |
+| `serialization.size_switched_check` | medium | switched | 9.1 ms | 0.60 | 9.16 ms | 5.1 MiB | 2.8 MiB | - |
+| `serialization.size_switched_check` | large | whole | 207 ms | reference | 206 ms | 20.5 MiB | 16.8 MiB | - |
+| `serialization.size_switched_check` | large | stream | 145 ms | 0.70 | 145 ms | 9.3 KiB | 0 B | - |
+| `serialization.size_switched_check` | large | switched | 143 ms | 0.69 | 143 ms | 9.3 KiB | 0 B | - |
 | `serialization.skip_numbers` | small | json.loads | 916 us | reference | 919 us | 224.4 KiB | 88.0 KiB | - |
 | `serialization.skip_numbers` | small | numbers left out | 433 us | 0.47 | 435 us | 129.2 KiB | 108.0 KiB | - |
 | `serialization.skip_numbers` | medium | json.loads | 14.5 ms | reference | 14.6 ms | 3.4 MiB | 4.0 KiB | - |
@@ -3485,12 +3485,12 @@ technique is not its speed but the observed facts.
 | `serialization.tail_reader` | medium | bounded tail | 19.8 ms | 0.67 (see facts) | 20 ms | 14.3 KiB | 0 B | bytes_kept 4096 |
 | `serialization.tail_reader` | large | whole stream | 234 ms | reference | 243 ms | 165.1 MiB | 168.1 MiB | bytes_kept 5.21996e+07 |
 | `serialization.tail_reader` | large | bounded tail | 162 ms | 0.69 (see facts) | 162 ms | 13.8 KiB | 0 B | bytes_kept 4096 |
-| `serialization.whole_items` | small | join, then cut | 337 us | reference | 360 us | 831.8 KiB | 608.0 KiB | broken 40, not_mentioned 351, urgent_whole_pct 70 |
-| `serialization.whole_items` | small | whole items by priority | 2.03 ms | 6.03 (see facts) | 2.07 ms | 724.9 KiB | 668.0 KiB | broken 0, not_mentioned 0, urgent_whole_pct 99 |
-| `serialization.whole_items` | medium | join, then cut | 5.63 ms | reference | 5.72 ms | 8.8 MiB | 8.7 MiB | broken 500, not_mentioned 4293, urgent_whole_pct 69 |
-| `serialization.whole_items` | medium | whole items by priority | 23.2 ms | 4.12 (see facts) | 23.4 ms | 8.1 MiB | 7.9 MiB | broken 0, not_mentioned 0, urgent_whole_pct 98 |
-| `serialization.whole_items` | large | join, then cut | 29.2 ms | reference | 29.5 ms | 43.3 MiB | 43.8 MiB | broken 2410, not_mentioned 19893, urgent_whole_pct 71 |
-| `serialization.whole_items` | large | whole items by priority | 119 ms | 4.09 (see facts) | 120 ms | 40.1 MiB | 40.2 MiB | broken 0, not_mentioned 0, urgent_whole_pct 98 |
+| `serialization.whole_items` | small | join, then cut | 424 us | reference | 422 us | 831.8 KiB | 592.0 KiB | broken 40, not_mentioned 351, urgent_whole_pct 70 |
+| `serialization.whole_items` | small | whole items by priority | 2.64 ms | 6.23 (see facts) | 2.69 ms | 724.9 KiB | 508.0 KiB | broken 0, not_mentioned 0, urgent_whole_pct 99 |
+| `serialization.whole_items` | medium | join, then cut | 7.5 ms | reference | 7.48 ms | 8.8 MiB | 8.7 MiB | broken 500, not_mentioned 4293, urgent_whole_pct 69 |
+| `serialization.whole_items` | medium | whole items by priority | 34.8 ms | 4.64 (see facts) | 34.2 ms | 8.1 MiB | 8.0 MiB | broken 0, not_mentioned 0, urgent_whole_pct 98 |
+| `serialization.whole_items` | large | join, then cut | 30 ms | reference | 30.6 ms | 43.3 MiB | 43.7 MiB | broken 2410, not_mentioned 19893, urgent_whole_pct 71 |
+| `serialization.whole_items` | large | whole items by priority | 145 ms | 4.83 (see facts) | 145 ms | 40.1 MiB | 40.1 MiB | broken 0, not_mentioned 0, urgent_whole_pct 98 |
 | `vectors.batch_parse` | small | one by one | 1.3 ms | reference | 1.31 ms | 108.3 KiB | 0 B | - |
 | `vectors.batch_parse` | small | all together | 857 us | 0.66 | 862 us | 177.8 KiB | 76.0 KiB | - |
 | `vectors.batch_parse` | medium | one by one | 49.9 ms | reference | 50 ms | 4.0 MiB | 108.0 KiB | - |
@@ -3536,25 +3536,25 @@ technique is not its speed but the observed facts.
 | `vectors.fused_pipeline` | large | steps, placed by index | 164 ms | 1.00 | 165 ms | 18.8 MiB | 7.7 MiB | - |
 | `vectors.fused_pipeline` | large | steps, one template | 130 ms | 0.79 | 132 ms | 18.7 MiB | 7.8 MiB | - |
 | `vectors.fused_pipeline` | large | one pass | 112 ms | 0.68 | 112 ms | 13.7 MiB | 4.0 KiB | - |
-| `vectors.half_precision_exact` | small | through text | 1.56 ms | reference | 1.61 ms | 57.4 KiB | 0 B | - |
-| `vectors.half_precision_exact` | small | text imitated | 1.12 ms | 0.72 | 1.15 ms | 31.8 KiB | 60.0 KiB | - |
-| `vectors.half_precision_exact` | small | rounded once | 140 us | 0.09 | 145 us | 15.7 KiB | 40.0 KiB | - |
-| `vectors.half_precision_exact` | medium | through text | 38.5 ms | reference | 38.7 ms | 302.7 KiB | 328.0 KiB | - |
-| `vectors.half_precision_exact` | medium | text imitated | 27.9 ms | 0.72 | 28.1 ms | 251.1 KiB | 188.0 KiB | - |
-| `vectors.half_precision_exact` | medium | rounded once | 3.95 ms | 0.10 | 3.93 ms | 218.4 KiB | 80.0 KiB | - |
-| `vectors.half_precision_exact` | large | through text | 288 ms | reference | 288 ms | 1.6 MiB | 1.7 MiB | - |
-| `vectors.half_precision_exact` | large | text imitated | 210 ms | 0.73 | 211 ms | 1.6 MiB | 1.6 MiB | - |
-| `vectors.half_precision_exact` | large | rounded once | 30.8 ms | 0.11 | 30.8 ms | 1.5 MiB | 1.3 MiB | - |
-| `vectors.index_order` | small | sort and check | 1.3 ms | reference | 1.31 ms | 117.1 KiB | 0 B | - |
-| `vectors.index_order` | small | placed by index | 531 us | 0.41 | 548 us | 39.4 KiB | 0 B | - |
-| `vectors.index_order` | medium | sort and check | 23.7 ms | reference | 24.4 ms | 1.1 MiB | 952.0 KiB | - |
-| `vectors.index_order` | medium | placed by index | 12.3 ms | 0.52 | 13.6 ms | 391.0 KiB | 180.0 KiB | - |
-| `vectors.index_order` | large | sort and check | 256 ms | reference | 256 ms | 6.9 MiB | 6.8 MiB | - |
-| `vectors.index_order` | large | placed by index | 147 ms | 0.57 | 147 ms | 2.3 MiB | 2.3 MiB | - |
-| `vectors.index_order` | few | sort and check | 5.89 us | reference | 5.9 us | 720 B | 0 B | - |
-| `vectors.index_order` | few | placed by index | 3.43 us | 0.58 | 3.44 us | 704 B | 4.0 KiB | - |
-| `vectors.index_order` | in order | sort and check | 7.21 ms | reference | 7.34 ms | 781.5 KiB | 0 B | - |
-| `vectors.index_order` | in order | placed by index | 4.68 ms | 0.65 | 4.56 ms | 391.0 KiB | 0 B | - |
+| `vectors.half_precision_exact` | small | through text | 1.9 ms | reference | 1.92 ms | 57.4 KiB | 44.0 KiB | - |
+| `vectors.half_precision_exact` | small | text imitated | 1.38 ms | 0.73 | 1.37 ms | 31.8 KiB | 112.0 KiB | - |
+| `vectors.half_precision_exact` | small | rounded once | 173 us | 0.09 | 170 us | 15.7 KiB | 0 B | - |
+| `vectors.half_precision_exact` | medium | through text | 47.5 ms | reference | 47.3 ms | 302.7 KiB | 4.0 KiB | - |
+| `vectors.half_precision_exact` | medium | text imitated | 32.9 ms | 0.69 | 32.7 ms | 251.1 KiB | 120.0 KiB | - |
+| `vectors.half_precision_exact` | medium | rounded once | 4.72 ms | 0.10 | 4.75 ms | 218.4 KiB | 40.0 KiB | - |
+| `vectors.half_precision_exact` | large | through text | 348 ms | reference | 348 ms | 1.6 MiB | 1.5 MiB | - |
+| `vectors.half_precision_exact` | large | text imitated | 253 ms | 0.73 | 255 ms | 1.6 MiB | 1.7 MiB | - |
+| `vectors.half_precision_exact` | large | rounded once | 34.1 ms | 0.10 | 34.2 ms | 1.5 MiB | 1.3 MiB | - |
+| `vectors.index_order` | small | sort and check | 1.57 ms | reference | 1.55 ms | 117.1 KiB | 40.0 KiB | - |
+| `vectors.index_order` | small | placed by index | 650 us | 0.41 | 658 us | 39.4 KiB | 0 B | - |
+| `vectors.index_order` | medium | sort and check | 29.8 ms | reference | 30.7 ms | 1.1 MiB | 1.1 MiB | - |
+| `vectors.index_order` | medium | placed by index | 18.9 ms | 0.63 | 18.5 ms | 391.0 KiB | 284.0 KiB | - |
+| `vectors.index_order` | large | sort and check | 256 ms | reference | 268 ms | 6.9 MiB | 6.6 MiB | - |
+| `vectors.index_order` | large | placed by index | 144 ms | 0.56 | 145 ms | 2.3 MiB | 2.2 MiB | - |
+| `vectors.index_order` | few | sort and check | 7.61 us | reference | 7.56 us | 720 B | 4.0 KiB | - |
+| `vectors.index_order` | few | placed by index | 4.34 us | 0.57 | 4.43 us | 704 B | 0 B | - |
+| `vectors.index_order` | in order | sort and check | 7.46 ms | reference | 7.67 ms | 781.5 KiB | 0 B | - |
+| `vectors.index_order` | in order | placed by index | 5.22 ms | 0.70 | 5.24 ms | 391.0 KiB | 0 B | - |
 | `vectors.normalize_batch` | small | loop | 334 us | reference | 334 us | 195.5 KiB | 112.0 KiB | - |
 | `vectors.normalize_batch` | small | sum of a generator | 320 us | 0.96 | 322 us | 195.2 KiB | 212.0 KiB | - |
 | `vectors.normalize_batch` | small | math.hypot | 210 us | 0.63 | 210 us | 195.3 KiB | 304.0 KiB | - |
@@ -3579,33 +3579,33 @@ technique is not its speed but the observed facts.
 | `vectors.numpy_normalize` | single | math.hypot, lists | 37.1 us | reference | 37.2 us | 32.9 KiB | 0 B | - |
 | `vectors.numpy_normalize` | single | numpy, lists | 48.9 us | 1.32 | 48.6 us | 40.8 KiB | 16.7 MiB | - |
 | `vectors.numpy_normalize` | single | numpy, arrays | 4.12 us | 0.11 | 4.16 us | 9.7 KiB | 292.0 KiB | - |
-| `vectors.packed_transport` | small | JSON text | 2.71 ms | reference | 2.72 ms | 299.6 KiB | 128.0 KiB | payload_bytes 86364 |
-| `vectors.packed_transport` | small | f8 | 176 us | 0.06 | 176 us | 165.5 KiB | 116.0 KiB | payload_bytes 32784 |
-| `vectors.packed_transport` | small | f4 | 176 us | 0.06 | 183 us | 149.5 KiB | 188.0 KiB | payload_bytes 16400 |
-| `vectors.packed_transport` | small | f4, Base64 | 226 us | 0.08 | 226 us | 170.8 KiB | 80.0 KiB | payload_bytes 21868 |
-| `vectors.packed_transport` | small | f2 | 274 us | 0.10 | 274 us | 141.5 KiB | 256.0 KiB | payload_bytes 8208 |
-| `vectors.packed_transport` | medium | JSON text | 69.7 ms | reference | 70.9 ms | 7.3 MiB | 8.0 MiB | payload_bytes 2.15895e+06 |
-| `vectors.packed_transport` | medium | f8 | 4.73 ms | 0.07 | 4.64 ms | 3.9 MiB | 4.7 MiB | payload_bytes 819216 |
-| `vectors.packed_transport` | medium | f4 | 4.66 ms | 0.07 | 4.66 ms | 3.5 MiB | 4.1 MiB | payload_bytes 409616 |
-| `vectors.packed_transport` | medium | f4, Base64 | 5.85 ms | 0.08 | 5.81 ms | 4.1 MiB | 4.6 MiB | payload_bytes 546156 |
-| `vectors.packed_transport` | medium | f2 | 7.35 ms | 0.11 | 7.31 ms | 3.3 MiB | 3.9 MiB | payload_bytes 204816 |
-| `vectors.packed_transport` | large | JSON text | 621 ms | reference | 622 ms | 65.5 MiB | 72.4 MiB | payload_bytes 1.94352e+07 |
-| `vectors.packed_transport` | large | f8 | 42.4 ms | 0.07 | 44.5 ms | 35.2 MiB | 42.0 MiB | payload_bytes 7.37282e+06 |
-| `vectors.packed_transport` | large | f4 | 42.5 ms | 0.07 | 45.8 ms | 31.7 MiB | 38.4 MiB | payload_bytes 3.68642e+06 |
-| `vectors.packed_transport` | large | f4, Base64 | 53 ms | 0.09 | 55.1 ms | 36.4 MiB | 43.0 MiB | payload_bytes 4.91522e+06 |
-| `vectors.packed_transport` | large | f2 | 68.4 ms | 0.11 | 69.2 ms | 29.9 MiB | 37.0 MiB | payload_bytes 1.84322e+06 |
+| `vectors.packed_transport` | small | JSON text | 3.28 ms | reference | 3.27 ms | 299.6 KiB | 128.0 KiB | payload_bytes 86364 |
+| `vectors.packed_transport` | small | f8 | 223 us | 0.07 | 224 us | 165.5 KiB | 128.0 KiB | payload_bytes 32784 |
+| `vectors.packed_transport` | small | f4 | 227 us | 0.07 | 226 us | 149.5 KiB | 100.0 KiB | payload_bytes 16400 |
+| `vectors.packed_transport` | small | f4, Base64 | 279 us | 0.09 | 280 us | 170.8 KiB | 280.0 KiB | payload_bytes 21868 |
+| `vectors.packed_transport` | small | f2 | 342 us | 0.10 | 348 us | 141.5 KiB | 20.0 KiB | payload_bytes 8208 |
+| `vectors.packed_transport` | medium | JSON text | 83.8 ms | reference | 83.4 ms | 7.3 MiB | 7.6 MiB | payload_bytes 2.15895e+06 |
+| `vectors.packed_transport` | medium | f8 | 5.63 ms | 0.07 | 5.61 ms | 3.9 MiB | 4.3 MiB | payload_bytes 819216 |
+| `vectors.packed_transport` | medium | f4 | 5.66 ms | 0.07 | 5.67 ms | 3.5 MiB | 3.9 MiB | payload_bytes 409616 |
+| `vectors.packed_transport` | medium | f4, Base64 | 6.98 ms | 0.08 | 6.97 ms | 4.1 MiB | 4.3 MiB | payload_bytes 546156 |
+| `vectors.packed_transport` | medium | f2 | 8.88 ms | 0.11 | 8.82 ms | 3.3 MiB | 3.8 MiB | payload_bytes 204816 |
+| `vectors.packed_transport` | large | JSON text | 741 ms | reference | 741 ms | 65.5 MiB | 72.3 MiB | payload_bytes 1.94352e+07 |
+| `vectors.packed_transport` | large | f8 | 53.7 ms | 0.07 | 53.8 ms | 35.2 MiB | 42.0 MiB | payload_bytes 7.37282e+06 |
+| `vectors.packed_transport` | large | f4 | 51 ms | 0.07 | 52.1 ms | 31.7 MiB | 38.7 MiB | payload_bytes 3.68642e+06 |
+| `vectors.packed_transport` | large | f4, Base64 | 63.4 ms | 0.09 | 64.6 ms | 36.4 MiB | 43.2 MiB | payload_bytes 4.91522e+06 |
+| `vectors.packed_transport` | large | f2 | 80.3 ms | 0.11 | 80.3 ms | 29.9 MiB | 37.1 MiB | payload_bytes 1.84322e+06 |
 | `vectors.pass_stored_text` | small | read, write again | 2.14 ms | reference | 2.14 ms | 141.3 KiB | 32.0 KiB | - |
 | `vectors.pass_stored_text` | small | check, pass on | 289 us | 0.14 | 290 us | 1.5 KiB | 156.0 KiB | - |
 | `vectors.pass_stored_text` | medium | read, write again | 72.9 ms | reference | 72.7 ms | 2.2 MiB | 156.0 KiB | - |
 | `vectors.pass_stored_text` | medium | check, pass on | 9.81 ms | 0.13 | 9.82 ms | 2.3 KiB | 8.0 KiB | - |
 | `vectors.pass_stored_text` | large | read, write again | 535 ms | reference | 537 ms | 15.6 MiB | 0 B | - |
 | `vectors.pass_stored_text` | large | check, pass on | 72.7 ms | 0.14 | 72.8 ms | 5.5 KiB | 4.0 KiB | - |
-| `vectors.truncate` | small | cut last | 1.29 ms | reference | 1.29 ms | 165.4 KiB | 204.0 KiB | - |
-| `vectors.truncate` | small | cut first | 265 us | 0.20 | 265 us | 132.9 KiB | 128.0 KiB | - |
-| `vectors.truncate` | medium | cut last | 24.6 ms | reference | 25.7 ms | 2.4 MiB | 2.8 MiB | - |
-| `vectors.truncate` | medium | cut first | 5.13 ms | 0.21 | 5.14 ms | 2.4 MiB | 2.7 MiB | - |
-| `vectors.truncate` | large | cut last | 251 ms | reference | 252 ms | 24.3 MiB | 29.9 MiB | - |
-| `vectors.truncate` | large | cut first | 61.2 ms | 0.24 | 61.8 ms | 24.2 MiB | 29.8 MiB | - |
+| `vectors.truncate` | small | cut last | 1.63 ms | reference | 1.64 ms | 165.4 KiB | 112.0 KiB | - |
+| `vectors.truncate` | small | cut first | 319 us | 0.20 | 318 us | 132.9 KiB | 196.0 KiB | - |
+| `vectors.truncate` | medium | cut last | 30.6 ms | reference | 30.7 ms | 2.4 MiB | 2.8 MiB | - |
+| `vectors.truncate` | medium | cut first | 6.15 ms | 0.20 | 6.12 ms | 2.4 MiB | 2.8 MiB | - |
+| `vectors.truncate` | large | cut last | 310 ms | reference | 311 ms | 24.3 MiB | 30.0 MiB | - |
+| `vectors.truncate` | large | cut first | 67.2 ms | 0.22 | 67.5 ms | 24.2 MiB | 29.7 MiB | - |
 | `vectors.vector_text` | small | one string each | 1.8 ms | reference | 1.8 ms | 108.6 KiB | 0 B | - |
 | `vectors.vector_text` | small | one template | 916 us | 0.51 | 929 us | 64.1 KiB | 0 B | - |
 | `vectors.vector_text` | medium | one string each | 59.7 ms | reference | 59.9 ms | 1.9 MiB | 1.8 MiB | - |
