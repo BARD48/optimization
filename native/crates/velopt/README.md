@@ -7,7 +7,7 @@ same code through its optional extension; this crate knows nothing about Python.
 |---|---|---|
 | `serialization` | checks a whole JSON document and returns where one member's value is | building the whole document |
 | `vectors` | JSON vectors to fixed-decimal text in one pass; dot products in batches | parsing, normalising and writing in separate passes |
-| `numbers` | fixed decimals, rounded half to even on the exact value | one `format!` for each number |
+| `numbers` | fixed decimals, rounded half to even on the exact value; checks lists of numbers | one `format!` for each number; one test for each byte |
 | `text` | finds many known words in one pass | one search for each word |
 | `imaging` | writes a PNG from raw pixels | an image object and trial filters |
 | `containment` | turns a panic into "no answer" | a panic that crosses a border |

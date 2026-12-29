@@ -17,6 +17,8 @@ fn refusals() -> Vec<Box<dyn Error + Send + Sync>> {
         Box::new(vectors::vectors_to_text(b"{", &vectors::TextOptions::default()).unwrap_err()),
         Box::new(vectors::dot_many(&[1.0], &[]).unwrap_err()),
         Box::new(numbers::join_fixed(&[f64::NAN], 1, ",").unwrap_err()),
+        Box::new(numbers::count_numbers(b"1,", b',').unwrap_err()),
+        Box::new(numbers::count_numbers(b"1", b'.').unwrap_err()),
         Box::new(text::WordScanner::new(&[""], false).unwrap_err()),
         Box::new(imaging::encode_png(&image, &imaging::PngOptions::default()).unwrap_err()),
     ]
@@ -32,6 +34,8 @@ fn every_error_says_something() {
             "not valid JSON at byte 1",
             "1 numbers are not rows of 0",
             "the number at index 0 is not finite",
+            "the entry at byte 2 is not a number",
+            "a number may hold the separator",
             "word 0 is not one ASCII word",
             "expected 4 to 4 bytes, got 0",
         ]

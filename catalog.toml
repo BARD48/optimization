@@ -1473,6 +1473,15 @@ limits = "whole words; other than ASCII text goes to the regular expression"
 tags = ["rust", "text", "search", "regex"]
 
 [[technique]]
+id = "native.digit_runs"
+title = "Digits eight at a time"
+problem = "Text full of numbers is checked by asking of every single byte whether it is a digit"
+use_when = "long lists of numbers with many digits are checked or skipped without converting them"
+avoid_when = "the numbers have one or two digits, or are converted anyway"
+limits = "ASCII digits and numbers as in JSON; the wide step needs the extension"
+tags = ["rust", "numbers", "validation", "parsing", "bits"]
+
+[[technique]]
 id = "native.inner_threads"
 title = "Threads inside one native call"
 status = "experiment"

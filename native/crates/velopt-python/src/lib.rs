@@ -175,6 +175,20 @@ fn join_fixed(
     released(py, || numbers::join_fixed(values, decimals, separator).ok())
 }
 
+/// How many numbers a list has, written as in JSON with one byte in between; None if it is no such
+/// list. With `wide`, digits are looked at eight at a time, else one by one. Lock released.
+#[pyfunction]
+fn count_numbers(data: &Bound<'_, PyBytes>, separator: u8, wide: bool) -> Option<usize> {
+    let text = data.as_bytes();
+    released(data.py(), || {
+        if wide {
+            numbers::count_numbers(text, separator).ok()
+        } else {
+            numbers::count_numbers_by(text, separator, numbers::digit_run_bytewise).ok()
+        }
+    })
+}
+
 /// The dot product of a query with every row of a matrix, both buffers of doubles read in place.
 /// The lock is released only if both are views of `bytes`. More `threads` may share the work.
 #[pyfunction]
@@ -300,7 +314,7 @@ mod _native {
 
     #[pymodule_export]
     use super::{
-        WordScanner, dot_many, encode_png, find_member, format_vectors, join_fixed,
+        WordScanner, count_numbers, dot_many, encode_png, find_member, format_vectors, join_fixed,
         normalize_vectors, parse_vectors, sum_of_squares, sum_of_squares_of_objects,
         vectors_to_text, word_scanner,
     };

@@ -4,6 +4,9 @@
 //! integer division, so the rounding is decided on the exact value: to the nearest, and to the
 //! even neighbour when both are equally near. That is what C's `printf("%.6f")` and Python's
 //! `format(x, ".6f")` print, digit for digit.
+//!
+//! Numbers that are text already are checked without converting them, eight digits at a time: see
+//! [`digit_run`].
 
 use std::error::Error;
 use std::fmt;
@@ -53,6 +56,138 @@ impl fmt::Display for NumberError {
 }
 
 impl Error for NumberError {}
+
+/// Why a text is not a list of numbers. `at` is a byte offset.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum NumberListError {
+    /// The separator may be part of a number, so the list would have two meanings.
+    BadSeparator,
+    /// What starts here is not a number, or something else follows it.
+    NotANumber {
+        /// Where the entry starts.
+        at: usize,
+    },
+}
+
+impl fmt::Display for NumberListError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::BadSeparator => write!(f, "a number may hold the separator"),
+            Self::NotANumber { at } => write!(f, "the entry at byte {at} is not a number"),
+        }
+    }
+}
+
+impl Error for NumberListError {}
+
+/// Every byte of a word set to `byte`.
+const fn repeated(byte: u8) -> u64 {
+    u64::from_ne_bytes([byte; 8])
+}
+
+/// The top bit of each byte that is not a digit; all other bits are clear.
+///
+/// The digits are the bytes from 0x30 to 0x39. After an exclusive or with 0x30 they are the values
+/// from 0 to 9, and every other byte is 10 or more. Adding 0x76 to the lower seven bits sets the
+/// top bit from 10 on. The largest sum is 0xF5, so no byte carries into the next one.
+const fn not_digits(word: u64) -> u64 {
+    let value = word ^ repeated(b'0');
+    (((value & repeated(0x7F)) + repeated(0x76)) | value) & repeated(0x80)
+}
+
+/// How many of the first bytes are ASCII digits. Looks at eight bytes together.
+///
+/// ```
+/// use velopt_core::numbers::digit_run;
+///
+/// assert_eq!(digit_run(b"1234567890123,5"), 13);
+/// assert_eq!(digit_run(b"-1"), 0);
+/// ```
+#[inline]
+pub fn digit_run(bytes: &[u8]) -> usize {
+    let mut rest = bytes;
+    while let Some((eight, behind)) = rest.split_first_chunk::<8>() {
+        // Little-endian, so the first byte of the text is the lowest one of the word.
+        let other = not_digits(u64::from_le_bytes(*eight));
+        if other != 0 {
+            return bytes.len() - rest.len() + other.trailing_zeros() as usize / 8;
+        }
+        rest = behind;
+    }
+    bytes.len() - rest.len() + digit_run_bytewise(rest)
+}
+
+/// The same as [`digit_run`], one byte after another. For comparison, and for very short texts.
+#[inline]
+pub fn digit_run_bytewise(bytes: &[u8]) -> usize {
+    let other = bytes.iter().position(|byte| !byte.is_ascii_digit());
+    other.unwrap_or(bytes.len())
+}
+
+/// The length of the number the text starts with, written as in JSON, or `None`.
+fn number_length(text: &[u8], run: impl Fn(&[u8]) -> usize) -> Option<usize> {
+    let mut at = usize::from(text.first() == Some(&b'-'));
+    let whole = run(&text[at..]);
+    if whole == 0 || (whole > 1 && text[at] == b'0') {
+        return None;
+    }
+    at += whole;
+    if text.get(at) == Some(&b'.') {
+        let decimals = run(&text[at + 1..]);
+        if decimals == 0 {
+            return None;
+        }
+        at += 1 + decimals;
+    }
+    if matches!(text.get(at), Some(b'e' | b'E')) {
+        at += 1 + usize::from(matches!(text.get(at + 1), Some(b'+' | b'-')));
+        let exponent = run(&text[at..]);
+        if exponent == 0 {
+            return None;
+        }
+        at += exponent;
+    }
+    Some(at)
+}
+
+/// Checks that a text is a list of numbers, written as in JSON, with one byte between them, and
+/// counts them. An empty text is a list of none. Nothing is converted, and spaces are not allowed.
+///
+/// ```
+/// use velopt_core::numbers::{NumberListError, count_numbers};
+///
+/// assert_eq!(count_numbers(b"0.25,-3,1e-7", b','), Ok(3));
+/// assert_eq!(count_numbers(b"0.25,,3", b','), Err(NumberListError::NotANumber { at: 5 }));
+/// ```
+pub fn count_numbers(text: &[u8], separator: u8) -> Result<usize, NumberListError> {
+    count_numbers_by(text, separator, digit_run)
+}
+
+/// [`count_numbers`] with another way to find the end of a run of digits, for comparison.
+pub fn count_numbers_by(
+    text: &[u8],
+    separator: u8,
+    run: impl Fn(&[u8]) -> usize,
+) -> Result<usize, NumberListError> {
+    if separator.is_ascii_digit() || b"+-.eE".contains(&separator) {
+        return Err(NumberListError::BadSeparator);
+    }
+    if text.is_empty() {
+        return Ok(0);
+    }
+    let (mut at, mut count) = (0, 0);
+    loop {
+        let wrong = NumberListError::NotANumber { at };
+        let end = at + number_length(&text[at..], &run).ok_or(wrong)?;
+        count += 1;
+        match text.get(end) {
+            None => return Ok(count),
+            Some(&byte) if byte == separator => at = end + 1,
+            Some(_) => return Err(wrong),
+        }
+    }
+}
 
 /// Appends `value` in decimal, with at least `width` digits.
 fn push_digits(out: &mut Vec<u8>, mut value: u64, width: usize) {
@@ -262,6 +397,77 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn every_byte_at_every_place_of_a_word() {
+        for byte in 0..=u8::MAX {
+            for place in 0..24 {
+                for around in [b'0', b'5', b'9'] {
+                    let mut text = [around; 24];
+                    text[place] = byte;
+                    let expected = if byte.is_ascii_digit() { 24 } else { place };
+                    assert_eq!(digit_run(&text), expected, "byte {byte} at {place}");
+                    assert_eq!(digit_run_bytewise(&text), expected);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn two_other_bytes_in_one_word_and_every_length() {
+        for (first, second) in [(0, 255), (255, 0), (0x2F, 0x3A), (0x3A, 0x2F), (0xB0, 0xB9)] {
+            for one in 0..8 {
+                for two in one + 1..8 {
+                    let mut text = *b"01234567";
+                    (text[one], text[two]) = (first, second);
+                    assert_eq!(digit_run(&text), one);
+                }
+            }
+        }
+        let long = [b'7'; 40];
+        for start in 0..40 {
+            for end in start..40 {
+                assert_eq!(digit_run(&long[start..end]), end - start);
+            }
+        }
+    }
+
+    #[test]
+    fn lists_of_numbers() {
+        for run in [digit_run, digit_run_bytewise] {
+            let count = |text: &str| count_numbers_by(text.as_bytes(), b',', run);
+            assert_eq!(count(""), Ok(0));
+            assert_eq!(count("0"), Ok(1));
+            assert_eq!(count("-0.0,12345678901234567890,1E+5,2e-10,3e7"), Ok(5));
+            for (text, at) in [
+                (",", 0),
+                ("1,", 2),
+                ("1,,2", 2),
+                ("1, 2", 2),
+                ("1,01", 2),
+                ("1,-", 2),
+                ("1,.5", 2),
+                ("1,5.", 2),
+                ("1,5.e3", 2),
+                ("1,5e", 2),
+                ("1,5e+", 2),
+                ("1,+5", 2),
+                ("1,5 ", 2),
+                ("12345678x,1", 0),
+                ("1,NaN", 2),
+                ("1,\u{661}", 2),
+            ] {
+                let wrong = Err(NumberListError::NotANumber { at });
+                assert_eq!(count(text), wrong, "{text:?}");
+            }
+        }
+        for separator in *b"0123456789+-.eE" {
+            let refused = Err(NumberListError::BadSeparator);
+            assert_eq!(count_numbers(b"1", separator), refused);
+        }
+        assert_eq!(count_numbers(b"1;2", b';'), Ok(2));
+        assert_eq!(count_numbers(b"1\n2\n", b'\n').ok(), None);
     }
 
     #[test]

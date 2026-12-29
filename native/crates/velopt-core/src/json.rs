@@ -7,6 +7,8 @@
 use std::error::Error;
 use std::fmt;
 
+use crate::numbers::digit_run;
+
 /// Containers may be nested this deep, the outermost one included.
 pub const MAX_DEPTH: usize = 200;
 /// An integer may have this many digits. Python can be told to refuse longer ones.
@@ -312,11 +314,9 @@ impl<'a> Scanner<'a> {
     }
 
     fn digits(&mut self) -> usize {
-        let start = self.at;
-        while self.peek().is_some_and(|byte| byte.is_ascii_digit()) {
-            self.at += 1;
-        }
-        self.at - start
+        let count = digit_run(&self.bytes[self.at..]);
+        self.at += count;
+        count
     }
 
     pub(crate) fn number(&mut self) -> Result<Number<'a>, ScanError> {

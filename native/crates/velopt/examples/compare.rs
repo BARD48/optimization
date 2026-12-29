@@ -10,7 +10,7 @@ use std::num::NonZeroUsize;
 use std::time::{Duration, Instant};
 
 use velopt::imaging::{Image, Pixel, PngOptions, RowFilter, encode_png};
-use velopt::numbers::join_fixed;
+use velopt::numbers::{count_numbers, count_numbers_by, digit_run_bytewise, join_fixed};
 use velopt::serialization::find_member;
 use velopt::text::WordScanner;
 use velopt::vectors::{
@@ -123,6 +123,14 @@ fn main() -> Result<(), Box<dyn Error>> {
             out
         },
         || join_fixed(&values, 6, ",").unwrap_or_default(),
+    );
+
+    let listed: Vec<String> = values.iter().map(|value| value.to_string()).collect();
+    let listed = listed.join(",");
+    compare(
+        "a list of numbers checked: by bytes | by eight",
+        || count_numbers_by(listed.as_bytes(), b',', digit_run_bytewise).unwrap_or(0),
+        || count_numbers(listed.as_bytes(), b',').unwrap_or(0),
     );
 
     let words: Vec<String> = (0..200).map(|n| format!("word{n}")).collect();

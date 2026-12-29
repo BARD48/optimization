@@ -10,6 +10,8 @@ if TYPE_CHECKING:
     from velopt.native.coarse_call import dot_many as dot_many
     from velopt.native.decline_to_python import NativeFirst as NativeFirst
     from velopt.native.decline_to_python import native_function as native_function
+    from velopt.native.digit_runs import NumberListError as NumberListError
+    from velopt.native.digit_runs import count_numbers as count_numbers
     from velopt.native.direct_png import PngError as PngError
     from velopt.native.direct_png import encode_png_native as encode_png_native
     from velopt.native.fixed_decimals import format_fixed as format_fixed
@@ -28,9 +30,11 @@ __getattr__, __dir__, __all__ = exports(
         "BatchError": "parallel_batches",
         "FieldError": "selective_json",
         "NativeFirst": "decline_to_python",
+        "NumberListError": "digit_runs",
         "PngError": "direct_png",
         "VectorError": "fused_vectors",
         "WordScanner": "word_scan",
+        "count_numbers": "digit_runs",
         "dot_each": "coarse_call",
         "dot_many": "coarse_call",
         "encode_png_native": "direct_png",
