@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import ctypes
 import sys
+from _ctypes import CFuncPtr
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
 
@@ -47,7 +48,7 @@ def keep_lock(
     )
     bound: dict[str, Callable[..., Any]] = {}
     for name, (argtypes, restype) in signatures.items():
-        if any(isinstance(kind, type) and issubclass(kind, ctypes._CFuncPtr) for kind in argtypes):
+        if any(isinstance(kind, type) and issubclass(kind, CFuncPtr) for kind in argtypes):
             raise ValueError(f"{name} takes a callback: leave it on the usual binding")
         function = held[name]
         function.argtypes, function.restype = list(argtypes), restype
