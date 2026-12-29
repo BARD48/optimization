@@ -92,6 +92,9 @@ O(s + w).
 
 ## Limitations
 
+- A sign of life of the process (a heartbeat, a renewed lease) must go on while running work drains
+  and must stop last: add its stop as the last step. Stopped with the signal, a long drain is taken
+  for a dead process and its jobs run a second time.
 - Time limits rely on cancellation. A step that ignores its cancellation is left behind and
   reported as `timed out`, but `asyncio.run` waits for it afterwards. A step that blocks the event
   loop cannot be limited at all: use `asyncio.to_thread` for it.

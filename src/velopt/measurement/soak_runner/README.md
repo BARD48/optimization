@@ -99,6 +99,8 @@ O(1) while running. The summary at the end reads all samples into memory.
   batch, or use `measurement.open_loop`.
 - A step repeats as fast as it can. If you want a rate, let it sleep.
 - For runs of seconds a list is enough.
+- A step that keeps load threads of its own must count those that die and replace them.
+  Otherwise the long run silently becomes quieter.
 
 ## Limitations
 

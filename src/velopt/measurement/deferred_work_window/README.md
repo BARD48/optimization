@@ -94,6 +94,8 @@ O(slices).
   call costs less than the system uses in a slice.
 - When the time of the deferred work does not matter, only that it is over, waiting for empty
   queues is quicker: see `measurement.idle_between_arms`.
+- With several runs, the idle rate can be the median over the idle windows of all runs
+  (`idle_slices`), so that one burst in the background is not charged to a single run.
 
 ## Limitations
 

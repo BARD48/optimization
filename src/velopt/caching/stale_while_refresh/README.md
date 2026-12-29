@@ -95,6 +95,9 @@ memory, see [release_before_rebuild](../release_before_rebuild/README.md).
 
 ## Limitations
 
+- For data that forbids something, such as a block list or an off switch, dropping the old value at
+  `max_age` can be the wrong thing. Set `max_age=math.inf`: the last value read successfully stays,
+  and `get()` still raises if there never was one. Watch `last_error`.
 - Nothing is loaded without a caller; there is no timer. The first `get()` after a long pause
   waits.
 - Every caller gets the same object. Do not change it in place.

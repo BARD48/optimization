@@ -93,6 +93,8 @@ Why this is not recommended in general:
 
 ## Limitations
 
+- One more question can be added to a call that is made anyway. Whoever waits for its answer must
+  then be released when that call never happens. `ask_together` does not do this.
 - The caller builds the message and reads the answer: `ask` must return pairs of identifier and
   answer. Identifiers are texts from "1" to the size of the group.
 - The size of a group is limited by number, not by length.

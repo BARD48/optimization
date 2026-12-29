@@ -255,6 +255,15 @@ outcome = "saves loading for a few rows; first access is slower and nothing is g
 tags = ["mmap", "lookup", "float32", "file", "page cache"]
 
 [[technique]]
+id = "memory.mapped_spool"
+title = "Map a body that is already in a file"
+problem = "A large body that a framework put into a temporary file is read back whole and held a second time"
+use_when = "consumers take a buffer or a seekable file and the body is large"
+avoid_when = "the body is small, or the consumer needs true bytes"
+limits = "shortening the file while mapped kills the process on POSIX; views must not outlive the block"
+tags = ["mmap", "upload", "temporary file", "zero copy"]
+
+[[technique]]
 id = "caching.absent_module"
 title = "Missing optional module, searched once"
 problem = "An optional import in a hot function searches the disk again on every call"
@@ -691,6 +700,15 @@ avoid_when = "scores depend on the whole collection, as in common text search"
 limits = "with other scores it misses changes, and nothing shows it"
 outcome = "spares searches, but cannot be the only check: collection-wide scores change unseen"
 tags = ["top k", "invalidation", "ranking", "publish and subscribe"]
+
+[[technique]]
+id = "caching.stable_fingerprint"
+title = "A fingerprint that survives new options"
+problem = "One new option changes the settings digest of every stored result, although no result would differ"
+use_when = "expensive results are kept across releases and new options start as the old behaviour"
+avoid_when = "results are cheap, or every new option is used at once"
+limits = "knows settings, not code; a wrongly chosen reference value keeps outdated results in use"
+tags = ["cache key", "settings", "versioning", "digest"]
 
 [[technique]]
 id = "indexing.affected_only"
@@ -1502,6 +1520,24 @@ avoid_when = "nobody uses what is between the steps; make them one call"
 limits = "one fixed answer layout; if a late step declines, Python starts from the beginning"
 outcome = "correct, but the conversions between the steps cost what the compiled steps save"
 tags = ["rust", "json", "vectors", "conversion"]
+
+[[technique]]
+id = "native.kept_lock"
+title = "Keep the interpreter lock across tiny calls"
+problem = "A foreign call of nanoseconds releases and retakes the global lock, which costs more"
+use_when = "a trivial native function that never blocks is called many times"
+avoid_when = "the function can run long, block or call back"
+limits = "a wrong choice stalls or hangs the process; nothing to keep in a free-threaded build"
+tags = ["ctypes", "global lock", "call overhead", "threads"]
+
+[[technique]]
+id = "native.reused_outputs"
+title = "Reuse the holders of a call made for every item"
+problem = "A wrapper makes new output holders and references for each item of a long sequence"
+use_when = "a library gives details item by item through output pointers"
+avoid_when = "there is a call for a whole range, or only a handful of items"
+limits = "simple output types; one varying argument; a failure ends the whole call"
+tags = ["ctypes", "call overhead", "pdf", "calls"]
 
 [[technique]]
 id = "imaging.adaptive_filter"
@@ -2561,6 +2597,24 @@ limits = "contents can be lost; a changing detail in each page makes a trap look
 tags = ["crawl", "budget", "url", "exploration"]
 
 [[technique]]
+id = "concurrency.own_echo"
+title = "Recognise your own echo before asking a judge"
+problem = "A system that sends while it listens takes its own output for new input, and each false case costs a judge call"
+use_when = "both levels can be measured on one clock and the echo comes back with one main delay"
+avoid_when = "there is no echo, or losing input much weaker than the echo is not acceptable"
+limits = "levels only; input much weaker than the echo is dropped with it; one delay and scale; not thread-safe"
+tags = ["interrupt", "audio", "signal", "cost"]
+
+[[technique]]
+id = "concurrency.learned_level_gate"
+title = "A gate that learns the level of the main source"
+problem = "An always open input takes weak background for the main source, and each such start begins expensive work"
+use_when = "one main source is usually louder than the rest and a few frames of delay at a start are acceptable"
+avoid_when = "sources cannot be told apart by level, or there is no background and every frame of delay counts"
+limits = "a lone weak source and background look the same, so a lasting background gets through in the end; warm-up passes everything"
+tags = ["audio", "signal", "filter", "cost"]
+
+[[technique]]
 id = "database.batch_insert"
 title = "Many rows in one transaction"
 problem = "Rows are inserted and committed one by one, and a failure leaves half of them"
@@ -3431,6 +3485,17 @@ use_when = "one list by time shows records of several tables or services, page b
 avoid_when = "one query can join or unite the sources"
 limits = "forwards only; late arrivals are shown out of order or not at all"
 tags = ["pagination", "cursor", "merge", "activity feed"]
+
+[[technique]]
+id = "database.ordered_writes"
+title = "All writers in one order"
+problem = "Concurrent batches over shared rows wait for each other crosswise and end in deadlocks"
+use_when = "several writers insert or update overlapping keys, and all of them are under your control"
+avoid_when = "batches never share a row, or there is one writer"
+limits = "one order per call; other programs, other unique indexes and triggers are not covered"
+requires = ["psycopg"]
+services = ["postgres"]
+tags = ["deadlock", "upsert", "row locks", "batching"]
 
 [[technique]]
 id = "reliability.accept_then_deliver"
@@ -4407,6 +4472,24 @@ limits = "one member per body; a wrong size is found during sending, not before"
 tags = ["http", "base64", "multipart", "memory", "retry"]
 
 [[technique]]
+id = "io.staged_tree"
+title = "Bring a tree of small files over in one stream"
+problem = "A tool pays a round trip for every open and stat of thousands of files behind a slow boundary"
+use_when = "the tool reads most of many small files and the far side can pack them"
+avoid_when = "the files are few and large, only a handful is read, or access is already local"
+limits = "a snapshot that is not atomic; the archive adds headers and padding; excluded folders are not seen"
+tags = ["remote", "file system", "tar", "streaming", "staging"]
+
+[[technique]]
+id = "io.inline_operations"
+title = "Compute inside the stream"
+problem = "A producer of streamed text needs an exact value in the middle of it and guesses, or pays a second full run for a tool step"
+use_when = "text is produced piece by piece, the producer can mark an expression and the value is cheap to compute"
+avoid_when = "nothing needs computing, or many values per text must each be continued and every run is expensive"
+limits = "the producer must write the marker; without continuation it never sees the value; a continuation costs one run for each value"
+tags = ["streaming", "llm", "tools", "latency"]
+
+[[technique]]
 id = "measurement.aged_session_check"
 title = "Fresh sessions against an aged one"
 problem = "A figure from new connections hides a state that appears after several executions"
@@ -5280,3 +5363,30 @@ use_when = "labelled data is imported or cut anew and the labelled passages were
 avoid_when = "identifiers are stable, or the passages are rewritten between imports"
 limits = "literal words only; a small part of a cut passage is not named"
 tags = ["evaluation", "labels", "test set", "digest"]
+
+[[technique]]
+id = "measurement.affected_tests"
+title = "Run the tests a change can reach"
+problem = "Every change runs the whole test suite, although most tests cannot see it"
+use_when = "a Python test suite is slow and most modules are used by a small part of it"
+avoid_when = "the suite is quick, or almost everything imports what changes most"
+limits = "sees imports only; data files need rules, and the full run stays necessary"
+tags = ["testing", "ci", "import graph", "selection"]
+
+[[technique]]
+id = "measurement.guarded_relay"
+title = "Guarded relay in front of a real service"
+problem = "A comparison needs real answers of a paid service, but a test system may leak or loop"
+use_when = "a test system must call a paid or shared service and its test data can be marked"
+avoid_when = "a stand-in is enough, or test data cannot be told from real data"
+limits = "as safe as the check for synthetic data; guards only what is sent through it"
+tags = ["safety", "budget", "record and replay", "default deny", "asyncio"]
+
+[[technique]]
+id = "measurement.backlog_drain"
+title = "Capacity from a backlog"
+problem = "A consumer's capacity is read from traffic or total time, which hide or dilute it"
+use_when = "a queue consumer can be stopped, its queue filled, and completion times recorded"
+avoid_when = "the consumer cannot be stopped, or a very long run makes start and end negligible"
+limits = "capacity under a backlog for one job mix; says nothing about latency"
+tags = ["capacity", "queue", "throughput", "block bootstrap", "benchmark"]

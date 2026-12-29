@@ -3,6 +3,7 @@
 from typing import TYPE_CHECKING
 
 from velopt._lazy import exports
+from velopt.measurement.affected_tests.optimized import affected_tests as affected_tests
 
 # These functions are named like their technique's folder. Importing the folder later would put
 # the module in the function's place, so they are bound here, after the folder has been loaded.
@@ -15,6 +16,12 @@ from velopt.measurement.process_memory.optimized import process_memory as proces
 if TYPE_CHECKING:
     from velopt.measurement.abandoned_resources import AbandonedCause as AbandonedCause
     from velopt.measurement.abandoned_resources import LeaseWatch as LeaseWatch
+    from velopt.measurement.affected_tests import AffectedSelection as AffectedSelection
+    from velopt.measurement.affected_tests import ImportGraph as ImportGraph
+    from velopt.measurement.affected_tests import SelectionRule as SelectionRule
+    from velopt.measurement.affected_tests import build_import_graph as build_import_graph
+    from velopt.measurement.affected_tests import is_test_file as is_test_file
+    from velopt.measurement.affected_tests import python_sources as python_sources
     from velopt.measurement.aged_session_check import AgedReport as AgedReport
     from velopt.measurement.aged_session_check import aged_vs_fresh as aged_vs_fresh
     from velopt.measurement.aged_session_check import change_point as change_point
@@ -37,6 +44,11 @@ if TYPE_CHECKING:
     from velopt.measurement.at_risk_slice import found_beyond as found_beyond
     from velopt.measurement.at_risk_slice import only_found_by as only_found_by
     from velopt.measurement.at_risk_slice import plan_gate as plan_gate
+    from velopt.measurement.backlog_drain import Completion as Completion
+    from velopt.measurement.backlog_drain import Drain as Drain
+    from velopt.measurement.backlog_drain import DrainRate as DrainRate
+    from velopt.measurement.backlog_drain import drain_backlog as drain_backlog
+    from velopt.measurement.backlog_drain import drain_rate as drain_rate
     from velopt.measurement.balanced_order import balanced_orders as balanced_orders
     from velopt.measurement.cache_scope_inventory import Inventory as Inventory
     from velopt.measurement.cache_scope_inventory import SharedContainer as SharedContainer
@@ -110,6 +122,11 @@ if TYPE_CHECKING:
     from velopt.measurement.fresh_process_run import FreshRunFailed as FreshRunFailed
     from velopt.measurement.fresh_process_run import FreshRunTimeout as FreshRunTimeout
     from velopt.measurement.fresh_process_run import run_fresh as run_fresh
+    from velopt.measurement.guarded_relay import GuardedRelay as GuardedRelay
+    from velopt.measurement.guarded_relay import RelayReply as RelayReply
+    from velopt.measurement.guarded_relay import RelayRequest as RelayRequest
+    from velopt.measurement.guarded_relay import Replay as Replay
+    from velopt.measurement.guarded_relay import serve_relay as serve_relay
     from velopt.measurement.idle_attribution import IdleAttribution as IdleAttribution
     from velopt.measurement.idle_attribution import PeriodicProbe as PeriodicProbe
     from velopt.measurement.idle_attribution import attribute_idle as attribute_idle
@@ -186,6 +203,7 @@ if TYPE_CHECKING:
     from velopt.measurement.open_loop import run_open_loop as run_open_loop
     from velopt.measurement.paired_interval import RatioInterval as RatioInterval
     from velopt.measurement.paired_interval import paired_bootstrap as paired_bootstrap
+    from velopt.measurement.paired_interval import sign_flip_test as sign_flip_test
     from velopt.measurement.paired_interval import sign_test as sign_test
     from velopt.measurement.people_from_rate import PeopleEstimate as PeopleEstimate
     from velopt.measurement.people_from_rate import VoidEstimate as VoidEstimate
@@ -678,5 +696,23 @@ __getattr__, __dir__, __all__ = exports(
         "content_digest": "reanchored_labels",
         "reanchor": "reanchored_labels",
         "score_answers": "reanchored_labels",
+        "AffectedSelection": "affected_tests",
+        "ImportGraph": "affected_tests",
+        "SelectionRule": "affected_tests",
+        "affected_tests": "affected_tests",
+        "build_import_graph": "affected_tests",
+        "is_test_file": "affected_tests",
+        "python_sources": "affected_tests",
+        "GuardedRelay": "guarded_relay",
+        "RelayReply": "guarded_relay",
+        "RelayRequest": "guarded_relay",
+        "Replay": "guarded_relay",
+        "serve_relay": "guarded_relay",
+        "Completion": "backlog_drain",
+        "Drain": "backlog_drain",
+        "DrainRate": "backlog_drain",
+        "drain_backlog": "backlog_drain",
+        "drain_rate": "backlog_drain",
+        "sign_flip_test": "paired_interval",
     },
 )

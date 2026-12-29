@@ -84,6 +84,9 @@ O(N + piece). The baseline holds the whole text.
 - It does more work in total than one search at the end: one search per piece.
 - What was released cannot be taken back. If the text as a whole must be judged (its sense, not a
   pattern), only the end will do.
+- A check that needs whole statements can release the text statement by statement instead: each
+  complete one after it passed, and everything from the first failure on held. A reader that can
+  only append then needs an agreed way to get the corrected end.
 - A long `longest` delays more. Checks of very different lengths are better split: a long one
   dictates the delay for all.
 

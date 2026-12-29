@@ -82,6 +82,8 @@ O(items + tenants and flows that have items waiting). Nothing is kept of the oth
 - Not thread-safe. Use it from one event loop, or hold a lock around `push` and `pop`.
 - It does not wait: `pop` on an empty queue raises `IndexError`. Combine it with a condition or a
   semaphore that counts the items.
+- Inside one flow the order is that of arrival. Smallest first is a possible order there, with a
+  limit on how long a large item can be overtaken; `FairQueue` does not offer it.
 - A target that is closed for a while after a refusal is not known to the queue. The caller should
   skip the calls for it, so that the others are not blocked behind them, and a refused call should
   keep its place. `push` puts an item at the end, so keep refused calls in your own structure.

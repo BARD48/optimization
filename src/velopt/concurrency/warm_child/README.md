@@ -88,6 +88,9 @@ One idle child and one thread. A message is held once on each side.
 ## Trade-offs
 
 - For a single job it is no faster than a new process.
+- A child reports ready after it has imported the function's module. Import there only what every
+  job needs and the rest inside the function: a new child then loads no more than its first job
+  asks for before it starts it. A later job pays for the first use of another import.
 - A child that is kept carries its state from job to job: a module that was changed by one job is
   changed for the next. Use `max_jobs=1` where each job needs a clean process.
 - Copying large data through a pipe takes time. Pass a file name when a file exists anyway.

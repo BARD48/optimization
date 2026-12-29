@@ -18,7 +18,8 @@ handful gives another one. Without a range nobody can tell whether the true valu
 
 Draw the pairs again, with replacement, many times, and look at how much the mean ratio moves
 (bootstrap). For the direction alone, count how many pairs point each way and compare with coin
-flips (sign test).
+flips (sign test). If the sizes of the differences should count, flip the signs of the paired
+differences at random and see how often the mean gets as far from zero as observed (sign flip test).
 
 ## Baseline implementation
 
@@ -34,17 +35,20 @@ flips (sign test).
    times with a seeded generator.
 3. Cuts off the same share at both ends of the sorted averages. What is left is the interval.
 4. `sign_test` adds up the exact binomial probabilities with whole numbers.
+5. `sign_flip_test` tries every way of flipping the signs for up to sixteen differences that are
+   not zero; beyond that it draws `rounds` ways with a seed and counts the observed one as well.
 
 ## Usage
 
 ```python
-from velopt.measurement import paired_bootstrap, sign_test
+from velopt.measurement import paired_bootstrap, sign_flip_test, sign_test
 
 reference = [10.2, 10.9, 9.8, 12.1, 10.4, 10.1, 11.7, 10.0]
 candidate = [9.7, 10.1, 9.5, 11.4, 9.9, 9.8, 11.0, 9.6]
 found = paired_bootstrap(reference, candidate)
 print(f"{found.ratio:.3f}, between {found.low:.3f} and {found.high:.3f}, clear: {found.clear}")
 print("chance of such agreement without a difference:", sign_test(reference, candidate))
+print("chance of such a mean difference without one:", sign_flip_test(reference, candidate))
 ```
 
 `compare(...)` of `measurement.mirrored_order` returns such pairs in its `samples`. If the speed of
@@ -63,11 +67,11 @@ one. The time is secondary: it shows what the repeated drawing costs.
 ## Time complexity
 
 O(resamples × pairs) for the interval, O(pairs) steps on whole numbers of up to `pairs` bits for the
-sign test.
+sign test. The sign flip test takes O(2^pairs) up to sixteen pairs and O(rounds × pairs) beyond.
 
 ## Space complexity
 
-O(resamples + pairs).
+O(resamples + pairs); the exact sign flip test holds up to 2^16 sums.
 
 ## Trade-offs
 
@@ -84,10 +88,13 @@ O(resamples + pairs).
   halves of a pair alike.
 - `ValueError` for lists of different length, costs that are not positive, or impossible options.
 - `sign_test` answers 1.0 when all pairs are equal or there are none.
+- `sign_flip_test` assumes that without an effect a difference and its negative are equally likely.
+  It is about absolute differences: pairs with a large level dominate (pass logarithms for ratios).
+  With five differences it cannot answer below 0.0625. Fewer than five pairs are refused.
 - Pure functions with a generator of their own: safe in any thread, and repeatable.
 
 ## Tests
 
 `tests/measurement/paired_interval` checks on simulated pairs that intervals contain the true ratio
 about as often as promised, that a level shared by a pair cancels, the sign test against values
-worked out by hand and by counting all outcomes, repeatability, and the arguments.
+worked out by hand and by counting all outcomes, the sign flip test against an enumeration, repeatability, and the arguments.

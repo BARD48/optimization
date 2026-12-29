@@ -97,6 +97,9 @@ O(1).
   start dominates and a fixed interval finds things sooner. Choose `longest` by what a user
   accepts, or call `wake()` when an action makes news likely.
 - For events that come evenly a fixed interval is as good and simpler.
+- The pause can also grow with what a poll costs: after an answer that was slow or large, wait at
+  least in proportion to its time or size. `PollSchedule` does not measure this; sleep the longer
+  of the two in a loop of your own.
 - If the other side can notify (a webhook, a stream, long polling), that beats any polling.
 - Slow down after consecutive errors as well (return `False` for them), show the data as old while
   they last, and do not ask for what nobody sees: enter `watching()` only while it is on view.

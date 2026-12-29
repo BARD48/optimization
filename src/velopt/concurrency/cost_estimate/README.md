@@ -82,7 +82,9 @@ O(number of drivers). One number is kept from all outcomes.
 
 ## Limitations
 
-- Drivers come from the input and may lie: an archive can claim any size. Never use the estimate as
+- For a sparse grid, such as a sheet with a few cells far apart, the driver is the number of
+  stored cells, not the rows times columns of the rectangle around them.
+- Drivers come from the input and may lie: a file can declare any size. Never use the estimate as
   a safety limit; enforce limits while working, for example by raising `TooHeavy` in `TwoLanes`.
 - Errors beyond `max_correction` are not corrected. They mean that a weight is wrong or that a
   driver is missing.

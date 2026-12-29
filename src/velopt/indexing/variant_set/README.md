@@ -69,6 +69,8 @@ O(w × s) forms. A set of the text's words is not needed; any iterable will do.
 - Endings are added and cut off as they are. "city" and "cities" need the suffix rule "y" to
   "ies", which this cannot express; give both words instead.
 - A long list of endings multiplies the forms.
+- The variants can also be applied on the query side, as one pattern that accepts every form.
+  Stored values then need no normalisation, but an index on them does not help the search.
 
 ## Limitations
 

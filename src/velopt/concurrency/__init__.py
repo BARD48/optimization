@@ -112,6 +112,8 @@ if TYPE_CHECKING:
     from velopt.concurrency.learned_judge import Judgement as Judgement
     from velopt.concurrency.learned_judge import LearnedCounts as LearnedCounts
     from velopt.concurrency.learned_judge import LearnedJudge as LearnedJudge
+    from velopt.concurrency.learned_level_gate import GateCounts as GateCounts
+    from velopt.concurrency.learned_level_gate import LevelGate as LevelGate
     from velopt.concurrency.learned_quota import LearnedQuota as LearnedQuota
     from velopt.concurrency.length_sorted_batches import PaddedBatch as PaddedBatch
     from velopt.concurrency.length_sorted_batches import batches_by_length as batches_by_length
@@ -136,6 +138,9 @@ if TYPE_CHECKING:
     from velopt.concurrency.off_loop import run_heavy as run_heavy
     from velopt.concurrency.overflow_route import OverflowRoute as OverflowRoute
     from velopt.concurrency.overflow_route import RouteCounts as RouteCounts
+    from velopt.concurrency.own_echo import EchoCheck as EchoCheck
+    from velopt.concurrency.own_echo import EchoEvidence as EchoEvidence
+    from velopt.concurrency.own_echo import EchoVerdict as EchoVerdict
     from velopt.concurrency.owned_tasks import OwnerClosed as OwnerClosed
     from velopt.concurrency.owned_tasks import TaskOwner as TaskOwner
     from velopt.concurrency.owned_tasks import TasksStuck as TasksStuck
@@ -409,5 +414,10 @@ __getattr__, __dir__, __all__ = exports(
         "LearnedJudge": "learned_judge",
         "DistinctYield": "distinct_yield",
         "YieldVerdict": "distinct_yield",
+        "EchoCheck": "own_echo",
+        "EchoEvidence": "own_echo",
+        "EchoVerdict": "own_echo",
+        "GateCounts": "learned_level_gate",
+        "LevelGate": "learned_level_gate",
     },
 )

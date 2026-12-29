@@ -29,6 +29,8 @@ if TYPE_CHECKING:
     from velopt.memory.light_registry import PluginError as PluginError
     from velopt.memory.light_registry import Registry as Registry
     from velopt.memory.light_registry import UnknownPlugin as UnknownPlugin
+    from velopt.memory.mapped_spool import MappedBody as MappedBody
+    from velopt.memory.mapped_spool import mapped_body as mapped_body
     from velopt.memory.newest_n import NewestN as NewestN
     from velopt.memory.overlap_scan import ScanError as ScanError
     from velopt.memory.overlap_scan import ScanLimit as ScanLimit
@@ -117,5 +119,7 @@ __getattr__, __dir__, __all__ = exports(
         "iter_frames": "zero_copy_slices",
         "iter_views": "zero_copy_slices",
         "Overlay": "overlay_view",
+        "MappedBody": "mapped_spool",
+        "mapped_body": "mapped_spool",
     },
 )

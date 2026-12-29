@@ -80,6 +80,8 @@ One row, plus the buffers of the files.
 - An error in the last row comes after all the work. That is why a path as target is only replaced
   at the end; with an open file, the rows before the error have already been written.
 - For small files the difference does not matter, and a list is easier to debug.
+- Measure the consumer too. A validating model constructor may copy every row that the reader has
+  just built, and if the models are then kept, the rows are not what fills the memory.
 
 ## Limitations
 

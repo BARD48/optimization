@@ -403,7 +403,7 @@ mod tests {
     fn every_byte_at_every_place_of_a_word() {
         for byte in 0..=u8::MAX {
             for place in 0..24 {
-                for around in [b'0', b'5', b'9'] {
+                for around in *b"059" {
                     let mut text = [around; 24];
                     text[place] = byte;
                     let expected = if byte.is_ascii_digit() { 24 } else { place };

@@ -95,6 +95,9 @@ O(1).
   kills there were since the group exists.
 - From outside a container, the runtime's own flag knows about the first process of an instance that
   is gone, which this cannot. Use both.
+- Kills in groups that were removed or made anew can still be found, as the rise of the parent
+  group minus the sum of the rises of the children that are left. The parent also counts the
+  groups of others, so this is this job's number only if the parent holds nothing else.
 
 ## Limitations
 

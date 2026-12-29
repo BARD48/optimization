@@ -100,6 +100,10 @@ if TYPE_CHECKING:
     from velopt.database.merged_feed import SourceUnavailable as SourceUnavailable
     from velopt.database.once_per_group import per_group_function as per_group_function
     from velopt.database.online_index import ensure_index as ensure_index
+    from velopt.database.ordered_writes import in_lock_order as in_lock_order
+    from velopt.database.ordered_writes import keep_last as keep_last
+    from velopt.database.ordered_writes import lock_in_order as lock_in_order
+    from velopt.database.ordered_writes import upsert_in_order as upsert_in_order
     from velopt.database.owner_labels import ConnectionGroup as ConnectionGroup
     from velopt.database.owner_labels import ConnectionReport as ConnectionReport
     from velopt.database.owner_labels import connections_by_owner as connections_by_owner
@@ -405,5 +409,9 @@ __getattr__, __dir__, __all__ = exports(
         "FeedTokenError": "merged_feed",
         "MergedFeed": "merged_feed",
         "SourceUnavailable": "merged_feed",
+        "in_lock_order": "ordered_writes",
+        "keep_last": "ordered_writes",
+        "lock_in_order": "ordered_writes",
+        "upsert_in_order": "ordered_writes",
     },
 )

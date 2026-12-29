@@ -75,6 +75,9 @@ A fixed-size view object for each piece, instead of a copy of it.
 - For pieces of a few dozen bytes a copy is as quick as a view, and `bytes` is easier to handle.
 - **A view keeps the whole buffer alive.** If you store a short field for long, store
   `bytes(view)`, or a small value will hold a large buffer.
+- A parser that reads from bytes also saves the decoded copy of a text, which is large for content
+  outside ASCII. The standard `json.loads(bytes)` does not: it decodes the whole input to `str`
+  first.
 - A view has no `split`, `find`, `startswith` or `decode`. Use `str(view, "utf-8")`, compare a
   slice, or convert a small part to `bytes`.
 

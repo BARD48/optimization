@@ -1,9 +1,11 @@
 import itertools
+import math
 import random
+from fractions import Fraction
 
 import pytest
 
-from velopt.measurement.paired_interval import baseline, paired_bootstrap, sign_test
+from velopt.measurement.paired_interval import baseline, paired_bootstrap, sign_flip_test, sign_test
 from velopt.measurement.paired_interval.benchmark import trial
 
 
@@ -111,3 +113,56 @@ def test_the_sign_test_refuses_lists_that_do_not_pair():
 def test_the_baseline_estimates_the_same_ratio():
     pairs = trial(0.9, 200, 0.02, seed=1)
     assert baseline.ratio(*pairs) == pytest.approx(paired_bootstrap(*pairs).ratio, rel=0.02)
+
+
+def _every_flip(reference, candidate):
+    differences = [b - a for a, b in zip(reference, candidate, strict=True)]
+    observed = abs(sum(map(Fraction, differences)))
+    hits = sum(
+        abs(sum(s * Fraction(d) for s, d in zip(signs, differences, strict=True))) >= observed
+        for signs in itertools.product((1, -1), repeat=len(differences))
+    )
+    return hits / 2 ** len(differences)
+
+
+@pytest.mark.parametrize("seed", range(25))
+def test_sign_flip_equals_counting_every_way_also_with_ties_and_zeros(seed):
+    draw = random.Random(seed)
+    count = draw.randint(5, 9)
+    reference = [float(draw.randint(1, 5)) for _ in range(count)]
+    candidate = [float(draw.randint(1, 5)) for _ in range(count)]
+    assert sign_flip_test(reference, candidate) == _every_flip(reference, candidate)
+
+
+def test_sign_flip_uses_the_size_and_counts_ties_of_decimals():
+    zero = [0.0] * 6
+    assert sign_flip_test(zero, zero) == 1.0
+    assert sign_flip_test(zero, [1, 2, 3, 4, 5, 6]) == 2 / 64
+    # 0.1 + 0.2 and 0.3 are a tie on paper.
+    assert sign_flip_test(zero, [0.1, 0.2, -0.3, 0.0, 0.0, 0.0]) == 1.0
+    one_large_loss = [1.0, 1.0, 1.0, 1.0, 1.0, -50.0]
+    assert sign_flip_test(zero, one_large_loss) > 0.9 > sign_test(zero, one_large_loss)
+
+
+def test_sign_flip_random_form_is_near_the_exact_one_and_never_zero():
+    reference = [0.0] * 40
+    assert sign_flip_test(reference, [1.0] * 40, rounds=999) == 1 / 1000
+    candidate = [1.0] * 14 + [-1.0] * 6 + [0.0] * 20
+    exact = sum(math.comb(20, k) for k in range(21) if abs(2 * k - 20) >= 8) / 2**20
+    found = sign_flip_test(reference, candidate, rounds=4000, seed=1)
+    assert found == pytest.approx(exact, abs=0.02)
+    assert found == sign_flip_test(reference, candidate, rounds=4000, seed=1)
+
+
+@pytest.mark.parametrize(
+    ("reference", "candidate", "options"),
+    [
+        ([1.0] * 4, [2.0] * 4, {}),
+        ([1.0] * 5, [2.0] * 6, {}),
+        ([1.0] * 5, [2.0] * 5, {"rounds": 99}),
+        ([1.0] * 5, [float("inf")] * 5, {}),
+    ],
+)
+def test_sign_flip_refuses_what_cannot_be_tested(reference, candidate, options):
+    with pytest.raises(ValueError):
+        sign_flip_test(reference, candidate, **options)

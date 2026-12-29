@@ -57,6 +57,11 @@ if TYPE_CHECKING:
     from velopt.io.immutable_assets import AssetError as AssetError
     from velopt.io.immutable_assets import cache_headers as cache_headers
     from velopt.io.immutable_assets import fingerprint_tree as fingerprint_tree
+    from velopt.io.inline_operations import Computed as Computed
+    from velopt.io.inline_operations import InlineOperations as InlineOperations
+    from velopt.io.inline_operations import InlineUsage as InlineUsage
+    from velopt.io.inline_operations import NotComputable as NotComputable
+    from velopt.io.inline_operations import arithmetic as arithmetic
     from velopt.io.layer_order import BuildStep as BuildStep
     from velopt.io.layer_order import LayerWarning as LayerWarning
     from velopt.io.layer_order import RecipeError as RecipeError
@@ -107,6 +112,13 @@ if TYPE_CHECKING:
     from velopt.io.skip_recompress import RelayError as RelayError
     from velopt.io.skip_recompress import accepts_encoding as accepts_encoding
     from velopt.io.skip_recompress import relay_encoded as relay_encoded
+    from velopt.io.staged_tree import DEFAULT_EXCLUDE as DEFAULT_EXCLUDE
+    from velopt.io.staged_tree import LeftOut as LeftOut
+    from velopt.io.staged_tree import StagedTree as StagedTree
+    from velopt.io.staged_tree import StageError as StageError
+    from velopt.io.staged_tree import pack_tree as pack_tree
+    from velopt.io.staged_tree import tree_for as tree_for
+    from velopt.io.staged_tree import unpack_tree as unpack_tree
     from velopt.io.stream_heartbeat import with_heartbeat as with_heartbeat
     from velopt.io.streamed_archive import COMPRESSED as COMPRESSED
     from velopt.io.streamed_archive import SourceChanged as SourceChanged
@@ -239,5 +251,17 @@ __getattr__, __dir__, __all__ = exports(
         "StreamedBody": "streamed_member",
         "base64_body": "streamed_member",
         "multipart_body": "streamed_member",
+        "DEFAULT_EXCLUDE": "staged_tree",
+        "LeftOut": "staged_tree",
+        "StageError": "staged_tree",
+        "StagedTree": "staged_tree",
+        "pack_tree": "staged_tree",
+        "unpack_tree": "staged_tree",
+        "tree_for": "staged_tree",
+        "Computed": "inline_operations",
+        "InlineOperations": "inline_operations",
+        "InlineUsage": "inline_operations",
+        "NotComputable": "inline_operations",
+        "arithmetic": "inline_operations",
     },
 )

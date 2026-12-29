@@ -69,6 +69,9 @@ if TYPE_CHECKING:
     from velopt.caching.single_flight import ThreadSingleFlight as ThreadSingleFlight
     from velopt.caching.source_checked_hits import GuardedCache as GuardedCache
     from velopt.caching.source_checked_hits import SourceReads as SourceReads
+    from velopt.caching.stable_fingerprint import Fingerprint as Fingerprint
+    from velopt.caching.stable_fingerprint import canonical as canonical
+    from velopt.caching.stable_fingerprint import check_declaration as check_declaration
     from velopt.caching.stable_part_cache import Joined as Joined
     from velopt.caching.stable_part_cache import ParityError as ParityError
     from velopt.caching.stable_part_cache import StablePartCache as StablePartCache
@@ -167,5 +170,8 @@ __getattr__, __dir__, __all__ = exports(
         "Route": "key_affinity_routing",
         "Answer": "redo_within_budget",
         "RuleRefresh": "redo_within_budget",
+        "Fingerprint": "stable_fingerprint",
+        "canonical": "stable_fingerprint",
+        "check_declaration": "stable_fingerprint",
     },
 )

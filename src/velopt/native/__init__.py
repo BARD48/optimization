@@ -17,8 +17,11 @@ if TYPE_CHECKING:
     from velopt.native.fixed_decimals import format_fixed as format_fixed
     from velopt.native.fused_vectors import VectorError as VectorError
     from velopt.native.fused_vectors import vectors_to_text as vectors_to_text
+    from velopt.native.kept_lock import keep_lock as keep_lock
     from velopt.native.parallel_batches import BatchError as BatchError
     from velopt.native.parallel_batches import map_batches as map_batches
+    from velopt.native.reused_outputs import CallFailed as CallFailed
+    from velopt.native.reused_outputs import read_each as read_each
     from velopt.native.selective_json import FieldError as FieldError
     from velopt.native.selective_json import extract_field as extract_field
     from velopt.native.selective_json import native_available as native_available
@@ -28,6 +31,7 @@ __getattr__, __dir__, __all__ = exports(
     __name__,
     {
         "BatchError": "parallel_batches",
+        "CallFailed": "reused_outputs",
         "FieldError": "selective_json",
         "NativeFirst": "decline_to_python",
         "NumberListError": "digit_runs",
@@ -40,9 +44,11 @@ __getattr__, __dir__, __all__ = exports(
         "encode_png_native": "direct_png",
         "extract_field": "selective_json",
         "format_fixed": "fixed_decimals",
+        "keep_lock": "kept_lock",
         "map_batches": "parallel_batches",
         "native_available": "selective_json",
         "native_function": "decline_to_python",
+        "read_each": "reused_outputs",
         "sum_of_squares": "buffer_input",
         "vectors_to_text": "fused_vectors",
     },

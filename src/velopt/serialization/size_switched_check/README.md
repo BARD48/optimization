@@ -79,6 +79,9 @@ Up to `whole_below`: the input and all its values. Above: one line at a time, at
 - For a large input the gain is a bound on the memory. Choose this for the bound, not for speed.
 - `whole_below` also limits the memory of one check for small inputs, and values can take several
   times the size of their text. With many checks at once, lower it.
+- Where an expensive second pass matters only for inputs with a certain marker, a cheap scan of
+  the bytes for it can show that the pass is not needed. The scan must not be able to miss: in
+  JSON a character of a string can also be written as a `\u` escape.
 - If only large files arrive, or if a few milliseconds do not matter, use the stream alone
   (`whole_below=0`): it is the simpler half.
 
