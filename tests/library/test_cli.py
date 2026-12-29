@@ -63,8 +63,8 @@ def test_bench_writes_its_report(tmp_path, capsys):
 
 
 def test_bench_names_the_sizes_when_asked_for_another(capsys):
-    assert main(["bench", "imaging.direct_png", "--sizes", "enormous"]) == 2
-    assert "imaging.direct_png has the sizes small" in capsys.readouterr().err
+    assert main(["bench", "caching.ttl_cache", "--sizes", "enormous"]) == 2
+    assert "caching.ttl_cache has the sizes small" in capsys.readouterr().err
 
 
 def test_bench_says_what_is_missing(monkeypatch, capsys):

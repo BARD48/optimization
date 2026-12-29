@@ -77,6 +77,7 @@ O(1) in this process; each child has the memory of the import for a moment.
 - Importing runs the module's code, with all of its effects. Do not measure modules you do not
   trust.
 - The child sees the environment and the current folder of this process, not changes to `sys.path`.
+  Only `PYTHON_COLORS` is set to `0`, so that `error` is plain text.
 - The peak includes memory that was given back, and is `None` where the system reports none. Small
   differences are within the noise of the system.
 - `ValueError` for something that is not a module name. Failing imports are never raised. A child

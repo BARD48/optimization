@@ -7,6 +7,7 @@ starts a new interpreter, imports one module there, and takes off what the empty
 
 from __future__ import annotations
 
+import os
 import statistics
 import subprocess
 import sys
@@ -77,6 +78,7 @@ def _fresh(module: str, timeout: float) -> tuple[float, int, int] | str:
             text=True,
             errors="replace",
             timeout=timeout,
+            env={**os.environ, "PYTHON_COLORS": "0"},  # the error is passed on as plain text
             check=False,
         )
     except subprocess.TimeoutExpired:
@@ -93,7 +95,8 @@ def import_cost(module: str, *, runs: int = 3, timeout: float = 60.0) -> ImportC
     """Import ``module`` in ``runs`` fresh interpreters and return the medians.
 
     An import that fails, never ends or ends the interpreter is reported in ``error`` and not
-    raised. The child sees this process's environment and current folder, not its ``sys.path``.
+    raised. The child sees this process's environment (but no request for coloured tracebacks) and
+    current folder, not its ``sys.path``.
     """
     if not all(part.isidentifier() for part in module.split(".")):
         raise ValueError(f"not a module name: {module!r}")

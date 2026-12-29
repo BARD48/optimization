@@ -76,9 +76,9 @@ def test_result_time_and_output_come_from_another_process(jobs, monkeypatch):
 
 
 def test_a_small_job_after_a_large_one_keeps_its_own_peak():
-    baseline.run_here(hold, (96,))
+    large = baseline.run_here(hold, (96,))
     here = baseline.run_here(hold, (32,))
-    assert here.peak_rss == here.peak_before  # hidden by the larger one
+    assert here.peak_before >= large.peak_rss  # the larger one is still in the figure
     fresh = run_fresh(hold, (32,))
     assert fresh.value == here.value == 32 * MIB
     assert 30 * MIB < fresh.peak_rss - fresh.peak_before < 40 * MIB

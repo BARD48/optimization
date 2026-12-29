@@ -165,13 +165,17 @@ def test_this_process_is_consistent():
 
 
 def test_a_real_allocation_is_heap():
-    before = memory_kinds()
-    if before.heap is None:
+    # In a new process: here the allocator may still hold freed memory and give out that.
+    child = (
+        "from velopt.measurement.memory_kinds import memory_kinds\n"
+        "before = memory_kinds()\n"
+        f"block = b'x' * {64 * MIB}\n"
+        "print(memory_kinds().growth_since(before)['heap'])\n"
+    )
+    done = subprocess.run([sys.executable, "-c", child], capture_output=True, text=True, check=True)
+    if done.stdout.strip() == "None":
         pytest.skip("this system does not report private memory")
-    block = b"x" * (64 * MIB)
-    gained = memory_kinds().growth_since(before)["heap"]
-    assert len(block) == 64 * MIB
-    assert gained > 48 * MIB
+    assert int(done.stdout) > 48 * MIB
 
 
 @pytest.mark.skipif(not sys.platform.startswith("linux"), reason="only Linux tells mapped files")

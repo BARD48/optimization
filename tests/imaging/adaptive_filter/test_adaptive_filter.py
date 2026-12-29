@@ -22,14 +22,15 @@ def test_the_subtraction_is_that_of_a_plain_loop():
 
 
 @pytest.mark.parametrize("level", [1, 6])
-def test_the_choice_is_the_filter_that_gives_the_smaller_file(level):
+def test_the_choice_gives_the_smaller_file_or_one_that_is_hardly_larger(level):
     for page in pages(240, 180):
         sizes = {
             name: len(encode_png(page.pixels, 240, 180, page.mode, level=level, row_filter=name))
             for name in ("none", "up")
         }
         chosen = choose_row_filter(page.pixels, page.stride, page.height, level=level)
-        assert chosen == min(sizes, key=sizes.__getitem__)
+        # A sample decides, and zlib implementations differ, so a close race may go either way.
+        assert sizes[chosen] <= 1.1 * min(sizes.values()), (page.mode, chosen, sizes)
 
 
 def test_text_and_gradient_want_different_filters():

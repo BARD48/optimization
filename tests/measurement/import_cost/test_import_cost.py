@@ -59,6 +59,12 @@ def test_a_failing_import_is_reported(name, error):
     assert (cost.seconds, cost.peak_bytes, cost.modules) == (None, None, None)
 
 
+def test_an_error_is_plain_text_where_colours_are_forced(monkeypatch):
+    monkeypatch.setenv("FORCE_COLOR", "1")
+    monkeypatch.setenv("PYTHON_COLORS", "1")
+    assert import_cost("velopt_t_raises").error == "RuntimeError: broken inside"
+
+
 def test_an_import_that_hangs_is_ended():
     assert import_cost("velopt_t_hangs", timeout=0.7).error == "not imported within 0.7 s"
 
