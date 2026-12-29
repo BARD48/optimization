@@ -107,6 +107,8 @@ O(1) while running. The summary at the end reads all samples into memory.
 - A flushed line survives the end of the process. After a power cut the last lines may be missing,
   because the file is not forced to the disk.
 - A step that hangs also stops the samples. Give it a timeout of its own.
+- Phases follow the clock. A step that lasts longer than the whole next phase skips it, and that
+  phase then has no samples: `series(name, phase=...)` is empty. Make phases much longer than steps.
 - Time does not include pauses between a break and its continuation; state in memory is not
   restored.
 - An existing file raises `FileExistsError` unless `resume` is set. A damaged line in the middle of

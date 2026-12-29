@@ -46,7 +46,9 @@ def main(minutes: float = 0.01) -> None:
         done = run_soak(phases, sample, path, every=part / 5, resume=True)
         print(f"after going on: {done.outcome}, {len(done.samples)} samples, {done.steps} steps")
         for name in ("rest", "rest again"):
-            print(f"  kept while in '{name}':", done.series("kept", phase=name)[-1][1])
+            seen = done.series("kept", phase=name)
+            # A step that takes longer than a whole phase leaves that phase without a sample.
+            print(f"  kept while in '{name}':", seen[-1][1] if seen else "no sample")
 
 
 if __name__ == "__main__":

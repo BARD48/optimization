@@ -68,6 +68,14 @@ def test_a_very_slow_step_does_not_cause_a_burst(path):
     assert [s["at"] for s in summary.samples] == [0, 35, 70]
 
 
+def test_a_step_longer_than_the_next_phase_skips_it(path):
+    world = World(step_seconds=60)
+    phases = [SoakPhase("load", 30, world.step), SoakPhase("rest", 20), SoakPhase("end", 20)]
+    summary = world.run(path, phases)
+    assert summary.series("done", phase="rest") == [] and summary.outcome == "completed"
+    assert summary.series("done", phase="end") == [(60, 1), (70, 1)]
+
+
 @pytest.mark.parametrize("error", [ConnectionError("gone"), KeyboardInterrupt()])
 def test_samples_survive_a_failure(path, error):
     world = World()
