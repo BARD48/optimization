@@ -1,0 +1,266 @@
+{
+ "technique": "concurrency.suspend_then_judge",
+ "reference": "cancel when judged",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6519999945785457e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "cancel when judged",
+   "size": "small",
+   "samples": 10,
+   "loops": 20,
+   "wall_median_s": 0.005266392074918258,
+   "wall_min_s": 0.005054633699910482,
+   "wall_max_s": 0.005599359799816739,
+   "wall_p95_s": null,
+   "cpu_s": 0.005279273595000002,
+   "python_peak_bytes": 17336,
+   "process_peak_bytes": 774144,
+   "observed": {
+    "unwanted_items": 65,
+    "wanted_items_lost": 0,
+    "virtual_s": 43.09999999998672
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel on the signal",
+   "size": "small",
+   "samples": 10,
+   "loops": 22,
+   "wall_median_s": 0.002562914931827849,
+   "wall_min_s": 0.0024294678183981555,
+   "wall_max_s": 0.002767335227293767,
+   "wall_p95_s": null,
+   "cpu_s": 0.0025791235909090947,
+   "python_peak_bytes": 17400,
+   "process_peak_bytes": 770048,
+   "observed": {
+    "unwanted_items": 0,
+    "wanted_items_lost": 159,
+    "virtual_s": 21.50000000000489
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "suspend, then judge",
+   "size": "small",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.011752561388776585,
+   "wall_min_s": 0.010435136554911474,
+   "wall_max_s": 0.012358611888582042,
+   "wall_p95_s": null,
+   "cpu_s": 0.011639228088888884,
+   "python_peak_bytes": 22871,
+   "process_peak_bytes": 724992,
+   "observed": {
+    "unwanted_items": 0,
+    "wanted_items_lost": 0,
+    "virtual_s": 47.399999999987585
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel when judged",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05748543624940794,
+   "wall_min_s": 0.05326387600143789,
+   "wall_max_s": 0.07406312600141973,
+   "wall_p95_s": null,
+   "cpu_s": 0.058905957199999956,
+   "python_peak_bytes": 22144,
+   "process_peak_bytes": 737280,
+   "observed": {
+    "unwanted_items": 618,
+    "wanted_items_lost": 0,
+    "virtual_s": 485.19999999958463
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel on the signal",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.028401666999343433,
+   "wall_min_s": 0.02671369850031624,
+   "wall_max_s": 0.029672128999663983,
+   "wall_p95_s": null,
+   "cpu_s": 0.02833394090000001,
+   "python_peak_bytes": 21976,
+   "process_peak_bytes": 671744,
+   "observed": {
+    "unwanted_items": 0,
+    "wanted_items_lost": 1815,
+    "virtual_s": 251.49999999979855
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "suspend, then judge",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13039721850145725,
+   "wall_min_s": 0.12323386199568631,
+   "wall_max_s": 0.1370948249968933,
+   "wall_p95_s": null,
+   "cpu_s": 0.1312012375,
+   "python_peak_bytes": 28578,
+   "process_peak_bytes": 733184,
+   "observed": {
+    "unwanted_items": 0,
+    "wanted_items_lost": 0,
+    "virtual_s": 532.9999999996278
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel when judged",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.27895831449495745,
+   "wall_min_s": 0.2657560200022999,
+   "wall_max_s": 0.287560543998552,
+   "wall_p95_s": null,
+   "cpu_s": 0.2773504413,
+   "python_peak_bytes": 29344,
+   "process_peak_bytes": 770048,
+   "observed": {
+    "unwanted_items": 2879,
+    "wanted_items_lost": 0,
+    "virtual_s": 2430.699999997815
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel on the signal",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13994657049988746,
+   "wall_min_s": 0.13203213499946287,
+   "wall_max_s": 0.1500411789966165,
+   "wall_p95_s": null,
+   "cpu_s": 0.14073330280000035,
+   "python_peak_bytes": 29176,
+   "process_peak_bytes": 819200,
+   "observed": {
+    "unwanted_items": 0,
+    "wanted_items_lost": 9433,
+    "virtual_s": 1251.3999999988891
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "suspend, then judge",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.6691547654991155,
+   "wall_min_s": 0.631920097002876,
+   "wall_max_s": 0.7163435990005382,
+   "wall_p95_s": null,
+   "cpu_s": 0.6730875681,
+   "python_peak_bytes": 35496,
+   "process_peak_bytes": 917504,
+   "observed": {
+    "unwanted_items": 0,
+    "wanted_items_lost": 0,
+    "virtual_s": 2694.6999999980258
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel when judged",
+   "size": "hardly ever meant",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06590361099915754,
+   "wall_min_s": 0.06008864349860232,
+   "wall_max_s": 0.06846869600121863,
+   "wall_p95_s": null,
+   "cpu_s": 0.06531025659999976,
+   "python_peak_bytes": 20728,
+   "process_peak_bytes": 823296,
+   "observed": {
+    "unwanted_items": 12,
+    "wanted_items_lost": 0,
+    "virtual_s": 597.7999999994827
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel on the signal",
+   "size": "hardly ever meant",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.028975922376048402,
+   "wall_min_s": 0.027300007999656373,
+   "wall_max_s": 0.03685583049991692,
+   "wall_p95_s": null,
+   "cpu_s": 0.029601038950000193,
+   "python_peak_bytes": 21976,
+   "process_peak_bytes": 761856,
+   "observed": {
+    "unwanted_items": 0,
+    "wanted_items_lost": 3649,
+    "virtual_s": 251.49999999979855
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "suspend, then judge",
+   "size": "hardly ever meant",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.18499618100031512,
+   "wall_min_s": 0.16961217499920167,
+   "wall_max_s": 0.2033033460029401,
+   "wall_p95_s": null,
+   "cpu_s": 0.18536476129999963,
+   "python_peak_bytes": 28133,
+   "process_peak_bytes": 729088,
+   "observed": {
+    "unwanted_items": 0,
+    "wanted_items_lost": 0,
+    "virtual_s": 716.3999999994626
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "items delivered after a meant signal, items of wanted output lost, and time in all",
+ "time_is_secondary": true
+}

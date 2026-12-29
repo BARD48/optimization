@@ -1,0 +1,140 @@
+{
+ "technique": "documents.broken_unit_stop",
+ "reference": "read to the end",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5349999999969555e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "read to the end",
+   "size": "small",
+   "samples": 10,
+   "loops": 685,
+   "wall_median_s": 0.00015299418029467995,
+   "wall_min_s": 0.0001377431722634037,
+   "wall_max_s": 0.00016655323211822563,
+   "wall_p95_s": null,
+   "cpu_s": 0.00015296962890510958,
+   "python_peak_bytes": 47506,
+   "process_peak_bytes": 102400,
+   "observed": {
+    "characters_read": 6660,
+    "broken": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop at the broken unit",
+   "size": "small",
+   "samples": 10,
+   "loops": 38,
+   "wall_median_s": 0.0027420325131970458,
+   "wall_min_s": 0.0023739985789641076,
+   "wall_max_s": 0.0035765948157763646,
+   "wall_p95_s": null,
+   "cpu_s": 0.002765329160526316,
+   "python_peak_bytes": 33261,
+   "process_peak_bytes": 139264,
+   "observed": {
+    "characters_read": 4764,
+    "broken": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read to the end",
+   "size": "medium",
+   "samples": 10,
+   "loops": 100,
+   "wall_median_s": 0.0007736563599610236,
+   "wall_min_s": 0.0006748925499414326,
+   "wall_max_s": 0.000858126210005139,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007689706380000003,
+   "python_peak_bytes": 241710,
+   "process_peak_bytes": 212992,
+   "observed": {
+    "characters_read": 34186,
+    "broken": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop at the broken unit",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.011981535083274744,
+   "wall_min_s": 0.011319625834100103,
+   "wall_max_s": 0.012718649833307913,
+   "wall_p95_s": null,
+   "cpu_s": 0.012081860149999983,
+   "python_peak_bytes": 155142,
+   "process_peak_bytes": 217088,
+   "observed": {
+    "characters_read": 22163,
+    "broken": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read to the end",
+   "size": "large",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.003927116395819515,
+   "wall_min_s": 0.0036347730416916115,
+   "wall_max_s": 0.004066372750154794,
+   "wall_p95_s": null,
+   "cpu_s": 0.0038801397833333287,
+   "python_peak_bytes": 1230375,
+   "process_peak_bytes": 958464,
+   "observed": {
+    "characters_read": 173982,
+    "broken": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop at the broken unit",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06064881900238106,
+   "wall_min_s": 0.05509327100298833,
+   "wall_max_s": 0.06376621000526939,
+   "wall_p95_s": null,
+   "cpu_s": 0.060499165599999925,
+   "python_peak_bytes": 793677,
+   "process_peak_bytes": 708608,
+   "observed": {
+    "characters_read": 110733,
+    "broken": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the generator here is free, so only the guard's own cost shows in the time; two pages of three are sound, and for them the guard is pure cost",
+ "time_is_secondary": true
+}

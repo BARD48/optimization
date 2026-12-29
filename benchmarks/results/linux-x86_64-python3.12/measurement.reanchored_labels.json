@@ -1,0 +1,178 @@
+{
+ "technique": "measurement.reanchored_labels",
+ "reference": "old identifiers",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.768000000623715e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "old identifiers",
+   "size": "small",
+   "samples": 10,
+   "loops": 18897,
+   "wall_median_s": 5.363452346724989e-06,
+   "wall_min_s": 5.0157386887924635e-06,
+   "wall_max_s": 6.16136677762052e-06,
+   "wall_p95_s": null,
+   "cpu_s": 5.398107181034026e-06,
+   "python_peak_bytes": 3808,
+   "process_peak_bytes": 45056,
+   "observed": {
+    "hits": 0,
+    "unresolved": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "found again",
+   "size": "small",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004964802523664687,
+   "wall_min_s": 0.004768719523867947,
+   "wall_max_s": 0.005185016571582916,
+   "wall_p95_s": null,
+   "cpu_s": 0.0049312825142857125,
+   "python_peak_bytes": 593615,
+   "process_peak_bytes": 421888,
+   "observed": {
+    "hits": 36,
+    "unresolved": 11
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "old identifiers",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1973,
+   "wall_median_s": 4.9763303092016835e-05,
+   "wall_min_s": 4.5860956917557954e-05,
+   "wall_max_s": 5.133563811695241e-05,
+   "wall_p95_s": null,
+   "cpu_s": 4.951913902686262e-05,
+   "python_peak_bytes": 32780,
+   "process_peak_bytes": 0,
+   "observed": {
+    "hits": 0,
+    "unresolved": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "found again",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05345928725000704,
+   "wall_min_s": 0.051524638998671435,
+   "wall_max_s": 0.057008759500604356,
+   "wall_p95_s": null,
+   "cpu_s": 0.0537659879,
+   "python_peak_bytes": 6295036,
+   "process_peak_bytes": 4767744,
+   "observed": {
+    "hits": 362,
+    "unresolved": 109
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "old identifiers",
+   "size": "large",
+   "samples": 10,
+   "loops": 364,
+   "wall_median_s": 0.0002869568763724221,
+   "wall_min_s": 0.0002523041813209612,
+   "wall_max_s": 0.00029218929393919296,
+   "wall_p95_s": null,
+   "cpu_s": 0.00028098665439560514,
+   "python_peak_bytes": 161100,
+   "process_peak_bytes": 0,
+   "observed": {
+    "hits": 0,
+    "unresolved": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "found again",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3181263039987243,
+   "wall_min_s": 0.30648407700209646,
+   "wall_max_s": 0.3515169300007983,
+   "wall_p95_s": null,
+   "cpu_s": 0.3236919265000001,
+   "python_peak_bytes": 31953388,
+   "process_peak_bytes": 23982080,
+   "observed": {
+    "hits": 1784,
+    "unresolved": 519
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "old identifiers",
+   "size": "nothing_changed",
+   "samples": 10,
+   "loops": 1769,
+   "wall_median_s": 5.035166223903296e-05,
+   "wall_min_s": 4.678214584561349e-05,
+   "wall_max_s": 5.39500593554785e-05,
+   "wall_p95_s": null,
+   "cpu_s": 5.004411130582242e-05,
+   "python_peak_bytes": 32780,
+   "process_peak_bytes": 0,
+   "observed": {
+    "hits": 444,
+    "unresolved": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "found again",
+   "size": "nothing_changed",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.015927323249949644,
+   "wall_min_s": 0.01508188516648564,
+   "wall_max_s": 0.01856834633266165,
+   "wall_p95_s": null,
+   "cpu_s": 0.016042066316666728,
+   "python_peak_bytes": 519412,
+   "process_peak_bytes": 0,
+   "observed": {
+    "hits": 444,
+    "unresolved": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "nine of ten expected items are answered; gone items should be unresolved",
+ "time_is_secondary": true
+}

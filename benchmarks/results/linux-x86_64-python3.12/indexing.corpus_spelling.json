@@ -1,0 +1,134 @@
+{
+ "technique": "indexing.corpus_spelling",
+ "reference": "read the texts",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.621999999201762e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "read the texts",
+   "size": "small",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.010376962833510738,
+   "wall_min_s": 0.009036869889112294,
+   "wall_max_s": 0.010859234556038346,
+   "wall_p95_s": null,
+   "cpu_s": 0.010197352244444447,
+   "python_peak_bytes": 11126,
+   "process_peak_bytes": 77824,
+   "observed": {
+    "words_restored": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "map of spellings",
+   "size": "small",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.022197145375685068,
+   "wall_min_s": 0.020365520249470137,
+   "wall_max_s": 0.024747396000748267,
+   "wall_p95_s": null,
+   "cpu_s": 0.022494075599999993,
+   "python_peak_bytes": 1893327,
+   "process_peak_bytes": 1904640,
+   "observed": {
+    "words_restored": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read the texts",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2681118279979273,
+   "wall_min_s": 0.26216142900375417,
+   "wall_max_s": 0.27721455600112677,
+   "wall_p95_s": null,
+   "cpu_s": 0.2686266186000001,
+   "python_peak_bytes": 19099,
+   "process_peak_bytes": 0,
+   "observed": {
+    "words_restored": 25
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "map of spellings",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05654587100070785,
+   "wall_min_s": 0.05125109700020403,
+   "wall_max_s": 0.059330396998120705,
+   "wall_p95_s": null,
+   "cpu_s": 0.05638949990000006,
+   "python_peak_bytes": 3942076,
+   "process_peak_bytes": 4063232,
+   "observed": {
+    "words_restored": 25
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read the texts",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.0272313084969937,
+   "wall_min_s": 0.9969386399970972,
+   "wall_max_s": 1.0470210040002712,
+   "wall_p95_s": null,
+   "cpu_s": 1.0242310017000005,
+   "python_peak_bytes": 29064,
+   "process_peak_bytes": 45056,
+   "observed": {
+    "words_restored": 51
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "map of spellings",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11364938249607803,
+   "wall_min_s": 0.10188586600270355,
+   "wall_max_s": 0.1168322259982233,
+   "wall_p95_s": null,
+   "cpu_s": 0.11175192950000064,
+   "python_peak_bytes": 7358461,
+   "process_peak_bytes": 7815168,
+   "observed": {
+    "words_restored": 51
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the map is built in every run; with one query (small) that does not pay",
+ "time_is_secondary": false
+}

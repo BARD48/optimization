@@ -1,0 +1,254 @@
+{
+ "technique": "documents.joined_fragments",
+ "reference": "layer as it is",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.207000001419601e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "layer as it is",
+   "size": "small",
+   "samples": 10,
+   "loops": 138644,
+   "wall_median_s": 7.075578496142968e-07,
+   "wall_min_s": 6.38170826034319e-07,
+   "wall_max_s": 7.243651150101698e-07,
+   "wall_p95_s": null,
+   "cpu_s": 7.035259823721178e-07,
+   "python_peak_bytes": 376,
+   "process_peak_bytes": 0,
+   "observed": {
+    "torn_places_left": 394,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "single letters",
+   "size": "small",
+   "samples": 10,
+   "loops": 309,
+   "wall_median_s": 0.00033228038349382893,
+   "wall_min_s": 0.000310135317151058,
+   "wall_max_s": 0.000362625941745319,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003308846152103561,
+   "python_peak_bytes": 20148,
+   "process_peak_bytes": 0,
+   "observed": {
+    "torn_places_left": 359,
+    "word_borders_lost": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "with a witness",
+   "size": "small",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.007086121461515387,
+   "wall_min_s": 0.0062268476920927735,
+   "wall_max_s": 0.007748828769343583,
+   "wall_p95_s": null,
+   "cpu_s": 0.007044195738461529,
+   "python_peak_bytes": 156910,
+   "process_peak_bytes": 196608,
+   "observed": {
+    "torn_places_left": 33,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "layer as it is",
+   "size": "medium",
+   "samples": 10,
+   "loops": 48001,
+   "wall_median_s": 2.289976865082309e-06,
+   "wall_min_s": 2.016920501554982e-06,
+   "wall_max_s": 2.474165142353152e-06,
+   "wall_p95_s": null,
+   "cpu_s": 2.2836545405304066e-06,
+   "python_peak_bytes": 632,
+   "process_peak_bytes": 0,
+   "observed": {
+    "torn_places_left": 3078,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "single letters",
+   "size": "medium",
+   "samples": 10,
+   "loops": 39,
+   "wall_median_s": 0.0026450496024596924,
+   "wall_min_s": 0.002364987025570232,
+   "wall_max_s": 0.0032978589487566543,
+   "wall_p95_s": null,
+   "cpu_s": 0.0026605596307692284,
+   "python_peak_bytes": 135078,
+   "process_peak_bytes": 192512,
+   "observed": {
+    "torn_places_left": 2812,
+    "word_borders_lost": 23
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "with a witness",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05827600024895219,
+   "wall_min_s": 0.05073007300234167,
+   "wall_max_s": 0.06436526700053946,
+   "wall_p95_s": null,
+   "cpu_s": 0.05826995080000006,
+   "python_peak_bytes": 291499,
+   "process_peak_bytes": 360448,
+   "observed": {
+    "torn_places_left": 355,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "layer as it is",
+   "size": "large",
+   "samples": 10,
+   "loops": 10021,
+   "wall_median_s": 9.852404750084157e-06,
+   "wall_min_s": 9.48047200859806e-06,
+   "wall_max_s": 1.003564434680064e-05,
+   "wall_p95_s": null,
+   "cpu_s": 9.806985719988027e-06,
+   "python_peak_bytes": 1912,
+   "process_peak_bytes": 0,
+   "observed": {
+    "torn_places_left": 14788,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "single letters",
+   "size": "large",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013102480714483784,
+   "wall_min_s": 0.012429072856321,
+   "wall_max_s": 0.014346864427872268,
+   "wall_p95_s": null,
+   "cpu_s": 0.013162824299999976,
+   "python_peak_bytes": 693778,
+   "process_peak_bytes": 663552,
+   "observed": {
+    "torn_places_left": 13444,
+    "word_borders_lost": 85
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "with a witness",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.28421329149932717,
+   "wall_min_s": 0.2764579020004021,
+   "wall_max_s": 0.3270515210024314,
+   "wall_p95_s": null,
+   "cpu_s": 0.2891820709999996,
+   "python_peak_bytes": 867648,
+   "process_peak_bytes": 1294336,
+   "observed": {
+    "torn_places_left": 1782,
+    "word_borders_lost": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "layer as it is",
+   "size": "undamaged",
+   "samples": 10,
+   "loops": 43738,
+   "wall_median_s": 2.2567343957262108e-06,
+   "wall_min_s": 2.115124559840122e-06,
+   "wall_max_s": 2.475285381176509e-06,
+   "wall_p95_s": null,
+   "cpu_s": 2.2614617677991745e-06,
+   "python_peak_bytes": 632,
+   "process_peak_bytes": 0,
+   "observed": {
+    "torn_places_left": 0,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "single letters",
+   "size": "undamaged",
+   "samples": 10,
+   "loops": 44,
+   "wall_median_s": 0.002200795556828697,
+   "wall_min_s": 0.0019444631818094588,
+   "wall_max_s": 0.002446008136427157,
+   "wall_p95_s": null,
+   "cpu_s": 0.0021866276795454516,
+   "python_peak_bytes": 1870,
+   "process_peak_bytes": 0,
+   "observed": {
+    "torn_places_left": 0,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "with a witness",
+   "size": "undamaged",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03842330533370841,
+   "wall_min_s": 0.03395931366685545,
+   "wall_max_s": 0.048920217666212316,
+   "wall_p95_s": null,
+   "cpu_s": 0.03904212003333332,
+   "python_peak_bytes": 257327,
+   "process_peak_bytes": 380928,
+   "observed": {
+    "torn_places_left": 0,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "made-up words, many of them as short as the pieces; 5 of 100 words are misread",
+ "time_is_secondary": true
+}

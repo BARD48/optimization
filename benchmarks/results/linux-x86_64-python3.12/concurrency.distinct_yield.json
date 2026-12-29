@@ -1,0 +1,178 @@
+{
+ "technique": "concurrency.distinct_yield",
+ "reference": "a fixed quota per shape",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4649999968696648e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "a fixed quota per shape",
+   "size": "small",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.007272219266693962,
+   "wall_min_s": 0.006973073733388446,
+   "wall_max_s": 0.007864192600148574,
+   "wall_p95_s": null,
+   "cpu_s": 0.00734103772,
+   "python_peak_bytes": 124992,
+   "process_peak_bytes": 61440,
+   "observed": {
+    "fetched": 800,
+    "distinct_contents": 403
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "closed when nothing new comes",
+   "size": "small",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.00804364580751728,
+   "wall_min_s": 0.006834288691886916,
+   "wall_max_s": 0.008210998922899867,
+   "wall_p95_s": null,
+   "cpu_s": 0.007892241776923072,
+   "python_peak_bytes": 180907,
+   "process_peak_bytes": 139264,
+   "observed": {
+    "fetched": 503,
+    "distinct_contents": 403
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a fixed quota per shape",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.050049139999828185,
+   "wall_min_s": 0.04419717299970216,
+   "wall_max_s": 0.05259490349999396,
+   "wall_p95_s": null,
+   "cpu_s": 0.04906671035000001,
+   "python_peak_bytes": 129748,
+   "process_peak_bytes": 0,
+   "observed": {
+    "fetched": 1000,
+    "distinct_contents": 503
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "closed when nothing new comes",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.05976063999696635,
+   "wall_min_s": 0.051048689005256165,
+   "wall_max_s": 0.06479839800158516,
+   "wall_p95_s": null,
+   "cpu_s": 0.05841604190000007,
+   "python_peak_bytes": 689859,
+   "process_peak_bytes": 319488,
+   "observed": {
+    "fetched": 3129,
+    "distinct_contents": 3003
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a fixed quota per shape",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.31206242500047665,
+   "wall_min_s": 0.2917609399955836,
+   "wall_max_s": 0.3571154649980599,
+   "wall_p95_s": null,
+   "cpu_s": 0.31808573879999996,
+   "python_peak_bytes": 130004,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "fetched": 1000,
+    "distinct_contents": 503
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "closed when nothing new comes",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.38280751899947063,
+   "wall_min_s": 0.35718590800388483,
+   "wall_max_s": 0.4080748729975312,
+   "wall_p95_s": null,
+   "cpu_s": 0.3837497753000001,
+   "python_peak_bytes": 4365731,
+   "process_peak_bytes": 4087808,
+   "observed": {
+    "fetched": 20299,
+    "distinct_contents": 20003
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a fixed quota per shape",
+   "size": "no_repeats",
+   "samples": 10,
+   "loops": 14,
+   "wall_median_s": 0.006939712571173524,
+   "wall_min_s": 0.006317694856988965,
+   "wall_max_s": 0.007415805999958788,
+   "wall_p95_s": null,
+   "cpu_s": 0.006868026428571434,
+   "python_peak_bytes": 158576,
+   "process_peak_bytes": 86016,
+   "observed": {
+    "fetched": 800,
+    "distinct_contents": 800
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "closed when nothing new comes",
+   "size": "no_repeats",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.008524746125052236,
+   "wall_min_s": 0.007312467833495854,
+   "wall_max_s": 0.009810578916585655,
+   "wall_p95_s": null,
+   "cpu_s": 0.008408212549999987,
+   "python_peak_bytes": 266720,
+   "process_peak_bytes": 229376,
+   "observed": {
+    "fetched": 800,
+    "distinct_contents": 800
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "what matters is what was found and how many fetches it took; the quota stops rich families early, so more fetches can mean more found. 'no_repeats' has nothing to save",
+ "time_is_secondary": true
+}

@@ -1,0 +1,178 @@
+{
+ "technique": "concurrency.final_delegation",
+ "reference": "written again",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.810000000546097e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "written again",
+   "size": "small",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.020944237199728377,
+   "wall_min_s": 0.018172425200464203,
+   "wall_max_s": 0.023622777999844403,
+   "wall_p95_s": null,
+   "cpu_s": 0.021118880699999995,
+   "python_peak_bytes": 60552,
+   "process_peak_bytes": 581632,
+   "observed": {
+    "units_produced": 1974,
+    "mean_first_item_s": 4.97
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "passed on",
+   "size": "small",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.010706437499821832,
+   "wall_min_s": 0.009938534110713389,
+   "wall_max_s": 0.010973606999969989,
+   "wall_p95_s": null,
+   "cpu_s": 0.01061668898888889,
+   "python_peak_bytes": 38951,
+   "process_peak_bytes": 425984,
+   "observed": {
+    "units_produced": 987,
+    "mean_first_item_s": 0.52
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "written again",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.21493257649854058,
+   "wall_min_s": 0.20071542899677297,
+   "wall_max_s": 0.23955154800205491,
+   "wall_p95_s": null,
+   "cpu_s": 0.21544136380000012,
+   "python_peak_bytes": 125235,
+   "process_peak_bytes": 786432,
+   "observed": {
+    "units_produced": 21774,
+    "mean_first_item_s": 5.58
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "passed on",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.14279252650521812,
+   "wall_min_s": 0.13479030600137776,
+   "wall_max_s": 0.14564461600093637,
+   "wall_p95_s": null,
+   "cpu_s": 0.14178643389999995,
+   "python_peak_bytes": 121203,
+   "process_peak_bytes": 815104,
+   "observed": {
+    "units_produced": 14581,
+    "mean_first_item_s": 1.58
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "written again",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.0790796969959047,
+   "wall_min_s": 1.046547776000807,
+   "wall_max_s": 1.105825114005711,
+   "wall_p95_s": null,
+   "cpu_s": 1.0787890054999998,
+   "python_peak_bytes": 293716,
+   "process_peak_bytes": 1085440,
+   "observed": {
+    "units_produced": 107528,
+    "mean_first_item_s": 5.41
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "passed on",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.7367131840001093,
+   "wall_min_s": 0.725325007995707,
+   "wall_max_s": 0.770495138996921,
+   "wall_p95_s": null,
+   "cpu_s": 0.7411634940999999,
+   "python_peak_bytes": 283924,
+   "process_peak_bytes": 917504,
+   "observed": {
+    "units_produced": 74254,
+    "mean_first_item_s": 1.69
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "written again",
+   "size": "all_combined",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3329846010019537,
+   "wall_min_s": 0.3133837819987093,
+   "wall_max_s": 0.36812290800298797,
+   "wall_p95_s": null,
+   "cpu_s": 0.33453206800000074,
+   "python_peak_bytes": 169806,
+   "process_peak_bytes": 798720,
+   "observed": {
+    "units_produced": 36160,
+    "mean_first_item_s": 5.54
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "passed on",
+   "size": "all_combined",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3326707765045285,
+   "wall_min_s": 0.32289858700096374,
+   "wall_max_s": 0.36366791099862894,
+   "wall_p95_s": null,
+   "cpu_s": 0.33540157750000077,
+   "python_peak_bytes": 160374,
+   "process_peak_bytes": 716800,
+   "observed": {
+    "units_produced": 36160,
+    "mean_first_item_s": 5.54
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "seconds are simulated; the fake coordinator repeats a result word for word, a real one may rephrase it. 'all_combined' needs two steps each time, so nothing can be passed on",
+ "time_is_secondary": true
+}

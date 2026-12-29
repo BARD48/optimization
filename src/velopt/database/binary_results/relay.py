@@ -21,6 +21,7 @@ class Relay:
         #: Bytes the server has sent so far.
         self.received = 0
         self._target = target
+        self._closing = False
         self._sockets: list[socket.socket] = []
         self._threads: list[threading.Thread] = []
 
@@ -39,6 +40,9 @@ class Relay:
             try:
                 client, _ = listener.accept()
             except OSError:
+                return
+            if self._closing:
+                client.close()
                 return
             server = socket.create_connection(self._target, timeout=_PATIENCE)
             self._sockets += [client, server]
@@ -67,6 +71,10 @@ def counted(server: str) -> Iterator[Relay]:
     try:
         yield relay
     finally:
+        # On Linux, closing a socket does not wake a thread that waits in accept(). A call does.
+        relay._closing = True
+        with suppress(OSError):
+            socket.create_connection(listener.getsockname(), timeout=_PATIENCE).close()
         listener.close()
         for one in relay._sockets:
             with suppress(OSError):

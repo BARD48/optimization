@@ -1,0 +1,178 @@
+{
+ "technique": "documents.unexplained_ink",
+ "reference": "whole pages",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.2820000040724153e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "whole pages",
+   "size": "small",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03235952750037541,
+   "wall_min_s": 0.031162787665380165,
+   "wall_max_s": 0.037224194997785766,
+   "wall_p95_s": null,
+   "cpu_s": 0.032721122766666666,
+   "python_peak_bytes": 12492650,
+   "process_peak_bytes": 13725696,
+   "observed": {
+    "pages": 3,
+    "pixels_sent": 6011880
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "unexplained regions",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11339286450311192,
+   "wall_min_s": 0.10664602099859621,
+   "wall_max_s": 0.11966607900103554,
+   "wall_p95_s": null,
+   "cpu_s": 0.11322746749999994,
+   "python_peak_bytes": 6640242,
+   "process_peak_bytes": 10002432,
+   "observed": {
+    "pages": 3,
+    "pixels_sent": 1946800
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whole pages",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1037453370008734,
+   "wall_min_s": 0.10110680600337218,
+   "wall_max_s": 0.11923691600532038,
+   "wall_p95_s": null,
+   "cpu_s": 0.10663860429999987,
+   "python_peak_bytes": 12495442,
+   "process_peak_bytes": 13991936,
+   "observed": {
+    "pages": 10,
+    "pixels_sent": 20039600
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "unexplained regions",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2737242039984267,
+   "wall_min_s": 0.25584395899932133,
+   "wall_max_s": 0.295556179000414,
+   "wall_p95_s": null,
+   "cpu_s": 0.2780125744000001,
+   "python_peak_bytes": 6690378,
+   "process_peak_bytes": 10690560,
+   "observed": {
+    "pages": 10,
+    "pixels_sent": 3887448
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whole pages",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.29781186650143354,
+   "wall_min_s": 0.291308026004117,
+   "wall_max_s": 0.30782889099646127,
+   "wall_p95_s": null,
+   "cpu_s": 0.2991261433,
+   "python_peak_bytes": 12502450,
+   "process_peak_bytes": 13004800,
+   "observed": {
+    "pages": 30,
+    "pixels_sent": 60118800
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "unexplained regions",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.8590649439975095,
+   "wall_min_s": 0.8414225980013725,
+   "wall_max_s": 0.8738589509957819,
+   "wall_p95_s": null,
+   "cpu_s": 0.8599461588999999,
+   "python_peak_bytes": 6775930,
+   "process_peak_bytes": 9916416,
+   "observed": {
+    "pages": 30,
+    "pixels_sent": 11684736
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whole pages",
+   "size": "scans",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05301665099977981,
+   "wall_min_s": 0.05179893949753023,
+   "wall_max_s": 0.07544300150038907,
+   "wall_p95_s": null,
+   "cpu_s": 0.05514776674999879,
+   "python_peak_bytes": 12493626,
+   "process_peak_bytes": 13520896,
+   "observed": {
+    "pages": 5,
+    "pixels_sent": 10019800
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "unexplained regions",
+   "size": "scans",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3470565085008275,
+   "wall_min_s": 0.3404239779993077,
+   "wall_max_s": 0.3687934189947555,
+   "wall_p95_s": null,
+   "cpu_s": 0.34913834620000017,
+   "python_peak_bytes": 2432064,
+   "process_peak_bytes": 4431872,
+   "observed": {
+    "pages": 5,
+    "pixels_sent": 4828608
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the time is that of checking and rendering only; what the pixels cost at the reader is not in it. A scan has no text to take away: what is left out there is only empty paper, in many strips",
+ "time_is_secondary": true
+}

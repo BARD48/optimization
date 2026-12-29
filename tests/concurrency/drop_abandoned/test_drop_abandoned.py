@@ -79,15 +79,18 @@ def test_every_entry_is_either_taken_or_abandoned_under_load():
             with lock:
                 taken.append(item)
 
+    def put(item, **options):
+        for _ in range(10_000):  # the workers make room; a hard limit in case they do not
+            try:
+                return queue.put(item, **options)
+            except Full:
+                pause.wait(0.0005)
+        raise AssertionError("no room")
+
     def caller(start):
         pick = random.Random(start)
         for number in range(start, start + 500):
-            for _ in range(10_000):  # the workers make room; a hard limit in case they do not
-                try:
-                    ticket = queue.put(number)
-                    break
-                except Full:
-                    pause.wait(0.0005)
+            ticket = put(number)
             if pick.random() < 0.5 and queue.abandon(ticket):
                 with lock:
                     left.append(number)
@@ -98,7 +101,7 @@ def test_every_entry_is_either_taken_or_abandoned_under_load():
         for future in callers:
             future.result(LIMIT)
         for _ in workers:
-            queue.put(None, keep=True)
+            put(None, keep=True)
         for future in workers:
             future.result(LIMIT)
     assert sorted(taken + left) == list(range(2000))

@@ -222,7 +222,7 @@ def pytest_collected(output: str) -> list[str]:
     ``ValueError`` if there was an error while collecting, or the number of ids differs from the
     number that pytest states: a list that lacks a file would prove nothing.
     """
-    lines = output.strip().splitlines()
+    lines = _COLOUR.sub("", output).strip().splitlines()
     ids: list[str] = []
     for line in lines:
         if "::" not in line or line.startswith(("ERROR", "FAILED")):
@@ -235,6 +235,7 @@ def pytest_collected(output: str) -> list[str]:
     return ids
 
 
+_COLOUR = re.compile(r"\x1b\[[0-9;]*m")  # pytest colours its output for some build servers
 _OUTCOME = re.compile(
     r"^(?P<id>\S.*?::.*?) (?P<outcome>PASSED|FAILED|SKIPPED|XFAIL|XPASS|ERROR)"
     r"(?: \(.*\))?(?:\s+\[\s*\d+%\])?\s*$"
@@ -248,7 +249,7 @@ def pytest_report(part: int, output: str, exit_code: int) -> PartReport:
     because output of a test broke its line, is missing from the report, and the check says so.
     """
     outcomes: dict[str, str] = {}
-    for line in output.splitlines():
+    for line in _COLOUR.sub("", output).splitlines():
         found = _OUTCOME.match(line)
         if found:
             outcomes.setdefault(found["id"], found["outcome"])

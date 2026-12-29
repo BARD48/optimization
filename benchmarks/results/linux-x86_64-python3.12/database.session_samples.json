@@ -1,0 +1,178 @@
+{
+ "technique": "database.session_samples",
+ "reference": "totals",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6569999994331397e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "totals",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.25656808799976716,
+   "wall_min_s": 0.24531530999956885,
+   "wall_max_s": 0.27288845700240927,
+   "wall_p95_s": null,
+   "cpu_s": 0.01632344220000001,
+   "python_peak_bytes": 30912,
+   "process_peak_bytes": 16384,
+   "observed": {
+    "lock_waits_named": 0,
+    "open_transactions_named": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "samples",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2530768279975746,
+   "wall_min_s": 0.24865268099529203,
+   "wall_max_s": 0.2567961099994136,
+   "wall_p95_s": null,
+   "cpu_s": 0.029035694000000008,
+   "python_peak_bytes": 49020,
+   "process_peak_bytes": 344064,
+   "observed": {
+    "lock_waits_named": 1,
+    "open_transactions_named": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "totals",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.5591939244986861,
+   "wall_min_s": 0.549655114999041,
+   "wall_max_s": 0.5854248250034289,
+   "wall_p95_s": null,
+   "cpu_s": 0.017853489399999978,
+   "python_peak_bytes": 31479,
+   "process_peak_bytes": 483328,
+   "observed": {
+    "lock_waits_named": 0,
+    "open_transactions_named": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "samples",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.5532762969996838,
+   "wall_min_s": 0.5501808229964809,
+   "wall_max_s": 0.6018715070022154,
+   "wall_p95_s": null,
+   "cpu_s": 0.042015591000000074,
+   "python_peak_bytes": 48778,
+   "process_peak_bytes": 385024,
+   "observed": {
+    "lock_waits_named": 1,
+    "open_transactions_named": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "totals",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.0538221205024456,
+   "wall_min_s": 1.0511714169988409,
+   "wall_max_s": 1.0748374230024638,
+   "wall_p95_s": null,
+   "cpu_s": 0.016939191200000047,
+   "python_peak_bytes": 31479,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "lock_waits_named": 0,
+    "open_transactions_named": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "samples",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.053670350498578,
+   "wall_min_s": 1.0474432050032192,
+   "wall_max_s": 1.0703790839979774,
+   "wall_p95_s": null,
+   "cpu_s": 0.05818625229999994,
+   "python_peak_bytes": 48436,
+   "process_peak_bytes": 475136,
+   "observed": {
+    "lock_waits_named": 1,
+    "open_transactions_named": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "totals",
+   "size": "brief",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04752061950057396,
+   "wall_min_s": 0.046101334501145175,
+   "wall_max_s": 0.06921858699934091,
+   "wall_p95_s": null,
+   "cpu_s": 0.012826309150000048,
+   "python_peak_bytes": 31319,
+   "process_peak_bytes": 0,
+   "observed": {
+    "lock_waits_named": 0,
+    "open_transactions_named": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "samples",
+   "size": "brief",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05028377999951772,
+   "wall_min_s": 0.04801034799675108,
+   "wall_max_s": 0.06160759700287599,
+   "wall_p95_s": null,
+   "cpu_s": 0.019644216900000046,
+   "python_peak_bytes": 45468,
+   "process_peak_bytes": 126976,
+   "observed": {
+    "lock_waits_named": 1,
+    "open_transactions_named": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the question is what each view can name, not which is faster",
+ "time_is_secondary": true
+}

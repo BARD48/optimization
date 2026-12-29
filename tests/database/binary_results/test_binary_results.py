@@ -1,4 +1,5 @@
 import random
+import time
 
 import pytest
 
@@ -108,3 +109,12 @@ def test_the_server_sends_half_as_much(place):
             assert rows == [(b"\xab" * size,)]
     text, binary = received
     assert 2 * size < text < 2 * size + 200 and size < binary < size + 200
+
+
+def test_the_relay_ends_at_once_with_and_without_connections(place):
+    began = time.monotonic()
+    for connections in (0, 2):
+        with counted(place.dsn) as relay:
+            for _ in range(connections):
+                psycopg.connect(relay.dsn).close()
+    assert time.monotonic() - began < 20  # its patience with a thread that hangs is a minute

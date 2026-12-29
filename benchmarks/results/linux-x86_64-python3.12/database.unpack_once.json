@@ -1,0 +1,170 @@
+{
+ "technique": "database.unpack_once",
+ "reference": "every term",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8370000001155518e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "every term",
+   "size": "small",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03130049200020342,
+   "wall_min_s": 0.029210323334458128,
+   "wall_max_s": 0.03331919199990807,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013212416333333347,
+   "python_peak_bytes": 15670,
+   "process_peak_bytes": 385024,
+   "observed": {
+    "long_value_pages": 912
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one copy",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012006909812043887,
+   "wall_min_s": 0.011102764375209517,
+   "wall_max_s": 0.01909460062506696,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010229895000000004,
+   "python_peak_bytes": 15708,
+   "process_peak_bytes": 118784,
+   "observed": {
+    "long_value_pages": 114
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every term",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1077653630018176,
+   "wall_min_s": 0.09922435299813515,
+   "wall_max_s": 0.11273857799824327,
+   "wall_p95_s": null,
+   "cpu_s": 0.001395047100000002,
+   "python_peak_bytes": 39586,
+   "process_peak_bytes": 110592,
+   "observed": {
+    "long_value_pages": 3016
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one copy",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02324334387503768,
+   "wall_min_s": 0.02069981825115974,
+   "wall_max_s": 0.03496947074927448,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012319756250000007,
+   "python_peak_bytes": 39624,
+   "process_peak_bytes": 225280,
+   "observed": {
+    "long_value_pages": 377
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every term",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.26912467800138984,
+   "wall_min_s": 0.2578419670026051,
+   "wall_max_s": 0.2962241420027567,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015325684000000006,
+   "python_peak_bytes": 63586,
+   "process_peak_bytes": 0,
+   "observed": {
+    "long_value_pages": 9584
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one copy",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05094662500232516,
+   "wall_min_s": 0.04859775049771997,
+   "wall_max_s": 0.056730323001829674,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013059737500000167,
+   "python_peak_bytes": 63624,
+   "process_peak_bytes": 438272,
+   "observed": {
+    "long_value_pages": 1198
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every term",
+   "size": "short values",
+   "samples": 10,
+   "loops": 14,
+   "wall_median_s": 0.007485551428544568,
+   "wall_min_s": 0.007275820642722205,
+   "wall_max_s": 0.008986597571492894,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010373313857142844,
+   "python_peak_bytes": 63558,
+   "process_peak_bytes": 0,
+   "observed": {
+    "long_value_pages": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one copy",
+   "size": "short values",
+   "samples": 10,
+   "loops": 14,
+   "wall_median_s": 0.007683884250062485,
+   "wall_min_s": 0.007403999857030742,
+   "wall_max_s": 0.010746571214570264,
+   "wall_p95_s": null,
+   "cpu_s": 0.001155629935714288,
+   "python_peak_bytes": 63596,
+   "process_peak_bytes": 90112,
+   "observed": {
+    "long_value_pages": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "8 terms from one object, for a quarter of the rows",
+ "time_is_secondary": false
+}

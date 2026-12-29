@@ -1,0 +1,146 @@
+{
+ "technique": "reliability.growing_reservations",
+ "reference": "worst case up front",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.584999999693082e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "worst case up front",
+   "size": "small",
+   "samples": 10,
+   "loops": 225,
+   "wall_median_s": 0.0004782664933332449,
+   "wall_min_s": 0.00045408926664903344,
+   "wall_max_s": 0.0005675163822080422,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004830649471111111,
+   "python_peak_bytes": 201089,
+   "process_peak_bytes": 495616,
+   "observed": {
+    "most_jobs_at_once": 4,
+    "turns": 27,
+    "peak_share_of_memory": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "growing",
+   "size": "small",
+   "samples": 10,
+   "loops": 207,
+   "wall_median_s": 0.0004795608768022534,
+   "wall_min_s": 0.0004604468695765388,
+   "wall_max_s": 0.0005852601787295858,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004884124,
+   "python_peak_bytes": 416342,
+   "process_peak_bytes": 544768,
+   "observed": {
+    "most_jobs_at_once": 20,
+    "turns": 6,
+    "peak_share_of_memory": 0.35791778564453125
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "worst case up front",
+   "size": "medium",
+   "samples": 10,
+   "loops": 43,
+   "wall_median_s": 0.002130987953467749,
+   "wall_min_s": 0.0018488101627025212,
+   "wall_max_s": 0.0029081438370604003,
+   "wall_p95_s": null,
+   "cpu_s": 0.0021272058209302353,
+   "python_peak_bytes": 364767,
+   "process_peak_bytes": 843776,
+   "observed": {
+    "most_jobs_at_once": 4,
+    "turns": 121,
+    "peak_share_of_memory": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "growing",
+   "size": "medium",
+   "samples": 10,
+   "loops": 25,
+   "wall_median_s": 0.004426691160042537,
+   "wall_min_s": 0.0040800428800866935,
+   "wall_max_s": 0.004682132079906296,
+   "wall_p95_s": null,
+   "cpu_s": 0.004383970376,
+   "python_peak_bytes": 1146595,
+   "process_peak_bytes": 1642496,
+   "observed": {
+    "most_jobs_at_once": 92,
+    "turns": 190,
+    "peak_share_of_memory": 0.7829046249389648
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "worst case up front",
+   "size": "large",
+   "samples": 10,
+   "loops": 39,
+   "wall_median_s": 0.002559502948712086,
+   "wall_min_s": 0.002452394769091207,
+   "wall_max_s": 0.002838841794866125,
+   "wall_p95_s": null,
+   "cpu_s": 0.0025972475384615354,
+   "python_peak_bytes": 1283476,
+   "process_peak_bytes": 1720320,
+   "observed": {
+    "most_jobs_at_once": 4,
+    "turns": 124,
+    "peak_share_of_memory": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "growing",
+   "size": "large",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.005829738562397324,
+   "wall_min_s": 0.005567585187691293,
+   "wall_max_s": 0.006080966250010533,
+   "wall_p95_s": null,
+   "cpu_s": 0.005827342743750003,
+   "python_peak_bytes": 1307087,
+   "process_peak_bytes": 1724416,
+   "observed": {
+    "most_jobs_at_once": 12,
+    "turns": 481,
+    "peak_share_of_memory": 0.9375
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "turns are rounds of the event loop; many jobs that start together fill the budget and then move one by one, so more turns than worst case mean that it does not pay",
+ "time_is_secondary": true
+}

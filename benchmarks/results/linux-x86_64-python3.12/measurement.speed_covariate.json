@@ -1,0 +1,146 @@
+{
+ "technique": "measurement.speed_covariate",
+ "reference": "drop drifted runs",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4450000005439279e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "drop drifted runs",
+   "size": "small",
+   "samples": 10,
+   "loops": 2887,
+   "wall_median_s": 3.73298463800433e-05,
+   "wall_min_s": 3.339954762873851e-05,
+   "wall_max_s": 3.853247523265299e-05,
+   "wall_p95_s": null,
+   "cpu_s": 3.687503346033947e-05,
+   "python_peak_bytes": 4504,
+   "process_peak_bytes": 0,
+   "observed": {
+    "answered": 5,
+    "of": 5,
+    "mean_error_pct": 1.86
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "speed as covariate",
+   "size": "small",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.006369907941167613,
+   "wall_min_s": 0.005949402117574423,
+   "wall_max_s": 0.00795741929409012,
+   "wall_p95_s": null,
+   "cpu_s": 0.006480603211764705,
+   "python_peak_bytes": 14968,
+   "process_peak_bytes": 65536,
+   "observed": {
+    "answered": 5,
+    "of": 5,
+    "mean_error_pct": 0.22
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "drop drifted runs",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1387,
+   "wall_median_s": 7.211439870111158e-05,
+   "wall_min_s": 6.518563663037379e-05,
+   "wall_max_s": 7.721682696318033e-05,
+   "wall_p95_s": null,
+   "cpu_s": 7.125414780100933e-05,
+   "python_peak_bytes": 5216,
+   "process_peak_bytes": 61440,
+   "observed": {
+    "answered": 9,
+    "of": 10,
+    "mean_error_pct": 2.08
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "speed as covariate",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012726363625006343,
+   "wall_min_s": 0.011503918250127754,
+   "wall_max_s": 0.014500420124932134,
+   "wall_p95_s": null,
+   "cpu_s": 0.012866744900000015,
+   "python_peak_bytes": 17240,
+   "process_peak_bytes": 176128,
+   "observed": {
+    "answered": 10,
+    "of": 10,
+    "mean_error_pct": 0.59
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "drop drifted runs",
+   "size": "large",
+   "samples": 10,
+   "loops": 741,
+   "wall_median_s": 0.00013080443117527044,
+   "wall_min_s": 0.00012127834952295935,
+   "wall_max_s": 0.000137647852899699,
+   "wall_p95_s": null,
+   "cpu_s": 0.000130488866531714,
+   "python_peak_bytes": 6176,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "answered": 2,
+    "of": 20,
+    "mean_error_pct": 4.23
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "speed as covariate",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02473502387510962,
+   "wall_min_s": 0.02279139749953174,
+   "wall_max_s": 0.025701656501041725,
+   "wall_p95_s": null,
+   "cpu_s": 0.024318186600000003,
+   "python_peak_bytes": 21712,
+   "process_peak_bytes": 110592,
+   "observed": {
+    "answered": 20,
+    "of": 20,
+    "mean_error_pct": 0.99
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the truth is 1; small has a steady machine; -1 means that nothing was answered",
+ "time_is_secondary": true
+}

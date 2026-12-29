@@ -147,7 +147,8 @@ def test_a_collection_with_errors_or_missing_lines_is_refused():
             pytest_collected(bad)
 
 
-def test_a_real_run_in_parts(tmp_path):
+@pytest.mark.parametrize("colour", ["yes", "no"])  # some build servers ask for colours
+def test_a_real_run_in_parts(tmp_path, colour):
     (tmp_path / "pytest.ini").write_text("[pytest]\n")
     (tmp_path / "test_a.py").write_text(
         "import pytest\n"
@@ -160,10 +161,15 @@ def test_a_real_run_in_parts(tmp_path):
     (tmp_path / "test_b.py").write_text("def test_b(): pass\n")
 
     def run(*arguments):
-        command = [sys.executable, "-B", "-m", "pytest", "-p", "no:cacheprovider", *arguments]
+        command = [sys.executable, "-B", "-m", "pytest", "-p", "no:cacheprovider"]
         environment = {**os.environ, "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"}
         return subprocess.run(
-            command, cwd=tmp_path, env=environment, capture_output=True, text=True, timeout=60
+            [*command, f"--color={colour}", *arguments],
+            cwd=tmp_path,
+            env=environment,
+            capture_output=True,
+            text=True,
+            timeout=60,
         )
 
     items = pytest_collected(run("--collect-only", "-q").stdout)

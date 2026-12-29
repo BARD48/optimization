@@ -1,0 +1,170 @@
+{
+ "technique": "documents.substring_similarity",
+ "reference": "the matcher",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.2449999999830652e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "the matcher",
+   "size": "small",
+   "samples": 10,
+   "loops": 31,
+   "wall_median_s": 0.0029912530161738922,
+   "wall_min_s": 0.002928164258088556,
+   "wall_max_s": 0.003118444193528229,
+   "wall_p95_s": null,
+   "cpu_s": 0.002989445493548387,
+   "python_peak_bytes": 14780,
+   "process_peak_bytes": 147456,
+   "observed": {
+    "pairs": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "substring search",
+   "size": "small",
+   "samples": 10,
+   "loops": 1327,
+   "wall_median_s": 7.097651695223074e-05,
+   "wall_min_s": 6.192894046503303e-05,
+   "wall_max_s": 7.330825169717776e-05,
+   "wall_p95_s": null,
+   "cpu_s": 6.986256887716655e-05,
+   "python_peak_bytes": 1888,
+   "process_peak_bytes": 176128,
+   "observed": {
+    "pairs": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the matcher",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.14499421050277306,
+   "wall_min_s": 0.13444878099835478,
+   "wall_max_s": 0.154253045002406,
+   "wall_p95_s": null,
+   "cpu_s": 0.1445527328000001,
+   "python_peak_bytes": 76204,
+   "process_peak_bytes": 204800,
+   "observed": {
+    "pairs": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "substring search",
+   "size": "medium",
+   "samples": 10,
+   "loops": 77,
+   "wall_median_s": 0.001329574597430228,
+   "wall_min_s": 0.0011661578311476033,
+   "wall_max_s": 0.0014242382467627621,
+   "wall_p95_s": null,
+   "cpu_s": 0.001313656388311689,
+   "python_peak_bytes": 5232,
+   "process_peak_bytes": 86016,
+   "observed": {
+    "pairs": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the matcher",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.0236680264970346,
+   "wall_min_s": 0.9532218340027612,
+   "wall_max_s": 1.0416641629999503,
+   "wall_p95_s": null,
+   "cpu_s": 1.0109334720999998,
+   "python_peak_bytes": 151724,
+   "process_peak_bytes": 339968,
+   "observed": {
+    "pairs": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "substring search",
+   "size": "large",
+   "samples": 10,
+   "loops": 19,
+   "wall_median_s": 0.005119176552781076,
+   "wall_min_s": 0.004712751105360344,
+   "wall_max_s": 0.005204637578955092,
+   "wall_p95_s": null,
+   "cpu_s": 0.005045410326315769,
+   "python_peak_bytes": 9332,
+   "process_peak_bytes": 139264,
+   "observed": {
+    "pairs": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the matcher",
+   "size": "unrelated",
+   "samples": 10,
+   "loops": 30,
+   "wall_median_s": 0.0034392674834331652,
+   "wall_min_s": 0.0030385144998338848,
+   "wall_max_s": 0.0043379450333304705,
+   "wall_p95_s": null,
+   "cpu_s": 0.0034508834666666507,
+   "python_peak_bytes": 728132,
+   "process_peak_bytes": 819200,
+   "observed": {
+    "pairs": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "substring search",
+   "size": "unrelated",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.007823052269556614,
+   "wall_min_s": 0.007131134076469327,
+   "wall_max_s": 0.007878358769140994,
+   "wall_p95_s": null,
+   "cpu_s": 0.00773220646153841,
+   "python_peak_bytes": 1168,
+   "process_peak_bytes": 0,
+   "observed": {
+    "pairs": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the gain grows with length and likeness; texts with no character in common (unrelated) are slower than with the matcher",
+ "time_is_secondary": false
+}

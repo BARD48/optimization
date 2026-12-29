@@ -1,0 +1,186 @@
+{
+ "technique": "reliability.closed_preparation",
+ "reference": "start over",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3909999996286615e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "start over",
+   "size": "small",
+   "samples": 10,
+   "loops": 66,
+   "wall_median_s": 0.001528914356061829,
+   "wall_min_s": 0.0014399859696409708,
+   "wall_max_s": 0.0016855877273139247,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015520762575757573,
+   "python_peak_bytes": 16973,
+   "process_peak_bytes": 655360,
+   "observed": {
+    "words_produced": 551,
+    "plan_words_kept": 0,
+    "words_read_again": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "close and continue",
+   "size": "small",
+   "samples": 10,
+   "loops": 67,
+   "wall_median_s": 0.0015638012164480874,
+   "wall_min_s": 0.0014931297760696581,
+   "wall_max_s": 0.001711562402944303,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015729692805970146,
+   "python_peak_bytes": 15763,
+   "process_peak_bytes": 630784,
+   "observed": {
+    "words_produced": 551,
+    "plan_words_kept": 236,
+    "words_read_again": 244
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "start over",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013155760285631653,
+   "wall_min_s": 0.011824726286119715,
+   "wall_max_s": 0.014006298428284936,
+   "wall_p95_s": null,
+   "cpu_s": 0.013097287914285743,
+   "python_peak_bytes": 43227,
+   "process_peak_bytes": 548864,
+   "observed": {
+    "words_produced": 5113,
+    "plan_words_kept": 0,
+    "words_read_again": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "close and continue",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013021684071385868,
+   "wall_min_s": 0.011657520285682819,
+   "wall_max_s": 0.013840429285275084,
+   "wall_p95_s": null,
+   "cpu_s": 0.012955650599999988,
+   "python_peak_bytes": 43361,
+   "process_peak_bytes": 536576,
+   "observed": {
+    "words_produced": 5113,
+    "plan_words_kept": 1475,
+    "words_read_again": 1525
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "start over",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06493371374926937,
+   "wall_min_s": 0.06035803800114081,
+   "wall_max_s": 0.06761511749937199,
+   "wall_p95_s": null,
+   "cpu_s": 0.06449800930000005,
+   "python_peak_bytes": 90778,
+   "process_peak_bytes": 684032,
+   "observed": {
+    "words_produced": 25470,
+    "plan_words_kept": 0,
+    "words_read_again": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "close and continue",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06280015500306035,
+   "wall_min_s": 0.056539170000178274,
+   "wall_max_s": 0.06727188899822067,
+   "wall_p95_s": null,
+   "cpu_s": 0.06194157210000002,
+   "python_peak_bytes": 90946,
+   "process_peak_bytes": 786432,
+   "observed": {
+    "words_produced": 25470,
+    "plan_words_kept": 5841,
+    "words_read_again": 6039
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "start over",
+   "size": "never_too_long",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.011004634833726514,
+   "wall_min_s": 0.010136211111481922,
+   "wall_max_s": 0.013316412666527968,
+   "wall_p95_s": null,
+   "cpu_s": 0.011165825066666694,
+   "python_peak_bytes": 43290,
+   "process_peak_bytes": 581632,
+   "observed": {
+    "words_produced": 4190,
+    "plan_words_kept": 0,
+    "words_read_again": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "close and continue",
+   "size": "never_too_long",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.01073639333319281,
+   "wall_min_s": 0.009697075000278547,
+   "wall_max_s": 0.011256719888478983,
+   "wall_p95_s": null,
+   "cpu_s": 0.010581684288888856,
+   "python_peak_bytes": 43450,
+   "process_peak_bytes": 516096,
+   "observed": {
+    "words_produced": 4190,
+    "plan_words_kept": 0,
+    "words_read_again": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the fake answer does not depend on the preparation, so the output words are the same; what differs is whether the second call has the preparation, which it has to read",
+ "time_is_secondary": true
+}

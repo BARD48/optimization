@@ -1,0 +1,134 @@
+{
+ "technique": "measurement.probe_ladder",
+ "reference": "one rung after the other",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6099999999852344e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one rung after the other",
+   "size": "small",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.0109271888888745,
+   "wall_min_s": 0.010562855000090268,
+   "wall_max_s": 0.011607892666587658,
+   "wall_p95_s": null,
+   "cpu_s": 0.010977957855555559,
+   "python_peak_bytes": 13252,
+   "process_peak_bytes": 249856,
+   "observed": {
+    "worst_step_error_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "interleaved ladder",
+   "size": "small",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.016343687416641238,
+   "wall_min_s": 0.01565282450004209,
+   "wall_max_s": 0.017173235333757475,
+   "wall_p95_s": null,
+   "cpu_s": 0.016315332900000003,
+   "python_peak_bytes": 34889,
+   "process_peak_bytes": 544768,
+   "observed": {
+    "worst_step_error_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one rung after the other",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.010829192666682905,
+   "wall_min_s": 0.010398106221853394,
+   "wall_max_s": 0.011254533666942734,
+   "wall_p95_s": null,
+   "cpu_s": 0.010791650433333331,
+   "python_peak_bytes": 13252,
+   "process_peak_bytes": 286720,
+   "observed": {
+    "worst_step_error_pct": 10.8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "interleaved ladder",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.017127190500104916,
+   "wall_min_s": 0.01626216766696113,
+   "wall_max_s": 0.020359461500144487,
+   "wall_p95_s": null,
+   "cpu_s": 0.017349942750000028,
+   "python_peak_bytes": 34889,
+   "process_peak_bytes": 348160,
+   "observed": {
+    "worst_step_error_pct": 1.6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one rung after the other",
+   "size": "large",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.010744137499892127,
+   "wall_min_s": 0.01041711511142138,
+   "wall_max_s": 0.011042191000241373,
+   "wall_p95_s": null,
+   "cpu_s": 0.010709704666666653,
+   "python_peak_bytes": 13252,
+   "process_peak_bytes": 380928,
+   "observed": {
+    "worst_step_error_pct": 54.7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "interleaved ladder",
+   "size": "large",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.01689298808317593,
+   "wall_min_s": 0.01601964050011399,
+   "wall_max_s": 0.019684751166399412,
+   "wall_p95_s": null,
+   "cpu_s": 0.017323296083333325,
+   "python_peak_bytes": 34889,
+   "process_peak_bytes": 380928,
+   "observed": {
+    "worst_step_error_pct": 8.1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "worst_step_error_pct: the step that is furthest from the delay of the idle service; under drift the interleaved steps grow too, but all alike",
+ "time_is_secondary": true
+}

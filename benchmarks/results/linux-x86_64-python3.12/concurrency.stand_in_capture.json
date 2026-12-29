@@ -1,0 +1,186 @@
+{
+ "technique": "concurrency.stand_in_capture",
+ "reference": "wait for loading",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3560000002854622e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "wait for loading",
+   "size": "small",
+   "samples": 10,
+   "loops": 117,
+   "wall_median_s": 0.0008144797094036431,
+   "wall_min_s": 0.0007424604102400028,
+   "wall_max_s": 0.0010211090513123956,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008318038846153847,
+   "python_peak_bytes": 40780,
+   "process_peak_bytes": 675840,
+   "observed": {
+    "first_result_s": 8.100000000000023,
+    "mean_wait_s": 4.300000000000045,
+    "light_results": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "light stand-in",
+   "size": "small",
+   "samples": 10,
+   "loops": 109,
+   "wall_median_s": 0.0007564979403785968,
+   "wall_min_s": 0.0007032183486377658,
+   "wall_max_s": 0.00081262559638788,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007510955357798164,
+   "python_peak_bytes": 20708,
+   "process_peak_bytes": 462848,
+   "observed": {
+    "first_result_s": 0.39999999999997726,
+    "mean_wait_s": 0.33999999999998637,
+    "light_results": 16
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait for loading",
+   "size": "medium",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.006626562352989019,
+   "wall_min_s": 0.005954877235019333,
+   "wall_max_s": 0.006814459352908135,
+   "wall_p95_s": null,
+   "cpu_s": 0.00655820855882353,
+   "python_peak_bytes": 218424,
+   "process_peak_bytes": 716800,
+   "observed": {
+    "first_result_s": 30.09999999999991,
+    "mean_wait_s": 5.799999999998886,
+    "light_results": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "light stand-in",
+   "size": "medium",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.006187808323696064,
+   "wall_min_s": 0.005687864059034516,
+   "wall_max_s": 0.006674178058935521,
+   "wall_p95_s": null,
+   "cpu_s": 0.006133483735294129,
+   "python_peak_bytes": 85988,
+   "process_peak_bytes": 655360,
+   "observed": {
+    "first_result_s": 0.39999999999997726,
+    "mean_wait_s": 0.18999999999993633,
+    "light_results": 60
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait for loading",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06460751525082742,
+   "wall_min_s": 0.05972347149872803,
+   "wall_max_s": 0.06624571949942037,
+   "wall_p95_s": null,
+   "cpu_s": 0.06371163170000008,
+   "python_peak_bytes": 2137092,
+   "process_peak_bytes": 3203072,
+   "observed": {
+    "first_result_s": 60.09999999999991,
+    "mean_wait_s": 2.3649999999994997,
+    "light_results": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "light stand-in",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05970165224971424,
+   "wall_min_s": 0.0557616264995886,
+   "wall_max_s": 0.06431840549703338,
+   "wall_p95_s": null,
+   "cpu_s": 0.06011514589999996,
+   "python_peak_bytes": 762692,
+   "process_peak_bytes": 1228800,
+   "observed": {
+    "first_result_s": 0.39999999999997726,
+    "mean_wait_s": 0.11799999999991724,
+    "light_results": 120
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait for loading",
+   "size": "loads at once",
+   "samples": 10,
+   "loops": 129,
+   "wall_median_s": 0.0007346578837426961,
+   "wall_min_s": 0.0006907733798351016,
+   "wall_max_s": 0.0007983669302473206,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007414668945736408,
+   "python_peak_bytes": 34976,
+   "process_peak_bytes": 409600,
+   "observed": {
+    "first_result_s": 0.14999999999997726,
+    "mean_wait_s": 0.10250000000002046,
+    "light_results": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "light stand-in",
+   "size": "loads at once",
+   "samples": 10,
+   "loops": 124,
+   "wall_median_s": 0.0007649690161352121,
+   "wall_min_s": 0.0007051535967841647,
+   "wall_max_s": 0.0007982985564247487,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007591645346774195,
+   "python_peak_bytes": 21180,
+   "process_peak_bytes": 499712,
+   "observed": {
+    "first_result_s": 0.39999999999997726,
+    "mean_wait_s": 0.11500000000002046,
+    "light_results": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "virtual seconds from the arrival of a unit to its result; light results are rougher",
+ "time_is_secondary": true
+}

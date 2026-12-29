@@ -33,8 +33,8 @@ def _far_repeats(size: int) -> Case:
     return _case(data, [_BEST_FIRST[1], _BEST_FIRST[0], _BEST_FIRST[2]])
 
 
-def _with(find: Callable[..., Any]) -> Callable[[Case], tuple[int, bytes]]:
-    return lambda case: tuple(find([compressed(new, case[0]) for new in case[1]]))  # type: ignore[return-value]
+def _with(find: Callable[..., optimized.Smallest]) -> Callable[[Case], optimized.Smallest]:
+    return lambda case: find([compressed(new, case[0]) for new in case[1]])
 
 
 SUITE = Suite(
@@ -51,6 +51,6 @@ SUITE = Suite(
         "far_repeats": lambda: _far_repeats(100_000),
         "noise": lambda: _case(random.Random(2).randbytes(400_000)),
     },
-    observe=lambda found: {"winner": found[0], "output_bytes": len(found[1])},
+    observe=lambda found: {"winner": found.index, "output_bytes": len(found.data)},
     notes="'best_last' has the worst order; in 'noise' all ways end near the same size",
 )
