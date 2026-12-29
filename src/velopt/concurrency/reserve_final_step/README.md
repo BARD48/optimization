@@ -98,6 +98,11 @@ O(1).
 
 ## Limitations
 
+- If parallel branches share a budget of units that are only known after a call, reserve the worst
+  case (the input plus the largest allowed output) before each call, lower the call's own ceiling to
+  what is left, and give nothing back for a failed attempt that may have been charged. Cap the total
+  time slept between retries too. This module counts calls and seconds only and does none of that
+  for you.
 - `BudgetSpent` leaves `run` only if the closing step needs more than there is.
 - Another error of `work`, and a cancellation of the caller, are passed on, and `close` does not
   run. Its own errors are passed on too, and it is not repeated.

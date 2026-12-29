@@ -86,6 +86,9 @@ O(n).
 
 - **Costs are only comparable for the same work.** Give each run the same operations and a warm-up
   that is not counted.
+- A page of the file cache is charged to the memory group that read it first. A later run under
+  another limit can use such pages without paying for them, and looks as if it fitted. Start every
+  limit with the cache cold, or bring it to the same warm state from inside its own group.
 - The accepted costs are absolute, per operation, and above those at the largest limit. The defaults
   suit operations of some milliseconds; choose your own for others.
 - The true knee lies between `too_small` and `limit`. Test limits in between to narrow it down.

@@ -70,7 +70,8 @@ One page at a time in both variants, if you consume the pages one at a time.
 ## Limitations
 
 - **A picture on a page with enough text is not noticed.** If diagrams or photographs matter, render
-  those pages as well.
+  those pages as well, or see
+  `documents.unexplained_ink`, which looks for what the text layer does not explain.
 - The check says that text is there and readable, not that it is right. Many scans carry a text layer
   from an earlier recognition, with all its mistakes, and pass.
 - Invisible joining signs count as unreadable. Text in scripts that use very many of them may be

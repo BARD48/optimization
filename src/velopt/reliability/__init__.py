@@ -31,6 +31,10 @@ if TYPE_CHECKING:
     from velopt.reliability.changed_retry import KeptResult as KeptResult
     from velopt.reliability.changed_retry import retry_with_change as retry_with_change
     from velopt.reliability.changed_retry import retry_with_change_async as retry_with_change_async
+    from velopt.reliability.closed_preparation import PhaseCall as PhaseCall
+    from velopt.reliability.closed_preparation import PreparationOverrun as PreparationOverrun
+    from velopt.reliability.closed_preparation import PreparationReport as PreparationReport
+    from velopt.reliability.closed_preparation import close_preparation as close_preparation
     from velopt.reliability.compatible_rollout import SchemaGate as SchemaGate
     from velopt.reliability.compatible_rollout import SchemaTooOld as SchemaTooOld
     from velopt.reliability.compatible_rollout import SchemaUnknown as SchemaUnknown
@@ -97,6 +101,10 @@ if TYPE_CHECKING:
     from velopt.reliability.graceful_shutdown import ShutdownReport as ShutdownReport
     from velopt.reliability.graceful_shutdown import StepReport as StepReport
     from velopt.reliability.graceful_shutdown import Stopping as Stopping
+    from velopt.reliability.growing_reservations import BudgetTimeout as BudgetTimeout
+    from velopt.reliability.growing_reservations import GrowingBudget as GrowingBudget
+    from velopt.reliability.growing_reservations import GrowingJob as GrowingJob
+    from velopt.reliability.growing_reservations import JobTooLarge as JobTooLarge
     from velopt.reliability.guarded_slots import Lease as Lease
     from velopt.reliability.guarded_slots import NotAcquired as NotAcquired
     from velopt.reliability.guarded_slots import leased as leased
@@ -237,6 +245,17 @@ if TYPE_CHECKING:
     from velopt.reliability.size_prediction import bounded_power as bounded_power
     from velopt.reliability.stable_spread import next_run as next_run
     from velopt.reliability.stable_spread import spread_offset as spread_offset
+    from velopt.reliability.stated_coverage import Figure as Figure
+    from velopt.reliability.stated_coverage import Measured as Measured
+    from velopt.reliability.stated_coverage import Period as Period
+    from velopt.reliability.stated_coverage import Source as Source
+    from velopt.reliability.stated_coverage import Unavailable as Unavailable
+    from velopt.reliability.stated_coverage import combine as combine
+    from velopt.reliability.stated_coverage import common_period as common_period
+    from velopt.reliability.stated_coverage import from_record as from_record
+    from velopt.reliability.stated_coverage import measure as measure
+    from velopt.reliability.stated_coverage import render as render
+    from velopt.reliability.stated_coverage import to_record as to_record
     from velopt.reliability.supervised_loops import LoopState as LoopState
     from velopt.reliability.supervised_loops import Supervisor as Supervisor
     from velopt.reliability.unreferenced_sweep import ObjectStore as ObjectStore
@@ -511,5 +530,24 @@ __getattr__, __dir__, __all__ = exports(
         "LedgerTotal": "outcome_ledger",
         "OutcomeLedger": "outcome_ledger",
         "StillRunning": "outcome_ledger",
+        "PhaseCall": "closed_preparation",
+        "PreparationOverrun": "closed_preparation",
+        "PreparationReport": "closed_preparation",
+        "close_preparation": "closed_preparation",
+        "Figure": "stated_coverage",
+        "Measured": "stated_coverage",
+        "Period": "stated_coverage",
+        "Source": "stated_coverage",
+        "Unavailable": "stated_coverage",
+        "combine": "stated_coverage",
+        "common_period": "stated_coverage",
+        "from_record": "stated_coverage",
+        "measure": "stated_coverage",
+        "render": "stated_coverage",
+        "to_record": "stated_coverage",
+        "BudgetTimeout": "growing_reservations",
+        "GrowingBudget": "growing_reservations",
+        "GrowingJob": "growing_reservations",
+        "JobTooLarge": "growing_reservations",
     },
 )

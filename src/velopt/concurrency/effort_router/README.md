@@ -97,6 +97,9 @@ O(1) for a choice, O(examples) for the calibration.
   requests change.
 - If the light result can be checked after the fact, `concurrency.race_cheap_path` or
   `concurrency.judge_cascade` need no prediction.
+- A separate routing call can be saved where the first model call must choose a tool anyway: make
+  "answer now" one of the tools and let it carry the answer. An easy request is then done after
+  that one call. `choose_effort` is not needed for this.
 
 ## Limitations
 

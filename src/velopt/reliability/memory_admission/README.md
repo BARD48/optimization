@@ -95,6 +95,9 @@ O(n) for n waiting jobs.
   negative amounts; `RuntimeError` when a reservation is entered twice.
 - Threads and event loops can use one budget at the same time. `with` blocks its thread, so inside
   a coroutine use `async with`. Several processes each need a budget of their own.
+- If the size is learned only while the input is read,
+  [growing_reservations](../growing_reservations/README.md) lets jobs wait for more without a
+  deadlock, at the price of a bound above the budget.
 
 ## Tests
 

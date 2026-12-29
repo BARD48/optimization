@@ -89,6 +89,9 @@ O(keys with requests under way).
 - Refusals cause retries. If clients ignore the hint and come back at once, the refusals themselves
   become load.
 - A legitimate burst, such as a page with many images, needs a limit that is large enough for it.
+- If the key names a remote destination, give its place back while a claimed item does slow local
+  work: end the `with` block around the remote call only. Another call needs a new place, which
+  can be refused.
 
 ## Limitations
 

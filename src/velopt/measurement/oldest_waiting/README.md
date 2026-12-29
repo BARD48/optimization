@@ -86,6 +86,9 @@ O(n) for n waiting items. An `OrderedDict` needs about twice the memory of a dic
 - An item that is never removed becomes the oldest and stays it. Remove it in a `finally`.
 - `ValueError` if a key is waiting already. Removing an unknown key returns `None`.
 - Safe for threads and for tasks.
+- Work that waits out the delay before a retry cannot run yet, and its age would look like a stuck
+  queue. Count it apart: `add` it to the queue of work that could run when its delay is over, and keep
+  delayed work in a second `OldestWaiting`.
 
 ## Tests
 

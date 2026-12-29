@@ -84,6 +84,8 @@ One page.
 - The first pages cost the same both ways, or a little more with cursors, which have to be written
   and read.
 - Without an index on the order and the key, every page sorts the table, as `OFFSET` does.
+- For one list over several tables or services that no query can join, `database.merged_feed`
+  keeps such a place for each source.
 - A single long query, `database.batched_cursor`, is faster for reading everything once, but it
   stays open while you work.
 

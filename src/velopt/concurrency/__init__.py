@@ -55,6 +55,8 @@ if TYPE_CHECKING:
     from velopt.concurrency.detached_scope import DetachedTooLong as DetachedTooLong
     from velopt.concurrency.detached_scope import run_detached as run_detached
     from velopt.concurrency.direct_handoff import HandoffSemaphore as HandoffSemaphore
+    from velopt.concurrency.distinct_yield import DistinctYield as DistinctYield
+    from velopt.concurrency.distinct_yield import YieldVerdict as YieldVerdict
     from velopt.concurrency.drop_abandoned import AbandonableQueue as AbandonableQueue
     from velopt.concurrency.early_start import EarlyInputs as EarlyInputs
     from velopt.concurrency.early_start import start_early as start_early
@@ -70,6 +72,12 @@ if TYPE_CHECKING:
     from velopt.concurrency.escalate_in_place import StepReport as StepReport
     from velopt.concurrency.fair_turns import FairQueue as FairQueue
     from velopt.concurrency.fan_out_limit import gather_limited as gather_limited
+    from velopt.concurrency.final_delegation import AnswerBroken as AnswerBroken
+    from velopt.concurrency.final_delegation import Delegation as Delegation
+    from velopt.concurrency.final_delegation import Entry as Entry
+    from velopt.concurrency.final_delegation import NoAnswer as NoAnswer
+    from velopt.concurrency.final_delegation import NothingFound as NothingFound
+    from velopt.concurrency.final_delegation import coordinate as coordinate
     from velopt.concurrency.follower_recompute import guarded_shared as guarded_shared
     from velopt.concurrency.group_verdict import GroupVerdict as GroupVerdict
     from velopt.concurrency.group_verdict import MemberVerdict as MemberVerdict
@@ -85,14 +93,25 @@ if TYPE_CHECKING:
     from velopt.concurrency.inherited_priority import pack_class as pack_class
     from velopt.concurrency.inherited_priority import unpack_class as unpack_class
     from velopt.concurrency.inherited_priority import work_class as work_class
+    from velopt.concurrency.interim_notice import InterimNotices as InterimNotices
+    from velopt.concurrency.interim_notice import Notice as Notice
+    from velopt.concurrency.interim_notice import NoticeCounts as NoticeCounts
     from velopt.concurrency.judge_cascade import Cascade as Cascade
     from velopt.concurrency.judge_cascade import StageCounts as StageCounts
+    from velopt.concurrency.judged_end_of_input import CompleteInput as CompleteInput
+    from velopt.concurrency.judged_end_of_input import EndOfInput as EndOfInput
+    from velopt.concurrency.judged_end_of_input import Question as Question
     from velopt.concurrency.keyed_lock import AsyncKeyedLock as AsyncKeyedLock
     from velopt.concurrency.keyed_lock import KeyedLock as KeyedLock
     from velopt.concurrency.latest_only import LatestOnly as LatestOnly
     from velopt.concurrency.layered_limits import LimitChain as LimitChain
     from velopt.concurrency.layered_limits import LimitDecision as LimitDecision
     from velopt.concurrency.layered_limits import LimitLayer as LimitLayer
+    from velopt.concurrency.learned_judge import Borders as Borders
+    from velopt.concurrency.learned_judge import Case as Case
+    from velopt.concurrency.learned_judge import Judgement as Judgement
+    from velopt.concurrency.learned_judge import LearnedCounts as LearnedCounts
+    from velopt.concurrency.learned_judge import LearnedJudge as LearnedJudge
     from velopt.concurrency.learned_quota import LearnedQuota as LearnedQuota
     from velopt.concurrency.length_sorted_batches import PaddedBatch as PaddedBatch
     from velopt.concurrency.length_sorted_batches import batches_by_length as batches_by_length
@@ -166,6 +185,13 @@ if TYPE_CHECKING:
     from velopt.concurrency.shared_poll import Watch as Watch
     from velopt.concurrency.shielded_acquire import acquire_safely as acquire_safely
     from velopt.concurrency.smallest_first import AgingQueue as AgingQueue
+    from velopt.concurrency.stand_in_capture import BufferFull as BufferFull
+    from velopt.concurrency.stand_in_capture import Dropped as Dropped
+    from velopt.concurrency.stand_in_capture import Processed as Processed
+    from velopt.concurrency.stand_in_capture import StandInCapture as StandInCapture
+    from velopt.concurrency.stand_in_capture import StandInCounts as StandInCounts
+    from velopt.concurrency.suspend_then_judge import SuspendCounts as SuspendCounts
+    from velopt.concurrency.suspend_then_judge import SuspendThenJudge as SuspendThenJudge
     from velopt.concurrency.two_lanes import TooHeavy as TooHeavy
     from velopt.concurrency.two_lanes import TwoLanes as TwoLanes
     from velopt.concurrency.waiting_room import Place as Place
@@ -357,5 +383,31 @@ __getattr__, __dir__, __all__ = exports(
         "BacklogCap": "backlog_cap",
         "Offer": "backlog_cap",
         "Waiting": "backlog_cap",
+        "CompleteInput": "judged_end_of_input",
+        "EndOfInput": "judged_end_of_input",
+        "Question": "judged_end_of_input",
+        "SuspendCounts": "suspend_then_judge",
+        "SuspendThenJudge": "suspend_then_judge",
+        "BufferFull": "stand_in_capture",
+        "Dropped": "stand_in_capture",
+        "Processed": "stand_in_capture",
+        "StandInCapture": "stand_in_capture",
+        "StandInCounts": "stand_in_capture",
+        "InterimNotices": "interim_notice",
+        "Notice": "interim_notice",
+        "NoticeCounts": "interim_notice",
+        "AnswerBroken": "final_delegation",
+        "Delegation": "final_delegation",
+        "Entry": "final_delegation",
+        "NoAnswer": "final_delegation",
+        "NothingFound": "final_delegation",
+        "coordinate": "final_delegation",
+        "Borders": "learned_judge",
+        "Case": "learned_judge",
+        "Judgement": "learned_judge",
+        "LearnedCounts": "learned_judge",
+        "LearnedJudge": "learned_judge",
+        "DistinctYield": "distinct_yield",
+        "YieldVerdict": "distinct_yield",
     },
 )

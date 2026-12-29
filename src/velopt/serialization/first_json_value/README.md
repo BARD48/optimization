@@ -76,6 +76,8 @@ The decoded value. The baseline also copies each slice it tries.
 ## Trade-offs
 
 - If the sender can answer with JSON alone, ask for that and use `json.loads`.
+- A cut-off value is refused whole. For a long list of independent members, rescuing the complete
+  ones can be better, if the caller marks the result as partial; this does not do it.
 - If the first bracket is known to open the value, `json.JSONDecoder().raw_decode` does the same job.
 
 ## Limitations

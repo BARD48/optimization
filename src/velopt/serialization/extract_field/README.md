@@ -83,6 +83,9 @@ O(n) in the length of the document, as for the baseline, with a smaller constant
 The lists and strings of the skipped members are still built, one top-level member at a time, and
 dropped. Their numbers are not. The baseline holds the whole document's objects at once.
 
+Bytes are first decoded into a text, which is a second copy of the document, here as in
+`json.loads`. A parser that reads the bytes as they are avoids that copy.
+
 ## Trade-offs
 
 - With few numbers in the document there is little to gain: strings and objects are built either

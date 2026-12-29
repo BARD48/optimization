@@ -300,6 +300,8 @@ def test_a_client_that_leaves_early_does_no_harm():
 
 def test_closing_ends_idle_and_waiting_connections_and_frees_the_port():
     async def work():
+        logged = []
+        asyncio.get_running_loop().set_exception_handler(lambda _, about: logged.append(about))
         service = StandInService(bytes, latency=3600)
         address = await service.start()
         host, port = address.removeprefix("http://").split(":")
@@ -317,6 +319,7 @@ def test_closing_ends_idle_and_waiting_connections_and_frees_the_port():
         assert asyncio.all_tasks() == {asyncio.current_task()}
         assert await service.start(int(port)) == address
         await service.aclose()
+        assert logged == []  # closing is not an error
 
     run(work)
 

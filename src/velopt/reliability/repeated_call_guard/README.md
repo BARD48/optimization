@@ -109,6 +109,9 @@ The last `remember` answers, and a number for each of the last `remember` option
 - `TypeError` for arguments that are not made of plain values, `ValueError` for limits that make no
   sense.
 - Thread-safe. For one run: a guard shared by several runs mixes them up.
+- Free text that is worded anew each time counts as a new call. Such an argument can be reduced to
+  its set of content words, keeping the numbers, before it is passed to the guard; the call itself
+  still gets the original text.
 
 ## Tests
 

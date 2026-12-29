@@ -88,7 +88,8 @@ O(`max_sites` × `depth`) names. Further stacks are added up as `other`.
 
 - It needs `sys._current_frames`, which CPython has and other interpreters may not.
 - Python can only switch threads when the blocking code lets it: a native function that keeps the
-  global lock also holds up the watcher. Its stall is then seen once, at its end, or not at all.
+  global lock also holds up the watcher. Its stall is then seen once, at its end, or not at all. For
+  those stalls see `measurement.native_hang_dump`.
 - A line number is where the thread was at the look. Time between two looks goes to the later one.
 - A machine without a free processor makes the loop late too; the stack then shows innocent code.
 - Start and stop belong to the loop's thread. `stop` waits for the watcher, at most for one look.

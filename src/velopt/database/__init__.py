@@ -8,6 +8,8 @@ if TYPE_CHECKING:
     from velopt.database.batch_insert import InsertError as InsertError
     from velopt.database.batch_insert import insert_many as insert_many
     from velopt.database.batched_cursor import iter_batches as iter_batches
+    from velopt.database.binary_results import UnreadableColumns as UnreadableColumns
+    from velopt.database.binary_results import fetch_binary as fetch_binary
     from velopt.database.bounded_lock_wait import SchemaBusy as SchemaBusy
     from velopt.database.bounded_lock_wait import change_schema as change_schema
     from velopt.database.bulk_copy import copy_rows as copy_rows
@@ -62,6 +64,8 @@ if TYPE_CHECKING:
     )
     from velopt.database.full_cost_plan import FullCost as FullCost
     from velopt.database.full_cost_plan import explain_with_output as explain_with_output
+    from velopt.database.group_by_key import aggregated_query as aggregated_query
+    from velopt.database.group_by_key import aggregated_rows as aggregated_rows
     from velopt.database.idle_shrink import ShrinkingPool as ShrinkingPool
     from velopt.database.idle_transaction_limit import Unguarded as Unguarded
     from velopt.database.idle_transaction_limit import guard_role as guard_role
@@ -88,6 +92,12 @@ if TYPE_CHECKING:
     from velopt.database.lock_session import LockSession as LockSession
     from velopt.database.lock_session import SessionLost as SessionLost
     from velopt.database.membership_probe import visible_top as visible_top
+    from velopt.database.merged_feed import FeedEntry as FeedEntry
+    from velopt.database.merged_feed import FeedPage as FeedPage
+    from velopt.database.merged_feed import FeedSource as FeedSource
+    from velopt.database.merged_feed import FeedTokenError as FeedTokenError
+    from velopt.database.merged_feed import MergedFeed as MergedFeed
+    from velopt.database.merged_feed import SourceUnavailable as SourceUnavailable
     from velopt.database.once_per_group import per_group_function as per_group_function
     from velopt.database.online_index import ensure_index as ensure_index
     from velopt.database.owner_labels import ConnectionGroup as ConnectionGroup
@@ -140,6 +150,11 @@ if TYPE_CHECKING:
     from velopt.database.rows_digest import range_starts as range_starts
     from velopt.database.rows_digest import table_digest as table_digest
     from velopt.database.savepoint_fallback import with_fallback as with_fallback
+    from velopt.database.session_samples import SessionGroup as SessionGroup
+    from velopt.database.session_samples import SessionReport as SessionReport
+    from velopt.database.session_samples import SessionSampler as SessionSampler
+    from velopt.database.session_samples import normalise as normalise
+    from velopt.database.session_samples import with_statement_totals as with_statement_totals
     from velopt.database.shared_listener import HubClosed as HubClosed
     from velopt.database.shared_listener import NotificationHub as NotificationHub
     from velopt.database.shared_listener import Subscription as Subscription
@@ -180,6 +195,9 @@ if TYPE_CHECKING:
     from velopt.database.trial_in_transaction import TrialRefused as TrialRefused
     from velopt.database.trial_in_transaction import check_statement as check_statement
     from velopt.database.trial_in_transaction import trial_change as trial_change
+    from velopt.database.unpack_once import Kind as Kind
+    from velopt.database.unpack_once import unpacked_query as unpacked_query
+    from velopt.database.unpack_once import unpacked_rows as unpacked_rows
     from velopt.database.unused_index import IndexFindings as IndexFindings
     from velopt.database.unused_index import IndexUsage as IndexUsage
     from velopt.database.unused_index import NoVerdict as NoVerdict
@@ -369,5 +387,23 @@ __getattr__, __dir__, __all__ = exports(
         "TimeLimitMissing": "role_time_limits",
         "limit_role": "role_time_limits",
         "verify_time_limit": "role_time_limits",
+        "Kind": "unpack_once",
+        "unpacked_query": "unpack_once",
+        "unpacked_rows": "unpack_once",
+        "UnreadableColumns": "binary_results",
+        "fetch_binary": "binary_results",
+        "SessionGroup": "session_samples",
+        "SessionReport": "session_samples",
+        "SessionSampler": "session_samples",
+        "normalise": "session_samples",
+        "with_statement_totals": "session_samples",
+        "aggregated_query": "group_by_key",
+        "aggregated_rows": "group_by_key",
+        "FeedEntry": "merged_feed",
+        "FeedPage": "merged_feed",
+        "FeedSource": "merged_feed",
+        "FeedTokenError": "merged_feed",
+        "MergedFeed": "merged_feed",
+        "SourceUnavailable": "merged_feed",
     },
 )

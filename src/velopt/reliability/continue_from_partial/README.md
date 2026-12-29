@@ -14,6 +14,9 @@ interrupted again.
 - The producer accepts the beginning of an output and writes only what follows.
 - Interruptions happen now and then, or the length of one answer is limited.
 
+To stop a preparation phase on purpose and continue behind it, see
+`reliability.closed_preparation`.
+
 ## Approach
 
 Hand the text that has arrived back to the producer as the beginning and ask for the rest. Join the

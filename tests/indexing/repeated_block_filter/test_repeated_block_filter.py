@@ -136,3 +136,52 @@ def test_searches_for_the_text_itself_find_the_same_in_fewer_lines():
 def test_impossible_settings_are_refused(options):
     with pytest.raises(ValueError, match=next(iter(options))):
         page_furniture(["a"], **options)
+
+
+def test_a_line_can_be_kept_on_one_page():
+    pages = [f"Guide\nbody {'x' * n}\nPage {n}" for n in range(1, 7)]
+    assert all("Guide" not in text for text in page_furniture(pages).texts())
+    first = page_furniture(pages, keep_once=True)
+    assert first.text(0) == pages[0] and first.removed[1:] == ((0, 2),) * 5
+    assert first.furniture == page_furniture(pages).furniture
+    chosen = page_furniture(pages, keep_once=True, keep_on=4)
+    assert chosen.text(4) == pages[4] and chosen.removed[0] == (0, 2)
+    assert sum("Guide" in text for text in chosen.texts()) == 1
+
+
+def test_a_chosen_page_without_the_line_leaves_it_to_the_first_that_has_it():
+    pages = [
+        "Cover",
+        *(f"Guide\nbody {'x' * n}" for n in range(5)),
+        "Guide\nIndex\n" + "z",
+    ]
+    found = page_furniture(pages, keep_once=True, keep_on=0)
+    assert [number for number, text in enumerate(found.texts()) if "Guide" in text] == [1]
+
+
+def test_each_removed_line_stands_somewhere_after_random_pages():
+    pick = random.Random(8)
+    vocabulary = ["a", "b", "c 1", "c 2", "", "d", "e", "f"]
+    for _ in range(300):
+        pages = ["\n".join(pick.choices(vocabulary, k=pick.randint(0, 6))) for _ in range(8)]
+        keep_on = pick.choice([None, pick.randrange(8)])
+        plain = page_furniture(pages, share=0.4, min_pages=2)
+        once = page_furniture(pages, share=0.4, min_pages=2, keep_once=True, keep_on=keep_on)
+        assert once == page_furniture(
+            pages, share=0.4, min_pages=2, keep_once=True, keep_on=keep_on
+        )
+        kept = {line for text in once.texts() for line in text.splitlines()}
+        for line, _ in once.furniture:
+            digits = line.rstrip("0123456789")
+            assert line in kept or any(other.startswith(digits) for other in kept)
+        for one, other in zip(once.removed, plain.removed, strict=True):
+            assert set(one) <= set(other)
+
+
+@pytest.mark.parametrize(
+    "options",
+    [{"keep_on": 0}, {"keep_once": True, "keep_on": 1}, {"keep_once": True, "keep_on": -1}],
+)
+def test_a_page_to_keep_on_must_exist_and_be_asked_for(options):
+    with pytest.raises(ValueError, match="keep_on"):
+        page_furniture(["a"], **options)

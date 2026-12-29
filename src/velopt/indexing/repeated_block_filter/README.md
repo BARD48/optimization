@@ -33,6 +33,9 @@ wrong guess must be repairable.
 3. The digests are counted, one count for each page they appear on.
 4. Lines on at least `share` of the pages, and on `min_pages` at least, are marked. If they are all
    a page has, the page keeps them.
+5. With `keep_once=True` each marked line stays on one page: on the page `keep_on`, if it has the
+   line, and otherwise on the first page that has it. Without this the line is gone from an index
+   of the filtered pages, also for somebody who searches for it. It is off by default.
 
 ## Usage
 
@@ -51,6 +54,8 @@ assert found.originals[1] == pages[1]
 | `share` | on which share of the pages a line must stand; default 0.6 |
 | `min_pages` | and on how many pages at least; default 4 |
 | `number_lines` | how many lines at each end of a page are compared without their numbers; default 2 |
+| `keep_once` | keep each removed line on one page; default no |
+| `keep_on` | the page that should keep them, for example the title page; default: the first that has the line |
 
 ## Benchmark
 
@@ -80,7 +85,9 @@ original pages and holds the numbers of the lines left out.
 - Headers that differ on left and right pages stand on half of the pages only; use a `share` below
   0.5 for such sources.
 - A query for the words of the header no longer finds each page. If the title of the source should
-  be found, store it once in a field of its own.
+  be found, store it once in a field of its own, or use `keep_once`.
+- With `keep_once`, the page that keeps a line can move when pages are added, removed or changed.
+  Store again every page whose filtered text differs from before, the one that lost the role too.
 
 ## Limitations
 
@@ -89,10 +96,12 @@ original pages and holds the numbers of the lines left out.
 - Numbers at the ends of a page are compared as equal: a last table row such as "Total 12" can be
   taken for furniture if most pages end that way. `number_lines=0` prevents it.
 - If pages are added later, the counts change; filter the source again from its originals.
+- A page of which nothing but headings is left says little by itself. Keep the original text of
+  such a page; the filter does not know what a heading is.
 - `ValueError` for impossible settings. No state is kept, so threads may call it at the same time.
 
 ## Tests
 
 `tests/indexing/repeated_block_filter` covers the borders of `share` and `min_pages`, repeats within
 a page, running numbers and tables, pages without any text of their own, blank pages, line ends,
-and that kept and removed lines together are the original.
+the one page that keeps a line, and that kept and removed lines together are the original.

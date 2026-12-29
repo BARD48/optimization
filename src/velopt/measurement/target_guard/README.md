@@ -120,6 +120,9 @@ O(1): at most 16 KiB of an answer are read.
 - `TargetRefused` is a `PermissionError`, and so an `OSError`. Do not call the guard inside a
   `try` that ignores those. `ValueError` for a marker shorter than 8 characters, an odd `path` or
   an `allow_host` that is not one plain host.
+- It says where the tool will start, not where the run goes. To show that nothing outside was reached,
+  sample the connection tables of all participants during the run and report the number of samples
+  with the result. A connection shorter than the time between two samples can slip through.
 
 ## Tests
 

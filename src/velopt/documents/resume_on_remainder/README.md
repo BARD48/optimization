@@ -92,6 +92,9 @@ O(n) for the results.
 
 ## Trade-offs
 
+- The units may also be regions of one image whose reading breaks off: crop from where the output
+  broke, map the positions back to the whole image, halve the region when a pass yields nothing
+  sound, and keep a block that was read twice only once.
 - It needs a check that notices a wrong result. A weak check keeps wrong results for good, while a
   complete new run might have replaced them by chance.
 - Every run costs its start: loading, a prompt, a connection. With short inputs and a costly start,

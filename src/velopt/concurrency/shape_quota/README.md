@@ -16,6 +16,9 @@ them and the rest is never reached.
 `best_first_budget` decides what to visit first and `duplicate_addresses` joins different
 spellings of one page; this one stops many different pages of one kind from using up the budget.
 
+To close a shape by what its pages hold and not by their number, see
+`concurrency.distinct_yield`.
+
 ## Approach
 
 Reduce every address to its shape, and admit only a limited number for each shape, besides limits

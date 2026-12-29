@@ -113,6 +113,8 @@ you, as in the baseline.
 - Items that are missing from the listing are not handled here.
 - `ValueError` for wrong limits and for a broken state. Dates that cannot be read count as unknown.
 - Nothing waits, so it can be used from async code. Threads that share one object need a lock.
+- A list in which nearly all dates are the same day usually gives the time of its own making. It can
+  be rejected at first sight, before anything is learned from it; this module does not do that.
 
 ## Tests
 

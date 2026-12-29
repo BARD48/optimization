@@ -83,6 +83,9 @@ One frozen copy, plus older ones for as long as a request still holds them.
 - A change takes effect with the next request after the refresh, not at once. For a permission that
   must be withdrawn immediately, ask the source.
 - Without `notify`, changes are seen after up to `poll` seconds.
+- If every record carries the version of the settings it was made with, figures from before and
+  after a change can be compared. `version` counts within one process and starts again at 1;
+  across restarts or processes, record a revision or digest that comes from the store.
 - For settings that never change at run time, load them once and leave this out.
 
 ## Limitations

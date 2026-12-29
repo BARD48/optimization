@@ -206,13 +206,17 @@ def test_on_linux_a_small_job_after_a_large_one_gets_its_own_peak():
 @pytest.mark.skipif(sys.platform.startswith("linux"), reason="Linux can reset the mark")
 def test_elsewhere_a_small_job_after_a_large_one_is_unknown():
     _fresh(
+        "import mmap\n"
         "from velopt.measurement import JobPeak\n"
         "with JobPeak() as large:\n"
-        "    block = b'x' * (64 << 20)\n"
-        "    del block\n"
+        # Not bytes: an allocator may keep a freed block, and any small job then sets a record.
+        "    block = mmap.mmap(-1, 64 << 20)\n"
+        "    block.write(b'x' * (64 << 20))\n"
+        "    block.close()\n"
         "with JobPeak() as small:\n"
         "    block = bytes(4096)\n"
-        "assert large.peak is not None and small.peak is None\n"
+        "assert large.peak is not None, large.at_most\n"
+        "assert small.peak is None, (small.peak, large.peak)\n"
         "assert small.at_most >= large.peak\n"
     )
 

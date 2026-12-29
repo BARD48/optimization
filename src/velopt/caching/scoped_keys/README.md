@@ -86,6 +86,9 @@ A key holds the scope and all parts, so it is a little longer than the joined te
   That is the purpose. Put only what the value really depends on into the scope.
 - If keys are fixed, internal and of one type, a plain tuple `(tenant, role, key)` in a dictionary
   is unambiguous as well, except that `1`, `1.0` and `True` are equal.
+- Callers who may read exactly the same items can share answers: use a digest of that set as part of
+  the scope. The digest must not depend on the order of the items, and the set must be computed
+  under the access rules themselves, not from a role or a group that only approximates them.
 
 ## Limitations
 

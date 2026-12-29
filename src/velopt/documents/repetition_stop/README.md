@@ -85,6 +85,8 @@ O(window) in the guard. `read_until_loop` also keeps the text, as the baseline d
 
 - **Only exact copies count.** A loop with a counter in it ("1.", "2.", "3.") or with small changes
   is not noticed.
+  For output with a markup, `documents.broken_unit_stop` also catches some loops that are not
+  exact.
 - The repeated passage may begin a few characters earlier than a reader would say, if the text just
   before it happens to match its end. The kept text is the same up to that point.
 - After a loop was found, the guard ignores further chunks. Use a new guard for each text.

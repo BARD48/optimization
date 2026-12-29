@@ -96,6 +96,8 @@ O(`max_pending`) copies of arguments and results, and one thread.
 - A thread cannot be stopped. If the new function hangs, `close()` returns `False` after `wait`
   seconds, and the thread stays until the program ends.
 - Create it in the process that uses it, and close it.
+- A shadow run that uses a limited resource of the real traffic, such as connections or a quota,
+  delays real calls although nobody waits for it. Give it its own small share, or low priority.
 
 ## Tests
 

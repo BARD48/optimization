@@ -87,6 +87,9 @@ O(entries that wait + keys that are running).
 
 ## Limitations
 
+- For a stored queue with delayed retries: promotion should raise the lane and the priority but
+  keep the retry delay, or a failing job is retried at once by everyone who asks for it. Wake the
+  workers of the new lane. This queue has no delays and wakes nobody.
 - `done` must follow every `pop`, also after an error: use `try` and `finally`. A key that is never
   done is answered with `running` for ever.
 - An entry keeps the item of its first request; the items of later ones are ignored.

@@ -91,7 +91,9 @@ All results of a request stay in memory until it ends. For very long jobs, open 
 - If each function is called once per request, this adds a task or a lock per call and saves
   nothing.
 - Nothing is reused between requests. For values that many requests share, use a cache with a
-  lifetime, and this one in front of it if needed.
+  lifetime, and this one in front of it if needed. If many pages share one structure that is costly
+  to explore, such as a menu, use a cheap signature of that structure as the key of a small bounded
+  cache.
 - A change made during the request is not seen by later calls in it. That is often wanted. If not,
   call the undecorated function, `load_user.__wrapped__`.
 

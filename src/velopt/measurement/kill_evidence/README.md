@@ -89,6 +89,8 @@ O(1).
 
 - If the main process is the only one, and nothing but the kernel sends SIGKILL, the exit code is
   enough.
+- If each job gets a new child group, watch a parent that holds only that job: its counter
+  includes the groups below and still shows their kills after a child group was made anew.
 - The first reading must be taken before the job starts. Afterwards the counters tell only how many
   kills there were since the group exists.
 - From outside a container, the runtime's own flag knows about the first process of an instance that

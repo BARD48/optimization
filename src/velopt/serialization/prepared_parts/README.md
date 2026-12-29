@@ -79,7 +79,7 @@ The large member and the finished document. The baseline adds the member as text
 
 - For members of a few hundred bytes, the random word, the hook and the split cost more than they save.
 - If the receiver accepts a stream, sending the pieces one after the other needs no joined document at
-  all.
+  all; `io.streamed_member` does that for one member that comes from a file.
 - If you control the format, sending binary data outside JSON beats any way of writing base64.
 
 ## Limitations

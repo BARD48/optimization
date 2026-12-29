@@ -24,6 +24,10 @@ if TYPE_CHECKING:
     from velopt.indexing.cap_probe import matches_or_overflow as matches_or_overflow
     from velopt.indexing.collapse_duplicates import DistinctText as DistinctText
     from velopt.indexing.collapse_duplicates import distinct_first_k as distinct_first_k
+    from velopt.indexing.corpus_spelling import Restored as Restored
+    from velopt.indexing.corpus_spelling import SpellingMap as SpellingMap
+    from velopt.indexing.corpus_spelling import fold_letters as fold_letters
+    from velopt.indexing.corpus_spelling import restore_from_sample as restore_from_sample
     from velopt.indexing.decode_once import score_decoded as score_decoded
     from velopt.indexing.deletion_index import FuzzyVocabulary as FuzzyVocabulary
     from velopt.indexing.distinct_first import transform_counts as transform_counts
@@ -163,5 +167,9 @@ __getattr__, __dir__, __all__ = exports(
         "Pooled": "guaranteed_share_per_source",
         "merge_with_floor": "guaranteed_share_per_source",
         "reachable_sources": "guaranteed_share_per_source",
+        "Restored": "corpus_spelling",
+        "SpellingMap": "corpus_spelling",
+        "fold_letters": "corpus_spelling",
+        "restore_from_sample": "corpus_spelling",
     },
 )

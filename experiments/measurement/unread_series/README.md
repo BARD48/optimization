@@ -97,6 +97,8 @@ O(w + s) for w different words.
 - Names of another form than letters, digits, `_` and `:` are always kept.
 - It counts names, not series. One name with many labels can cost more than all the others.
 - It raises nothing and changes nothing. Dropping is up to you.
+- It looks one way only. The reverse fault is an alert that reads a series that nobody produces: it can
+  never fire, and nothing says so. Compare the names that are used with the names that are produced.
 
 ## Tests
 

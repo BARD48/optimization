@@ -69,6 +69,9 @@ One record for each key that is degraded at the moment.
 - The interval is looked at when a report comes. There is no thread and no timer: if nothing asks
   for the broken component any more, no summary appears until `recovered` or `flush`.
 - When failures are rare, there is little to save.
+- Records that somebody looked at something can be limited in a related way, to one for each
+  person, object and time window. Records of changes cannot: each change is a fact of its own.
+  `EdgeReporter` is not made for this; its keys are few.
 
 ## Limitations
 

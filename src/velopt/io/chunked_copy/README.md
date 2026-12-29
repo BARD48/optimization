@@ -81,6 +81,9 @@ O(block), whatever the length. The baseline needs O(n).
 - For small files there is nothing to gain: the content fits in one block anyway.
 - Very small blocks make a Python call for every few bytes. Very large ones only raise the peak.
 - If you need the content in memory afterwards, the peak comes back.
+- A hop that only passes an upload on need not read it back: size and digest are known from the copy,
+  a check of the kind needs only the first bytes of the file, and the next request can be given the
+  file itself (see `io.streamed_member`).
 
 ## Limitations
 

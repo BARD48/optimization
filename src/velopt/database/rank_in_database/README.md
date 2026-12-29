@@ -85,6 +85,9 @@ O(groups × `limit`) in Python, against O(all rows).
 
 - `key` must be unique in the table.
 - Ties at the border are cut by the key. To keep all equal rows, use `rank()` instead.
+- If the database and the program break ties differently (another collation, scores computed in two
+  places), do not let both cut. Let the database return every row within a small margin of the k-th
+  score and make the final cut in the program.
 - `groups` are bound as parameters: no more than the connection allows, 32,766 by default in current
   SQLite versions. They are matched as Python values: `"1"` does not find the group `1`.
 - Window functions need SQLite 3.25.

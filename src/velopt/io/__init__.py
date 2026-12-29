@@ -78,6 +78,8 @@ if TYPE_CHECKING:
     from velopt.io.opt_in_parts import requested_parts as requested_parts
     from velopt.io.overlap_window import CursorWindow as CursorWindow
     from velopt.io.overlap_window import OverlapCursor as OverlapCursor
+    from velopt.io.paced_reveal import PacedReveal as PacedReveal
+    from velopt.io.paced_reveal import boundary_at_or_before as boundary_at_or_before
     from velopt.io.parallel_members import ArchiveCancelled as ArchiveCancelled
     from velopt.io.parallel_members import ArchiveTooLarge as ArchiveTooLarge
     from velopt.io.parallel_members import write_archive as write_archive
@@ -99,6 +101,8 @@ if TYPE_CHECKING:
     from velopt.io.resume_position import PositionedReader as PositionedReader
     from velopt.io.revisit_interval import RevisitPlanner as RevisitPlanner
     from velopt.io.revisit_interval import Visit as Visit
+    from velopt.io.settled_content import Settled as Settled
+    from velopt.io.settled_content import wait_for_settled as wait_for_settled
     from velopt.io.skip_recompress import Relayed as Relayed
     from velopt.io.skip_recompress import RelayError as RelayError
     from velopt.io.skip_recompress import accepts_encoding as accepts_encoding
@@ -107,6 +111,12 @@ if TYPE_CHECKING:
     from velopt.io.streamed_archive import COMPRESSED as COMPRESSED
     from velopt.io.streamed_archive import SourceChanged as SourceChanged
     from velopt.io.streamed_archive import iter_zip as iter_zip
+    from velopt.io.streamed_member import Member as Member
+    from velopt.io.streamed_member import Source as Source
+    from velopt.io.streamed_member import SourceSizeError as SourceSizeError
+    from velopt.io.streamed_member import StreamedBody as StreamedBody
+    from velopt.io.streamed_member import base64_body as base64_body
+    from velopt.io.streamed_member import multipart_body as multipart_body
     from velopt.io.trusted_change_list import ChangeListTrust as ChangeListTrust
     from velopt.io.windowed_fetch import Item as Item
     from velopt.io.windowed_fetch import fetch_ordered as fetch_ordered
@@ -219,5 +229,15 @@ __getattr__, __dir__, __all__ = exports(
         "fetch_ordered": "windowed_fetch",
         "BodyRejected": "identity_before_body",
         "head_gate": "identity_before_body",
+        "PacedReveal": "paced_reveal",
+        "boundary_at_or_before": "paced_reveal",
+        "Settled": "settled_content",
+        "wait_for_settled": "settled_content",
+        "Member": "streamed_member",
+        "Source": "streamed_member",
+        "SourceSizeError": "streamed_member",
+        "StreamedBody": "streamed_member",
+        "base64_body": "streamed_member",
+        "multipart_body": "streamed_member",
     },
 )

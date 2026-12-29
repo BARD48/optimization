@@ -80,6 +80,10 @@ O(1).
 - If all queries of a program need the value, set it for the role or in the connection string and
   pay nothing.
 - The block is a transaction: do not wait for other services in it, and keep it short.
+- A good case for one block is `jit`. When the planner expects far more rows than there are, a
+  frequent cheap statement is compiled just in time on every call, and compiling can cost far more
+  than running. `with_setting(connection, "jit", "off")` turns it off for that statement alone;
+  `EXPLAIN ANALYZE` shows a `JIT:` part where it happens.
 
 ## Limitations
 

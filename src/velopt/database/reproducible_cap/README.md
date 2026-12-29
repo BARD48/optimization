@@ -83,6 +83,14 @@ O(limit) for the sort.
 ## Limitations
 
 - The rows are the same as long as the data is. New rows may still enter the answer.
+- Where a total order costs too much and the cap stays without one, rows can change from call to
+  call although nothing was written. In PostgreSQL a sequential scan of a large table may start
+  where another scan is (`synchronize_seqscans`), parallel workers deliver in any order, and a
+  generic plan may replace the plan for the values. Pinning these for the one statement
+  (`synchronize_seqscans = off`, `max_parallel_workers_per_gather = 0`,
+  `plan_cache_mode = force_custom_plan`, see `database.statement_setting`) makes it repeatable while
+  the table is unchanged. That is weaker than an order: a write, new statistics or a new index may
+  change the answer.
 - SQLite allows NULL in a primary key that is not `INTEGER PRIMARY KEY`, unless the table is
   `WITHOUT ROWID` or the column `NOT NULL`. Such a key is not used, and without another one
   `NoUniqueKey` (a `ValueError`) is raised. The hidden `rowid` is not used either: `VACUUM` may

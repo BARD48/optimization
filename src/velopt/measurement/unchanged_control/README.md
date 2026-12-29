@@ -81,6 +81,8 @@ O(n).
   machine the raw ratio is the more precise one.
 - Alternating the arms, as in `measurement.mirrored_order`, removes slow drift without a control.
   Do both when you can.
+- A change of code that comes with a change of settings is better split by a third arm, the new
+  code with the old settings: old to third is the code's share, third to new that of the settings.
 - `max_shift` gives cleaner figures and throws measurements away. Under steady drift it leaves
   nothing, which is the right answer.
 

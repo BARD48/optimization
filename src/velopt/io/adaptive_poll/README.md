@@ -98,6 +98,8 @@ O(1).
   accepts, or call `wake()` when an action makes news likely.
 - For events that come evenly a fixed interval is as good and simpler.
 - If the other side can notify (a webhook, a stream, long polling), that beats any polling.
+- Slow down after consecutive errors as well (return `False` for them), show the data as old while
+  they last, and do not ask for what nobody sees: enter `watching()` only while it is on view.
 
 ## Limitations
 

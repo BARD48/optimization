@@ -15,6 +15,9 @@ paid for.
 - The consumer notices only what comes after that phase.
 - The cap for the whole output has to be generous, because good outputs can be long.
 
+To keep what a long preparation worked out and go on from it, see
+`reliability.closed_preparation`.
+
 ## Approach
 
 Use two budgets. A small one holds until the first useful output, a large one for everything. When

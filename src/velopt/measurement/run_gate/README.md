@@ -85,6 +85,9 @@ O(largest file) while a digest is taken.
 - Two readings cannot show a disturbance that cancels out, such as a clock set back and forth.
 - A failing block still gets its `result`, and its exception passes through. `ValueError` for
   impossible limits.
+- It judges a run after its end. For a long run, also check during the run and stop early: whether the
+  computer slept or changed to battery, the free disk, and disk traffic of others (the total of the
+  machine less that of your processes). This class reads neither battery nor disk traffic.
 
 ## Tests
 

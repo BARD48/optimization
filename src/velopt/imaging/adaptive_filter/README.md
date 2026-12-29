@@ -70,6 +70,8 @@ Three copies of one band of rows, and the compressed sample.
 - A page with a photograph in one corner gets one filter for all of it. An encoder that decides for
   every row does better there and costs more on every page.
 - The filter itself makes writing slower. If only speed counts, use no filter.
+- If the smaller file must be chosen for certain, encode both ways in full and see
+  `serialization.abandon_larger`, which stops the loser as soon as it cannot win.
 
 ## Limitations
 

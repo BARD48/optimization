@@ -77,6 +77,8 @@ O(number of different keys ever seen).
   possible keys fit in memory and never expire, a dictionary is the better cache.
 - A bound that is too small turns the cache into pure overhead. Watch `evicted` in `stats()`.
 - `functools.lru_cache` is faster when there is no lifetime and the values come from one function.
+- Entries may have lifetimes of their own (`ttl=`). For figures over a period, the lifetime can grow
+  with the length of the period: a long one changes less in relative terms and costs more to compute.
 
 ## Limitations
 

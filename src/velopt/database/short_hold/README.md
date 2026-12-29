@@ -104,6 +104,8 @@ One set entry for each task that holds or awaits a connection.
   writes, so the write must check it, for example with a version column.
 - Something that needs one session from start to end (a temporary table, a session-level lock)
   cannot be cut into steps.
+- The same rule holds for a slot of a remote system, such as one of a few allowed downloads: give
+  it back when the download ends, and bound the local processing with a limit of its own.
 
 ## Limitations
 

@@ -13,6 +13,8 @@ from velopt.measurement.noise_floor.optimized import noise_floor as noise_floor
 from velopt.measurement.process_memory.optimized import process_memory as process_memory
 
 if TYPE_CHECKING:
+    from velopt.measurement.abandoned_resources import AbandonedCause as AbandonedCause
+    from velopt.measurement.abandoned_resources import LeaseWatch as LeaseWatch
     from velopt.measurement.aged_session_check import AgedReport as AgedReport
     from velopt.measurement.aged_session_check import aged_vs_fresh as aged_vs_fresh
     from velopt.measurement.aged_session_check import change_point as change_point
@@ -28,6 +30,13 @@ if TYPE_CHECKING:
     from velopt.measurement.arm_state_reset import StateDiffers as StateDiffers
     from velopt.measurement.arm_state_reset import fresh_state as fresh_state
     from velopt.measurement.arm_state_reset import state_digest as state_digest
+    from velopt.measurement.at_risk_slice import GroupResult as GroupResult
+    from velopt.measurement.at_risk_slice import ReferenceCase as ReferenceCase
+    from velopt.measurement.at_risk_slice import SliceDecision as SliceDecision
+    from velopt.measurement.at_risk_slice import SlicePlan as SlicePlan
+    from velopt.measurement.at_risk_slice import found_beyond as found_beyond
+    from velopt.measurement.at_risk_slice import only_found_by as only_found_by
+    from velopt.measurement.at_risk_slice import plan_gate as plan_gate
     from velopt.measurement.balanced_order import balanced_orders as balanced_orders
     from velopt.measurement.cache_scope_inventory import Inventory as Inventory
     from velopt.measurement.cache_scope_inventory import SharedContainer as SharedContainer
@@ -38,6 +47,13 @@ if TYPE_CHECKING:
     from velopt.measurement.cache_value_bound import CacheCeiling as CacheCeiling
     from velopt.measurement.cache_value_bound import break_even as break_even
     from velopt.measurement.cache_value_bound import cache_ceiling as cache_ceiling
+    from velopt.measurement.cancellation_sweep import BaselineFailed as BaselineFailed
+    from velopt.measurement.cancellation_sweep import CancellationReport as CancellationReport
+    from velopt.measurement.cancellation_sweep import CancelSweepTooLong as CancelSweepTooLong
+    from velopt.measurement.cancellation_sweep import LandingFailure as LandingFailure
+    from velopt.measurement.cancellation_sweep import SweptRun as SweptRun
+    from velopt.measurement.cancellation_sweep import Trial as Trial
+    from velopt.measurement.cancellation_sweep import sweep_cancellations as sweep_cancellations
     from velopt.measurement.capped_presence import Presence as Presence
     from velopt.measurement.capped_presence import PresenceCounter as PresenceCounter
     from velopt.measurement.changed_only import ChangedComparison as ChangedComparison
@@ -135,6 +151,12 @@ if TYPE_CHECKING:
     from velopt.measurement.lock_release_probe import releases_lock as releases_lock
     from velopt.measurement.loop_lag import LagSummary as LagSummary
     from velopt.measurement.loop_lag import LoopLagProbe as LoopLagProbe
+    from velopt.measurement.marked_requests import MarkedRequest as MarkedRequest
+    from velopt.measurement.marked_requests import MarkedRun as MarkedRun
+    from velopt.measurement.marked_requests import MarkReport as MarkReport
+    from velopt.measurement.marked_requests import find_marks as find_marks
+    from velopt.measurement.marked_requests import mark_changes_key as mark_changes_key
+    from velopt.measurement.marked_requests import new_mark as new_mark
     from velopt.measurement.memory_kinds import MemoryKinds as MemoryKinds
     from velopt.measurement.memory_kinds import parse_memory_kinds as parse_memory_kinds
     from velopt.measurement.mergeable_histogram import Histogram as Histogram
@@ -145,6 +167,8 @@ if TYPE_CHECKING:
     from velopt.measurement.mutation_check import Mutant as Mutant
     from velopt.measurement.mutation_check import MutationReport as MutationReport
     from velopt.measurement.mutation_check import survivors as survivors
+    from velopt.measurement.native_hang_dump import Gap as Gap
+    from velopt.measurement.native_hang_dump import HangDump as HangDump
     from velopt.measurement.nested_sample import NestedSampler as NestedSampler
     from velopt.measurement.nested_sample import in_sample as in_sample
     from velopt.measurement.no_foreign_wait import ForeignWait as ForeignWait
@@ -168,14 +192,36 @@ if TYPE_CHECKING:
     from velopt.measurement.people_from_rate import people_per_unit as people_per_unit
     from velopt.measurement.positive_control import ControlledProbe as ControlledProbe
     from velopt.measurement.positive_control import ProbeResult as ProbeResult
+    from velopt.measurement.probe_ladder import LadderReport as LadderReport
+    from velopt.measurement.probe_ladder import LadderStep as LadderStep
+    from velopt.measurement.probe_ladder import ParallelLevel as ParallelLevel
+    from velopt.measurement.probe_ladder import ProbeRefused as ProbeRefused
+    from velopt.measurement.probe_ladder import Rung as Rung
+    from velopt.measurement.probe_ladder import climb_ladder as climb_ladder
+    from velopt.measurement.probe_ladder import planned_calls as planned_calls
     from velopt.measurement.process_memory import MemorySnapshot as MemorySnapshot
     from velopt.measurement.process_memory import parse_linux as parse_linux
     from velopt.measurement.process_memory import total as total
     from velopt.measurement.purpose_ledger import OpenCall as OpenCall
     from velopt.measurement.purpose_ledger import PurposeLedger as PurposeLedger
     from velopt.measurement.purpose_ledger import PurposeTotals as PurposeTotals
+    from velopt.measurement.ratchet_gate import Allowed as Allowed
+    from velopt.measurement.ratchet_gate import NewInstance as NewInstance
+    from velopt.measurement.ratchet_gate import RatchetReport as RatchetReport
+    from velopt.measurement.ratchet_gate import Tally as Tally
+    from velopt.measurement.ratchet_gate import check_ratchet as check_ratchet
+    from velopt.measurement.ratchet_gate import line_counter as line_counter
+    from velopt.measurement.ratchet_gate import update_ratchet as update_ratchet
     from velopt.measurement.rate_from_counters import CounterRate as CounterRate
     from velopt.measurement.rate_from_counters import RateReading as RateReading
+    from velopt.measurement.reanchored_labels import Anchor as Anchor
+    from velopt.measurement.reanchored_labels import Label as Label
+    from velopt.measurement.reanchored_labels import LabelScore as LabelScore
+    from velopt.measurement.reanchored_labels import ScoreComparison as ScoreComparison
+    from velopt.measurement.reanchored_labels import compare_scores as compare_scores
+    from velopt.measurement.reanchored_labels import content_digest as content_digest
+    from velopt.measurement.reanchored_labels import reanchor as reanchor
+    from velopt.measurement.reanchored_labels import score_answers as score_answers
     from velopt.measurement.reclaimable_memory import GroupMemory as GroupMemory
     from velopt.measurement.reclaimable_memory import read_group_memory as read_group_memory
     from velopt.measurement.reclaimable_memory import split_group_memory as split_group_memory
@@ -214,6 +260,15 @@ if TYPE_CHECKING:
     from velopt.measurement.sampled_phases import CallReport as CallReport
     from velopt.measurement.sampled_phases import PhaseSampler as PhaseSampler
     from velopt.measurement.sampled_phases import PhaseShare as PhaseShare
+    from velopt.measurement.self_disagreement import EquivalenceReport as EquivalenceReport
+    from velopt.measurement.self_disagreement import Observable as Observable
+    from velopt.measurement.self_disagreement import ObservableResult as ObservableResult
+    from velopt.measurement.self_disagreement import Violation as Violation
+    from velopt.measurement.self_disagreement import compare_versions as compare_versions
+    from velopt.measurement.self_disagreement import same_order as same_order
+    from velopt.measurement.self_disagreement import same_set as same_set
+    from velopt.measurement.self_disagreement import same_value as same_value
+    from velopt.measurement.self_disagreement import within as within
     from velopt.measurement.shadow_compare import ShadowCounts as ShadowCounts
     from velopt.measurement.shadow_compare import ShadowDifference as ShadowDifference
     from velopt.measurement.shadow_compare import ShadowRunner as ShadowRunner
@@ -228,8 +283,23 @@ if TYPE_CHECKING:
     from velopt.measurement.soak_runner import run_soak as run_soak
     from velopt.measurement.soak_verdict import GrowthVerdict as GrowthVerdict
     from velopt.measurement.soak_verdict import assess_growth as assess_growth
+    from velopt.measurement.speed_covariate import SpeedAdjusted as SpeedAdjusted
+    from velopt.measurement.speed_covariate import SpeedRun as SpeedRun
+    from velopt.measurement.speed_covariate import adjust_for_speed as adjust_for_speed
+    from velopt.measurement.speed_covariate import student_quantile as student_quantile
     from velopt.measurement.split_by_root import assign_split as assign_split
     from velopt.measurement.split_by_root import split_leaks as split_leaks
+    from velopt.measurement.split_run_check import PartReport as PartReport
+    from velopt.measurement.split_run_check import PartResources as PartResources
+    from velopt.measurement.split_run_check import SplitCheck as SplitCheck
+    from velopt.measurement.split_run_check import SplitPart as SplitPart
+    from velopt.measurement.split_run_check import SplitPlan as SplitPlan
+    from velopt.measurement.split_run_check import check_split as check_split
+    from velopt.measurement.split_run_check import part_resources as part_resources
+    from velopt.measurement.split_run_check import plan_split as plan_split
+    from velopt.measurement.split_run_check import pytest_collected as pytest_collected
+    from velopt.measurement.split_run_check import pytest_file as pytest_file
+    from velopt.measurement.split_run_check import pytest_report as pytest_report
     from velopt.measurement.stack_sampler import FunctionShare as FunctionShare
     from velopt.measurement.stack_sampler import StackReport as StackReport
     from velopt.measurement.stack_sampler import StackSampler as StackSampler
@@ -538,5 +608,75 @@ __getattr__, __dir__, __all__ = exports(
         "verified_arm": "treatment_readback",
         "wait_until_idle": "idle_between_arms",
         "wait_until_idle_async": "idle_between_arms",
+        "SpeedAdjusted": "speed_covariate",
+        "SpeedRun": "speed_covariate",
+        "adjust_for_speed": "speed_covariate",
+        "student_quantile": "speed_covariate",
+        "Gap": "native_hang_dump",
+        "HangDump": "native_hang_dump",
+        "EquivalenceReport": "self_disagreement",
+        "Observable": "self_disagreement",
+        "ObservableResult": "self_disagreement",
+        "Violation": "self_disagreement",
+        "compare_versions": "self_disagreement",
+        "same_order": "self_disagreement",
+        "same_set": "self_disagreement",
+        "same_value": "self_disagreement",
+        "within": "self_disagreement",
+        "GroupResult": "at_risk_slice",
+        "ReferenceCase": "at_risk_slice",
+        "SliceDecision": "at_risk_slice",
+        "SlicePlan": "at_risk_slice",
+        "found_beyond": "at_risk_slice",
+        "only_found_by": "at_risk_slice",
+        "plan_gate": "at_risk_slice",
+        "Allowed": "ratchet_gate",
+        "NewInstance": "ratchet_gate",
+        "RatchetReport": "ratchet_gate",
+        "Tally": "ratchet_gate",
+        "check_ratchet": "ratchet_gate",
+        "line_counter": "ratchet_gate",
+        "update_ratchet": "ratchet_gate",
+        "AbandonedCause": "abandoned_resources",
+        "LeaseWatch": "abandoned_resources",
+        "BaselineFailed": "cancellation_sweep",
+        "CancelSweepTooLong": "cancellation_sweep",
+        "CancellationReport": "cancellation_sweep",
+        "LandingFailure": "cancellation_sweep",
+        "SweptRun": "cancellation_sweep",
+        "Trial": "cancellation_sweep",
+        "sweep_cancellations": "cancellation_sweep",
+        "MarkReport": "marked_requests",
+        "MarkedRequest": "marked_requests",
+        "MarkedRun": "marked_requests",
+        "find_marks": "marked_requests",
+        "mark_changes_key": "marked_requests",
+        "new_mark": "marked_requests",
+        "LadderReport": "probe_ladder",
+        "LadderStep": "probe_ladder",
+        "ParallelLevel": "probe_ladder",
+        "ProbeRefused": "probe_ladder",
+        "Rung": "probe_ladder",
+        "climb_ladder": "probe_ladder",
+        "planned_calls": "probe_ladder",
+        "PartReport": "split_run_check",
+        "PartResources": "split_run_check",
+        "SplitCheck": "split_run_check",
+        "SplitPart": "split_run_check",
+        "SplitPlan": "split_run_check",
+        "check_split": "split_run_check",
+        "part_resources": "split_run_check",
+        "plan_split": "split_run_check",
+        "pytest_collected": "split_run_check",
+        "pytest_file": "split_run_check",
+        "pytest_report": "split_run_check",
+        "Anchor": "reanchored_labels",
+        "Label": "reanchored_labels",
+        "LabelScore": "reanchored_labels",
+        "ScoreComparison": "reanchored_labels",
+        "compare_scores": "reanchored_labels",
+        "content_digest": "reanchored_labels",
+        "reanchor": "reanchored_labels",
+        "score_answers": "reanchored_labels",
     },
 )

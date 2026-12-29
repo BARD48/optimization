@@ -56,7 +56,13 @@ def _digests(page: str, number_lines: int) -> dict[int, bytes]:
 
 
 def page_furniture(
-    pages: Sequence[str], *, share: float = 0.6, min_pages: int = 4, number_lines: int = 2
+    pages: Sequence[str],
+    *,
+    share: float = 0.6,
+    min_pages: int = 4,
+    number_lines: int = 2,
+    keep_once: bool = False,
+    keep_on: int | None = None,
 ) -> FilteredPages:
     """Mark the lines that stand on at least ``share`` of the pages of one source.
 
@@ -67,9 +73,14 @@ def page_furniture(
     would look alike. ``number_lines=0`` turns this off.
 
     A line that is repeated within a page counts once. Blank pages are not counted, and a page that
-    consists of nothing else keeps its furniture: no page is left empty. The function keeps no
-    state. ``ValueError`` for a share outside (0, 1], ``min_pages`` below 2 or a negative
-    ``number_lines``.
+    consists of nothing else keeps its furniture: no page is left empty.
+
+    With ``keep_once`` each line that is left out stays on one page, so that a search for it still
+    finds something: on page ``keep_on`` if that page has the line, otherwise on the first page
+    that has it. ``furniture`` lists these lines as well.
+
+    The function keeps no state. ``ValueError`` for a share outside (0, 1], ``min_pages`` below 2,
+    a negative ``number_lines``, or ``keep_on`` without ``keep_once`` or outside the pages.
     """
     if not 0 < share <= 1:
         raise ValueError("share must be above 0 and at most 1")
@@ -79,6 +90,8 @@ def page_furniture(
         raise ValueError("number_lines must not be negative")
 
     originals = tuple(pages)
+    if keep_on is not None and (not keep_once or not 0 <= keep_on < len(originals)):
+        raise ValueError("keep_on needs keep_once and must be the number of a page")
     digests = [_digests(page, number_lines) for page in originals]
     standing = Counter(digest for page in digests for digest in set(page.values()))
     written = sum(1 for page in digests if page)
@@ -97,4 +110,16 @@ def page_furniture(
             for number in left_out:
                 digest = page[number]
                 seen.setdefault(digest, (lines[number].strip(), standing[digest]))
+    if keep_once:
+        home: dict[bytes, int] = {}  # digest -> the one page that keeps the line
+        for number, page in enumerate(digests):
+            for digest in page.values():
+                if digest in common:
+                    home.setdefault(digest, number)
+        if keep_on is not None:
+            home.update((digest, keep_on) for digest in digests[keep_on].values())
+        removed = [
+            tuple(line for line in left_out if home[digests[number][line]] != number)
+            for number, left_out in enumerate(removed)
+        ]
     return FilteredPages(originals, tuple(removed), tuple(seen.values()))

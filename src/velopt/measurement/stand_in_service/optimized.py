@@ -150,6 +150,11 @@ class StandInService:
                 await writer.drain()
         except (asyncio.IncompleteReadError, ConnectionError):
             return  # The client went away, as clients do.
+        except asyncio.CancelledError:
+            if self._server is not None:
+                raise
+            # aclose() asked for it. Some versions of asyncio log a cancelled connection as a fault,
+            # so it ends like any other.
         finally:
             self._connections.discard(task)
             writer.close()

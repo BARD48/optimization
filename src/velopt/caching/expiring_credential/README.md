@@ -110,6 +110,12 @@ One token and one refresh value for each identity, for at most `max_identities` 
 - The monotonic clock of some systems stands still while the machine sleeps. A token can then be
   used past its end; the refusal corrects it.
 - One event loop, not thread-safe.
+- With several processes that share a refresh value which works only once, the one that loses the
+  race is rejected. `fetch` must then read the shared store again before it declares the credential
+  dead: another process may just have stored a newer value.
+- There is no call to sign one identity out, and a fetch that is running at that moment stores its
+  token when it ends. Such a token has to be thrown away: use one keeper for each signed-in session
+  and close it at sign-out.
 
 ## Tests
 

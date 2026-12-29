@@ -103,6 +103,9 @@ O(`max_stages` + open spans), independent of the number of spans.
 - Safe for threads and tasks. A span is used once (`RuntimeError`); an exception inside it passes
   through and the span is still closed.
 - `ValueError` for `max_stages` below 1.
+- For a call to another service, the queue inside it looks like work or like one long wait. A service
+  that queues calls should send its own waiting time back with the answer, so that the caller can tell
+  waiting from work.
 
 ## Tests
 

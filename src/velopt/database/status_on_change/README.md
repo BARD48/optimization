@@ -93,6 +93,8 @@ A copy of the last status.
 
 ## Limitations
 
+- "On change and after the longest silence" fits states, and also records that somebody looked at
+  something. It does not fit records of deliberate acts: each of them must be kept.
 - The writer trusts its memory. If somebody else changes or deletes the row, that stays so until the
   next change or the end of the longest silence.
 - Take the time in the row and the reader's "now" from the same clock, best the database's.

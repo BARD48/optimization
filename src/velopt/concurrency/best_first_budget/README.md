@@ -103,6 +103,9 @@ O(`max_seen`).
   searches with parts of the budget and the same `deadline`.
 - The first score counts. If a better way to a known node is found later, its score stays. This is
   no shortest-path search.
+- The budget is for one call. If yours lasts over several runs and holds items, a better newcomer
+  may push out the worst held one; let ties keep the holder, and never push out items marked as
+  essential. `explore` holds nothing between calls.
 - Nodes must be hashable. An error in `expand` or `score` ends the search and is raised; catch it
   inside `expand` if a failed node should only be skipped.
 - An `expand` that never waits cannot be cancelled in the middle by the deadline.

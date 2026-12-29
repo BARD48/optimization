@@ -74,6 +74,8 @@ O(capacity × levels), whatever happens. A list needs O(samples).
   thousands a second, add them in batches or use a histogram.
 - Detail that was folded is gone. Choose `capacity` for the time in which you still ask questions.
 - For a run of minutes, a list is simpler.
+- If a full sample is costly, let `read` be a cheap counter at a high rate. The `high` of each row then
+  is the maximum since the row before, and short peaks between costly samples are not lost.
 
 ## Limitations
 

@@ -35,6 +35,10 @@ are touched, shares them between processes and drops them when memory runs short
 4. Rows are copies. Nothing outside refers to the mapping, so closing always works, and Windows can
    delete or replace the file afterwards.
 
+The same holds for an input file that is on disk already: a parser that accepts a buffer can be
+given a mapping of the file instead of the file read whole. The file must not be shortened while it
+is parsed, and nothing may keep a view of the mapping when it is closed.
+
 ## Usage
 
 ```python

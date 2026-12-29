@@ -64,6 +64,10 @@ One verdict per block and a reference to the last text.
 
 ## Trade-offs
 
+- **A renderer should keep all but the last two blocks.** A finished block can still be read
+  differently once the next line arrives: in full Markdown a line of a paragraph becomes a heading
+  or a table header by the line after it. Verdicts of the blocks as cut here are not affected, but
+  what is drawn from them may be.
 - **One endless block brings the old cost back**: a code block that is never closed is checked from
   its first line at every step.
 - For short texts, or a few steps, checking everything is simpler and as good.

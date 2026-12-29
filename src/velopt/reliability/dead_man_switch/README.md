@@ -77,6 +77,9 @@ A few numbers per name.
 ## Trade-offs
 
 - It knows that something is missing, not why. Keep the alerts on errors as well.
+- In a monitoring system, an alert on "the rate is zero" stays silent if the series does not
+  exist at all, because the job never started or was renamed. Test for absence too. Here
+  `expect` does that: a name that never gave a sign is missing as well.
 - A short grace finds a death sooner and gives false alarms when a run takes longer than usual.
 - A sign says that the code reached that line. Give it after the work is done and checked, not at
   the start of the job.

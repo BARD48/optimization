@@ -47,7 +47,8 @@ print(f"{found.ratio:.3f}, between {found.low:.3f} and {found.high:.3f}, clear: 
 print("chance of such agreement without a difference:", sign_test(reference, candidate))
 ```
 
-`compare(...)` of `measurement.mirrored_order` returns such pairs in its `samples`.
+`compare(...)` of `measurement.mirrored_order` returns such pairs in its `samples`. If the speed of
+every run was recorded and differs between the variants, see `measurement.speed_covariate`.
 
 ## Benchmark
 

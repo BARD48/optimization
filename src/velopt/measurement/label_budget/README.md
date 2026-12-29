@@ -84,6 +84,11 @@ O(limit), whatever comes in. Without a budget it is O(different values).
 - A real value that is equal to the name for the rest is counted under it. Choose another `other`.
 - Two spellings are two values. Normalise paths and names before you ask for a label.
 - Safe for threads. `ValueError` for a limit below 1.
+- A place is never freed. Where things come and go, such as tenants or workers, remove the series of
+  those that no longer exist from your metrics library and start a new budget with the labels that
+  remain; otherwise the dead ones fill it.
+- `other` is the sum of many values. Leave it out where single values are compared, for example in a
+  ranking or in the difference between the largest and the smallest.
 
 ## Tests
 

@@ -5,6 +5,9 @@ from typing import TYPE_CHECKING
 from velopt._lazy import exports
 
 if TYPE_CHECKING:
+    from velopt.serialization.abandon_larger import Smallest as Smallest
+    from velopt.serialization.abandon_larger import compressed as compressed
+    from velopt.serialization.abandon_larger import smallest as smallest
     from velopt.serialization.ascii_shortcut import casefold_text as casefold_text
     from velopt.serialization.ascii_shortcut import search_text as search_text
     from velopt.serialization.bounded_dump import dumps_limited as dumps_limited
@@ -30,11 +33,19 @@ if TYPE_CHECKING:
     from velopt.serialization.prepared_parts import join_document as join_document
     from velopt.serialization.prune_schema import ANNOTATIONS as ANNOTATIONS
     from velopt.serialization.prune_schema import prune_schema as prune_schema
+    from velopt.serialization.remembered_closer import DEFAULT_PAIRS as DEFAULT_PAIRS
+    from velopt.serialization.remembered_closer import Cursor as Cursor
+    from velopt.serialization.remembered_closer import Pair as Pair
+    from velopt.serialization.remembered_closer import Span as Span
+    from velopt.serialization.remembered_closer import scan_markup as scan_markup
     from velopt.serialization.shrink_on_refusal import Passage as Passage
     from velopt.serialization.shrink_on_refusal import Shrunk as Shrunk
     from velopt.serialization.shrink_on_refusal import SizeRatio as SizeRatio
     from velopt.serialization.shrink_on_refusal import SizeRefused as SizeRefused
     from velopt.serialization.shrink_on_refusal import send_shrinking as send_shrinking
+    from velopt.serialization.shrink_while_parsing import Kind as Kind
+    from velopt.serialization.shrink_while_parsing import UnknownShape as UnknownShape
+    from velopt.serialization.shrink_while_parsing import loads_shrunk as loads_shrunk
     from velopt.serialization.size_switched_check import LinesVerdict as LinesVerdict
     from velopt.serialization.size_switched_check import check_lines as check_lines
     from velopt.serialization.skip_numbers import loads_without_numbers as loads_without_numbers
@@ -89,5 +100,16 @@ __getattr__, __dir__, __all__ = exports(
         "CheapBound": "cheap_unit_bound",
         "LinesVerdict": "size_switched_check",
         "check_lines": "size_switched_check",
+        "DEFAULT_PAIRS": "remembered_closer",
+        "Cursor": "remembered_closer",
+        "Pair": "remembered_closer",
+        "Span": "remembered_closer",
+        "scan_markup": "remembered_closer",
+        "Kind": "shrink_while_parsing",
+        "UnknownShape": "shrink_while_parsing",
+        "loads_shrunk": "shrink_while_parsing",
+        "Smallest": "abandon_larger",
+        "compressed": "abandon_larger",
+        "smallest": "abandon_larger",
     },
 )

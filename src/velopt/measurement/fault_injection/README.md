@@ -106,6 +106,9 @@ O(effects) while the plan is alive.
 - `PlanInvalid` is an `AssertionError`. An exception of the block is never replaced by it.
 - A plan is used once. `ValueError` for impossible faults, `RuntimeError` for `patch` outside of the
   block.
+- The proof covers faults made by this plan. A fault made from outside the process, such as a killed
+  session, a lock, a pause or a restart, needs proof from the target itself: its log, a new start
+  time or the number of statements that waited. Without it the test may have tested nothing.
 
 ## Tests
 

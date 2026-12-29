@@ -86,6 +86,10 @@ O(1) beside the result.
   plans the server caches as well, and `plan="generic"`.
 - For one rare value that is known in advance, a partial index (`WHERE status = 'failed'`) with the
   value written into the query is better still.
+- Under row security the policy is part of the walk. A condition that reads a session setting is
+  then evaluated for every row the generic plan passes, and only for the few rows that the plan for
+  the value finds. Such a statement is fast for its first calls and slow after the server has
+  changed to the generic plan.
 
 ## Limitations
 

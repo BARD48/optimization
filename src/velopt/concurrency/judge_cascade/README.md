@@ -14,6 +14,9 @@ about everything, although most cases are clear, and many are the same as one it
 - A small number of deviations from the expensive judge is acceptable, or the cheap judge makes no
   mistakes when it is sure.
 
+If no cheap judge exists, only a log of the expensive one's verdicts,
+`concurrency.learned_judge` trains one.
+
 ## Approach
 
 Put the stages in order of their cost, and let each one say "I do not know". Only what all of them

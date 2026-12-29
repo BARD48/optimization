@@ -109,6 +109,10 @@ a file, and the names of the files.
 - For SQLite. The manifest and the comparison work the same way for other databases, with a dump
   that is tied to a snapshot.
 - Several rehearsals of one backup can run at the same time.
+- A server database also has owners, grants, row rules, roles, default rights and settings. Compare
+  them as well: rows alone can match while nobody, or everybody, can read them. If the source went
+  on changing and the numbers do not come from the backup's own snapshot, compare only what was
+  written before the moment of the backup.
 
 ## Tests
 

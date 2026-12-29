@@ -104,6 +104,9 @@ returns the contents, equal ones only once.
   one watch per identity.
 - `canonical` raises `ValueError` for addresses that `urllib.parse.urlsplit` refuses.
 - One thread or one event loop at a time. Nothing in the watch blocks or awaits.
+- A source's own statement that one address is a copy of another is a hint: confirm it by comparing
+  the content. When the address that was kept disappears, let a surviving copy take over instead of
+  dropping the content with it.
 
 ## Tests
 

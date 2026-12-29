@@ -102,6 +102,9 @@ The encoded catalogue and its index of words, once.
   `TypeError` for details that JSON cannot hold.
 - The catalogue is fixed; make a new one when entries change. It is not changed by its methods and
   can be used from any thread or task.
+- The catalogue does not know whether an option has anything to work on. Leave out options whose
+  data is empty at the moment, by building the catalogue without them; the names at the start of the
+  payload then change too.
 
 ## Tests
 

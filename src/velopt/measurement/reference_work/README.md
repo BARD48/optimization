@@ -16,6 +16,8 @@ figures says that every program was slower at that time.
 
 This judges a single run by the speed of the machine it ran on. Take `unchanged_control` to compare
 two versions when the drift may lie outside the machine, for example in a service that both call.
+If every run has a reading of the speed, `measurement.speed_covariate` corrects for it instead of
+discarding runs.
 
 ## Approach
 

@@ -85,6 +85,9 @@ The contents of up to `max_entries` addresses. Pass a mapping on disk when that 
   in memory.
 - Pages with a date, a counter or a token in them get a new tag each time. Ask for a stable
   address, or compare the extracted text instead.
+- If the raw bytes are kept and each result records the version of the processor that made it, "not
+  modified" can lead to processing again after an upgrade, without a download. Without the raw bytes
+  the validators of such an address must be dropped, or the new processor never sees the content.
 
 ## Limitations
 

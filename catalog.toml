@@ -1039,6 +1039,26 @@ outcome = "same answers with more moving parts; pays only with a very uneven dis
 tags = ["partitions", "sorted list", "tenants", "hysteresis"]
 
 [[technique]]
+id = "indexing.corpus_spelling"
+title = "Restore lost letters from the collection itself"
+problem = "A query typed without accents reaches the stages that depend on spelling in a damaged form"
+use_when = "texts are mostly spelled well, queries often are not, and names matter"
+avoid_when = "only a folded search uses the query, or the collection is itself written without accents"
+limits = "each word judged alone; counts per scope or per sample of permitted texts"
+tags = ["search", "spelling", "accents", "access control"]
+
+[[technique]]
+id = "indexing.strict_first_tiers"
+title = "Strictest match first, relaxed step by step"
+status = "experiment"
+problem = "A search that accepts any query word matches too much to score, and a cut by storage order keeps arbitrary hits"
+use_when = "a fixed limit on candidates is a must and the loss is measured"
+avoid_when = "results must be complete: use indexing.block_max_topk"
+limits = "one rare word that outweighs several others can be missed"
+outcome = "few documents are scored and most good results are kept, but some are lost, and collecting tiers costs more than scoring all on small collections"
+tags = ["search", "ranking", "recall"]
+
+[[technique]]
 id = "serialization.ascii_shortcut"
 title = "ASCII short cut for text keys"
 problem = "Every text is normalised and case-folded, although most of them are plain ASCII"
@@ -1228,6 +1248,33 @@ avoid_when = "plain Python writes the numbers"
 limits = "1 to 22 decimals; ties, large values and zeros still go to the formatter"
 outcome = "byte for byte the same text, but in Python the check costs more than it saves"
 tags = ["float", "rounding", "format", "proof"]
+
+[[technique]]
+id = "serialization.remembered_closer"
+title = "Remember where the next closer is"
+problem = "A closing mark is searched anew at every opening mark: quadratic without closers"
+use_when = "a scanner looks ahead for closers in untrusted or growing text"
+avoid_when = "the texts are short and trusted, or closers are always near"
+limits = "one cursor per pair and forward scan; closers that depend on their opener need more"
+tags = ["parsing", "markup", "quadratic", "cursor"]
+
+[[technique]]
+id = "serialization.shrink_while_parsing"
+title = "Shrink records while they are parsed"
+problem = "Every record of a large answer becomes a full dictionary although little of it is needed"
+use_when = "many records of known shapes, little of each is kept, and memory matters"
+avoid_when = "answers are small or most members are needed"
+limits = "saves memory, not parsing; the text itself stays until the end; a call per object"
+tags = ["json", "memory", "records", "responses"]
+
+[[technique]]
+id = "serialization.abandon_larger"
+title = "Give up the larger alternative early"
+problem = "Data is encoded several ways to the end and all results but the smallest are thrown away"
+use_when = "the exact smallest is wanted, output comes piece by piece and one way usually wins"
+avoid_when = "a sample or a rule picks well enough, or output only comes at the end"
+limits = "output must only grow; an abandoned alternative never raises its later errors"
+tags = ["compression", "search", "early exit", "streaming"]
 
 [[technique]]
 id = "vectors.batch_parse"
@@ -1680,6 +1727,43 @@ avoid_when = "each page is read once and forgotten"
 limits = "keeps the text in memory; a changed file is not noticed"
 requires = ["pypdfium2"]
 tags = ["pdf", "text", "cache", "sharing"]
+
+[[technique]]
+id = "documents.joined_fragments"
+title = "Join split words with a second reading as the witness"
+problem = "Letter spacing tears words apart in the text layer, and search does not find them"
+use_when = "the layer has the right characters and a second reading of the page knows the words"
+avoid_when = "there is no second reading, or the fault is in the characters themselves"
+limits = "a word the second reading missed stays torn; a wrong join is possible if it misread a neighbour"
+tags = ["pdf", "text layer", "ocr", "repair", "dynamic programming"]
+
+[[technique]]
+id = "documents.broken_unit_stop"
+title = "Stop at the first broken unit"
+problem = "A generator of structured text loses its way long before it repeats itself, and runs to its limit"
+use_when = "output with opening and closing markers arrives in pieces and the rest can be asked for again"
+avoid_when = "the text has no markup, or producing it costs next to nothing"
+limits = "judges form, not content; thresholds must come from sound outputs; cuts whole top-level units"
+tags = ["streaming", "generation", "guard", "structured output"]
+
+[[technique]]
+id = "documents.substring_similarity"
+title = "The same similarity through substring search"
+problem = "The sequence matcher becomes very slow for long texts that are mostly equal"
+use_when = "exactly the matcher's ratio or blocks are needed for long, similar texts"
+avoid_when = "texts are short or have next to nothing in common"
+limits = "autojunk off only; the worst case stays quadratic or worse"
+tags = ["diff", "similarity", "difflib"]
+
+[[technique]]
+id = "documents.unexplained_ink"
+title = "Only the regions the text layer does not explain"
+problem = "A page with a text layer also shows pictures or stamps; deciding per page loses them or sends every page"
+use_when = "text layers are right and an expensive reader is needed only for what they leave out"
+avoid_when = "checking costs as much as reading, or the text layer is not to be trusted"
+limits = "ink inside character boxes counts as explained; pale content below the threshold is not seen"
+requires = ["pypdfium2"]
+tags = ["pdf", "render", "text layer", "ocr", "regions"]
 
 [[technique]]
 id = "concurrency.adaptive_limit"
@@ -2403,6 +2487,69 @@ avoid_when = "the pools hold threads that wait for other services, as most do"
 limits = "works only for programs started with the new environment; Python reads it from 3.13 on"
 outcome = "saves threads, but pools of waiting threads get too small and bursts wait much longer"
 tags = ["container", "cgroup", "threads", "environment"]
+
+[[technique]]
+id = "concurrency.judged_end_of_input"
+title = "Ask whether the input is complete"
+problem = "Input comes in bursts without an end marker, and one silence limit is either too short or too long"
+use_when = "what has arrived often shows whether it is complete and a judge is much quicker than the long limit"
+avoid_when = "pauses inside an input are always short, or a wrong early close cannot be afforded"
+limits = "at most two questions for each pause; input below the minimum size waits for more or for flush; the caller runs the judge and keeps the timer"
+tags = ["latency", "end of input", "judge", "state machine"]
+
+[[technique]]
+id = "concurrency.suspend_then_judge"
+title = "Suspend first, cancel after confirmation"
+problem = "A weak early signal may mean that running output is unwanted: waiting reacts late, cancelling destroys wanted work"
+use_when = "output is pulled item by item, the signal is often wrong and a slower check can tell"
+avoid_when = "cancelled work is cheap to redo, or false alarms are so frequent that the output would stutter"
+limits = "one object for one output; a source that produces on its own or a buffer behind the consumer is not paused; one event loop"
+tags = ["cancellation", "interrupt", "latency", "async"]
+
+[[technique]]
+id = "concurrency.stand_in_capture"
+title = "A light stand-in until the heavy part is ready"
+problem = "Input that arrives while a heavy processor loads is lost, refused or makes the caller wait"
+use_when = "loading takes long, there is a light way of use and each unit is complete in itself"
+avoid_when = "a rough result is worse than a late one, or the light path is much slower than the heavy one"
+limits = "one unit at a time; bounded buffer; early units are not processed again; one event loop"
+tags = ["startup", "latency", "hand-over", "async"]
+
+[[technique]]
+id = "concurrency.interim_notice"
+title = "A short notice when silence lasts too long"
+problem = "Work with several steps takes seconds, and the person waiting perceives nothing"
+use_when = "answers often take long, cannot be streamed from the start and there is a place for a notice beside the result"
+avoid_when = "answers are quick, or the output itself can start early"
+limits = "the total time does not change, only the longest silence; what a written statement says is not checked for truth; one event loop"
+tags = ["perceived latency", "streaming", "notice", "async"]
+
+[[technique]]
+id = "concurrency.final_delegation"
+title = "The delegated result is the answer"
+problem = "A coordinator writes the finished output of a step a second time before the caller sees it"
+use_when = "a delegated step often returns the whole answer and can stream it"
+avoid_when = "the coordinator must read, correct or combine every result"
+limits = "what is passed on is not revised; a failure after the first piece leaves a broken answer"
+tags = ["asyncio", "streaming", "delegation", "latency"]
+
+[[technique]]
+id = "concurrency.learned_judge"
+title = "A cheap judge trained on the expensive one"
+problem = "A costly judge decides every case while its past verdicts lie unused"
+use_when = "a yes-or-no verdict shows in the words of a case and there are many logged verdicts"
+avoid_when = "every verdict must be that of the expensive judge, or the verdicts are few"
+limits = "the error bound is for decided cases like the held-out ones, not for each group or for misses of a rare class"
+tags = ["classification", "cost", "shadow", "calibration"]
+
+[[technique]]
+id = "concurrency.distinct_yield"
+title = "Stop where nothing new comes"
+problem = "One family of addresses returns the same few contents under ever new names"
+use_when = "families of addresses differ in how much new content they hold"
+avoid_when = "a family repeats itself for long before it brings something new, and nothing may be lost"
+limits = "contents can be lost; a changing detail in each page makes a trap look rich"
+tags = ["crawl", "budget", "url", "exploration"]
 
 [[technique]]
 id = "database.batch_insert"
@@ -3224,6 +3371,59 @@ outcome = "Only the first burst is earlier, by one login; the idle connections c
 tags = ["connection pool", "idle", "simulation", "asyncio"]
 
 [[technique]]
+id = "database.unpack_once"
+title = "Unpack a large stored value once per row"
+problem = "A long array, jsonb, search vector or text is unpacked again for every expression that reads it"
+use_when = "several expressions of one query read the same long column"
+avoid_when = "one expression reads it, or the values are short"
+limits = "PostgreSQL; one table; a condition on a copy cannot use an index"
+requires = ["psycopg"]
+services = ["postgres"]
+tags = ["toast", "jsonb", "array", "lateral"]
+
+[[technique]]
+id = "database.binary_results"
+title = "Large binary columns in the binary format"
+problem = "A bytea value travels as hexadecimal, twice its size, written by the server and decoded by the client"
+use_when = "a query fetches large binary values"
+avoid_when = "the values are small, or a column has a type the driver cannot read in binary"
+limits = "one format for the whole result; unknown types are refused after the statement ran"
+requires = ["psycopg"]
+services = ["postgres"]
+tags = ["bytea", "protocol", "binary", "memory"]
+
+[[technique]]
+id = "database.session_samples"
+title = "Sample what the server is waiting for"
+problem = "Statement totals do not say whether time was spent computing or waiting, or who idles in a transaction"
+use_when = "statements are slow at times, or connections and locks run out without a visible cause"
+avoid_when = "single short events must be measured exactly"
+limits = "PostgreSQL 14; estimates by sampling; current database; other roles need pg_read_all_stats"
+requires = ["psycopg"]
+services = ["postgres"]
+tags = ["diagnosis", "wait events", "locks", "sampling", "pg_stat_activity"]
+
+[[technique]]
+id = "database.group_by_key"
+title = "Group by the key alone"
+problem = "Long columns are listed in GROUP BY and hashed or sorted once for every child row"
+use_when = "child rows are folded beside wide parent columns and the server cannot narrow the key itself"
+avoid_when = "the primary key is declared and the columns are short"
+limits = "the key must be unique and not NULL; a condition on the parent is evaluated twice"
+requires = ["psycopg"]
+services = ["postgres"]
+tags = ["group by", "aggregate", "functional dependency", "rewrite"]
+
+[[technique]]
+id = "database.merged_feed"
+title = "One feed over several sources with a position for each"
+problem = "A list over sources that no query joins repeats or skips entries, and deep pages get slow"
+use_when = "one list by time shows records of several tables or services, page by page"
+avoid_when = "one query can join or unite the sources"
+limits = "forwards only; late arrivals are shown out of order or not at all"
+tags = ["pagination", "cursor", "merge", "activity feed"]
+
+[[technique]]
 id = "reliability.accept_then_deliver"
 title = "Accept now, deliver later"
 problem = "A caller holds a connection open for slow work and sends it again after a time-out"
@@ -3829,6 +4029,33 @@ outcome = "one first run instead of many, but copying small files costs as much 
 tags = ["isolation", "profile", "copy", "startup"]
 
 [[technique]]
+id = "reliability.closed_preparation"
+title = "Close a long preparation and go on from it"
+problem = "A preparation phase eats the whole budget and starting over throws it away"
+use_when = "the preparation is marked in the output and the producer can continue a partial output"
+avoid_when = "preparations that run long are usually worthless, or the phase has no end marker"
+limits = "saves no output; the preparation is read again; continuing is the producer's promise"
+tags = ["streaming", "budget", "timeout", "continuation"]
+
+[[technique]]
+id = "reliability.stated_coverage"
+title = "An answer that says what it covers"
+problem = "A figure from a source that is off or keeps too little history is shown as zero or as the whole"
+use_when = "figures for a period come from optional stores or stores with limited history"
+avoid_when = "one store that always holds everything that can be asked"
+limits = "believes what each source declares; whole days; synchronous"
+tags = ["reporting", "fallback", "history", "result type"]
+
+[[technique]]
+id = "reliability.growing_reservations"
+title = "Reservations that grow without deadlock"
+problem = "Memory needs are learned while reading: the worst case wastes the budget, waiting for more can block everybody"
+use_when = "most jobs stay far below the largest and can stop between steps"
+avoid_when = "sizes are known before the start: use reliability.memory_admission"
+limits = "use is bounded by the budget plus one job's limit; a burst of jobs moves one by one"
+tags = ["memory", "admission", "deadlock", "asyncio", "threads"]
+
+[[technique]]
 id = "io.adaptive_poll"
 title = "Poll as often as things happen"
 problem = "A fixed polling interval asks too often when idle and too late when busy"
@@ -4142,6 +4369,33 @@ use_when = "waiting for a store that answers in parallel dominates"
 avoid_when = "the order does not matter, or working on an object takes longer than reading it"
 limits = "one slow object holds back those behind it; no retries; one event loop"
 tags = ["asyncio", "read ahead", "order", "back pressure"]
+
+[[technique]]
+id = "io.paced_reveal"
+title = "Even out bursts for a reader"
+problem = "Text arrives in large irregular pieces, so the view stands still and then jumps"
+use_when = "a person reads along and the view can be updated in small steps"
+avoid_when = "a program consumes the text, or the pieces are already small and regular"
+limits = "adds delay; a pause longer than the last spread still shows; simplified rules for combined characters"
+tags = ["streaming", "perceived latency", "pacing", "state machine"]
+
+[[technique]]
+id = "io.settled_content"
+title = "Take the page when its content has settled"
+problem = "A page filled by scripts gives no signal that it is finished, so a pause is too long or too early"
+use_when = "rendered pages or views are read and nothing reliable says that they are done"
+avoid_when = "the page offers a trustworthy signal of its own"
+limits = "a pause in the middle longer than the readings span is taken for the end"
+tags = ["crawling", "browser", "waiting", "polling"]
+
+[[technique]]
+id = "io.streamed_member"
+title = "Stream a large member into a request"
+problem = "A request with a large file in it is built whole and holds the file several times"
+use_when = "one large member of known size comes from a source that can be read again"
+avoid_when = "bodies are small, or the client needs the body as one object"
+limits = "one member per body; a wrong size is found during sending, not before"
+tags = ["http", "base64", "multipart", "memory", "retry"]
 
 [[technique]]
 id = "measurement.aged_session_check"
@@ -4918,3 +5172,102 @@ avoid_when = "incidents are investigated with the same data; keep it shorter or 
 limits = "finds only the readers it is given; one that is not understood keeps everything"
 outcome = "saves storage only, and questions that nobody had thought of find no data"
 tags = ["telemetry", "storage", "metrics", "cleanup"]
+
+[[technique]]
+id = "measurement.speed_covariate"
+title = "Correct a comparison for the speed of the machine"
+problem = "A machine that warms up or shares its processor leaves one variant with the slower runs"
+use_when = "the speed can be recorded for every run and the variant cannot change it"
+avoid_when = "the variant itself loads the processor enough to change the speed, or the measure does not depend on speed"
+limits = "an error in the speed readings leaves part of the drift in the result; one exponent for both variants"
+tags = ["benchmark", "covariate", "drift", "regression", "permutation test"]
+
+[[technique]]
+id = "measurement.native_hang_dump"
+title = "A dump that needs no turn of the interpreter"
+problem = "A watcher thread cannot run while compiled code keeps the global lock, so the worst stalls are not seen"
+use_when = "an event loop hangs and a sampler written in Python shows nothing"
+avoid_when = "something else in the process uses faulthandler's dump timer, or stalls release the lock"
+limits = "one timer per process, which cannot be read or restored; one dump per stall"
+tags = ["asyncio", "hang", "faulthandler", "lock", "diagnosis"]
+
+[[technique]]
+id = "measurement.self_disagreement"
+title = "Equivalence of a system that does not repeat itself"
+problem = "Outputs differ after a change, but the old version also differs from its own second run"
+use_when = "both versions can be run several times on the same inputs and the behaviour is meant to stay"
+avoid_when = "the system repeats itself exactly, where plain comparison is enough"
+limits = "a version that keeps only one of the old answers passes; means over inputs can hide a few"
+tags = ["equivalence", "nondeterminism", "bootstrap", "regression"]
+
+[[technique]]
+id = "measurement.at_risk_slice"
+title = "A gate of its own for the cases at risk"
+problem = "A cut in capacity harms one kind of case and the average over the test set hides it"
+use_when = "the reference run can record which component or part of the pool found each right answer"
+avoid_when = "no record of where answers came from exists, or the slice would have only a few cases"
+limits = "only foreseen kinds of loss; a noisy reference needs a second run for the baseline scores"
+tags = ["gate", "non-inferiority", "slice", "retrieval", "holm"]
+
+[[technique]]
+id = "measurement.ratchet_gate"
+title = "A count that may only fall"
+problem = "A costly pattern has many instances, zero cannot be demanded and the count grows again"
+use_when = "a program can count the instances and a baseline file can be kept under version control"
+avoid_when = "there are so few instances that they can simply be removed"
+limits = "as good as its counters; a changed line with the pattern counts as new"
+tags = ["gate", "baseline", "ratchet", "ci"]
+
+[[technique]]
+id = "measurement.abandoned_resources"
+title = "Who left the resource busy?"
+problem = "Resources of a pool stay busy after their users are gone, and the pool cannot say why"
+use_when = "a pool fills up over time and a diagnostic run can wrap its acquire and release"
+avoid_when = "the pool already records who holds what, or the overhead of call stacks is too much"
+limits = "owners that never end, and resources lost inside acquire, are not seen"
+tags = ["leak", "pool", "cancellation", "diagnosis"]
+
+[[technique]]
+id = "measurement.cancellation_sweep"
+title = "Cancel at every point once"
+problem = "A resource is lost only if the cancellation arrives at one particular await"
+use_when = "code takes and gives back something around awaits and can be run again from fresh state"
+avoid_when = "one run is slow or cannot be repeated from a fresh state"
+limits = "only the points that the trial passes through, in one event loop"
+tags = ["testing", "cancellation", "asyncio", "leak"]
+
+[[technique]]
+id = "measurement.marked_requests"
+title = "Mark every request and follow the mark"
+problem = "After a crash or a retry the totals look right although one request ran twice, one never"
+use_when = "a drill checks that effects happen as often as the clients were told"
+avoid_when = "the mark cannot travel downstream without changing what the system does"
+limits = "needs a log at the downstream side and a way to read the records"
+tags = ["testing", "idempotency", "failover", "load"]
+
+[[technique]]
+id = "measurement.probe_ladder"
+title = "A ladder of probes for a remote call"
+problem = "A remote call is slow, and one timing cannot say which part of it is"
+use_when = "the service cannot be looked into and may be called a bounded number of extra times"
+avoid_when = "spans inside the service are available, or every call is too costly to repeat"
+limits = "differences of medians are estimates; stages below the noise are not separable"
+tags = ["latency", "remote", "queueing", "diagnosis"]
+
+[[technique]]
+id = "measurement.split_run_check"
+title = "Split a test run and prove nothing fell out"
+problem = "A file that matches no part of a split run is never run, and every part is green"
+use_when = "a test run or job list is split into parts that run at the same time"
+avoid_when = "one process runs the whole list, or a runner already proves that it was all run"
+limits = "trusts the collected list and what the parts report"
+tags = ["testing", "ci", "parallel", "gate"]
+
+[[technique]]
+id = "measurement.reanchored_labels"
+title = "Labels that find their place again"
+problem = "A test set names items by identifiers that changed, so every variant scores zero"
+use_when = "labelled data is imported or cut anew and the labelled passages were kept"
+avoid_when = "identifiers are stable, or the passages are rewritten between imports"
+limits = "literal words only; a small part of a cut passage is not named"
+tags = ["evaluation", "labels", "test set", "digest"]

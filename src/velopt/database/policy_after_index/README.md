@@ -104,6 +104,10 @@ O(1) on the server for the plan, O(result) for the rows.
   is fast already.
 - The caller's `ORDER BY` and `LIMIT` are applied after the function has returned all visible
   matches.
+- No function is needed to narrow by a column compared with an operator that is marked leakproof,
+  such as equality on integers, text or `uuid` (`pg_proc.proleakproof`; not on `numeric` or enums).
+  Such a condition may use its index before the policy, and the other conditions are then checked on
+  the rows it leaves.
 
 ## Limitations
 

@@ -96,6 +96,9 @@ One reference for each registered hook until the transaction ends.
 - An error raised by `on_error` itself reaches the caller. `KeyboardInterrupt` and the like in a hook
   end the remaining ones.
 - One object for each connection, one thread at a time. Synchronous drivers only.
+- A result that arrives late from another task may change a record only after the record is
+  committed. Let that task wait for a signal which an `on_commit` hook sets, with a time limit,
+  because a rolled-back transaction never sends it.
 
 ## Tests
 

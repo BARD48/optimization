@@ -83,6 +83,8 @@ O(rounds).
 
 - Only time in the calling thread is seen. What the instrument does later, in another thread or
   when it writes to a disk, is not.
+- A comparison of two versions that both carry the instrument cannot show what it costs: that cost
+  is in both figures. Measure with and without it, as here.
 - Both functions must do the same work at every call; a cache that fills makes the first one pay.
 - A cost below the noise can come out negative; then `clear` is false.
 - `share` is `None` when the work takes no longer than an empty call.

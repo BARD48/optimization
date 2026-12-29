@@ -10,6 +10,13 @@ if TYPE_CHECKING:
     from velopt.documents.archive_guard import ArchiveLimits as ArchiveLimits
     from velopt.documents.archive_guard import check_archive as check_archive
     from velopt.documents.archive_guard import extract_archive as extract_archive
+    from velopt.documents.broken_unit_stop import Broken as Broken
+    from velopt.documents.broken_unit_stop import BrokenUnitGuard as BrokenUnitGuard
+    from velopt.documents.broken_unit_stop import JudgedText as JudgedText
+    from velopt.documents.broken_unit_stop import Limits as Limits
+    from velopt.documents.broken_unit_stop import Markers as Markers
+    from velopt.documents.broken_unit_stop import limits_from as limits_from
+    from velopt.documents.broken_unit_stop import read_until_broken as read_until_broken
     from velopt.documents.bulk_text import page_text as page_text
     from velopt.documents.carry_facts import WriteResult as WriteResult
     from velopt.documents.carry_facts import is_unchanged as is_unchanged
@@ -22,6 +29,11 @@ if TYPE_CHECKING:
     from velopt.documents.crop_region import render_region as render_region
     from velopt.documents.equal_first import text_similarity as text_similarity
     from velopt.documents.incremental_blocks import BlockChecker as BlockChecker
+    from velopt.documents.joined_fragments import Coverage as Coverage
+    from velopt.documents.joined_fragments import Repaired as Repaired
+    from velopt.documents.joined_fragments import check_coverage as check_coverage
+    from velopt.documents.joined_fragments import join_fragments as join_fragments
+    from velopt.documents.joined_fragments import reading_vocabulary as reading_vocabulary
     from velopt.documents.native_channel_order import RgbPage as RgbPage
     from velopt.documents.native_channel_order import render_rgb as render_rgb
     from velopt.documents.open_once import TryAgain as TryAgain
@@ -41,7 +53,14 @@ if TYPE_CHECKING:
     from velopt.documents.resume_on_remainder import (
         process_with_remainder as process_with_remainder,
     )
+    from velopt.documents.substring_similarity import matching_blocks as matching_blocks
+    from velopt.documents.substring_similarity import similarity as similarity
     from velopt.documents.text_once import DocumentText as DocumentText
+    from velopt.documents.unexplained_ink import InkRegions as InkRegions
+    from velopt.documents.unexplained_ink import PageInk as PageInk
+    from velopt.documents.unexplained_ink import Region as Region
+    from velopt.documents.unexplained_ink import find_regions as find_regions
+    from velopt.documents.unexplained_ink import find_unexplained as find_unexplained
 
 __getattr__, __dir__, __all__ = exports(
     __name__,
@@ -81,5 +100,24 @@ __getattr__, __dir__, __all__ = exports(
         "render_with_retry": "open_once",
         "text_similarity": "equal_first",
         "write_rows": "carry_facts",
+        "Coverage": "joined_fragments",
+        "Repaired": "joined_fragments",
+        "check_coverage": "joined_fragments",
+        "join_fragments": "joined_fragments",
+        "reading_vocabulary": "joined_fragments",
+        "Broken": "broken_unit_stop",
+        "BrokenUnitGuard": "broken_unit_stop",
+        "JudgedText": "broken_unit_stop",
+        "Limits": "broken_unit_stop",
+        "Markers": "broken_unit_stop",
+        "limits_from": "broken_unit_stop",
+        "read_until_broken": "broken_unit_stop",
+        "matching_blocks": "substring_similarity",
+        "similarity": "substring_similarity",
+        "InkRegions": "unexplained_ink",
+        "PageInk": "unexplained_ink",
+        "Region": "unexplained_ink",
+        "find_regions": "unexplained_ink",
+        "find_unexplained": "unexplained_ink",
     },
 )

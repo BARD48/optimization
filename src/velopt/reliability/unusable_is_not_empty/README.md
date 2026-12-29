@@ -83,13 +83,17 @@ The items, once.
 ## Limitations
 
 - It can only tell what `parse` notices. A partner that sends an empty list by mistake looks empty.
-  Let the parser check what it can, and raise `UnusableAnswer("reason")`.
+  Let the parser check what it can, and raise `UnusableAnswer("reason")`. For an answer that was cut
+  at a size limit this means: drop the last, incomplete unit, and if the answer announces results but
+  none could be read, raise instead of returning an empty list.
 - The reason of `UnusableAnswer` gets into logs: use short codes, not parts of the answer. Of other
   exceptions only the name of the type is kept.
 - Only the listed parser errors count as unusable. Others, such as `ConnectionError` from inside
   `parse`, reach the caller.
 - No shared state; safe from threads. `interpret` is synchronous: a `repair` that awaits something
   needs its own loop around `interpret`.
+- For a figure whose source may be switched off or hold too little history, see
+  [stated_coverage](../stated_coverage/README.md).
 
 ## Tests
 

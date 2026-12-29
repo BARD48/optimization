@@ -79,7 +79,8 @@ O(size of one input and its results).
 
 ## Trade-offs
 
-- It needs a reference. Without one, test properties of the result instead.
+- It needs a reference. Without one, test properties of the result instead. If the reference does not
+  repeat itself, see `measurement.self_disagreement`.
 - The generator decides what can be found. Make small values and small ranges likely, so that
   duplicates and borders appear.
 - Slow functions limit the number of runs. Put known hard inputs into `hard`.

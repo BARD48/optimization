@@ -93,6 +93,10 @@ O(1): two tasks.
 ## Limitations
 
 - It is only as right as `verify`. A check that says yes too easily lets wrong results through.
+- The shortcut can be "the material of the previous turn already answers this". Then let it quote
+  its support and accept it only if the quote occurs literally in that material. A literal quote
+  does not show that the material is still current: limit its age and the number of reuses in a
+  row (`caching.reuse_streak_cap`).
 - `verify` runs on the event loop and must not block. If the check needs I/O, do it inside `cheap`.
 - The loser is cancelled, but work that it has already handed to a server or a thread goes on
   there.

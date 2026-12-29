@@ -103,6 +103,9 @@ O(largest file) while checking, and a short text for each definition in the stor
 - `ValueError` for less than two definitions, for the same one twice and for an empty note. A
   damaged store raises the error of the JSON reader.
 - Checks may run at the same time; reviews must not.
+- A definition may live only in a running database, such as a row policy or a function. Export it
+  from the server's catalog into a file and pin that file, with the export as part of the test. Show
+  once, with a deliberate change on the server, that the check can fail.
 
 ## Tests
 

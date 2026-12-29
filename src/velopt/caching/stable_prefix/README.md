@@ -90,6 +90,8 @@ The encoded request. Ordering adds one small tuple for each part.
   its place, and check the effect if the reader is a person or a language model.
 - One wrong declaration spoils the rest: a "constant" part that changes makes everything behind it
   new. `common_prefix` finds this.
+- A last call that must not use tools should still send the same tool definitions and switch their
+  use off with the receiver's setting for that. Leaving them out changes the beginning of the request.
 
 ## Limitations
 

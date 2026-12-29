@@ -111,6 +111,9 @@ The cache holds at most `max_entries` answers with the names of what they have r
 - `ValueError` for a retention that is not above 0 and for `max_entries` below 1.
 - Thread-safe, in one process. Computations run outside the lock, and two callers may compute the
   same answer at once.
+- The answer to a search depends on every item that the asker could have found, not only on those
+  that were read, and on items that are added later. Report a topic that all of them touch, such as
+  the collections the asker searched; reporting the hits alone keeps a stale answer.
 
 ## Tests
 
