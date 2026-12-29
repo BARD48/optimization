@@ -138,9 +138,10 @@ def test_dripping_headers_meet_the_deadline_too(tmp_path):
                 connection.recv(4096)
                 try:
                     connection.sendall(b"HTTP/1.1 200 OK\r\n")
-                    while True:
+                    for _ in range(20):  # beyond the deadline, but far below the limit of headers
                         clock.now += 10
                         connection.sendall(b"X-More: yes\r\n")
+                    connection.recv(1)  # the headers never end; wait until the client gives up
                 except OSError:
                     return
 
