@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.allocation_failure_sweep",
+ "reference": "two tests",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6000000009341875e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "two tests",
+   "size": "small",
+   "samples": 10,
+   "loops": 1602,
+   "wall_median_s": 6.33861750935062e-05,
+   "wall_min_s": 6.261928714100739e-05,
+   "wall_max_s": 6.504287453156913e-05,
+   "wall_p95_s": null,
+   "cpu_s": 6.336982122347069e-05,
+   "python_peak_bytes": 14380,
+   "process_peak_bytes": 0,
+   "observed": {
+    "weak_found": 0,
+    "of": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "sweep",
+   "size": "small",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.011577347555632715,
+   "wall_min_s": 0.011364278889029973,
+   "wall_max_s": 0.012490207111113705,
+   "wall_p95_s": null,
+   "cpu_s": 0.011692289677777776,
+   "python_peak_bytes": 22539,
+   "process_peak_bytes": 0,
+   "observed": {
+    "weak_found": 3,
+    "of": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "two tests",
+   "size": "medium",
+   "samples": 10,
+   "loops": 610,
+   "wall_median_s": 0.00016574540737773996,
+   "wall_min_s": 0.00016439322131250785,
+   "wall_max_s": 0.00016949547541012403,
+   "wall_p95_s": null,
+   "cpu_s": 0.00016590548557377045,
+   "python_peak_bytes": 40380,
+   "process_peak_bytes": 0,
+   "observed": {
+    "weak_found": 0,
+    "of": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "sweep",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.02184962639985315,
+   "wall_min_s": 0.021698377400025493,
+   "wall_max_s": 0.02214465300021402,
+   "wall_p95_s": null,
+   "cpu_s": 0.021876078620000038,
+   "python_peak_bytes": 68095,
+   "process_peak_bytes": 0,
+   "observed": {
+    "weak_found": 3,
+    "of": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "two tests",
+   "size": "large",
+   "samples": 10,
+   "loops": 162,
+   "wall_median_s": 0.0006195137993815063,
+   "wall_min_s": 0.0006155749135786332,
+   "wall_max_s": 0.0006653059444494077,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006233588660493825,
+   "python_peak_bytes": 150484,
+   "process_peak_bytes": 196608,
+   "observed": {
+    "weak_found": 0,
+    "of": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "sweep",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.16675860049963376,
+   "wall_min_s": 0.16542274300081772,
+   "wall_max_s": 0.16847264600073686,
+   "wall_p95_s": null,
+   "cpu_s": 0.16687033899999984,
+   "python_peak_bytes": 269427,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "weak_found": 3,
+    "of": 3
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "weak_found: functions with a planted weakness that were found out; a sweep runs the function once for each step",
+ "time_is_secondary": true
+}

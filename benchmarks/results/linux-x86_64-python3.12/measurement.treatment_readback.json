@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.treatment_readback",
+ "reference": "set and trust",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.382000000660355e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "set and trust",
+   "size": "small",
+   "samples": 10,
+   "loops": 98,
+   "wall_median_s": 0.0011181199949013326,
+   "wall_min_s": 0.0010163790101967384,
+   "wall_max_s": 0.0011440816836752953,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010986674693877554,
+   "python_peak_bytes": 45696,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wrong_arms_accepted": 100,
+    "sound_arms": 300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read back",
+   "size": "small",
+   "samples": 10,
+   "loops": 59,
+   "wall_median_s": 0.0016595515932240849,
+   "wall_min_s": 0.0015244690339232428,
+   "wall_max_s": 0.001915765101684729,
+   "wall_p95_s": null,
+   "cpu_s": 0.001649465710169492,
+   "python_peak_bytes": 40430,
+   "process_peak_bytes": 147456,
+   "observed": {
+    "wrong_arms_accepted": 0,
+    "sound_arms": 300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "set and trust",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.011382522500045726,
+   "wall_min_s": 0.010812870333312376,
+   "wall_max_s": 0.011627023555572831,
+   "wall_p95_s": null,
+   "cpu_s": 0.011323180077777767,
+   "python_peak_bytes": 451632,
+   "process_peak_bytes": 327680,
+   "observed": {
+    "wrong_arms_accepted": 1000,
+    "sound_arms": 3000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read back",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.01680371891673834,
+   "wall_min_s": 0.015303217833206872,
+   "wall_max_s": 0.01706003933334917,
+   "wall_p95_s": null,
+   "cpu_s": 0.016626142150000002,
+   "python_peak_bytes": 389442,
+   "process_peak_bytes": 217088,
+   "observed": {
+    "wrong_arms_accepted": 0,
+    "sound_arms": 3000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "set and trust",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11602208700060146,
+   "wall_min_s": 0.10779002699928242,
+   "wall_max_s": 0.12036482600160525,
+   "wall_p95_s": null,
+   "cpu_s": 0.11469687190000002,
+   "python_peak_bytes": 4515016,
+   "process_peak_bytes": 4648960,
+   "observed": {
+    "wrong_arms_accepted": 10000,
+    "sound_arms": 30000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read back",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1704501904996505,
+   "wall_min_s": 0.15826542600007087,
+   "wall_max_s": 0.1804306469985022,
+   "wall_p95_s": null,
+   "cpu_s": 0.16981544100000018,
+   "python_peak_bytes": 3851510,
+   "process_peak_bytes": 4079616,
+   "observed": {
+    "wrong_arms_accepted": 0,
+    "sound_arms": 30000
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "wrong_arms_accepted: results kept although another setting was in effect",
+ "time_is_secondary": true
+}

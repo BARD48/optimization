@@ -1,0 +1,197 @@
+{
+ "technique": "concurrency.bounded_pipeline",
+ "reference": "endless queue",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6440000010220501e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "endless queue",
+   "size": "small",
+   "samples": 10,
+   "loops": 31,
+   "wall_median_s": 0.0032489951935854005,
+   "wall_min_s": 0.003079991677359137,
+   "wall_max_s": 0.003300626677481623,
+   "wall_p95_s": null,
+   "cpu_s": 0.0032317699999999993,
+   "python_peak_bytes": 880324,
+   "process_peak_bytes": 806912,
+   "observed": {
+    "peak_queued": 49,
+    "peak_open": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "limited, ordered",
+   "size": "small",
+   "samples": 10,
+   "loops": 28,
+   "wall_median_s": 0.003372494535662034,
+   "wall_min_s": 0.003129145107128092,
+   "wall_max_s": 0.003977550035935045,
+   "wall_p95_s": null,
+   "cpu_s": 0.0034068141071428542,
+   "python_peak_bytes": 226812,
+   "process_peak_bytes": 315392,
+   "observed": {
+    "peak_queued": 8,
+    "peak_open": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "limited, any order",
+   "size": "small",
+   "samples": 10,
+   "loops": 32,
+   "wall_median_s": 0.003374927328081867,
+   "wall_min_s": 0.0030354357813848765,
+   "wall_max_s": 0.0038566681562315352,
+   "wall_p95_s": null,
+   "cpu_s": 0.003374533500000001,
+   "python_peak_bytes": 226652,
+   "process_peak_bytes": 380928,
+   "observed": {
+    "peak_queued": 8,
+    "peak_open": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "endless queue",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03748575983384701,
+   "wall_min_s": 0.03568724500170598,
+   "wall_max_s": 0.04080299399841655,
+   "wall_p95_s": null,
+   "cpu_s": 0.037847052200000036,
+   "python_peak_bytes": 16279612,
+   "process_peak_bytes": 16338944,
+   "observed": {
+    "peak_queued": 249,
+    "peak_open": 500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "limited, ordered",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.033319691666595944,
+   "wall_min_s": 0.03172785366768949,
+   "wall_max_s": 0.03457154266652651,
+   "wall_p95_s": null,
+   "cpu_s": 0.03332108989999997,
+   "python_peak_bytes": 848748,
+   "process_peak_bytes": 937984,
+   "observed": {
+    "peak_queued": 8,
+    "peak_open": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "limited, any order",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03317377649970392,
+   "wall_min_s": 0.03159706666823089,
+   "wall_max_s": 0.035211923333311766,
+   "wall_p95_s": null,
+   "cpu_s": 0.03327056683333331,
+   "python_peak_bytes": 848588,
+   "process_peak_bytes": 958464,
+   "observed": {
+    "peak_queued": 8,
+    "peak_open": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "endless queue",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2255819509991852,
+   "wall_min_s": 0.21982317799847806,
+   "wall_max_s": 0.23361576000024797,
+   "wall_p95_s": null,
+   "cpu_s": 0.22546755629999993,
+   "python_peak_bytes": 96741196,
+   "process_peak_bytes": 96919552,
+   "observed": {
+    "peak_queued": 1500,
+    "peak_open": 3000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "limited, ordered",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1947142425015045,
+   "wall_min_s": 0.18642824599373853,
+   "wall_max_s": 0.21999000399955548,
+   "wall_p95_s": null,
+   "cpu_s": 0.1974997196999997,
+   "python_peak_bytes": 1133072,
+   "process_peak_bytes": 1077248,
+   "observed": {
+    "peak_queued": 8,
+    "peak_open": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "limited, any order",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.19441605699830689,
+   "wall_min_s": 0.1882307560008485,
+   "wall_max_s": 0.20839612100098748,
+   "wall_p95_s": null,
+   "cpu_s": 0.19509388179999992,
+   "python_peak_bytes": 1132912,
+   "process_peak_bytes": 974848,
+   "observed": {
+    "peak_queued": 8,
+    "peak_open": 12
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the point is the queue's length and Python's peak memory, not the time",
+ "time_is_secondary": true
+}

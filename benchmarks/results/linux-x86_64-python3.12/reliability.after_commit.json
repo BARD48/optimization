@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.after_commit",
+ "reference": "effect inside",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3459999994580585e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "effect inside",
+   "size": "small",
+   "samples": 10,
+   "loops": 45,
+   "wall_median_s": 0.0022287363000133256,
+   "wall_min_s": 0.002209148155533411,
+   "wall_max_s": 0.002298294955552491,
+   "wall_p95_s": null,
+   "cpu_s": 0.002236160675555556,
+   "python_peak_bytes": 33695,
+   "process_peak_bytes": 872448,
+   "observed": {
+    "orders": 450,
+    "mails_without_order": 50
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "after the commit",
+   "size": "small",
+   "samples": 10,
+   "loops": 42,
+   "wall_median_s": 0.002429485642854464,
+   "wall_min_s": 0.0024100989523850288,
+   "wall_max_s": 0.0024727357142529357,
+   "wall_p95_s": null,
+   "cpu_s": 0.002431650352380953,
+   "python_peak_bytes": 32715,
+   "process_peak_bytes": 1044480,
+   "observed": {
+    "orders": 450,
+    "mails_without_order": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "effect inside",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.02165970390014991,
+   "wall_min_s": 0.02114566919990466,
+   "wall_max_s": 0.023980974799997057,
+   "wall_p95_s": null,
+   "cpu_s": 0.02189294462000001,
+   "python_peak_bytes": 363615,
+   "process_peak_bytes": 1363968,
+   "observed": {
+    "orders": 4507,
+    "mails_without_order": 493
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "after the commit",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.023329744499960725,
+   "wall_min_s": 0.02316398125003616,
+   "wall_max_s": 0.023544056500213628,
+   "wall_p95_s": null,
+   "cpu_s": 0.023350607475000017,
+   "python_peak_bytes": 346043,
+   "process_peak_bytes": 1519616,
+   "observed": {
+    "orders": 4507,
+    "mails_without_order": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "effect inside",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.12818563800010452,
+   "wall_min_s": 0.12717062199953943,
+   "wall_max_s": 0.13014797899995756,
+   "wall_p95_s": null,
+   "cpu_s": 0.1284993204,
+   "python_peak_bytes": 2169519,
+   "process_peak_bytes": 3534848,
+   "observed": {
+    "orders": 26911,
+    "mails_without_order": 3089
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "after the commit",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13795815350022167,
+   "wall_min_s": 0.13665287699950568,
+   "wall_max_s": 0.14129595299891662,
+   "wall_p95_s": null,
+   "cpu_s": 0.13834742520000018,
+   "python_peak_bytes": 2056647,
+   "process_peak_bytes": 3080192,
+   "observed": {
+    "orders": 26911,
+    "mails_without_order": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "",
+ "time_is_secondary": true
+}

@@ -1,0 +1,146 @@
+{
+ "technique": "caching.late_result_kept",
+ "reference": "cancel on timeout",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.855999999911262e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "cancel on timeout",
+   "size": "small",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.004267173708285554,
+   "wall_min_s": 0.003994841708239012,
+   "wall_max_s": 0.0046328701249270425,
+   "wall_p95_s": null,
+   "cpu_s": 0.004266322687500001,
+   "python_peak_bytes": 43582,
+   "process_peak_bytes": 458752,
+   "observed": {
+    "answered_share": 0.2,
+    "works_started": 84,
+    "works_finished": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "finish and keep",
+   "size": "small",
+   "samples": 10,
+   "loops": 50,
+   "wall_median_s": 0.0018667719499353553,
+   "wall_min_s": 0.0017412440999760293,
+   "wall_max_s": 0.0019101968800532632,
+   "wall_p95_s": null,
+   "cpu_s": 0.0018553159560000005,
+   "python_peak_bytes": 60943,
+   "process_peak_bytes": 430080,
+   "observed": {
+    "answered_share": 0.84,
+    "works_started": 10,
+    "works_finished": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel on timeout",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.020563020199915627,
+   "wall_min_s": 0.01873335499985842,
+   "wall_max_s": 0.022572647398919798,
+   "wall_p95_s": null,
+   "cpu_s": 0.02060186628000002,
+   "python_peak_bytes": 49721,
+   "process_peak_bytes": 290816,
+   "observed": {
+    "answered_share": 0.2,
+    "works_started": 420,
+    "works_finished": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "finish and keep",
+   "size": "medium",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.008948134227301289,
+   "wall_min_s": 0.00809684654549611,
+   "wall_max_s": 0.009361971636694348,
+   "wall_p95_s": null,
+   "cpu_s": 0.008850250072727278,
+   "python_peak_bytes": 81063,
+   "process_peak_bytes": 442368,
+   "observed": {
+    "answered_share": 0.84,
+    "works_started": 50,
+    "works_finished": 50
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cancel on timeout",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07948334999673534,
+   "wall_min_s": 0.07719334199646255,
+   "wall_max_s": 0.08616050599812297,
+   "wall_p95_s": null,
+   "cpu_s": 0.08053666369999997,
+   "python_peak_bytes": 74086,
+   "process_peak_bytes": 278528,
+   "observed": {
+    "answered_share": 0.2,
+    "works_started": 1680,
+    "works_finished": 80
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "finish and keep",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.033759843000249624,
+   "wall_min_s": 0.03236683200035865,
+   "wall_max_s": 0.0367872226658316,
+   "wall_p95_s": null,
+   "cpu_s": 0.033906067799999974,
+   "python_peak_bytes": 156090,
+   "process_peak_bytes": 520192,
+   "observed": {
+    "answered_share": 0.84,
+    "works_started": 200,
+    "works_finished": 200
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "most reports take one second and a caller waits for half a second; waiting is simulated and takes no real time, so the wall time is the bookkeeping and the work itself",
+ "time_is_secondary": true
+}

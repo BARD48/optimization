@@ -1,0 +1,152 @@
+{
+ "technique": "concurrency.waiting_room",
+ "reference": "let everybody in",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5940000004377453e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "let everybody in",
+   "size": "small",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013818300285752878,
+   "wall_min_s": 0.01364550714294767,
+   "wall_max_s": 0.015160210571463852,
+   "wall_p95_s": null,
+   "cpu_s": 0.014014200099999997,
+   "python_peak_bytes": 164172,
+   "process_peak_bytes": 487424,
+   "observed": {
+    "finished": 28,
+    "refused_early": 0,
+    "failed_midway": 52,
+    "wasted_work_s": 42.3809089147374
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "waiting room",
+   "size": "small",
+   "samples": 10,
+   "loops": 27,
+   "wall_median_s": 0.0038685849444340826,
+   "wall_min_s": 0.0038048484073914114,
+   "wall_max_s": 0.0043533547407234975,
+   "wall_p95_s": null,
+   "cpu_s": 0.003927199325925926,
+   "python_peak_bytes": 149587,
+   "process_peak_bytes": 528384,
+   "observed": {
+    "finished": 72,
+    "refused_early": 8,
+    "failed_midway": 0,
+    "wasted_work_s": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "let everybody in",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03622350150029281,
+   "wall_min_s": 0.03583610766690981,
+   "wall_max_s": 0.037913871333027295,
+   "wall_p95_s": null,
+   "cpu_s": 0.03639226603333333,
+   "python_peak_bytes": 344268,
+   "process_peak_bytes": 655360,
+   "observed": {
+    "finished": 27,
+    "refused_early": 0,
+    "failed_midway": 173,
+    "wasted_work_s": 102.5778368391533
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "waiting room",
+   "size": "medium",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.007991518769253721,
+   "wall_min_s": 0.00787343015382738,
+   "wall_max_s": 0.00847271361537703,
+   "wall_p95_s": null,
+   "cpu_s": 0.008042533346153848,
+   "python_peak_bytes": 326111,
+   "process_peak_bytes": 598016,
+   "observed": {
+    "finished": 132,
+    "refused_early": 68,
+    "failed_midway": 0,
+    "wasted_work_s": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "let everybody in",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09266308850055793,
+   "wall_min_s": 0.0918263380008284,
+   "wall_max_s": 0.10305900799903611,
+   "wall_p95_s": null,
+   "cpu_s": 0.09389564670000006,
+   "python_peak_bytes": 804448,
+   "process_peak_bytes": 1093632,
+   "observed": {
+    "finished": 26,
+    "refused_early": 0,
+    "failed_midway": 474,
+    "wasted_work_s": 249.8774055077514
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "waiting room",
+   "size": "large",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.018716541599860647,
+   "wall_min_s": 0.018338593199950994,
+   "wall_max_s": 0.019911372999922607,
+   "wall_p95_s": null,
+   "cpu_s": 0.01882030998000003,
+   "python_peak_bytes": 784431,
+   "process_peak_bytes": 1347584,
+   "observed": {
+    "finished": 284,
+    "refused_early": 216,
+    "failed_midway": 0,
+    "wasted_work_s": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "simulated: four cores are shared by all that run; 8 requests arrive a second, each needs 1 s of a core, and clients wait 10 s",
+ "time_is_secondary": true
+}

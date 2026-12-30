@@ -1,0 +1,140 @@
+{
+ "technique": "caching.seasonal_retention",
+ "reference": "decay",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4010000004560652e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "decay",
+   "size": "small",
+   "samples": 10,
+   "loops": 42,
+   "wall_median_s": 0.0024049745357149818,
+   "wall_min_s": 0.002349807571417408,
+   "wall_max_s": 0.0024555661666670944,
+   "wall_p95_s": null,
+   "cpu_s": 0.0024017563619047606,
+   "python_peak_bytes": 78365,
+   "process_peak_bytes": 90112,
+   "observed": {
+    "hits": 570,
+    "share_of_hits": 0.396
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "decay and season",
+   "size": "small",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.01577312658325051,
+   "wall_min_s": 0.015425710833369521,
+   "wall_max_s": 0.016117755000019923,
+   "wall_p95_s": null,
+   "cpu_s": 0.01575933798333333,
+   "python_peak_bytes": 182067,
+   "process_peak_bytes": 114688,
+   "observed": {
+    "hits": 607,
+    "share_of_hits": 0.422
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "decay",
+   "size": "medium",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.009997454650010694,
+   "wall_min_s": 0.009751355999924272,
+   "wall_max_s": 0.010361957199984317,
+   "wall_p95_s": null,
+   "cpu_s": 0.010045411530000017,
+   "python_peak_bytes": 288757,
+   "process_peak_bytes": 385024,
+   "observed": {
+    "hits": 2388,
+    "share_of_hits": 0.398
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "decay and season",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06880020824996791,
+   "wall_min_s": 0.06618439949988897,
+   "wall_max_s": 0.07094125200001145,
+   "wall_p95_s": null,
+   "cpu_s": 0.06854562374999999,
+   "python_peak_bytes": 571376,
+   "process_peak_bytes": 598016,
+   "observed": {
+    "hits": 2720,
+    "share_of_hits": 0.453
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "decay",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.029861337000056665,
+   "wall_min_s": 0.029020775333265192,
+   "wall_max_s": 0.034477551666592866,
+   "wall_p95_s": null,
+   "cpu_s": 0.030396313033333358,
+   "python_peak_bytes": 808699,
+   "process_peak_bytes": 933888,
+   "observed": {
+    "hits": 7183,
+    "share_of_hits": 0.404
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "decay and season",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2011750890001167,
+   "wall_min_s": 0.19839910799964855,
+   "wall_max_s": 0.2070967429999655,
+   "wall_p95_s": null,
+   "cpu_s": 0.20184958519999974,
+   "python_peak_bytes": 1536694,
+   "process_peak_bytes": 1593344,
+   "observed": {
+    "hits": 8446,
+    "share_of_hits": 0.476
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "making a page costs next to nothing here; look at the hits, not at the time",
+ "time_is_secondary": true
+}

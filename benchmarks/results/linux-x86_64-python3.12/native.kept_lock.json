@@ -1,0 +1,170 @@
+{
+ "technique": "native.kept_lock",
+ "reference": "lock released around each call",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7499999991343884e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "lock released around each call",
+   "size": "small",
+   "samples": 10,
+   "loops": 192,
+   "wall_median_s": 0.0005338569010386133,
+   "wall_min_s": 0.0005207966874915352,
+   "wall_max_s": 0.000577362270841301,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005400767203124998,
+   "python_peak_bytes": 6736,
+   "process_peak_bytes": 0,
+   "observed": {
+    "other_thread_steps": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock kept",
+   "size": "small",
+   "samples": 10,
+   "loops": 234,
+   "wall_median_s": 0.00044062583760039246,
+   "wall_min_s": 0.0004278713803435875,
+   "wall_max_s": 0.00047084039316460904,
+   "wall_p95_s": null,
+   "cpu_s": 0.00044184439914529905,
+   "python_peak_bytes": 9080,
+   "process_peak_bytes": 0,
+   "observed": {
+    "other_thread_steps": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock released around each call",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.025841637999747036,
+   "wall_min_s": 0.025341671249407227,
+   "wall_max_s": 0.026523728750362352,
+   "wall_p95_s": null,
+   "cpu_s": 0.025944075275,
+   "python_peak_bytes": 6172,
+   "process_peak_bytes": 0,
+   "observed": {
+    "other_thread_steps": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock kept",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.02119097760041768,
+   "wall_min_s": 0.02042183599987766,
+   "wall_max_s": 0.02451425340041169,
+   "wall_p95_s": null,
+   "cpu_s": 0.021457900819999952,
+   "python_peak_bytes": 9652,
+   "process_peak_bytes": 0,
+   "observed": {
+    "other_thread_steps": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock released around each call",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02072410087521348,
+   "wall_min_s": 0.006985958750192367,
+   "wall_max_s": 0.038394574250560254,
+   "wall_p95_s": null,
+   "cpu_s": 0.021183476299999993,
+   "python_peak_bytes": 9007,
+   "process_peak_bytes": 200704,
+   "observed": {
+    "other_thread_steps": 553568
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock kept",
+   "size": "large",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005572835277841174,
+   "wall_min_s": 0.005513625166713609,
+   "wall_max_s": 0.0058351264999348335,
+   "wall_p95_s": null,
+   "cpu_s": 0.005589031138888887,
+   "python_peak_bytes": 12295,
+   "process_peak_bytes": 274432,
+   "observed": {
+    "other_thread_steps": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock released around each call",
+   "size": "blocking",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.041324773999804165,
+   "wall_min_s": 0.04114279150053335,
+   "wall_max_s": 0.041543331999491784,
+   "wall_p95_s": null,
+   "cpu_s": 0.04131085595000004,
+   "python_peak_bytes": 9303,
+   "process_peak_bytes": 188416,
+   "observed": {
+    "other_thread_steps": 430744
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lock kept",
+   "size": "blocking",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04185461675024271,
+   "wall_min_s": 0.0414751404987328,
+   "wall_max_s": 0.04205096800069441,
+   "wall_p95_s": null,
+   "cpu_s": 0.011713032150000125,
+   "python_peak_bytes": 12343,
+   "process_peak_bytes": 221184,
+   "observed": {
+    "other_thread_steps": 92145
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "large and blocking run beside a busy thread; blocking is the harmful case: a kept lock stops that thread for the whole call",
+ "time_is_secondary": false
+}

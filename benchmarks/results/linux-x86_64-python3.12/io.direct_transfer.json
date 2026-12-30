@@ -1,0 +1,134 @@
+{
+ "technique": "io.direct_transfer",
+ "reference": "through the application",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5890000000240434e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "through the application",
+   "size": "small",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.0085878150907361,
+   "wall_min_s": 0.008374184363426386,
+   "wall_max_s": 0.012010805090540089,
+   "wall_p95_s": null,
+   "cpu_s": 0.011680156827272725,
+   "python_peak_bytes": 408896,
+   "process_peak_bytes": 290816,
+   "observed": {
+    "bytes_through_application": 200160
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "signed links",
+   "size": "small",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.00863239370816397,
+   "wall_min_s": 0.008456122250208864,
+   "wall_max_s": 0.012239806250363472,
+   "wall_p95_s": null,
+   "cpu_s": 0.011257590674999995,
+   "python_peak_bytes": 254141,
+   "process_peak_bytes": 0,
+   "observed": {
+    "bytes_through_application": 728
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "through the application",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08496653149995836,
+   "wall_min_s": 0.08304238100390648,
+   "wall_max_s": 0.10874648900062311,
+   "wall_p95_s": null,
+   "cpu_s": 0.1422978513999998,
+   "python_peak_bytes": 21135081,
+   "process_peak_bytes": 26513408,
+   "observed": {
+    "bytes_through_application": 20000820
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "signed links",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05363896474955254,
+   "wall_min_s": 0.05071845200291136,
+   "wall_max_s": 0.072849716500059,
+   "wall_p95_s": null,
+   "cpu_s": 0.08123390705000003,
+   "python_peak_bytes": 20086820,
+   "process_peak_bytes": 22941696,
+   "observed": {
+    "bytes_through_application": 3640
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "through the application",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1752465255012794,
+   "wall_min_s": 0.16980375499406364,
+   "wall_max_s": 0.20968748700397555,
+   "wall_p95_s": null,
+   "cpu_s": 0.3218399580999998,
+   "python_peak_bytes": 68340601,
+   "process_peak_bytes": 98795520,
+   "observed": {
+    "bytes_through_application": 64000656
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "signed links",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06882076049805619,
+   "wall_min_s": 0.06359251600224525,
+   "wall_max_s": 0.07940213799884077,
+   "wall_p95_s": null,
+   "cpu_s": 0.10767350109999985,
+   "python_peak_bytes": 64088378,
+   "process_peak_bytes": 79331328,
+   "observed": {
+    "bytes_through_application": 2912
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "client, application and store share one machine, so the time only shows the direction",
+ "time_is_secondary": true
+}

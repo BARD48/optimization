@@ -1,0 +1,140 @@
+{
+ "technique": "indexing.repeated_block_filter",
+ "reference": "all lines",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.2019999974531856e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "all lines",
+   "size": "small",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.025470749399391934,
+   "wall_min_s": 0.020060327599640004,
+   "wall_max_s": 0.0316573571995832,
+   "wall_p95_s": null,
+   "cpu_s": 0.025214967579999983,
+   "python_peak_bytes": 163575,
+   "process_peak_bytes": 102400,
+   "observed": {
+    "lines_stored": 643,
+    "characters_stored": 21580
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "without furniture",
+   "size": "small",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.021483849700598513,
+   "wall_min_s": 0.016791307600215077,
+   "wall_max_s": 0.027579191199038178,
+   "wall_p95_s": null,
+   "cpu_s": 0.021018160780000003,
+   "python_peak_bytes": 128923,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "lines_stored": 343,
+    "characters_stored": 17788
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all lines",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13006850099918665,
+   "wall_min_s": 0.11979725099809002,
+   "wall_max_s": 0.16578638499777298,
+   "wall_p95_s": null,
+   "cpu_s": 0.13396609889999977,
+   "python_peak_bytes": 795379,
+   "process_peak_bytes": 667648,
+   "observed": {
+    "lines_stored": 3897,
+    "characters_stored": 131767
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "without furniture",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09846930400090059,
+   "wall_min_s": 0.08755368599668145,
+   "wall_max_s": 0.15396094300376717,
+   "wall_p95_s": null,
+   "cpu_s": 0.10726862850000014,
+   "python_peak_bytes": 574717,
+   "process_peak_bytes": 434176,
+   "observed": {
+    "lines_stored": 2097,
+    "characters_stored": 108961
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all lines",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.5561590815050295,
+   "wall_min_s": 0.511227836002945,
+   "wall_max_s": 0.6114058399980422,
+   "wall_p95_s": null,
+   "cpu_s": 0.5532204663999998,
+   "python_peak_bytes": 3258345,
+   "process_peak_bytes": 2764800,
+   "observed": {
+    "lines_stored": 16597,
+    "characters_stored": 569236
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "without furniture",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.4250048284957302,
+   "wall_min_s": 0.4012659970030654,
+   "wall_max_s": 0.5473211570060812,
+   "wall_p95_s": null,
+   "cpu_s": 0.4451287577000006,
+   "python_peak_bytes": 2324160,
+   "process_peak_bytes": 1941504,
+   "observed": {
+    "lines_stored": 9097,
+    "characters_stored": 473871
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "filtering, storing and forty searches together; the queries ask for words of the text",
+ "time_is_secondary": false
+}

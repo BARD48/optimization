@@ -1,0 +1,134 @@
+{
+ "technique": "memory.lazy_import",
+ "reference": "import at the top",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.678000000282509e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "import at the top",
+   "size": "small",
+   "samples": 10,
+   "loops": 69,
+   "wall_median_s": 0.0013944639348124654,
+   "wall_min_s": 0.0013123592174109206,
+   "wall_max_s": 0.0015830622609085538,
+   "wall_p95_s": null,
+   "cpu_s": 0.0014058011898550728,
+   "python_peak_bytes": 372564,
+   "process_peak_bytes": 335872,
+   "observed": {
+    "libraries_loaded": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lazy import",
+   "size": "small",
+   "samples": 10,
+   "loops": 260,
+   "wall_median_s": 0.00037046121346625464,
+   "wall_min_s": 0.0003637321307626105,
+   "wall_max_s": 0.0004004588115304404,
+   "wall_p95_s": null,
+   "cpu_s": 0.00037490324730769244,
+   "python_peak_bytes": 83064,
+   "process_peak_bytes": 151552,
+   "observed": {
+    "libraries_loaded": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "import at the top",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.017626304583245656,
+   "wall_min_s": 0.01686139283386486,
+   "wall_max_s": 0.018311876666606015,
+   "wall_p95_s": null,
+   "cpu_s": 0.017644548883333326,
+   "python_peak_bytes": 7810209,
+   "process_peak_bytes": 8015872,
+   "observed": {
+    "libraries_loaded": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lazy import",
+   "size": "medium",
+   "samples": 10,
+   "loops": 59,
+   "wall_median_s": 0.0019019046101336353,
+   "wall_min_s": 0.0017929742881294213,
+   "wall_max_s": 0.0021162524406740965,
+   "wall_p95_s": null,
+   "cpu_s": 0.0019145307694915278,
+   "python_peak_bytes": 793513,
+   "process_peak_bytes": 737280,
+   "observed": {
+    "libraries_loaded": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "import at the top",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.18563778499810724,
+   "wall_min_s": 0.16876724000030663,
+   "wall_max_s": 0.20978896800079383,
+   "wall_p95_s": null,
+   "cpu_s": 0.18612341390000015,
+   "python_peak_bytes": 63130121,
+   "process_peak_bytes": 67248128,
+   "observed": {
+    "libraries_loaded": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lazy import",
+   "size": "large",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.009108591500080365,
+   "wall_min_s": 0.008445879375358345,
+   "wall_max_s": 0.0109170030000314,
+   "wall_p95_s": null,
+   "cpu_s": 0.009315119100000036,
+   "python_peak_bytes": 3170927,
+   "process_peak_bytes": 3371008,
+   "observed": {
+    "libraries_loaded": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the libraries are generated files; the program needs one of them",
+ "time_is_secondary": false
+}

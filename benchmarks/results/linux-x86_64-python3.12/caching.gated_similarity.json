@@ -1,0 +1,140 @@
+{
+ "technique": "caching.gated_similarity",
+ "reference": "same question only",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3799999996066958e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "same question only",
+   "size": "small",
+   "samples": 10,
+   "loops": 31,
+   "wall_median_s": 0.003279929112904351,
+   "wall_min_s": 0.0032481307096590643,
+   "wall_max_s": 0.0033143022903400817,
+   "wall_p95_s": null,
+   "cpu_s": 0.0032782872225806444,
+   "python_peak_bytes": 17974,
+   "process_peak_bytes": 208896,
+   "observed": {
+    "computed": 65,
+    "judged": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "similar, rules, judge",
+   "size": "small",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.004376745499999031,
+   "wall_min_s": 0.004322561913044331,
+   "wall_max_s": 0.00449207178260859,
+   "wall_p95_s": null,
+   "cpu_s": 0.00439620652173913,
+   "python_peak_bytes": 267513,
+   "process_peak_bytes": 94208,
+   "observed": {
+    "computed": 46,
+    "judged": 26
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "same question only",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.01386499335714169,
+   "wall_min_s": 0.0137797607142472,
+   "wall_max_s": 0.014584196714297702,
+   "wall_p95_s": null,
+   "cpu_s": 0.01402906100000001,
+   "python_peak_bytes": 72626,
+   "process_peak_bytes": 249856,
+   "observed": {
+    "computed": 275,
+    "judged": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "similar, rules, judge",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.022210361600082253,
+   "wall_min_s": 0.021313769199878152,
+   "wall_max_s": 0.024127032199976382,
+   "wall_p95_s": null,
+   "cpu_s": 0.022184946819999975,
+   "python_peak_bytes": 1009505,
+   "process_peak_bytes": 749568,
+   "observed": {
+    "computed": 172,
+    "judged": 157
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "same question only",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.024686249374894942,
+   "wall_min_s": 0.02453323574991373,
+   "wall_max_s": 0.02529269975002535,
+   "wall_p95_s": null,
+   "cpu_s": 0.024739807050000007,
+   "python_peak_bytes": 131502,
+   "process_peak_bytes": 262144,
+   "observed": {
+    "computed": 488,
+    "judged": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "similar, rules, judge",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04703001199982282,
+   "wall_min_s": 0.04571412999985114,
+   "wall_max_s": 0.04818632449996585,
+   "wall_p95_s": null,
+   "cpu_s": 0.04676641809999986,
+   "python_peak_bytes": 1708773,
+   "process_peak_bytes": 1540096,
+   "observed": {
+    "computed": 291,
+    "judged": 348
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the judge is always right here and costs a third of an answer; a real one is neither free nor always right",
+ "time_is_secondary": false
+}

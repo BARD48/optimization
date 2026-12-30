@@ -1,0 +1,152 @@
+{
+ "technique": "io.protocol_session",
+ "reference": "a session per call",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3110000001148592e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "a session per call",
+   "size": "small",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.006495925766709357,
+   "wall_min_s": 0.006430793533339359,
+   "wall_max_s": 0.007031819000015579,
+   "wall_p95_s": null,
+   "cpu_s": 0.006592005826666664,
+   "python_peak_bytes": 49954,
+   "process_peak_bytes": 487424,
+   "observed": {
+    "handshakes": 95,
+    "refused_then_repeated": 0,
+    "most_sessions_open": 3,
+    "mean_wait_ms": 160.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "kept sessions",
+   "size": "small",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.00603392523525519,
+   "wall_min_s": 0.005954715176438399,
+   "wall_max_s": 0.006191378470569308,
+   "wall_p95_s": null,
+   "cpu_s": 0.006044048147058826,
+   "python_peak_bytes": 56381,
+   "process_peak_bytes": 425984,
+   "observed": {
+    "handshakes": 16,
+    "refused_then_repeated": 2,
+    "most_sessions_open": 6,
+    "mean_wait_ms": 71.6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a session per call",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07030116799978714,
+   "wall_min_s": 0.06892034799966495,
+   "wall_max_s": 0.07260656600010407,
+   "wall_p95_s": null,
+   "cpu_s": 0.0703795183,
+   "python_peak_bytes": 450755,
+   "process_peak_bytes": 630784,
+   "observed": {
+    "handshakes": 1608,
+    "refused_then_repeated": 0,
+    "most_sessions_open": 7,
+    "mean_wait_ms": 160.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "kept sessions",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.0532448517501507,
+   "wall_min_s": 0.052536416499606275,
+   "wall_max_s": 0.056312841499675415,
+   "wall_p95_s": null,
+   "cpu_s": 0.05354720565,
+   "python_peak_bytes": 404057,
+   "process_peak_bytes": 602112,
+   "observed": {
+    "handshakes": 127,
+    "refused_then_repeated": 65,
+    "most_sessions_open": 30,
+    "mean_wait_ms": 57.8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a session per call",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.21173718800037022,
+   "wall_min_s": 0.2099389790000714,
+   "wall_max_s": 0.2128332300017064,
+   "wall_p95_s": null,
+   "cpu_s": 0.21141389359999999,
+   "python_peak_bytes": 1187195,
+   "process_peak_bytes": 1626112,
+   "observed": {
+    "handshakes": 4950,
+    "refused_then_repeated": 0,
+    "most_sessions_open": 10,
+    "mean_wait_ms": 160.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "kept sessions",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.15627119400051015,
+   "wall_min_s": 0.1540554279999924,
+   "wall_max_s": 0.18513556399921072,
+   "wall_p95_s": null,
+   "cpu_s": 0.15938759309999995,
+   "python_peak_bytes": 1008209,
+   "process_peak_bytes": 1437696,
+   "observed": {
+    "handshakes": 319,
+    "refused_then_repeated": 148,
+    "most_sessions_open": 52,
+    "mean_wait_ms": 54.8
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the network is simulated, so the time is that of the program alone",
+ "time_is_secondary": true
+}

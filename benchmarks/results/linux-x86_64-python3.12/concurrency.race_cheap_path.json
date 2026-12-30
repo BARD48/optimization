@@ -1,0 +1,197 @@
+{
+ "technique": "concurrency.race_cheap_path",
+ "reference": "shortcut, then full",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.153000000504335e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "shortcut, then full",
+   "size": "small",
+   "samples": 10,
+   "loops": 141,
+   "wall_median_s": 0.0007186855851124158,
+   "wall_min_s": 0.0007048126028411847,
+   "wall_max_s": 0.000737237595740548,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007211493439716318,
+   "python_peak_bytes": 11156,
+   "process_peak_bytes": 282624,
+   "observed": {
+    "simulated_s": 38.530396223877915,
+    "full_started": 21
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "full only",
+   "size": "small",
+   "samples": 10,
+   "loops": 191,
+   "wall_median_s": 0.0005368610130905564,
+   "wall_min_s": 0.0005284261361239307,
+   "wall_max_s": 0.0005712929371729462,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005401198282722512,
+   "python_peak_bytes": 10932,
+   "process_peak_bytes": 339968,
+   "observed": {
+    "simulated_s": 51.15586459725819,
+    "full_started": 50
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "race",
+   "size": "small",
+   "samples": 10,
+   "loops": 39,
+   "wall_median_s": 0.002593745730780192,
+   "wall_min_s": 0.0024988638718078174,
+   "wall_max_s": 0.0028571552564431047,
+   "wall_p95_s": null,
+   "cpu_s": 0.002628352415384613,
+   "python_peak_bytes": 16308,
+   "process_peak_bytes": 253952,
+   "observed": {
+    "simulated_s": 31.888956070075665,
+    "full_started": 50
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "shortcut, then full",
+   "size": "medium",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.003794898846151157,
+   "wall_min_s": 0.0037342579999648687,
+   "wall_max_s": 0.003870449999969703,
+   "wall_p95_s": null,
+   "cpu_s": 0.00379797147692308,
+   "python_peak_bytes": 13204,
+   "process_peak_bytes": 245760,
+   "observed": {
+    "simulated_s": 229.1908816580867,
+    "full_started": 130
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "full only",
+   "size": "medium",
+   "samples": 10,
+   "loops": 37,
+   "wall_median_s": 0.002670756013513538,
+   "wall_min_s": 0.0026315382162244313,
+   "wall_max_s": 0.0028023873243443165,
+   "wall_p95_s": null,
+   "cpu_s": 0.0026850303999999977,
+   "python_peak_bytes": 13012,
+   "process_peak_bytes": 237568,
+   "observed": {
+    "simulated_s": 299.3119462652485,
+    "full_started": 300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "race",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.014604552666848274,
+   "wall_min_s": 0.014456902666703778,
+   "wall_max_s": 0.014805480166918036,
+   "wall_p95_s": null,
+   "cpu_s": 0.014597915333333338,
+   "python_peak_bytes": 18388,
+   "process_peak_bytes": 352256,
+   "observed": {
+    "simulated_s": 184.0144400673289,
+    "full_started": 300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "shortcut, then full",
+   "size": "large",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.01809555941660316,
+   "wall_min_s": 0.017724582333054666,
+   "wall_max_s": 0.018568509333211598,
+   "wall_p95_s": null,
+   "cpu_s": 0.018102987116666632,
+   "python_peak_bytes": 23444,
+   "process_peak_bytes": 290816,
+   "observed": {
+    "simulated_s": 1088.1320872022484,
+    "full_started": 601
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "full only",
+   "size": "large",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012838252687402019,
+   "wall_min_s": 0.01260817749994203,
+   "wall_max_s": 0.013273088249889042,
+   "wall_p95_s": null,
+   "cpu_s": 0.012925716787499986,
+   "python_peak_bytes": 23220,
+   "process_peak_bytes": 393216,
+   "observed": {
+    "simulated_s": 1509.3012862993178,
+    "full_started": 1500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "race",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07208420000006299,
+   "wall_min_s": 0.07148481699914555,
+   "wall_max_s": 0.07794123600069724,
+   "wall_p95_s": null,
+   "cpu_s": 0.07276631269999978,
+   "python_peak_bytes": 28596,
+   "process_peak_bytes": 462848,
+   "observed": {
+    "simulated_s": 892.3857989546095,
+    "full_started": 1500
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the shortcut is right 6 times in 10; the price of the race is full_started",
+ "time_is_secondary": true
+}

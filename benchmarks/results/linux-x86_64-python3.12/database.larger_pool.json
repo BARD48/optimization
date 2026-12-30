@@ -1,0 +1,164 @@
+{
+ "technique": "database.larger_pool",
+ "reference": "n connections",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.4960000004625726e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "n connections",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012505047812737757,
+   "wall_min_s": 0.012004846124909818,
+   "wall_max_s": 0.013441190874800668,
+   "wall_p95_s": null,
+   "cpu_s": 0.012558298662500009,
+   "python_peak_bytes": 165148,
+   "process_peak_bytes": 245760,
+   "observed": {
+    "simulated_s": 2.11,
+    "queries_per_s": 38.0,
+    "waited_in_pool_s": 39.3,
+    "server_work_s": 8.08,
+    "statements_at_a_time": 4,
+    "opened": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "up to 2n",
+   "size": "small",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.016791639083142705,
+   "wall_min_s": 0.016104217333728837,
+   "wall_max_s": 0.01800435116698888,
+   "wall_p95_s": null,
+   "cpu_s": 0.01679091423333335,
+   "python_peak_bytes": 167564,
+   "process_peak_bytes": 262144,
+   "observed": {
+    "simulated_s": 2.11,
+    "queries_per_s": 37.9,
+    "waited_in_pool_s": 34.6,
+    "server_work_s": 8.24,
+    "statements_at_a_time": 8,
+    "opened": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "n connections",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.0391755351665779,
+   "wall_min_s": 0.03631812333333073,
+   "wall_max_s": 0.04124944233384061,
+   "wall_p95_s": null,
+   "cpu_s": 0.03919656026666669,
+   "python_peak_bytes": 402652,
+   "process_peak_bytes": 438272,
+   "observed": {
+    "simulated_s": 6.25,
+    "queries_per_s": 38.4,
+    "waited_in_pool_s": 130.2,
+    "server_work_s": 24.76,
+    "statements_at_a_time": 4,
+    "opened": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "up to 2n",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05194960350127076,
+   "wall_min_s": 0.045075897498463746,
+   "wall_max_s": 0.05656892450133455,
+   "wall_p95_s": null,
+   "cpu_s": 0.05183585524999992,
+   "python_peak_bytes": 404540,
+   "process_peak_bytes": 458752,
+   "observed": {
+    "simulated_s": 6.37,
+    "queries_per_s": 37.7,
+    "waited_in_pool_s": 130.1,
+    "server_work_s": 25.27,
+    "statements_at_a_time": 8,
+    "opened": 14
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "n connections",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13144519249908626,
+   "wall_min_s": 0.12550822400226025,
+   "wall_max_s": 0.14335796399973333,
+   "wall_p95_s": null,
+   "cpu_s": 0.133029507,
+   "python_peak_bytes": 1274040,
+   "process_peak_bytes": 1437696,
+   "observed": {
+    "simulated_s": 20.29,
+    "queries_per_s": 39.4,
+    "waited_in_pool_s": 419.4,
+    "server_work_s": 80.19,
+    "statements_at_a_time": 4,
+    "opened": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "up to 2n",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.17439740249756142,
+   "wall_min_s": 0.16791799999919022,
+   "wall_max_s": 0.19089896399964346,
+   "wall_p95_s": null,
+   "cpu_s": 0.17526228769999985,
+   "python_peak_bytes": 1275928,
+   "process_peak_bytes": 1298432,
+   "observed": {
+    "simulated_s": 20.6,
+    "queries_per_s": 38.8,
+    "waited_in_pool_s": 462.3,
+    "server_work_s": 81.85,
+    "statements_at_a_time": 8,
+    "opened": 26
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "simulated: the server has as many processors as n, and a switch costs a little",
+ "time_is_secondary": true
+}

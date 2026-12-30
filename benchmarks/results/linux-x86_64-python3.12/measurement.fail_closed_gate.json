@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.fail_closed_gate",
+ "reference": "0 unless worse",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7260000007013332e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "0 unless worse",
+   "size": "small",
+   "samples": 10,
+   "loops": 241,
+   "wall_median_s": 0.00042162303734170176,
+   "wall_min_s": 0.000418154273861867,
+   "wall_max_s": 0.00042902049792691856,
+   "wall_p95_s": null,
+   "cpu_s": 0.00042261748381742744,
+   "python_peak_bytes": 13256,
+   "process_peak_bytes": 0,
+   "observed": {
+    "passed_without_proof": 40,
+    "incomplete_comparisons": 50
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pass is earned",
+   "size": "small",
+   "samples": 10,
+   "loops": 76,
+   "wall_median_s": 0.0013408664934128243,
+   "wall_min_s": 0.001322686999987797,
+   "wall_max_s": 0.0013716560000064323,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013448143394736844,
+   "python_peak_bytes": 15424,
+   "process_peak_bytes": 0,
+   "observed": {
+    "passed_without_proof": 0,
+    "incomplete_comparisons": 50
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "0 unless worse",
+   "size": "medium",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.004190122687494598,
+   "wall_min_s": 0.004146611208322308,
+   "wall_max_s": 0.004331458541628308,
+   "wall_p95_s": null,
+   "cpu_s": 0.004203474800000005,
+   "python_peak_bytes": 111080,
+   "process_peak_bytes": 208896,
+   "observed": {
+    "passed_without_proof": 435,
+    "incomplete_comparisons": 500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pass is earned",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012929402749932706,
+   "wall_min_s": 0.012886500624972541,
+   "wall_max_s": 0.013340870249976433,
+   "wall_p95_s": null,
+   "cpu_s": 0.013000146099999993,
+   "python_peak_bytes": 113192,
+   "process_peak_bytes": 61440,
+   "observed": {
+    "passed_without_proof": 0,
+    "incomplete_comparisons": 500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "0 unless worse",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04470253125009549,
+   "wall_min_s": 0.04372426549980446,
+   "wall_max_s": 0.0457800740005041,
+   "wall_p95_s": null,
+   "cpu_s": 0.04464695765000002,
+   "python_peak_bytes": 1104576,
+   "process_peak_bytes": 1302528,
+   "observed": {
+    "passed_without_proof": 4263,
+    "incomplete_comparisons": 5000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pass is earned",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13253875949976646,
+   "wall_min_s": 0.13142645900006755,
+   "wall_max_s": 0.14067885700023908,
+   "wall_p95_s": null,
+   "cpu_s": 0.13318376009999983,
+   "python_peak_bytes": 1106744,
+   "process_peak_bytes": 1130496,
+   "observed": {
+    "passed_without_proof": 0,
+    "incomplete_comparisons": 5000
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "complete comparisons must get the same exit code from both",
+ "time_is_secondary": true
+}

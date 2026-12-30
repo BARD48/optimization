@@ -1,0 +1,134 @@
+{
+ "technique": "database.choose_then_open",
+ "reference": "join, then cut",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.669999999620586e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "join, then cut",
+   "size": "small",
+   "samples": 10,
+   "loops": 86,
+   "wall_median_s": 0.0012113358546251454,
+   "wall_min_s": 0.001163972011644821,
+   "wall_max_s": 0.0013422080348475924,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012285721965116278,
+   "python_peak_bytes": 39954,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "vm_steps": 36000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cut, then join",
+   "size": "small",
+   "samples": 10,
+   "loops": 272,
+   "wall_median_s": 0.00038062522427186626,
+   "wall_min_s": 0.0003699885183670952,
+   "wall_max_s": 0.00038862794484456945,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003790296654411762,
+   "python_peak_bytes": 40533,
+   "process_peak_bytes": 159744,
+   "observed": {
+    "vm_steps": 24000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "join, then cut",
+   "size": "medium",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.006003973333362309,
+   "wall_min_s": 0.0050458201108590905,
+   "wall_max_s": 0.006971188111088445,
+   "wall_p95_s": null,
+   "cpu_s": 0.00592038423333333,
+   "python_peak_bytes": 40387,
+   "process_peak_bytes": 331776,
+   "observed": {
+    "vm_steps": 175000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cut, then join",
+   "size": "medium",
+   "samples": 10,
+   "loops": 59,
+   "wall_median_s": 0.0016436627118895618,
+   "wall_min_s": 0.0015207891525371173,
+   "wall_max_s": 0.0016886438983019,
+   "wall_p95_s": null,
+   "cpu_s": 0.0016249424830508503,
+   "python_peak_bytes": 40966,
+   "process_peak_bytes": 28672,
+   "observed": {
+    "vm_steps": 121000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "join, then cut",
+   "size": "large",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.018141691416531103,
+   "wall_min_s": 0.017248767167378293,
+   "wall_max_s": 0.019493682666507084,
+   "wall_p95_s": null,
+   "cpu_s": 0.01829311228333334,
+   "python_peak_bytes": 39898,
+   "process_peak_bytes": 0,
+   "observed": {
+    "vm_steps": 523000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cut, then join",
+   "size": "large",
+   "samples": 10,
+   "loops": 20,
+   "wall_median_s": 0.004806115725114068,
+   "wall_min_s": 0.004437926500031608,
+   "wall_max_s": 0.005479067199848942,
+   "wall_p95_s": null,
+   "cpu_s": 0.004847900484999985,
+   "python_peak_bytes": 40477,
+   "process_peak_bytes": 0,
+   "observed": {
+    "vm_steps": 360000
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "vm_steps: instructions of SQLite's virtual machine, counted in thousands",
+ "time_is_secondary": false
+}

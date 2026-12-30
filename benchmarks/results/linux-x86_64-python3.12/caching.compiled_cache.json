@@ -1,0 +1,134 @@
+{
+ "technique": "caching.compiled_cache",
+ "reference": "compile each time",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.428999999220082e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "compile each time",
+   "size": "small",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.014890626285445512,
+   "wall_min_s": 0.01395520899989476,
+   "wall_max_s": 0.017845986856887715,
+   "wall_p95_s": null,
+   "cpu_s": 0.01513237324285715,
+   "python_peak_bytes": 613053,
+   "process_peak_bytes": 126976,
+   "observed": {
+    "compiled": 50
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "compiled once",
+   "size": "small",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.006777672266374187,
+   "wall_min_s": 0.0061384272000092705,
+   "wall_max_s": 0.007112505533344423,
+   "wall_p95_s": null,
+   "cpu_s": 0.006745536633333333,
+   "python_peak_bytes": 390675,
+   "process_peak_bytes": 172032,
+   "observed": {
+    "compiled": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "compile each time",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06014350250006828,
+   "wall_min_s": 0.056848660999094136,
+   "wall_max_s": 0.06664274699869566,
+   "wall_p95_s": null,
+   "cpu_s": 0.060778162400000044,
+   "python_peak_bytes": 1182531,
+   "process_peak_bytes": 524288,
+   "observed": {
+    "compiled": 200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "compiled once",
+   "size": "medium",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.008348978999795994,
+   "wall_min_s": 0.008057616750496285,
+   "wall_max_s": 0.009532666166705894,
+   "wall_p95_s": null,
+   "cpu_s": 0.00843451217499999,
+   "python_peak_bytes": 390675,
+   "process_peak_bytes": 159744,
+   "observed": {
+    "compiled": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "compile each time",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1760928795010841,
+   "wall_min_s": 0.1689649920008378,
+   "wall_max_s": 0.18717516499600606,
+   "wall_p95_s": null,
+   "cpu_s": 0.17753467240000012,
+   "python_peak_bytes": 1354747,
+   "process_peak_bytes": 638976,
+   "observed": {
+    "compiled": 600
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "compiled once",
+   "size": "large",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012792641500254831,
+   "wall_min_s": 0.012237509625265375,
+   "wall_max_s": 0.01505553212518862,
+   "wall_p95_s": null,
+   "cpu_s": 0.013009445637500006,
+   "python_peak_bytes": 390675,
+   "process_peak_bytes": 270336,
+   "observed": {
+    "compiled": 20
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "ten schemas with two settings each; making the schema and checking the row are part of the time. re keeps compiled patterns itself, for both variants",
+ "time_is_secondary": false
+}

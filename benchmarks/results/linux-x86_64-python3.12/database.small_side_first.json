@@ -1,0 +1,134 @@
+{
+ "technique": "database.small_side_first",
+ "reference": "ask every parent",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.1439999997596715e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "ask every parent",
+   "size": "small",
+   "samples": 10,
+   "loops": 363,
+   "wall_median_s": 0.000271797853993597,
+   "wall_min_s": 0.0002606626336078192,
+   "wall_max_s": 0.0002761414848502065,
+   "wall_p95_s": null,
+   "cpu_s": 0.00027086629228650146,
+   "python_peak_bytes": 25567,
+   "process_peak_bytes": 86016,
+   "observed": {
+    "vm_steps": 12300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "start from children",
+   "size": "small",
+   "samples": 10,
+   "loops": 2149,
+   "wall_median_s": 4.567982666403068e-05,
+   "wall_min_s": 4.540515914432467e-05,
+   "wall_max_s": 4.597766402976629e-05,
+   "wall_p95_s": null,
+   "cpu_s": 4.5685350953932074e-05,
+   "python_peak_bytes": 25758,
+   "process_peak_bytes": 0,
+   "observed": {
+    "vm_steps": 1200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask every parent",
+   "size": "medium",
+   "samples": 10,
+   "loops": 49,
+   "wall_median_s": 0.001915743897964659,
+   "wall_min_s": 0.0017562207754889066,
+   "wall_max_s": 0.0019702731428414876,
+   "wall_p95_s": null,
+   "cpu_s": 0.0019110373755102047,
+   "python_peak_bytes": 25708,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "vm_steps": 90300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "start from children",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2117,
+   "wall_median_s": 4.75907909779079e-05,
+   "wall_min_s": 4.725933490794318e-05,
+   "wall_max_s": 4.883412848370582e-05,
+   "wall_p95_s": null,
+   "cpu_s": 4.77553196504487e-05,
+   "python_peak_bytes": 25835,
+   "process_peak_bytes": 0,
+   "observed": {
+    "vm_steps": 1200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask every parent",
+   "size": "large",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.010322228555600707,
+   "wall_min_s": 0.009775411111048824,
+   "wall_max_s": 0.012006001111229934,
+   "wall_p95_s": null,
+   "cpu_s": 0.010534654844444427,
+   "python_peak_bytes": 25754,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "vm_steps": 450300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "start from children",
+   "size": "large",
+   "samples": 10,
+   "loops": 2043,
+   "wall_median_s": 4.851157244263855e-05,
+   "wall_min_s": 4.784764757753296e-05,
+   "wall_max_s": 4.9966746450468116e-05,
+   "wall_p95_s": null,
+   "cpu_s": 4.8744651443955e-05,
+   "python_peak_bytes": 25881,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "vm_steps": 1200
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "sixty complaints in every data set; vm_steps in hundreds",
+ "time_is_secondary": false
+}

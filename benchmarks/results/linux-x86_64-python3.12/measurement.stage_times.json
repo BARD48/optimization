@@ -1,0 +1,197 @@
+{
+ "technique": "measurement.stage_times",
+ "reference": "one timer",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3279999997450886e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one timer",
+   "size": "small",
+   "samples": 10,
+   "loops": 146,
+   "wall_median_s": 0.000722181404112172,
+   "wall_min_s": 0.0006947129657618623,
+   "wall_max_s": 0.0007459632739632419,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007226155650684935,
+   "python_peak_bytes": 16296,
+   "process_peak_bytes": 0,
+   "observed": {
+    "accounted_pct": 0.0,
+    "truth_pct": 95.5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "summed parts",
+   "size": "small",
+   "samples": 10,
+   "loops": 117,
+   "wall_median_s": 0.0008773146153886109,
+   "wall_min_s": 0.0008492044615304311,
+   "wall_max_s": 0.0009363519230747544,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008794360136752133,
+   "python_peak_bytes": 16976,
+   "process_peak_bytes": 0,
+   "observed": {
+    "accounted_pct": 234.5,
+    "truth_pct": 95.5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stage clock",
+   "size": "small",
+   "samples": 10,
+   "loops": 71,
+   "wall_median_s": 0.0015081972957797377,
+   "wall_min_s": 0.0014723350985816428,
+   "wall_max_s": 0.0016893907464742676,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015248575690140842,
+   "python_peak_bytes": 5656,
+   "process_peak_bytes": 0,
+   "observed": {
+    "accounted_pct": 95.5,
+    "truth_pct": 95.5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one timer",
+   "size": "medium",
+   "samples": 10,
+   "loops": 14,
+   "wall_median_s": 0.007259296357200843,
+   "wall_min_s": 0.006663232285713353,
+   "wall_max_s": 0.007310897785698346,
+   "wall_p95_s": null,
+   "cpu_s": 0.0071952244428571495,
+   "python_peak_bytes": 16296,
+   "process_peak_bytes": 45056,
+   "observed": {
+    "accounted_pct": 0.0,
+    "truth_pct": 95.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "summed parts",
+   "size": "medium",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.008787869125020128,
+   "wall_min_s": 0.008239064416708667,
+   "wall_max_s": 0.00919313933339557,
+   "wall_p95_s": null,
+   "cpu_s": 0.00876369709166666,
+   "python_peak_bytes": 16976,
+   "process_peak_bytes": 12288,
+   "observed": {
+    "accounted_pct": 237.3,
+    "truth_pct": 95.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stage clock",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.015421742249903522,
+   "wall_min_s": 0.014083113166634575,
+   "wall_max_s": 0.016600583666634822,
+   "wall_p95_s": null,
+   "cpu_s": 0.015405411116666675,
+   "python_peak_bytes": 5752,
+   "process_peak_bytes": 0,
+   "observed": {
+    "accounted_pct": 95.9,
+    "truth_pct": 95.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one timer",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.028901835750275495,
+   "wall_min_s": 0.027196128250125184,
+   "wall_max_s": 0.02944109700001718,
+   "wall_p95_s": null,
+   "cpu_s": 0.028643989125000057,
+   "python_peak_bytes": 16296,
+   "process_peak_bytes": 0,
+   "observed": {
+    "accounted_pct": 0.0,
+    "truth_pct": 95.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "summed parts",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03450279266629271,
+   "wall_min_s": 0.03213860066716734,
+   "wall_max_s": 0.03506092433356874,
+   "wall_p95_s": null,
+   "cpu_s": 0.03400372376666668,
+   "python_peak_bytes": 16976,
+   "process_peak_bytes": 0,
+   "observed": {
+    "accounted_pct": 235.1,
+    "truth_pct": 95.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stage clock",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05954820174974884,
+   "wall_min_s": 0.05641506150004716,
+   "wall_max_s": 0.06055304849996901,
+   "wall_p95_s": null,
+   "cpu_s": 0.058881019650000255,
+   "python_peak_bytes": 5752,
+   "process_peak_bytes": 176128,
+   "observed": {
+    "accounted_pct": 95.9,
+    "truth_pct": 95.9
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "accounted_pct: share of the time given to stages; above 100 it was counted twice",
+ "time_is_secondary": true
+}

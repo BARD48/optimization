@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.stand_in_service",
+ "reference": "fixed reply at once",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.921000000848494e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "fixed reply at once",
+   "size": "small",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004501190023715719,
+   "wall_min_s": 0.00428359747595442,
+   "wall_max_s": 0.004806227047949852,
+   "wall_p95_s": null,
+   "cpu_s": 0.0045351967523809536,
+   "python_peak_bytes": 46499,
+   "process_peak_bytes": 364544,
+   "observed": {
+    "refusals_seen": 0,
+    "requests": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "latency and limits",
+   "size": "small",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.009077033277814433,
+   "wall_min_s": 0.008339314556603009,
+   "wall_max_s": 0.010827427333828786,
+   "wall_p95_s": null,
+   "cpu_s": 0.009166993499999995,
+   "python_peak_bytes": 84655,
+   "process_peak_bytes": 225280,
+   "observed": {
+    "refusals_seen": 84,
+    "requests": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed reply at once",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.010051253624624223,
+   "wall_min_s": 0.009453442249650834,
+   "wall_max_s": 0.012704673750704387,
+   "wall_p95_s": null,
+   "cpu_s": 0.010559160487499986,
+   "python_peak_bytes": 110691,
+   "process_peak_bytes": 344064,
+   "observed": {
+    "refusals_seen": 0,
+    "requests": 500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "latency and limits",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.032585702999009904,
+   "wall_min_s": 0.02904025066527538,
+   "wall_max_s": 0.03549353566874439,
+   "wall_p95_s": null,
+   "cpu_s": 0.03248979603333333,
+   "python_peak_bytes": 140800,
+   "process_peak_bytes": 311296,
+   "observed": {
+    "refusals_seen": 440,
+    "requests": 500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed reply at once",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03149490800084701,
+   "wall_min_s": 0.02959430366657519,
+   "wall_max_s": 0.033790573332225904,
+   "wall_p95_s": null,
+   "cpu_s": 0.031512521133333346,
+   "python_peak_bytes": 358146,
+   "process_peak_bytes": 212992,
+   "observed": {
+    "refusals_seen": 0,
+    "requests": 2000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "latency and limits",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11883208499784814,
+   "wall_min_s": 0.11248629499459639,
+   "wall_max_s": 0.1356619599973783,
+   "wall_p95_s": null,
+   "cpu_s": 0.11969977059999995,
+   "python_peak_bytes": 390002,
+   "process_peak_bytes": 356352,
+   "observed": {
+    "refusals_seen": 1788,
+    "requests": 2000
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "refusals_seen: what the test found out about a client that asks too much",
+ "time_is_secondary": true
+}

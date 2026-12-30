@@ -1,0 +1,140 @@
+{
+ "technique": "caching.validated_entries",
+ "reference": "store anything",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5149999992303265e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "store anything",
+   "size": "small",
+   "samples": 10,
+   "loops": 71,
+   "wall_median_s": 0.0013985913168986551,
+   "wall_min_s": 0.0013811740422503315,
+   "wall_max_s": 0.0014267272253561368,
+   "wall_p95_s": null,
+   "cpu_s": 0.0014035139084507045,
+   "python_peak_bytes": 48540,
+   "process_peak_bytes": 102400,
+   "observed": {
+    "empty_answers": 95,
+    "computed": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "check before and after",
+   "size": "small",
+   "samples": 10,
+   "loops": 55,
+   "wall_median_s": 0.0018506071545495864,
+   "wall_min_s": 0.0018189962181912216,
+   "wall_max_s": 0.002196243981829453,
+   "wall_p95_s": null,
+   "cpu_s": 0.001890580630909091,
+   "python_peak_bytes": 49473,
+   "process_peak_bytes": 0,
+   "observed": {
+    "empty_answers": 10,
+    "computed": 110
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "store anything",
+   "size": "medium",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.004379006565198759,
+   "wall_min_s": 0.004257977521735049,
+   "wall_max_s": 0.004587029434807609,
+   "wall_p95_s": null,
+   "cpu_s": 0.0043976706043478316,
+   "python_peak_bytes": 92725,
+   "process_peak_bytes": 0,
+   "observed": {
+    "empty_answers": 975,
+    "computed": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "check before and after",
+   "size": "medium",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.007888661730773423,
+   "wall_min_s": 0.00772706900002399,
+   "wall_max_s": 0.008148951692279437,
+   "wall_p95_s": null,
+   "cpu_s": 0.00789617628461538,
+   "python_peak_bytes": 93626,
+   "process_peak_bytes": 77824,
+   "observed": {
+    "empty_answers": 10,
+    "computed": 110
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "store anything",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03348879166651386,
+   "wall_min_s": 0.03311056800005948,
+   "wall_max_s": 0.03390785399975963,
+   "wall_p95_s": null,
+   "cpu_s": 0.033465832833333306,
+   "python_peak_bytes": 818037,
+   "process_peak_bytes": 532480,
+   "observed": {
+    "empty_answers": 10079,
+    "computed": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "check before and after",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06723137500011944,
+   "wall_min_s": 0.06654248799986817,
+   "wall_max_s": 0.0674830020002446,
+   "wall_p95_s": null,
+   "cpu_s": 0.06713818430000007,
+   "python_peak_bytes": 818938,
+   "process_peak_bytes": 495616,
+   "observed": {
+    "empty_answers": 10,
+    "computed": 110
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "empty_answers: how often a caller got nothing for one of the questions whose first attempt failed; the answers to all others must be equal",
+ "time_is_secondary": true
+}

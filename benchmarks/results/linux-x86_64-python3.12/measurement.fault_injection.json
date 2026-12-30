@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.fault_injection",
+ "reference": "failing by hand",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.304999999618417e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "failing by hand",
+   "size": "small",
+   "samples": 10,
+   "loops": 207,
+   "wall_median_s": 0.00047580973188489687,
+   "wall_min_s": 0.00047251913526016995,
+   "wall_max_s": 0.0004878752753613764,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004772424743961358,
+   "python_peak_bytes": 83990,
+   "process_peak_bytes": 98304,
+   "observed": {
+    "runs": 100,
+    "accepted_without_effect": 54
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fault plan",
+   "size": "small",
+   "samples": 10,
+   "loops": 49,
+   "wall_median_s": 0.002032439887759155,
+   "wall_min_s": 0.002004426367346575,
+   "wall_max_s": 0.0020940548163299374,
+   "wall_p95_s": null,
+   "cpu_s": 0.0020371233857142865,
+   "python_peak_bytes": 134222,
+   "process_peak_bytes": 180224,
+   "observed": {
+    "runs": 100,
+    "accepted_without_effect": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "failing by hand",
+   "size": "medium",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004821051928567093,
+   "wall_min_s": 0.004759981142862151,
+   "wall_max_s": 0.004868897809588123,
+   "wall_p95_s": null,
+   "cpu_s": 0.004812650190476194,
+   "python_peak_bytes": 289838,
+   "process_peak_bytes": 253952,
+   "observed": {
+    "runs": 1000,
+    "accepted_without_effect": 495
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fault plan",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.02016948489999777,
+   "wall_min_s": 0.019998231800127542,
+   "wall_max_s": 0.020346524200067505,
+   "wall_p95_s": null,
+   "cpu_s": 0.020152056540000008,
+   "python_peak_bytes": 330676,
+   "process_peak_bytes": 413696,
+   "observed": {
+    "runs": 1000,
+    "accepted_without_effect": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "failing by hand",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.02903320633322437,
+   "wall_min_s": 0.028840243333130882,
+   "wall_max_s": 0.02998626533311229,
+   "wall_p95_s": null,
+   "cpu_s": 0.029256366633333315,
+   "python_peak_bytes": 1342790,
+   "process_peak_bytes": 1642496,
+   "observed": {
+    "runs": 6000,
+    "accepted_without_effect": 3021
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fault plan",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.12134179650001897,
+   "wall_min_s": 0.11969907300044724,
+   "wall_max_s": 0.12447799099936674,
+   "wall_p95_s": null,
+   "cpu_s": 0.12156913759999988,
+   "python_peak_bytes": 1410014,
+   "process_peak_bytes": 1658880,
+   "observed": {
+    "runs": 6000,
+    "accepted_without_effect": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "accepted_without_effect: runs that passed although their fault was never triggered",
+ "time_is_secondary": true
+}

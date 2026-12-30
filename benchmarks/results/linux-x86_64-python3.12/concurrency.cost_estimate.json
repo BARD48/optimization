@@ -1,0 +1,197 @@
+{
+ "technique": "concurrency.cost_estimate",
+ "reference": "by size in bytes",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6550000001558374e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "by size in bytes",
+   "size": "small",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.005292280529401443,
+   "wall_min_s": 0.0051156567060388625,
+   "wall_max_s": 0.005884961647097953,
+   "wall_p95_s": null,
+   "cpu_s": 0.005405790247058829,
+   "python_peak_bytes": 3027199,
+   "process_peak_bytes": 638976,
+   "observed": {
+    "misjudged": 1,
+    "correction": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "by unpacked size",
+   "size": "small",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.00585062719983398,
+   "wall_min_s": 0.005166341533185914,
+   "wall_max_s": 0.006271331533207558,
+   "wall_p95_s": null,
+   "cpu_s": 0.00578260984,
+   "python_peak_bytes": 3027683,
+   "process_peak_bytes": 491520,
+   "observed": {
+    "misjudged": 0,
+    "correction": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "weight wrong, learning",
+   "size": "small",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.005710572531143043,
+   "wall_min_s": 0.0054079988126432,
+   "wall_max_s": 0.00637094724970666,
+   "wall_p95_s": null,
+   "cpu_s": 0.005843103987500002,
+   "python_peak_bytes": 3027683,
+   "process_peak_bytes": 610304,
+   "observed": {
+    "misjudged": 1,
+    "correction": 2.07
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "by size in bytes",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04309849824858247,
+   "wall_min_s": 0.03895506749904598,
+   "wall_max_s": 0.04581754099854152,
+   "wall_p95_s": null,
+   "cpu_s": 0.042752405649999936,
+   "python_peak_bytes": 3382900,
+   "process_peak_bytes": 720896,
+   "observed": {
+    "misjudged": 9,
+    "correction": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "by unpacked size",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.043680049499016604,
+   "wall_min_s": 0.04072473049745895,
+   "wall_max_s": 0.050002961499558296,
+   "wall_p95_s": null,
+   "cpu_s": 0.04427287684999999,
+   "python_peak_bytes": 3385240,
+   "process_peak_bytes": 724992,
+   "observed": {
+    "misjudged": 0,
+    "correction": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "weight wrong, learning",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.043273631499687326,
+   "wall_min_s": 0.042090464499779046,
+   "wall_max_s": 0.058689399498689454,
+   "wall_p95_s": null,
+   "cpu_s": 0.04530847189999991,
+   "python_peak_bytes": 3385240,
+   "process_peak_bytes": 876544,
+   "observed": {
+    "misjudged": 1,
+    "correction": 2.5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "by size in bytes",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11922607299857191,
+   "wall_min_s": 0.11016623199975584,
+   "wall_max_s": 0.12579286400432466,
+   "wall_p95_s": null,
+   "cpu_s": 0.11918068479999988,
+   "python_peak_bytes": 3239054,
+   "process_peak_bytes": 1015808,
+   "observed": {
+    "misjudged": 42,
+    "correction": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "by unpacked size",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.12294323149762931,
+   "wall_min_s": 0.11814049199892906,
+   "wall_max_s": 0.1341162219978287,
+   "wall_p95_s": null,
+   "cpu_s": 0.12367687279999995,
+   "python_peak_bytes": 3239546,
+   "process_peak_bytes": 1171456,
+   "observed": {
+    "misjudged": 0,
+    "correction": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "weight wrong, learning",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.12258528749953257,
+   "wall_min_s": 0.12063259499700507,
+   "wall_max_s": 0.1308068949947483,
+   "wall_p95_s": null,
+   "cpu_s": 0.12322532679999991,
+   "python_peak_bytes": 3239546,
+   "process_peak_bytes": 1335296,
+   "observed": {
+    "misjudged": 0,
+    "correction": 2.5
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "misjudged jobs would have gone to the wrong lane; the time includes reading the driver",
+ "time_is_secondary": true
+}

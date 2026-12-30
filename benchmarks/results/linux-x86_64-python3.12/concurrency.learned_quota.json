@@ -1,0 +1,146 @@
+{
+ "technique": "concurrency.learned_quota",
+ "reference": "guess 30",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3519999999545007e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "guess 30",
+   "size": "small",
+   "samples": 10,
+   "loops": 22,
+   "wall_median_s": 0.004532006000028394,
+   "wall_min_s": 0.004459349909087574,
+   "wall_max_s": 0.0046795470454361,
+   "wall_p95_s": null,
+   "cpu_s": 0.004550410818181817,
+   "python_peak_bytes": 50108,
+   "process_peak_bytes": 401408,
+   "observed": {
+    "sent": 401,
+    "refused": 2,
+    "simulated_min": 11.348502931419928
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "learn",
+   "size": "small",
+   "samples": 10,
+   "loops": 22,
+   "wall_median_s": 0.004539668454568031,
+   "wall_min_s": 0.004494098863605442,
+   "wall_max_s": 0.004670831363662067,
+   "wall_p95_s": null,
+   "cpu_s": 0.004547871181818182,
+   "python_peak_bytes": 50436,
+   "process_peak_bytes": 475136,
+   "observed": {
+    "sent": 406,
+    "refused": 7,
+    "simulated_min": 3.4044363080334734
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guess 30",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.022047707499950775,
+   "wall_min_s": 0.021694842750093812,
+   "wall_max_s": 0.022714522250225855,
+   "wall_p95_s": null,
+   "cpu_s": 0.02217644072499998,
+   "python_peak_bytes": 125932,
+   "process_peak_bytes": 421888,
+   "observed": {
+    "sent": 2018,
+    "refused": 19,
+    "simulated_min": 60.34872617829498
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "learn",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.02191491119992861,
+   "wall_min_s": 0.021619531199758058,
+   "wall_max_s": 0.022308091599916223,
+   "wall_p95_s": null,
+   "cpu_s": 0.021921767899999986,
+   "python_peak_bytes": 125164,
+   "process_peak_bytes": 380928,
+   "observed": {
+    "sent": 2016,
+    "refused": 17,
+    "simulated_min": 15.452203011197476
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guess 30",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08738938999977108,
+   "wall_min_s": 0.08587874099976034,
+   "wall_max_s": 0.0896316440012015,
+   "wall_p95_s": null,
+   "cpu_s": 0.08748921200000011,
+   "python_peak_bytes": 409932,
+   "process_peak_bytes": 598016,
+   "observed": {
+    "sent": 8080,
+    "refused": 81,
+    "simulated_min": 243.36052784657946
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "learn",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08628354299980856,
+   "wall_min_s": 0.08506585000031919,
+   "wall_max_s": 0.0881720809993567,
+   "wall_p95_s": null,
+   "cpu_s": 0.0864302561999998,
+   "python_peak_bytes": 407852,
+   "process_peak_bytes": 503808,
+   "observed": {
+    "sent": 8059,
+    "refused": 60,
+    "simulated_min": 61.40625119687194
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the quotas are 120 and 11 calls a minute; the minutes are simulated",
+ "time_is_secondary": true
+}

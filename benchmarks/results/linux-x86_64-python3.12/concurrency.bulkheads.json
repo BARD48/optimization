@@ -1,0 +1,146 @@
+{
+ "technique": "concurrency.bulkheads",
+ "reference": "one pool of 20 slots",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.1390000011223265e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one pool of 20 slots",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.01260071118747419,
+   "wall_min_s": 0.012135063374898891,
+   "wall_max_s": 0.01366231399993012,
+   "wall_p95_s": null,
+   "cpu_s": 0.012826931037499998,
+   "python_peak_bytes": 607748,
+   "process_peak_bytes": 1015808,
+   "observed": {
+    "healthy_wait_ms": 1173,
+    "healthy_waits_over_2_s": 90,
+    "all_done_after_s": 39
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "20 slots, 8 for each dependency",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012814436562621268,
+   "wall_min_s": 0.012689206875165837,
+   "wall_max_s": 0.014139999000008174,
+   "wall_p95_s": null,
+   "cpu_s": 0.013057600575000005,
+   "python_peak_bytes": 609332,
+   "process_peak_bytes": 1007616,
+   "observed": {
+    "healthy_wait_ms": 0,
+    "healthy_waits_over_2_s": 0,
+    "all_done_after_s": 64
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one pool of 20 slots",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06388206275005359,
+   "wall_min_s": 0.06306605850022606,
+   "wall_max_s": 0.06553806050033018,
+   "wall_p95_s": null,
+   "cpu_s": 0.06418269814999995,
+   "python_peak_bytes": 3045428,
+   "process_peak_bytes": 3739648,
+   "observed": {
+    "healthy_wait_ms": 862,
+    "healthy_waits_over_2_s": 282,
+    "all_done_after_s": 115
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "20 slots, 8 for each dependency",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06400523799993607,
+   "wall_min_s": 0.06368328050029959,
+   "wall_max_s": 0.06647824099945865,
+   "wall_p95_s": null,
+   "cpu_s": 0.06460664095000013,
+   "python_peak_bytes": 3046228,
+   "process_peak_bytes": 3694592,
+   "observed": {
+    "healthy_wait_ms": 0,
+    "healthy_waits_over_2_s": 0,
+    "all_done_after_s": 225
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one pool of 20 slots",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.28880191700045543,
+   "wall_min_s": 0.2860386389984342,
+   "wall_max_s": 0.3146766289992229,
+   "wall_p95_s": null,
+   "cpu_s": 0.29251693919999966,
+   "python_peak_bytes": 12170660,
+   "process_peak_bytes": 13950976,
+   "observed": {
+    "healthy_wait_ms": 34097,
+    "healthy_waits_over_2_s": 6863,
+    "all_done_after_s": 481
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "20 slots, 8 for each dependency",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.27925690749998466,
+   "wall_min_s": 0.2752194099994085,
+   "wall_max_s": 0.3076060759995016,
+   "wall_p95_s": null,
+   "cpu_s": 0.2841473828000002,
+   "python_peak_bytes": 12171812,
+   "process_peak_bytes": 13881344,
+   "observed": {
+    "healthy_wait_ms": 0,
+    "healthy_waits_over_2_s": 0,
+    "all_done_after_s": 1026
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "all seconds are simulated; one call in ten goes to a dependency that takes ten seconds",
+ "time_is_secondary": true
+}

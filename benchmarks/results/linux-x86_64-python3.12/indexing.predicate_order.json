@@ -1,0 +1,188 @@
+{
+ "technique": "indexing.predicate_order",
+ "reference": "as written",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3460000012344153e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "as written",
+   "size": "small",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.0044106084782786475,
+   "wall_min_s": 0.004278189782622655,
+   "wall_max_s": 0.004530441652170101,
+   "wall_p95_s": null,
+   "cpu_s": 0.004406055621739125,
+   "python_peak_bytes": 2726,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "note_searches": 500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "adaptive chain",
+   "size": "small",
+   "samples": 10,
+   "loops": 312,
+   "wall_median_s": 0.0003183114423068335,
+   "wall_min_s": 0.0003128247403852723,
+   "wall_max_s": 0.00032334545833178615,
+   "wall_p95_s": null,
+   "cpu_s": 0.00031794041826923057,
+   "python_peak_bytes": 3150,
+   "process_peak_bytes": 73728,
+   "observed": {
+    "note_searches": 26
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "order from a sample",
+   "size": "small",
+   "samples": 10,
+   "loops": 176,
+   "wall_median_s": 0.0005666976761372924,
+   "wall_min_s": 0.0005537671647743991,
+   "wall_max_s": 0.0005878227443180218,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005693153590909088,
+   "python_peak_bytes": 3446,
+   "process_peak_bytes": 61440,
+   "observed": {
+    "note_searches": 39
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "as written",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.024393889625002885,
+   "wall_min_s": 0.02425849924998147,
+   "wall_max_s": 0.025075095499914823,
+   "wall_p95_s": null,
+   "cpu_s": 0.024499043674999978,
+   "python_peak_bytes": 2982,
+   "process_peak_bytes": 0,
+   "observed": {
+    "note_searches": 3000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "adaptive chain",
+   "size": "medium",
+   "samples": 10,
+   "loops": 97,
+   "wall_median_s": 0.0010603272783499184,
+   "wall_min_s": 0.001043763762889697,
+   "wall_max_s": 0.001089594381445534,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010589157350515473,
+   "python_peak_bytes": 3438,
+   "process_peak_bytes": 0,
+   "observed": {
+    "note_searches": 77
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "order from a sample",
+   "size": "medium",
+   "samples": 10,
+   "loops": 59,
+   "wall_median_s": 0.0016904012288127348,
+   "wall_min_s": 0.0016710426271101361,
+   "wall_max_s": 0.001714887593229601,
+   "wall_p95_s": null,
+   "cpu_s": 0.0016943721508474523,
+   "python_peak_bytes": 3702,
+   "process_peak_bytes": 102400,
+   "observed": {
+    "note_searches": 71
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "as written",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07948762649994023,
+   "wall_min_s": 0.07892616800018004,
+   "wall_max_s": 0.08254485600082262,
+   "wall_p95_s": null,
+   "cpu_s": 0.0799392180999999,
+   "python_peak_bytes": 3686,
+   "process_peak_bytes": 49152,
+   "observed": {
+    "note_searches": 10000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "adaptive chain",
+   "size": "large",
+   "samples": 10,
+   "loops": 31,
+   "wall_median_s": 0.0032868540645194437,
+   "wall_min_s": 0.0032123195806566546,
+   "wall_max_s": 0.003460210516125024,
+   "wall_p95_s": null,
+   "cpu_s": 0.0033002253225806384,
+   "python_peak_bytes": 4142,
+   "process_peak_bytes": 49152,
+   "observed": {
+    "note_searches": 226
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "order from a sample",
+   "size": "large",
+   "samples": 10,
+   "loops": 20,
+   "wall_median_s": 0.005126047675003065,
+   "wall_min_s": 0.005049802599978647,
+   "wall_max_s": 0.005388833349979904,
+   "wall_p95_s": null,
+   "cpu_s": 0.005151718294999994,
+   "python_peak_bytes": 4406,
+   "process_peak_bytes": 65536,
+   "observed": {
+    "note_searches": 165
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a pattern search in a text, a flag and an equality; the last rejects nearly all",
+ "time_is_secondary": false
+}

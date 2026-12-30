@@ -1,0 +1,140 @@
+{
+ "technique": "io.build_context",
+ "reference": "the whole folder",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.0720000000196137e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "the whole folder",
+   "size": "small",
+   "samples": 10,
+   "loops": 248,
+   "wall_median_s": 0.0004203031229875001,
+   "wall_min_s": 0.0004065896249988826,
+   "wall_max_s": 0.00043482116935563445,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004146270560483871,
+   "python_peak_bytes": 17015,
+   "process_peak_bytes": 106496,
+   "observed": {
+    "files_sent": 111,
+    "bytes_sent": 472639
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "with patterns",
+   "size": "small",
+   "samples": 10,
+   "loops": 206,
+   "wall_median_s": 0.0004927161359191107,
+   "wall_min_s": 0.00047992479126724965,
+   "wall_max_s": 0.0005073245776692452,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004927277844660195,
+   "python_peak_bytes": 22866,
+   "process_peak_bytes": 0,
+   "observed": {
+    "files_sent": 18,
+    "bytes_sent": 19540
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the whole folder",
+   "size": "medium",
+   "samples": 10,
+   "loops": 70,
+   "wall_median_s": 0.0013964348285688695,
+   "wall_min_s": 0.0013790412856906186,
+   "wall_max_s": 0.001435036485729922,
+   "wall_p95_s": null,
+   "cpu_s": 0.001391688222857143,
+   "python_peak_bytes": 72533,
+   "process_peak_bytes": 0,
+   "observed": {
+    "files_sent": 566,
+    "bytes_sent": 2128536
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "with patterns",
+   "size": "medium",
+   "samples": 10,
+   "loops": 55,
+   "wall_median_s": 0.0018076530909059908,
+   "wall_min_s": 0.00179256530910524,
+   "wall_max_s": 0.0018624089454533533,
+   "wall_p95_s": null,
+   "cpu_s": 0.001820136343636363,
+   "python_peak_bytes": 86314,
+   "process_peak_bytes": 0,
+   "observed": {
+    "files_sent": 83,
+    "bytes_sent": 92453
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the whole folder",
+   "size": "large",
+   "samples": 10,
+   "loops": 25,
+   "wall_median_s": 0.004035241040000984,
+   "wall_min_s": 0.0039581080000061775,
+   "wall_max_s": 0.004800328320052358,
+   "wall_p95_s": null,
+   "cpu_s": 0.004142066096,
+   "python_peak_bytes": 231709,
+   "process_peak_bytes": 16384,
+   "observed": {
+    "files_sent": 1756,
+    "bytes_sent": 6765250
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "with patterns",
+   "size": "large",
+   "samples": 10,
+   "loops": 19,
+   "wall_median_s": 0.005191755236841058,
+   "wall_min_s": 0.005117706473691597,
+   "wall_max_s": 0.005784690842119744,
+   "wall_p95_s": null,
+   "cpu_s": 0.00524382966842104,
+   "python_peak_bytes": 254813,
+   "process_peak_bytes": 274432,
+   "observed": {
+    "files_sent": 253,
+    "bytes_sent": 286937
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the time is for finding out what is sent; sending it comes on top",
+ "time_is_secondary": true
+}

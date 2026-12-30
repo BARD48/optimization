@@ -1,0 +1,140 @@
+{
+ "technique": "io.resume_position",
+ "reference": "from the beginning",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5309999987778156e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "from the beginning",
+   "size": "small",
+   "samples": 10,
+   "loops": 22,
+   "wall_median_s": 0.005318898318033793,
+   "wall_min_s": 0.004886052909238391,
+   "wall_max_s": 0.005487898681828731,
+   "wall_p95_s": null,
+   "cpu_s": 0.005224616981818181,
+   "python_peak_bytes": 1778019,
+   "process_peak_bytes": 0,
+   "observed": {
+    "lines_delivered": 18000,
+    "lines_kept": 4000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "from the saved position",
+   "size": "small",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.057555522998882225,
+   "wall_min_s": 0.04424451000159024,
+   "wall_max_s": 0.06306575149937999,
+   "wall_p95_s": null,
+   "cpu_s": 0.00971316020000001,
+   "python_peak_bytes": 1766655,
+   "process_peak_bytes": 0,
+   "observed": {
+    "lines_delivered": 4000,
+    "lines_kept": 4000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "from the beginning",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05732321224968473,
+   "wall_min_s": 0.05441045800034772,
+   "wall_max_s": 0.06537562800076557,
+   "wall_p95_s": null,
+   "cpu_s": 0.05834101915000003,
+   "python_peak_bytes": 17554300,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "lines_delivered": 180000,
+    "lines_kept": 40000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "from the saved position",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0725629435000883,
+   "wall_min_s": 0.06505140600347659,
+   "wall_max_s": 0.0908430670024245,
+   "wall_p95_s": null,
+   "cpu_s": 0.03084727300000001,
+   "python_peak_bytes": 7836320,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "lines_delivered": 40000,
+    "lines_kept": 40000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "from the beginning",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1956711569982872,
+   "wall_min_s": 0.182990395995148,
+   "wall_max_s": 0.20353437100129668,
+   "wall_p95_s": null,
+   "cpu_s": 0.19502719490000003,
+   "python_peak_bytes": 50110553,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "lines_delivered": 540000,
+    "lines_kept": 120000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "from the saved position",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1824595030011551,
+   "wall_min_s": 0.15870429600181524,
+   "wall_max_s": 0.22097997599485097,
+   "wall_p95_s": null,
+   "cpu_s": 0.09575798240000015,
+   "python_peak_bytes": 23052088,
+   "process_peak_bytes": 0,
+   "observed": {
+    "lines_delivered": 120000,
+    "lines_kept": 120000
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "each commit is forced to the disk with fsync, which a small file cannot earn back",
+ "time_is_secondary": false
+}

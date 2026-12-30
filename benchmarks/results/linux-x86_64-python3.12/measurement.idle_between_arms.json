@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.idle_between_arms",
+ "reference": "fixed pause",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3680000012783466e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "fixed pause",
+   "size": "small",
+   "samples": 10,
+   "loops": 202,
+   "wall_median_s": 0.0005002381262378963,
+   "wall_min_s": 0.000492764935638706,
+   "wall_max_s": 0.0005098462673204537,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005012746292079207,
+   "python_peak_bytes": 8892,
+   "process_peak_bytes": 0,
+   "observed": {
+    "work_in_wrong_arm_pct": 29.9,
+    "made_up_seconds_waited": 2.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait until idle",
+   "size": "small",
+   "samples": 10,
+   "loops": 164,
+   "wall_median_s": 0.000628661652438207,
+   "wall_min_s": 0.0006149859268367525,
+   "wall_max_s": 0.0007091737499938129,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006342853158536582,
+   "python_peak_bytes": 7240,
+   "process_peak_bytes": 0,
+   "observed": {
+    "work_in_wrong_arm_pct": 0.0,
+    "made_up_seconds_waited": 5.1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed pause",
+   "size": "medium",
+   "samples": 10,
+   "loops": 20,
+   "wall_median_s": 0.005107504575016719,
+   "wall_min_s": 0.005069019500024296,
+   "wall_max_s": 0.005257862650069001,
+   "wall_p95_s": null,
+   "cpu_s": 0.005116720444999992,
+   "python_peak_bytes": 60056,
+   "process_peak_bytes": 0,
+   "observed": {
+    "work_in_wrong_arm_pct": 29.1,
+    "made_up_seconds_waited": 20.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait until idle",
+   "size": "medium",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.006133136656274019,
+   "wall_min_s": 0.006063597062507142,
+   "wall_max_s": 0.006309780437391055,
+   "wall_p95_s": null,
+   "cpu_s": 0.006145956968750005,
+   "python_peak_bytes": 35392,
+   "process_peak_bytes": 0,
+   "observed": {
+    "work_in_wrong_arm_pct": 0.0,
+    "made_up_seconds_waited": 49.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed pause",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05202975099973628,
+   "wall_min_s": 0.051300661999448494,
+   "wall_max_s": 0.053146577500228886,
+   "wall_p95_s": null,
+   "cpu_s": 0.05208652614999996,
+   "python_peak_bytes": 558452,
+   "process_peak_bytes": 585728,
+   "observed": {
+    "work_in_wrong_arm_pct": 29.0,
+    "made_up_seconds_waited": 200.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait until idle",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06146719075013607,
+   "wall_min_s": 0.06067260349936987,
+   "wall_max_s": 0.06388516449987947,
+   "wall_p95_s": null,
+   "cpu_s": 0.061622946000000046,
+   "python_peak_bytes": 297604,
+   "process_peak_bytes": 114688,
+   "observed": {
+    "work_in_wrong_arm_pct": 0.0,
+    "made_up_seconds_waited": 497.4
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "background work done after the next arm began is counted there",
+ "time_is_secondary": true
+}

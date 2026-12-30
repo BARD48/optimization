@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.unusable_is_not_empty",
+ "reference": "empty list",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5690000001455928e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "empty list",
+   "size": "small",
+   "samples": 10,
+   "loops": 31,
+   "wall_median_s": 0.003268714516120634,
+   "wall_min_s": 0.003250043193533671,
+   "wall_max_s": 0.003509466967736972,
+   "wall_p95_s": null,
+   "cpu_s": 0.003303502177419355,
+   "python_peak_bytes": 1070338,
+   "process_peak_bytes": 430080,
+   "observed": {
+    "looked_empty": 38,
+    "known_unusable": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "explicit outcome",
+   "size": "small",
+   "samples": 10,
+   "loops": 28,
+   "wall_median_s": 0.003505625232134792,
+   "wall_min_s": 0.0034682662143105908,
+   "wall_max_s": 0.0035821303928449716,
+   "wall_p95_s": null,
+   "cpu_s": 0.003508388307142856,
+   "python_peak_bytes": 1100352,
+   "process_peak_bytes": 712704,
+   "observed": {
+    "looked_empty": 38,
+    "known_unusable": 17
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "empty list",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.0166558539167454,
+   "wall_min_s": 0.016562115166683117,
+   "wall_max_s": 0.01687082583339361,
+   "wall_p95_s": null,
+   "cpu_s": 0.01667832026666666,
+   "python_peak_bytes": 5343377,
+   "process_peak_bytes": 5492736,
+   "observed": {
+    "looked_empty": 191,
+    "known_unusable": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "explicit outcome",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.017681759500010233,
+   "wall_min_s": 0.017480378199979895,
+   "wall_max_s": 0.018006204799894475,
+   "wall_p95_s": null,
+   "cpu_s": 0.017720005699999996,
+   "python_peak_bytes": 5497575,
+   "process_peak_bytes": 5828608,
+   "observed": {
+    "looked_empty": 191,
+    "known_unusable": 92
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "empty list",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08780919049968361,
+   "wall_min_s": 0.08577016699928208,
+   "wall_max_s": 0.0933994070001063,
+   "wall_p95_s": null,
+   "cpu_s": 0.08862503790000016,
+   "python_peak_bytes": 26903212,
+   "process_peak_bytes": 29249536,
+   "observed": {
+    "looked_empty": 926,
+    "known_unusable": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "explicit outcome",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09413732899975003,
+   "wall_min_s": 0.09135510599844565,
+   "wall_max_s": 0.09627790299964545,
+   "wall_p95_s": null,
+   "cpu_s": 0.09394518640000005,
+   "python_peak_bytes": 27679085,
+   "process_peak_bytes": 29917184,
+   "observed": {
+    "looked_empty": 926,
+    "known_unusable": 484
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "both give the same items; only one can tell the unusable answers from the empty ones",
+ "time_is_secondary": true
+}

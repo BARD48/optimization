@@ -1,0 +1,170 @@
+{
+ "technique": "database.binary_results",
+ "reference": "text",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7690000007064555e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "text",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13283051399776014,
+   "wall_min_s": 0.08799677799106576,
+   "wall_max_s": 0.1624016259884229,
+   "wall_p95_s": null,
+   "cpu_s": 0.04940068179999997,
+   "python_peak_bytes": 1139382,
+   "process_peak_bytes": 1556480,
+   "observed": {
+    "bytes_received": 2000443
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "binary",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08343772100488422,
+   "wall_min_s": 0.0376481310086092,
+   "wall_max_s": 0.10538147800252773,
+   "wall_p95_s": null,
+   "cpu_s": 0.02158932020000002,
+   "python_peak_bytes": 1142353,
+   "process_peak_bytes": 372736,
+   "observed": {
+    "bytes_received": 1000462
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "text",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.9018558430034318,
+   "wall_min_s": 0.8107646690041292,
+   "wall_max_s": 1.0250449430022854,
+   "wall_p95_s": null,
+   "cpu_s": 0.47235237830000026,
+   "python_peak_bytes": 10147022,
+   "process_peak_bytes": 28786688,
+   "observed": {
+    "bytes_received": 20000823
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "binary",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.445654059505614,
+   "wall_min_s": 0.4246419589908328,
+   "wall_max_s": 0.5045459339889931,
+   "wall_p95_s": null,
+   "cpu_s": 0.20676878059999995,
+   "python_peak_bytes": 10144993,
+   "process_peak_bytes": 18833408,
+   "observed": {
+    "bytes_received": 10000842
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "text",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 4.1774418564891675,
+   "wall_min_s": 3.7650654570024926,
+   "wall_max_s": 5.144026031994144,
+   "wall_p95_s": null,
+   "cpu_s": 2.6044836467000003,
+   "python_peak_bytes": 40141922,
+   "process_peak_bytes": 122363904,
+   "observed": {
+    "bytes_received": 80000823
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "binary",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.9943997139998828,
+   "wall_min_s": 1.86720249899372,
+   "wall_max_s": 2.815492057998199,
+   "wall_p95_s": null,
+   "cpu_s": 1.232413927200001,
+   "python_peak_bytes": 40140841,
+   "process_peak_bytes": 81358848,
+   "observed": {
+    "bytes_received": 40000842
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "text",
+   "size": "tiny values",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04685195549609489,
+   "wall_min_s": 0.045099379000021145,
+   "wall_max_s": 0.04947584200272104,
+   "wall_p95_s": null,
+   "cpu_s": 0.0030350729000009125,
+   "python_peak_bytes": 386526,
+   "process_peak_bytes": 335872,
+   "observed": {
+    "bytes_received": 56967
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "binary",
+   "size": "tiny values",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04590616800123826,
+   "wall_min_s": 0.025594837999960873,
+   "wall_max_s": 0.048938840998744126,
+   "wall_p95_s": null,
+   "cpu_s": 0.0021751093500000707,
+   "python_peak_bytes": 392761,
+   "process_peak_bytes": 229376,
+   "observed": {
+    "bytes_received": 46084
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "counted at a relay on 127.0.0.1; a real network makes the bytes cost more",
+ "time_is_secondary": false
+}

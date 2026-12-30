@@ -1,0 +1,140 @@
+{
+ "technique": "imaging.pixel_key",
+ "reference": "hash of the file",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8779999990670149e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "hash of the file",
+   "size": "small",
+   "samples": 10,
+   "loops": 265,
+   "wall_median_s": 0.00037924624527974787,
+   "wall_min_s": 0.0003769499132036833,
+   "wall_max_s": 0.00045283468679595246,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003870435433962262,
+   "python_peak_bytes": 1884,
+   "process_peak_bytes": 0,
+   "observed": {
+    "files": 12,
+    "repeats_found": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hash of the pixels",
+   "size": "small",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005568926138847827,
+   "wall_min_s": 0.0054995706110882265,
+   "wall_max_s": 0.005683041944394063,
+   "wall_p95_s": null,
+   "cpu_s": 0.0055752298277777735,
+   "python_peak_bytes": 185976,
+   "process_peak_bytes": 135168,
+   "observed": {
+    "files": 12,
+    "repeats_found": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hash of the file",
+   "size": "medium",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.006628819400066277,
+   "wall_min_s": 0.006603707000006883,
+   "wall_max_s": 0.006966372733343936,
+   "wall_p95_s": null,
+   "cpu_s": 0.006660187613333329,
+   "python_peak_bytes": 1884,
+   "process_peak_bytes": 77824,
+   "observed": {
+    "files": 12,
+    "repeats_found": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hash of the pixels",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07907740049995482,
+   "wall_min_s": 0.07885591800004477,
+   "wall_max_s": 0.08070398500058218,
+   "wall_p95_s": null,
+   "cpu_s": 0.07929649720000023,
+   "python_peak_bytes": 3271282,
+   "process_peak_bytes": 16384,
+   "observed": {
+    "files": 12,
+    "repeats_found": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hash of the file",
+   "size": "large",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.016241287583397934,
+   "wall_min_s": 0.015992263166784444,
+   "wall_max_s": 0.016717043333301262,
+   "wall_p95_s": null,
+   "cpu_s": 0.016314510633333366,
+   "python_peak_bytes": 1884,
+   "process_peak_bytes": 90112,
+   "observed": {
+    "files": 12,
+    "repeats_found": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "hash of the pixels",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1842673619994457,
+   "wall_min_s": 0.18137505400045484,
+   "wall_max_s": 0.20675340299931122,
+   "wall_p95_s": null,
+   "cpu_s": 0.18735611379999978,
+   "python_peak_bytes": 7846663,
+   "process_peak_bytes": 368640,
+   "observed": {
+    "files": 12,
+    "repeats_found": 8
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "more repeats are found, and every look-up pays for a full decode",
+ "time_is_secondary": false
+}

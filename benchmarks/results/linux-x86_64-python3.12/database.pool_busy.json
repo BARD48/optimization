@@ -1,0 +1,146 @@
+{
+ "technique": "database.pool_busy",
+ "reference": "one error for all",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8779999999551933e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one error for all",
+   "size": "small",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.012919014643037892,
+   "wall_min_s": 0.012176829856928504,
+   "wall_max_s": 0.015089835713817073,
+   "wall_p95_s": null,
+   "cpu_s": 0.002965137928571428,
+   "python_peak_bytes": 114832,
+   "process_peak_bytes": 376832,
+   "observed": {
+    "refused": 40,
+    "said_busy": 0,
+    "said_down": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "busy or down",
+   "size": "small",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.014317454499784315,
+   "wall_min_s": 0.0122560403336441,
+   "wall_max_s": 0.014993318499667415,
+   "wall_p95_s": null,
+   "cpu_s": 0.0035474192,
+   "python_peak_bytes": 115504,
+   "process_peak_bytes": 532480,
+   "observed": {
+    "refused": 40,
+    "said_busy": 20,
+    "said_down": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one error for all",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04200708750067861,
+   "wall_min_s": 0.040038048497081036,
+   "wall_max_s": 0.04444259799856809,
+   "wall_p95_s": null,
+   "cpu_s": 0.04059440074999996,
+   "python_peak_bytes": 2362772,
+   "process_peak_bytes": 2494464,
+   "observed": {
+    "refused": 1000,
+    "said_busy": 0,
+    "said_down": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "busy or down",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04169455075134465,
+   "wall_min_s": 0.03993420250117197,
+   "wall_max_s": 0.04448208349640481,
+   "wall_p95_s": null,
+   "cpu_s": 0.041255859900000025,
+   "python_peak_bytes": 2378287,
+   "process_peak_bytes": 2580480,
+   "observed": {
+    "refused": 1000,
+    "said_busy": 500,
+    "said_down": 500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one error for all",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1248722140044265,
+   "wall_min_s": 0.11766807500680443,
+   "wall_max_s": 0.13205159499921137,
+   "wall_p95_s": null,
+   "cpu_s": 0.12486237819999997,
+   "python_peak_bytes": 7064820,
+   "process_peak_bytes": 7274496,
+   "observed": {
+    "refused": 3000,
+    "said_busy": 0,
+    "said_down": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "busy or down",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1313364024972543,
+   "wall_min_s": 0.12514607299817726,
+   "wall_max_s": 0.13634035100403707,
+   "wall_p95_s": null,
+   "cpu_s": 0.13139657919999995,
+   "python_peak_bytes": 7112775,
+   "process_peak_bytes": 8134656,
+   "observed": {
+    "refused": 3000,
+    "said_busy": 1500,
+    "said_down": 1500
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "simulated; the same callers are served and refused, the question is what they are told",
+ "time_is_secondary": true
+}

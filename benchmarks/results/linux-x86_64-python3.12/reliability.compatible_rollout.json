@@ -1,0 +1,206 @@
+{
+ "technique": "reliability.compatible_rollout",
+ "reference": "fail late",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3699999996674705e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "fail late",
+   "size": "small",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.0038240333077248162,
+   "wall_min_s": 0.0037750542307129274,
+   "wall_max_s": 0.0038897473845841326,
+   "wall_p95_s": null,
+   "cpu_s": 0.0038278645269230792,
+   "python_peak_bytes": 2732,
+   "process_peak_bytes": 0,
+   "observed": {
+    "served": 915,
+    "half_done": 85,
+    "version_reads": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask every time while old",
+   "size": "small",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.003848258423064321,
+   "wall_min_s": 0.003812618346133744,
+   "wall_max_s": 0.003954346730796925,
+   "wall_p95_s": null,
+   "cpu_s": 0.0038570206923076947,
+   "python_peak_bytes": 6308,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "served": 915,
+    "half_done": 0,
+    "version_reads": 105
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask again at an interval",
+   "size": "small",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.003786628576912895,
+   "wall_min_s": 0.0037606924231043263,
+   "wall_max_s": 0.0038708722307861675,
+   "wall_p95_s": null,
+   "cpu_s": 0.0037985246461538446,
+   "python_peak_bytes": 6284,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "served": 913,
+    "half_done": 0,
+    "version_reads": 51
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fail late",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.019050578299902553,
+   "wall_min_s": 0.018917894799960776,
+   "wall_max_s": 0.019465489600042928,
+   "wall_p95_s": null,
+   "cpu_s": 0.01911290332,
+   "python_peak_bytes": 6148,
+   "process_peak_bytes": 61440,
+   "observed": {
+    "served": 4309,
+    "half_done": 691,
+    "version_reads": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask every time while old",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.019258280800022474,
+   "wall_min_s": 0.01889986360001785,
+   "wall_max_s": 0.019788020399937524,
+   "wall_p95_s": null,
+   "cpu_s": 0.019312113260000006,
+   "python_peak_bytes": 20132,
+   "process_peak_bytes": 65536,
+   "observed": {
+    "served": 4309,
+    "half_done": 0,
+    "version_reads": 790
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask again at an interval",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.01909665599996515,
+   "wall_min_s": 0.018785958000080427,
+   "wall_max_s": 0.01954944520002755,
+   "wall_p95_s": null,
+   "cpu_s": 0.01910198398000004,
+   "python_peak_bytes": 20132,
+   "process_peak_bytes": 0,
+   "observed": {
+    "served": 4306,
+    "half_done": 0,
+    "version_reads": 555
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fail late",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0965221679998649,
+   "wall_min_s": 0.09530742000060854,
+   "wall_max_s": 0.0979255069996725,
+   "wall_p95_s": null,
+   "cpu_s": 0.09655871680000017,
+   "python_peak_bytes": 20868,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "served": 21806,
+    "half_done": 3194,
+    "version_reads": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask every time while old",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09664966549917153,
+   "wall_min_s": 0.09511920100158022,
+   "wall_max_s": 0.09852120300092793,
+   "wall_p95_s": null,
+   "cpu_s": 0.09681884090000015,
+   "python_peak_bytes": 73028,
+   "process_peak_bytes": 0,
+   "observed": {
+    "served": 21806,
+    "half_done": 0,
+    "version_reads": 3593
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ask again at an interval",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09624542899928201,
+   "wall_min_s": 0.09469903200078988,
+   "wall_max_s": 0.09755591100110905,
+   "wall_p95_s": null,
+   "cpu_s": 0.0960745019,
+   "python_peak_bytes": 73028,
+   "process_peak_bytes": 0,
+   "observed": {
+    "served": 21806,
+    "half_done": 0,
+    "version_reads": 3256
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a gate that waits before it asks again serves a migrated partition a little later",
+ "time_is_secondary": true
+}

@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.aged_session_check",
+ "reference": "fresh sessions only",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.452999999429494e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "fresh sessions only",
+   "size": "small",
+   "samples": 10,
+   "loops": 309,
+   "wall_median_s": 0.0003266853122978734,
+   "wall_min_s": 0.0003230324110020842,
+   "wall_max_s": 0.00033562899029660745,
+   "wall_p95_s": null,
+   "cpu_s": 0.00032698835760517795,
+   "python_peak_bytes": 3880,
+   "process_peak_bytes": 0,
+   "observed": {
+    "slow_states_planted": 13,
+    "found": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fresh and aged",
+   "size": "small",
+   "samples": 10,
+   "loops": 56,
+   "wall_median_s": 0.001796176937497356,
+   "wall_min_s": 0.0017791847142884112,
+   "wall_max_s": 0.0018180181785802624,
+   "wall_p95_s": null,
+   "cpu_s": 0.001796430001785715,
+   "python_peak_bytes": 19240,
+   "process_peak_bytes": 0,
+   "observed": {
+    "slow_states_planted": 13,
+    "found": 13
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fresh sessions only",
+   "size": "medium",
+   "samples": 10,
+   "loops": 37,
+   "wall_median_s": 0.002661871972958505,
+   "wall_min_s": 0.0026384260270640733,
+   "wall_max_s": 0.003327990162172166,
+   "wall_p95_s": null,
+   "cpu_s": 0.0027291599459459454,
+   "python_peak_bytes": 17640,
+   "process_peak_bytes": 0,
+   "observed": {
+    "slow_states_planted": 107,
+    "found": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fresh and aged",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.014258395214320835,
+   "wall_min_s": 0.014013563285646211,
+   "wall_max_s": 0.014703924999983948,
+   "wall_p95_s": null,
+   "cpu_s": 0.014296794671428557,
+   "python_peak_bytes": 101888,
+   "process_peak_bytes": 0,
+   "observed": {
+    "slow_states_planted": 107,
+    "found": 107
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fresh sessions only",
+   "size": "large",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.020063058600135263,
+   "wall_min_s": 0.01982557640003506,
+   "wall_max_s": 0.020314888400025665,
+   "wall_p95_s": null,
+   "cpu_s": 0.020053182799999972,
+   "python_peak_bytes": 123624,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "slow_states_planted": 856,
+    "found": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fresh and aged",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10530977099915617,
+   "wall_min_s": 0.10418356899936043,
+   "wall_max_s": 0.1065335450002749,
+   "wall_p95_s": null,
+   "cpu_s": 0.10524675769999998,
+   "python_peak_bytes": 527984,
+   "process_peak_bytes": 364544,
+   "observed": {
+    "slow_states_planted": 856,
+    "found": 856
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "simulated clock; a planted statement is slow from a random later execution on",
+ "time_is_secondary": true
+}

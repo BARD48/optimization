@@ -1,0 +1,134 @@
+{
+ "technique": "measurement.ratchet_gate",
+ "reference": "a number in a script",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.9030000011355241e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "a number in a script",
+   "size": "small",
+   "samples": 10,
+   "loops": 89,
+   "wall_median_s": 0.0010634845898851615,
+   "wall_min_s": 0.0009841280224147054,
+   "wall_max_s": 0.0011710787190024983,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010638673202247192,
+   "python_peak_bytes": 8127,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wrong_verdicts": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ratchet",
+   "size": "small",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04097324350004783,
+   "wall_min_s": 0.03287683450616896,
+   "wall_max_s": 0.04622782349906629,
+   "wall_p95_s": null,
+   "cpu_s": 0.007596876199999996,
+   "python_peak_bytes": 21067,
+   "process_peak_bytes": 274432,
+   "observed": {
+    "wrong_verdicts": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a number in a script",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.020444629099802117,
+   "wall_min_s": 0.01870694699755404,
+   "wall_max_s": 0.021800425800029187,
+   "wall_p95_s": null,
+   "cpu_s": 0.020450639140000004,
+   "python_peak_bytes": 80364,
+   "process_peak_bytes": 36864,
+   "observed": {
+    "wrong_verdicts": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ratchet",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06589843649999239,
+   "wall_min_s": 0.05856730200321181,
+   "wall_max_s": 0.08231833050376736,
+   "wall_p95_s": null,
+   "cpu_s": 0.03509801865000002,
+   "python_peak_bytes": 174145,
+   "process_peak_bytes": 188416,
+   "observed": {
+    "wrong_verdicts": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a number in a script",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2065240840020124,
+   "wall_min_s": 0.1937559640064137,
+   "wall_max_s": 0.21804732001328375,
+   "wall_p95_s": null,
+   "cpu_s": 0.20600946619999974,
+   "python_peak_bytes": 721087,
+   "process_peak_bytes": 798720,
+   "observed": {
+    "wrong_verdicts": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ratchet",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.32230730750598013,
+   "wall_min_s": 0.29807162600627635,
+   "wall_max_s": 0.3534288230002858,
+   "wall_p95_s": null,
+   "cpu_s": 0.2894291049000003,
+   "python_peak_bytes": 1508921,
+   "process_peak_bytes": 1634304,
+   "observed": {
+    "wrong_verdicts": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "plain moves, additions and removals are judged alike; a swap and a dead counter are not",
+ "time_is_secondary": true
+}

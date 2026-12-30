@@ -1,0 +1,134 @@
+{
+ "technique": "database.policy_after_index",
+ "reference": "policy scan",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7820000000057235e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "policy scan",
+   "size": "small",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005613011027687915,
+   "wall_min_s": 0.005214996166614583,
+   "wall_max_s": 0.0065089408886302,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005930667666666664,
+   "python_peak_bytes": 7178,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rows": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "index, then policy",
+   "size": "small",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.003685678913113762,
+   "wall_min_s": 0.003381739565394009,
+   "wall_max_s": 0.004565317913226824,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004638846652173915,
+   "python_peak_bytes": 5302,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rows": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "policy scan",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.031059056000231067,
+   "wall_min_s": 0.027650722331600264,
+   "wall_max_s": 0.034152295001452636,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008908915000000017,
+   "python_peak_bytes": 8012,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rows": 7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "index, then policy",
+   "size": "medium",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.0037637079762394676,
+   "wall_min_s": 0.0033806937620587028,
+   "wall_max_s": 0.00459263280936284,
+   "wall_p95_s": null,
+   "cpu_s": 0.00046927262857142816,
+   "python_peak_bytes": 6136,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rows": 7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "policy scan",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09202027400169754,
+   "wall_min_s": 0.08301295999990543,
+   "wall_max_s": 0.09984294499736279,
+   "wall_p95_s": null,
+   "cpu_s": 0.001074895900000028,
+   "python_peak_bytes": 10519,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rows": 19
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "index, then policy",
+   "size": "large",
+   "samples": 10,
+   "loops": 20,
+   "wall_median_s": 0.004016314425098244,
+   "wall_min_s": 0.003605787950073136,
+   "wall_max_s": 0.005523181599710369,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004945711199999981,
+   "python_peak_bytes": 8643,
+   "process_peak_bytes": 57344,
+   "observed": {
+    "rows": 19
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "three searches for rare words by one of seven tenants",
+ "time_is_secondary": false
+}

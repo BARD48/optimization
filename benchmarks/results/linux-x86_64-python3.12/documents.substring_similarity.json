@@ -1,0 +1,170 @@
+{
+ "technique": "documents.substring_similarity",
+ "reference": "the matcher",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.3320000011040065e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "the matcher",
+   "size": "small",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.0035435454038424026,
+   "wall_min_s": 0.0032089518846567864,
+   "wall_max_s": 0.0044278962310412544,
+   "wall_p95_s": null,
+   "cpu_s": 0.0036465822846153844,
+   "python_peak_bytes": 14780,
+   "process_peak_bytes": 0,
+   "observed": {
+    "pairs": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "substring search",
+   "size": "small",
+   "samples": 10,
+   "loops": 1091,
+   "wall_median_s": 8.570824977556605e-05,
+   "wall_min_s": 7.38245307012887e-05,
+   "wall_max_s": 9.862396333464374e-05,
+   "wall_p95_s": null,
+   "cpu_s": 8.54680231897342e-05,
+   "python_peak_bytes": 1888,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "pairs": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the matcher",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.19282258000021102,
+   "wall_min_s": 0.17948917299509048,
+   "wall_max_s": 0.20251154899597168,
+   "wall_p95_s": null,
+   "cpu_s": 0.19274000940000016,
+   "python_peak_bytes": 76204,
+   "process_peak_bytes": 110592,
+   "observed": {
+    "pairs": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "substring search",
+   "size": "medium",
+   "samples": 10,
+   "loops": 61,
+   "wall_median_s": 0.0017283551721045459,
+   "wall_min_s": 0.0014254859182029412,
+   "wall_max_s": 0.0019881765901580543,
+   "wall_p95_s": null,
+   "cpu_s": 0.0017343822393442601,
+   "python_peak_bytes": 5232,
+   "process_peak_bytes": 200704,
+   "observed": {
+    "pairs": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the matcher",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.271999352495186,
+   "wall_min_s": 1.246671211993089,
+   "wall_max_s": 1.3352608299901476,
+   "wall_p95_s": null,
+   "cpu_s": 1.2823748979999994,
+   "python_peak_bytes": 151724,
+   "process_peak_bytes": 86016,
+   "observed": {
+    "pairs": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "substring search",
+   "size": "large",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.006350677999972294,
+   "wall_min_s": 0.005410790384093371,
+   "wall_max_s": 0.0068001272302353755,
+   "wall_p95_s": null,
+   "cpu_s": 0.006292546530769203,
+   "python_peak_bytes": 9332,
+   "process_peak_bytes": 217088,
+   "observed": {
+    "pairs": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the matcher",
+   "size": "unrelated",
+   "samples": 10,
+   "loops": 25,
+   "wall_median_s": 0.004582633299869485,
+   "wall_min_s": 0.003996637159725651,
+   "wall_max_s": 0.004875659520039335,
+   "wall_p95_s": null,
+   "cpu_s": 0.004467855395999948,
+   "python_peak_bytes": 728132,
+   "process_peak_bytes": 507904,
+   "observed": {
+    "pairs": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "substring search",
+   "size": "unrelated",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.010032113149645739,
+   "wall_min_s": 0.008816243200271856,
+   "wall_max_s": 0.01069088280055439,
+   "wall_p95_s": null,
+   "cpu_s": 0.00988464780000001,
+   "python_peak_bytes": 1168,
+   "process_peak_bytes": 0,
+   "observed": {
+    "pairs": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the gain grows with length and likeness; texts with no character in common (unrelated) are slower than with the matcher",
+ "time_is_secondary": false
+}

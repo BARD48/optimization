@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.unread_series",
+ "reference": "store everything",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3729999999156917e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "store everything",
+   "size": "small",
+   "samples": 10,
+   "loops": 10198,
+   "wall_median_s": 1.0170567022928354e-05,
+   "wall_min_s": 9.561124338132772e-06,
+   "wall_max_s": 1.2374488429007782e-05,
+   "wall_p95_s": null,
+   "cpu_s": 1.0301556403216317e-05,
+   "python_peak_bytes": 23720,
+   "process_peak_bytes": 0,
+   "observed": {
+    "names_kept": 300,
+    "later_questions_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "store what is read",
+   "size": "small",
+   "samples": 10,
+   "loops": 52,
+   "wall_median_s": 0.0019415988365381054,
+   "wall_min_s": 0.0018617151346146644,
+   "wall_max_s": 0.0019966004999962305,
+   "wall_p95_s": null,
+   "cpu_s": 0.0019365051980769219,
+   "python_peak_bytes": 50738,
+   "process_peak_bytes": 0,
+   "observed": {
+    "names_kept": 106,
+    "later_questions_lost": 55
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "store everything",
+   "size": "medium",
+   "samples": 10,
+   "loops": 696,
+   "wall_median_s": 0.00014843032399453635,
+   "wall_min_s": 0.00014170457183845637,
+   "wall_max_s": 0.00015875064224050658,
+   "wall_p95_s": null,
+   "cpu_s": 0.0001488579264367815,
+   "python_peak_bytes": 235688,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "names_kept": 3000,
+    "later_questions_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "store what is read",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.01362884293746447,
+   "wall_min_s": 0.012661695124961625,
+   "wall_max_s": 0.01592102412496388,
+   "wall_p95_s": null,
+   "cpu_s": 0.01365774291250001,
+   "python_peak_bytes": 486955,
+   "process_peak_bytes": 225280,
+   "observed": {
+    "names_kept": 1036,
+    "later_questions_lost": 71
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "store everything",
+   "size": "large",
+   "samples": 10,
+   "loops": 75,
+   "wall_median_s": 0.001344856359998327,
+   "wall_min_s": 0.0013287037866636334,
+   "wall_max_s": 0.001445895866660673,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013610814759999978,
+   "python_peak_bytes": 1464488,
+   "process_peak_bytes": 1511424,
+   "observed": {
+    "names_kept": 18000,
+    "later_questions_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "store what is read",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08010953800021525,
+   "wall_min_s": 0.07869398399998317,
+   "wall_max_s": 0.08541873900139763,
+   "wall_p95_s": null,
+   "cpu_s": 0.08120867639999992,
+   "python_peak_bytes": 2969939,
+   "process_peak_bytes": 1933312,
+   "observed": {
+    "names_kept": 5981,
+    "later_questions_lost": 63
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "later_questions_lost: of 100 questions nobody had thought of, those without data; the gain is storage only",
+ "time_is_secondary": true
+}

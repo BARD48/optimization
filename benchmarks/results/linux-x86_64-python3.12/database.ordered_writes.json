@@ -1,0 +1,178 @@
+{
+ "technique": "database.ordered_writes",
+ "reference": "order of the input",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.8199999988487434e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "order of the input",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.22494602000006125,
+   "wall_min_s": 0.05011662800097838,
+   "wall_max_s": 0.3490797339982237,
+   "wall_p95_s": null,
+   "cpu_s": 0.040890214499999966,
+   "python_peak_bytes": 52985,
+   "process_peak_bytes": 167936,
+   "observed": {
+    "deadlocks": 1,
+    "batches_sent": 17
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one order for all",
+   "size": "small",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05003912175016012,
+   "wall_min_s": 0.04789734999940265,
+   "wall_max_s": 0.05697180350034614,
+   "wall_p95_s": null,
+   "cpu_s": 0.022754170300000008,
+   "python_peak_bytes": 51651,
+   "process_peak_bytes": 372736,
+   "observed": {
+    "deadlocks": 0,
+    "batches_sent": 16
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "order of the input",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.560720785999365,
+   "wall_min_s": 0.5013811019998684,
+   "wall_max_s": 0.6231393739981286,
+   "wall_p95_s": null,
+   "cpu_s": 0.36123804510000007,
+   "python_peak_bytes": 111426,
+   "process_peak_bytes": 57344,
+   "observed": {
+    "deadlocks": 7,
+    "batches_sent": 23
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one order for all",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.22379768949940626,
+   "wall_min_s": 0.21156677599719842,
+   "wall_max_s": 0.23940409699935117,
+   "wall_p95_s": null,
+   "cpu_s": 0.18874283899999997,
+   "python_peak_bytes": 108313,
+   "process_peak_bytes": 12288,
+   "observed": {
+    "deadlocks": 0,
+    "batches_sent": 16
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "order of the input",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.4438055929986149,
+   "wall_min_s": 1.3332711699986248,
+   "wall_max_s": 1.548108831000718,
+   "wall_p95_s": null,
+   "cpu_s": 1.3473865315000004,
+   "python_peak_bytes": 677107,
+   "process_peak_bytes": 4096000,
+   "observed": {
+    "deadlocks": 9,
+    "batches_sent": 25
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one order for all",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.9018236644988065,
+   "wall_min_s": 0.8660416739985521,
+   "wall_max_s": 0.9459933280013502,
+   "wall_p95_s": null,
+   "cpu_s": 0.7917550446,
+   "python_peak_bytes": 380668,
+   "process_peak_bytes": 790528,
+   "observed": {
+    "deadlocks": 0,
+    "batches_sent": 16
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "order of the input",
+   "size": "apart",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.19021949699708784,
+   "wall_min_s": 0.1726646940005594,
+   "wall_max_s": 0.24309935400015092,
+   "wall_p95_s": null,
+   "cpu_s": 0.19965228040000085,
+   "python_peak_bytes": 127967,
+   "process_peak_bytes": 278528,
+   "observed": {
+    "deadlocks": 0,
+    "batches_sent": 16
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one order for all",
+   "size": "apart",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.18887178549994132,
+   "wall_min_s": 0.17553036099707242,
+   "wall_max_s": 0.2438194829992426,
+   "wall_p95_s": null,
+   "cpu_s": 0.20595462839999784,
+   "python_peak_bytes": 126911,
+   "process_peak_bytes": 0,
+   "observed": {
+    "deadlocks": 0,
+    "batches_sent": 16
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "apart: the writers never share a key, so there is nothing to order; how often the input order deadlocks depends on timing",
+ "time_is_secondary": false
+}

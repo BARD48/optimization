@@ -1,0 +1,188 @@
+{
+ "technique": "indexing.skip_unchanged",
+ "reference": "process everything",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.449000000126489e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "process everything",
+   "size": "small",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.011122436699952231,
+   "wall_min_s": 0.008769141000084347,
+   "wall_max_s": 0.01196887939950102,
+   "wall_p95_s": null,
+   "cpu_s": 0.01067706192,
+   "python_peak_bytes": 392347,
+   "process_peak_bytes": 16384,
+   "observed": {
+    "processed": 50
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "manifest, a few changed",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.011487544999909005,
+   "wall_min_s": 0.010131273999832047,
+   "wall_max_s": 0.013095680375045049,
+   "wall_p95_s": null,
+   "cpu_s": 0.0019756366250000034,
+   "python_peak_bytes": 316210,
+   "process_peak_bytes": 151552,
+   "observed": {
+    "processed": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "manifest, nothing changed",
+   "size": "small",
+   "samples": 10,
+   "loops": 334,
+   "wall_median_s": 0.00037451815568966776,
+   "wall_min_s": 0.00029162743114371375,
+   "wall_max_s": 0.0004915781916031323,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003647957688622753,
+   "python_peak_bytes": 17601,
+   "process_peak_bytes": 45056,
+   "observed": {
+    "processed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "process everything",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.05140573499738821,
+   "wall_min_s": 0.04918945499957772,
+   "wall_max_s": 0.06446654699539067,
+   "wall_p95_s": null,
+   "cpu_s": 0.054549806500000075,
+   "python_peak_bytes": 836042,
+   "process_peak_bytes": 0,
+   "observed": {
+    "processed": 300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "manifest, a few changed",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.01448903237542254,
+   "wall_min_s": 0.012270495250049862,
+   "wall_max_s": 0.0159001777501544,
+   "wall_p95_s": null,
+   "cpu_s": 0.004590512987500017,
+   "python_peak_bytes": 365216,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "processed": 7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "manifest, nothing changed",
+   "size": "medium",
+   "samples": 10,
+   "loops": 61,
+   "wall_median_s": 0.001471815319656925,
+   "wall_min_s": 0.0013712578031833695,
+   "wall_max_s": 0.0017857449507335064,
+   "wall_p95_s": null,
+   "cpu_s": 0.001524087767213114,
+   "python_peak_bytes": 85177,
+   "process_peak_bytes": 0,
+   "observed": {
+    "processed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "process everything",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1814224270019622,
+   "wall_min_s": 0.16893819799588528,
+   "wall_max_s": 0.20721574700291967,
+   "wall_p95_s": null,
+   "cpu_s": 0.18476639769999997,
+   "python_peak_bytes": 2107989,
+   "process_peak_bytes": 0,
+   "observed": {
+    "processed": 1000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "manifest, a few changed",
+   "size": "large",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.020496820699918317,
+   "wall_min_s": 0.018701737800438423,
+   "wall_max_s": 0.023294268200697844,
+   "wall_p95_s": null,
+   "cpu_s": 0.010648501400000043,
+   "python_peak_bytes": 514325,
+   "process_peak_bytes": 0,
+   "observed": {
+    "processed": 21
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "manifest, nothing changed",
+   "size": "large",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004866649714434365,
+   "wall_min_s": 0.0045803581427511135,
+   "wall_max_s": 0.0055592839524338375,
+   "wall_p95_s": null,
+   "cpu_s": 0.00491228181904763,
+   "python_peak_bytes": 291245,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "processed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the outputs are compared; the manifest variants include reading and saving the file",
+ "time_is_secondary": false
+}

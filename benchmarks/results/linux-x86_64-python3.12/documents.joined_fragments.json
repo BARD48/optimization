@@ -1,0 +1,254 @@
+{
+ "technique": "documents.joined_fragments",
+ "reference": "layer as it is",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.0589999998321673e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "layer as it is",
+   "size": "small",
+   "samples": 10,
+   "loops": 122597,
+   "wall_median_s": 8.543621949052333e-07,
+   "wall_min_s": 7.827750760346989e-07,
+   "wall_max_s": 1.0261621573685039e-06,
+   "wall_p95_s": null,
+   "cpu_s": 8.685904434855665e-07,
+   "python_peak_bytes": 376,
+   "process_peak_bytes": 0,
+   "observed": {
+    "torn_places_left": 394,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "single letters",
+   "size": "small",
+   "samples": 10,
+   "loops": 221,
+   "wall_median_s": 0.0004239494637947011,
+   "wall_min_s": 0.00040389979637451304,
+   "wall_max_s": 0.00045890063803318503,
+   "wall_p95_s": null,
+   "cpu_s": 0.00042366532941176495,
+   "python_peak_bytes": 20148,
+   "process_peak_bytes": 106496,
+   "observed": {
+    "torn_places_left": 359,
+    "word_borders_lost": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "with a witness",
+   "size": "small",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009206866000816015,
+   "wall_min_s": 0.008077298091269437,
+   "wall_max_s": 0.010028215818403458,
+   "wall_p95_s": null,
+   "cpu_s": 0.009242022809090918,
+   "python_peak_bytes": 156910,
+   "process_peak_bytes": 40960,
+   "observed": {
+    "torn_places_left": 33,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "layer as it is",
+   "size": "medium",
+   "samples": 10,
+   "loops": 33958,
+   "wall_median_s": 2.7878090876779883e-06,
+   "wall_min_s": 2.4623927500792155e-06,
+   "wall_max_s": 2.894289268935511e-06,
+   "wall_p95_s": null,
+   "cpu_s": 2.754216143471352e-06,
+   "python_peak_bytes": 632,
+   "process_peak_bytes": 131072,
+   "observed": {
+    "torn_places_left": 3078,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "single letters",
+   "size": "medium",
+   "samples": 10,
+   "loops": 29,
+   "wall_median_s": 0.0032186928448058533,
+   "wall_min_s": 0.0027359320690799184,
+   "wall_max_s": 0.003706434206707917,
+   "wall_p95_s": null,
+   "cpu_s": 0.0032125532310344875,
+   "python_peak_bytes": 135078,
+   "process_peak_bytes": 36864,
+   "observed": {
+    "torn_places_left": 2812,
+    "word_borders_lost": 23
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "with a witness",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07219384800555417,
+   "wall_min_s": 0.06416108799749054,
+   "wall_max_s": 0.07789200301340315,
+   "wall_p95_s": null,
+   "cpu_s": 0.07252342130000003,
+   "python_peak_bytes": 291499,
+   "process_peak_bytes": 221184,
+   "observed": {
+    "torn_places_left": 355,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "layer as it is",
+   "size": "large",
+   "samples": 10,
+   "loops": 7404,
+   "wall_median_s": 1.1877183954108548e-05,
+   "wall_min_s": 1.1062873176542181e-05,
+   "wall_max_s": 1.337316166906696e-05,
+   "wall_p95_s": null,
+   "cpu_s": 1.1972058306320922e-05,
+   "python_peak_bytes": 1912,
+   "process_peak_bytes": 147456,
+   "observed": {
+    "torn_places_left": 14788,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "single letters",
+   "size": "large",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.01595332199940458,
+   "wall_min_s": 0.013969640599680134,
+   "wall_max_s": 0.017218930600211024,
+   "wall_p95_s": null,
+   "cpu_s": 0.015773591240000044,
+   "python_peak_bytes": 693778,
+   "process_peak_bytes": 0,
+   "observed": {
+    "torn_places_left": 13444,
+    "word_borders_lost": 85
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "with a witness",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.36363566150248516,
+   "wall_min_s": 0.334196461000829,
+   "wall_max_s": 0.4071467479952844,
+   "wall_p95_s": null,
+   "cpu_s": 0.3633245465000002,
+   "python_peak_bytes": 867648,
+   "process_peak_bytes": 188416,
+   "observed": {
+    "torn_places_left": 1782,
+    "word_borders_lost": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "layer as it is",
+   "size": "undamaged",
+   "samples": 10,
+   "loops": 36784,
+   "wall_median_s": 2.7864291811865726e-06,
+   "wall_min_s": 2.598597678298931e-06,
+   "wall_max_s": 2.960764517337425e-06,
+   "wall_p95_s": null,
+   "cpu_s": 2.782512739234454e-06,
+   "python_peak_bytes": 632,
+   "process_peak_bytes": 32768,
+   "observed": {
+    "torn_places_left": 0,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "single letters",
+   "size": "undamaged",
+   "samples": 10,
+   "loops": 36,
+   "wall_median_s": 0.0027378104720507204,
+   "wall_min_s": 0.0025801988332305984,
+   "wall_max_s": 0.00290984227790937,
+   "wall_p95_s": null,
+   "cpu_s": 0.0027561457972222316,
+   "python_peak_bytes": 1870,
+   "process_peak_bytes": 0,
+   "observed": {
+    "torn_places_left": 0,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "with a witness",
+   "size": "undamaged",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.047881739501463016,
+   "wall_min_s": 0.040458800503984094,
+   "wall_max_s": 0.05143426900031045,
+   "wall_p95_s": null,
+   "cpu_s": 0.04790661119999964,
+   "python_peak_bytes": 257327,
+   "process_peak_bytes": 98304,
+   "observed": {
+    "torn_places_left": 0,
+    "word_borders_lost": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "made-up words, many of them as short as the pieces; 5 of 100 words are misread",
+ "time_is_secondary": true
+}

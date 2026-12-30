@@ -1,0 +1,216 @@
+{
+ "technique": "io.staged_tree",
+ "reference": "a request per file",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6620000025113768e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "a request per file",
+   "size": "small",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.0061182434706364905,
+   "wall_min_s": 0.005952352235266624,
+   "wall_max_s": 0.00979204494112363,
+   "wall_p95_s": null,
+   "cpu_s": 0.006496549205882348,
+   "python_peak_bytes": 44991,
+   "process_peak_bytes": 0,
+   "observed": {
+    "round_trips": 20,
+    "bytes_sent": 5850
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one stream",
+   "size": "small",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.005764073382391977,
+   "wall_min_s": 0.005543691588065806,
+   "wall_max_s": 0.0071410031765374105,
+   "wall_p95_s": null,
+   "cpu_s": 0.005912812499999998,
+   "python_peak_bytes": 143823,
+   "process_peak_bytes": 0,
+   "observed": {
+    "round_trips": 1,
+    "bytes_sent": 19516
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a request per file",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06331978674916172,
+   "wall_min_s": 0.06185891350105521,
+   "wall_max_s": 0.09122302699870488,
+   "wall_p95_s": null,
+   "cpu_s": 0.06653102805000002,
+   "python_peak_bytes": 197361,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "round_trips": 212,
+    "bytes_sent": 132688
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one stream",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05795140999907744,
+   "wall_min_s": 0.05576237049899646,
+   "wall_max_s": 0.06242597900018154,
+   "wall_p95_s": null,
+   "cpu_s": 0.06425640425000012,
+   "python_peak_bytes": 418400,
+   "process_peak_bytes": 0,
+   "observed": {
+    "round_trips": 1,
+    "bytes_sent": 314976
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a request per file",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.29599437400065653,
+   "wall_min_s": 0.29097086999900057,
+   "wall_max_s": 0.3887182229991595,
+   "wall_p95_s": null,
+   "cpu_s": 0.30891905640000006,
+   "python_peak_bytes": 803627,
+   "process_peak_bytes": 0,
+   "observed": {
+    "round_trips": 1022,
+    "bytes_sent": 661868
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one stream",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2945129840009031,
+   "wall_min_s": 0.2843758839990187,
+   "wall_max_s": 0.31750138900315505,
+   "wall_p95_s": null,
+   "cpu_s": 0.33003500840000016,
+   "python_peak_bytes": 1255690,
+   "process_peak_bytes": 0,
+   "observed": {
+    "round_trips": 1,
+    "bytes_sent": 1549067
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a request per file",
+   "size": "few-large-files",
+   "samples": 10,
+   "loops": 19,
+   "wall_median_s": 0.005428529499974837,
+   "wall_min_s": 0.005244056578943089,
+   "wall_max_s": 0.005780255052645532,
+   "wall_p95_s": null,
+   "cpu_s": 0.005729380657894741,
+   "python_peak_bytes": 4296679,
+   "process_peak_bytes": 0,
+   "observed": {
+    "round_trips": 5,
+    "bytes_sent": 2800913
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one stream",
+   "size": "few-large-files",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.01057927833325165,
+   "wall_min_s": 0.010144365444527162,
+   "wall_max_s": 0.01258468455570336,
+   "wall_p95_s": null,
+   "cpu_s": 0.012370139799999949,
+   "python_peak_bytes": 2881046,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "round_trips": 1,
+    "bytes_sent": 2805174
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a request per file",
+   "size": "two-of-many",
+   "samples": 10,
+   "loops": 177,
+   "wall_median_s": 0.0005620470197693252,
+   "wall_min_s": 0.000537057514119917,
+   "wall_max_s": 0.0007109494011371994,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005768552163841765,
+   "python_peak_bytes": 33031,
+   "process_peak_bytes": 0,
+   "observed": {
+    "round_trips": 2,
+    "bytes_sent": 1282
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one stream",
+   "size": "two-of-many",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.048394023750006454,
+   "wall_min_s": 0.04514908400051354,
+   "wall_max_s": 0.05418265049956972,
+   "wall_p95_s": null,
+   "cpu_s": 0.05451152380000046,
+   "python_peak_bytes": 390217,
+   "process_peak_bytes": 0,
+   "observed": {
+    "round_trips": 1,
+    "bytes_sent": 314976
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "writing and reading the copy costs local time that a local server does not repay; one stream can send more bytes (headers, padding); two-of-many sends the whole tree",
+ "time_is_secondary": true
+}

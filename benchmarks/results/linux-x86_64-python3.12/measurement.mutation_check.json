@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.mutation_check",
+ "reference": "the test passes",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.126999999989664e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "the test passes",
+   "size": "small",
+   "samples": 10,
+   "loops": 49919,
+   "wall_median_s": 2.0309760812448464e-06,
+   "wall_min_s": 1.95434275525821e-06,
+   "wall_max_s": 2.0989454916872714e-06,
+   "wall_p95_s": null,
+   "cpu_s": 2.0271077986337866e-06,
+   "python_peak_bytes": 57866,
+   "process_peak_bytes": 12288,
+   "observed": {
+    "weak_check_misses": 0,
+    "thorough_check_misses": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "planted faults",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.34567159450034524,
+   "wall_min_s": 0.33952182400025777,
+   "wall_max_s": 0.36860294500002055,
+   "wall_p95_s": null,
+   "cpu_s": 0.012809157100000046,
+   "python_peak_bytes": 196493,
+   "process_peak_bytes": 1998848,
+   "observed": {
+    "weak_check_misses": 2,
+    "thorough_check_misses": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the test passes",
+   "size": "medium",
+   "samples": 10,
+   "loops": 44498,
+   "wall_median_s": 2.2871708616132764e-06,
+   "wall_min_s": 2.2027916985019e-06,
+   "wall_max_s": 2.3655164051926375e-06,
+   "wall_p95_s": null,
+   "cpu_s": 2.292017056946381e-06,
+   "python_peak_bytes": 82354,
+   "process_peak_bytes": 8192,
+   "observed": {
+    "weak_check_misses": 0,
+    "thorough_check_misses": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "planted faults",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.46298116799971467,
+   "wall_min_s": 0.4597688619996916,
+   "wall_max_s": 0.4794961850002437,
+   "wall_p95_s": null,
+   "cpu_s": 0.022340582600000047,
+   "python_peak_bytes": 220585,
+   "process_peak_bytes": 2056192,
+   "observed": {
+    "weak_check_misses": 4,
+    "thorough_check_misses": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the test passes",
+   "size": "large",
+   "samples": 10,
+   "loops": 39247,
+   "wall_median_s": 2.573313578099691e-06,
+   "wall_min_s": 2.4803196677432833e-06,
+   "wall_max_s": 2.719687721355122e-06,
+   "wall_p95_s": null,
+   "cpu_s": 2.5709640762351314e-06,
+   "python_peak_bytes": 94114,
+   "process_peak_bytes": 0,
+   "observed": {
+    "weak_check_misses": 0,
+    "thorough_check_misses": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "planted faults",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.6917653665004764,
+   "wall_min_s": 0.6828974510008265,
+   "wall_max_s": 0.7315088110008219,
+   "wall_p95_s": null,
+   "cpu_s": 0.03396504839999994,
+   "python_peak_bytes": 243702,
+   "process_peak_bytes": 2211840,
+   "observed": {
+    "weak_check_misses": 6,
+    "thorough_check_misses": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "misses: planted faults that a passing check did not notice; there are six for each function, and each one starts a process",
+ "time_is_secondary": true
+}

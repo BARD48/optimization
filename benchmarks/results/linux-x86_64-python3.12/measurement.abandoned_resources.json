@@ -1,0 +1,146 @@
+{
+ "technique": "measurement.abandoned_resources",
+ "reference": "held too long",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.100999999754549e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "held too long",
+   "size": "small",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005523196833463671,
+   "wall_min_s": 0.004885644888822248,
+   "wall_max_s": 0.006535908554926411,
+   "wall_p95_s": null,
+   "cpu_s": 0.005523751305555556,
+   "python_peak_bytes": 29156,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "lost": 10,
+    "false_alarms": 3,
+    "lines_to_read": 13
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lease watch",
+   "size": "small",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.008335698461451102,
+   "wall_min_s": 0.007363144460564049,
+   "wall_max_s": 0.00869016076970953,
+   "wall_p95_s": null,
+   "cpu_s": 0.008174259969230768,
+   "python_peak_bytes": 82396,
+   "process_peak_bytes": 147456,
+   "observed": {
+    "lost": 10,
+    "false_alarms": 0,
+    "lines_to_read": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "held too long",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05005596725095529,
+   "wall_min_s": 0.048752719500043895,
+   "wall_max_s": 0.05719038199458737,
+   "wall_p95_s": null,
+   "cpu_s": 0.05100487449999995,
+   "python_peak_bytes": 56748,
+   "process_peak_bytes": 258048,
+   "observed": {
+    "lost": 106,
+    "false_alarms": 3,
+    "lines_to_read": 109
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lease watch",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0771258359964122,
+   "wall_min_s": 0.06587290798779577,
+   "wall_max_s": 0.0998032509960467,
+   "wall_p95_s": null,
+   "cpu_s": 0.07893321989999999,
+   "python_peak_bytes": 391343,
+   "process_peak_bytes": 327680,
+   "observed": {
+    "lost": 106,
+    "false_alarms": 0,
+    "lines_to_read": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "held too long",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.24722341649612645,
+   "wall_min_s": 0.23104620999947656,
+   "wall_max_s": 0.28589187099714763,
+   "wall_p95_s": null,
+   "cpu_s": 0.24901584219999995,
+   "python_peak_bytes": 186556,
+   "process_peak_bytes": 262144,
+   "observed": {
+    "lost": 493,
+    "false_alarms": 3,
+    "lines_to_read": 496
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "lease watch",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3666852655078401,
+   "wall_min_s": 0.342040771007305,
+   "wall_max_s": 0.39065132501127664,
+   "wall_p95_s": null,
+   "cpu_s": 0.3676548281999995,
+   "python_peak_bytes": 1615889,
+   "process_peak_bytes": 462848,
+   "observed": {
+    "lost": 493,
+    "false_alarms": 0,
+    "lines_to_read": 2
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "false_alarms: connections reported although their user is still at work; lines_to_read: entries of the report",
+ "time_is_secondary": true
+}

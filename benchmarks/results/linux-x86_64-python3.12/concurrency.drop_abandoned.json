@@ -1,0 +1,146 @@
+{
+ "technique": "concurrency.drop_abandoned",
+ "reference": "run all",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.2590000011414304e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "run all",
+   "size": "small",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009305968818146292,
+   "wall_min_s": 0.009276406909107622,
+   "wall_max_s": 0.009700828454449285,
+   "wall_p95_s": null,
+   "cpu_s": 0.009382046872727272,
+   "python_peak_bytes": 84564,
+   "process_peak_bytes": 65536,
+   "observed": {
+    "jobs_run": 200,
+    "abandoned": 0,
+    "kept": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "drop abandoned",
+   "size": "small",
+   "samples": 10,
+   "loops": 22,
+   "wall_median_s": 0.004556223909110651,
+   "wall_min_s": 0.004519835636363661,
+   "wall_max_s": 0.004713001454547339,
+   "wall_p95_s": null,
+   "cpu_s": 0.004571867513636365,
+   "python_peak_bytes": 104157,
+   "process_peak_bytes": 188416,
+   "observed": {
+    "jobs_run": 90,
+    "abandoned": 110,
+    "kept": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "run all",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09310560450103367,
+   "wall_min_s": 0.09250654400057101,
+   "wall_max_s": 0.0966704069996922,
+   "wall_p95_s": null,
+   "cpu_s": 0.09349866530000002,
+   "python_peak_bytes": 272752,
+   "process_peak_bytes": 212992,
+   "observed": {
+    "jobs_run": 2000,
+    "abandoned": 0,
+    "kept": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "drop abandoned",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04331168374983463,
+   "wall_min_s": 0.04277465450013551,
+   "wall_max_s": 0.04397850549958093,
+   "wall_p95_s": null,
+   "cpu_s": 0.04335082400000005,
+   "python_peak_bytes": 421980,
+   "process_peak_bytes": 499712,
+   "observed": {
+    "jobs_run": 850,
+    "abandoned": 1150,
+    "kept": 47
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "run all",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.23405922799975087,
+   "wall_min_s": 0.23264623599970946,
+   "wall_max_s": 0.2744246860002022,
+   "wall_p95_s": null,
+   "cpu_s": 0.2382108222999996,
+   "python_peak_bytes": 561337,
+   "process_peak_bytes": 749568,
+   "observed": {
+    "jobs_run": 5000,
+    "abandoned": 0,
+    "kept": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "drop abandoned",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10949669200090284,
+   "wall_min_s": 0.10901704099887866,
+   "wall_max_s": 0.11252983399936056,
+   "wall_p95_s": null,
+   "cpu_s": 0.11021489160000017,
+   "python_peak_bytes": 1009908,
+   "process_peak_bytes": 1302528,
+   "observed": {
+    "jobs_run": 2163,
+    "abandoned": 2837,
+    "kept": 137
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the gain is the share of callers who leave, here a little over half",
+ "time_is_secondary": false
+}

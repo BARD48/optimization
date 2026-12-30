@@ -1,0 +1,134 @@
+{
+ "technique": "measurement.import_cost",
+ "reference": "in the running program",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.656999999877229e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "in the running program",
+   "size": "small",
+   "samples": 10,
+   "loops": 82197,
+   "wall_median_s": 1.2456750489596607e-06,
+   "wall_min_s": 1.2152913731592212e-06,
+   "wall_max_s": 1.2985463094770804e-06,
+   "wall_p95_s": null,
+   "cpu_s": 1.2483238658345196e-06,
+   "python_peak_bytes": 704,
+   "process_peak_bytes": 0,
+   "observed": {
+    "modules_counted": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fresh interpreter",
+   "size": "small",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.028903073333519082,
+   "wall_min_s": 0.028070338666414802,
+   "wall_max_s": 0.03277867966668661,
+   "wall_p95_s": null,
+   "cpu_s": 0.0009441854000000008,
+   "python_peak_bytes": 64881,
+   "process_peak_bytes": 0,
+   "observed": {
+    "modules_counted": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "in the running program",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2990,
+   "wall_median_s": 3.2721860367797664e-05,
+   "wall_min_s": 3.234115685645338e-05,
+   "wall_max_s": 3.441268361219221e-05,
+   "wall_p95_s": null,
+   "cpu_s": 3.301990672240804e-05,
+   "python_peak_bytes": 3047,
+   "process_peak_bytes": 0,
+   "observed": {
+    "modules_counted": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fresh interpreter",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.039311528833422926,
+   "wall_min_s": 0.03880468233304176,
+   "wall_max_s": 0.04141366799982885,
+   "wall_p95_s": null,
+   "cpu_s": 0.0011796399999999855,
+   "python_peak_bytes": 65419,
+   "process_peak_bytes": 8192,
+   "observed": {
+    "modules_counted": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "in the running program",
+   "size": "large",
+   "samples": 10,
+   "loops": 2827,
+   "wall_median_s": 3.52219961085663e-05,
+   "wall_min_s": 3.470474778922487e-05,
+   "wall_max_s": 3.7441509020193626e-05,
+   "wall_p95_s": null,
+   "cpu_s": 3.555787318712417e-05,
+   "python_peak_bytes": 3207,
+   "process_peak_bytes": 147456,
+   "observed": {
+    "modules_counted": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fresh interpreter",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1740814020004109,
+   "wall_min_s": 0.16943889699905412,
+   "wall_max_s": 0.18318133100001432,
+   "wall_p95_s": null,
+   "cpu_s": 0.003140210199999949,
+   "python_peak_bytes": 66895,
+   "process_peak_bytes": 0,
+   "observed": {
+    "modules_counted": 182
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "modules_counted: modules that the imports load, as each way sees it; starting an interpreter takes its time",
+ "time_is_secondary": true
+}

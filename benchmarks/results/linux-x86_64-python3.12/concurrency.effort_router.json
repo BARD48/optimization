@@ -1,0 +1,152 @@
+{
+ "technique": "concurrency.effort_router",
+ "reference": "always the thorough way",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4809999981935107e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "always the thorough way",
+   "size": "small",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.006069245499986664,
+   "wall_min_s": 0.006010919250002189,
+   "wall_max_s": 0.006160467312497531,
+   "wall_p95_s": null,
+   "cpu_s": 0.006077053037499999,
+   "python_peak_bytes": 8840,
+   "process_peak_bytes": 409600,
+   "observed": {
+    "none": 0,
+    "light": 0,
+    "deep": 40,
+    "unsure": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "routed by a cheap decision",
+   "size": "small",
+   "samples": 10,
+   "loops": 53,
+   "wall_median_s": 0.0019022031509556877,
+   "wall_min_s": 0.00188752232075648,
+   "wall_max_s": 0.00196063260375253,
+   "wall_p95_s": null,
+   "cpu_s": 0.001911623316981132,
+   "python_peak_bytes": 17405,
+   "process_peak_bytes": 327680,
+   "observed": {
+    "none": 7,
+    "light": 24,
+    "deep": 3,
+    "unsure": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always the thorough way",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08800140500079578,
+   "wall_min_s": 0.08677167300083966,
+   "wall_max_s": 0.09184971700051392,
+   "wall_p95_s": null,
+   "cpu_s": 0.08830763709999996,
+   "python_peak_bytes": 9665,
+   "process_peak_bytes": 389120,
+   "observed": {
+    "none": 0,
+    "light": 0,
+    "deep": 60,
+    "unsure": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "routed by a cheap decision",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03572935949978273,
+   "wall_min_s": 0.03551958066661124,
+   "wall_max_s": 0.03731742066641649,
+   "wall_p95_s": null,
+   "cpu_s": 0.03589619489999999,
+   "python_peak_bytes": 22129,
+   "process_peak_bytes": 376832,
+   "observed": {
+    "none": 10,
+    "light": 30,
+    "deep": 11,
+    "unsure": 9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always the thorough way",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.7884343870000521,
+   "wall_min_s": 0.7334490480006934,
+   "wall_max_s": 0.8029105399982654,
+   "wall_p95_s": null,
+   "cpu_s": 0.7789579654000006,
+   "python_peak_bytes": 10979,
+   "process_peak_bytes": 450560,
+   "observed": {
+    "none": 0,
+    "light": 0,
+    "deep": 100,
+    "unsure": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "routed by a cheap decision",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2550646535000851,
+   "wall_min_s": 0.2386687529997289,
+   "wall_max_s": 0.2600536310001189,
+   "wall_p95_s": null,
+   "cpu_s": 0.25263036989999943,
+   "python_peak_bytes": 31927,
+   "process_peak_bytes": 274432,
+   "observed": {
+    "none": 16,
+    "light": 57,
+    "deep": 15,
+    "unsure": 12
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the light way is only right for plain words; every answer has to equal the thorough one",
+ "time_is_secondary": false
+}

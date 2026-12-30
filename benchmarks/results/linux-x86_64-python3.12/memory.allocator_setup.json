@@ -1,0 +1,134 @@
+{
+ "technique": "memory.allocator_setup",
+ "reference": "adapting threshold",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.312000000031066e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "adapting threshold",
+   "size": "small",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013532054857153395,
+   "wall_min_s": 0.01277844757143092,
+   "wall_max_s": 0.016191720571441692,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005045959142857143,
+   "python_peak_bytes": 67220,
+   "process_peak_bytes": 0,
+   "observed": {
+    "retained_bytes": 4276224
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed threshold",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.013882505437493364,
+   "wall_min_s": 0.013037983000003806,
+   "wall_max_s": 0.01639705362492805,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005478620625,
+   "python_peak_bytes": 67510,
+   "process_peak_bytes": 0,
+   "observed": {
+    "retained_bytes": 81920
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "adapting threshold",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.055486447999783195,
+   "wall_min_s": 0.0541145699999106,
+   "wall_max_s": 0.058190959000057774,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005555512999999984,
+   "python_peak_bytes": 67221,
+   "process_peak_bytes": 0,
+   "observed": {
+    "retained_bytes": 67289088
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed threshold",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.057991766249870125,
+   "wall_min_s": 0.05553117099998417,
+   "wall_max_s": 0.059590360000129294,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005526958999999998,
+   "python_peak_bytes": 67511,
+   "process_peak_bytes": 106496,
+   "observed": {
+    "retained_bytes": 180224
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "adapting threshold",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.14323802799981422,
+   "wall_min_s": 0.13948512299975846,
+   "wall_max_s": 0.16232845000013185,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005883990000000117,
+   "python_peak_bytes": 67222,
+   "process_peak_bytes": 0,
+   "observed": {
+    "retained_bytes": 210194432
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed threshold",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.14764735400012796,
+   "wall_min_s": 0.1427068680004595,
+   "wall_max_s": 0.16714884100019844,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005676852000000121,
+   "python_peak_bytes": 67512,
+   "process_peak_bytes": 0,
+   "observed": {
+    "retained_bytes": 475136
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "retained_bytes is resident memory the child has gained when all large buffers are freed; the time includes starting a process",
+ "time_is_secondary": true
+}

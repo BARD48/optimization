@@ -1,0 +1,134 @@
+{
+ "technique": "measurement.rerun_purity_check",
+ "reference": "fresh process each",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.916999999629354e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "fresh process each",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.22445822849840624,
+   "wall_min_s": 0.21280891499918653,
+   "wall_max_s": 0.2557704470018507,
+   "wall_p95_s": null,
+   "cpu_s": 0.0048752730000000246,
+   "python_peak_bytes": 40341,
+   "process_peak_bytes": 536576,
+   "observed": {
+    "leaks_found": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "twice in one process",
+   "size": "small",
+   "samples": 10,
+   "loops": 7453,
+   "wall_median_s": 1.3149151885285808e-05,
+   "wall_min_s": 1.2717588890095423e-05,
+   "wall_max_s": 1.4466522071093438e-05,
+   "wall_p95_s": null,
+   "cpu_s": 1.3385537609016503e-05,
+   "python_peak_bytes": 4726,
+   "process_peak_bytes": 28672,
+   "observed": {
+    "leaks_found": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fresh process each",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.22636983999836957,
+   "wall_min_s": 0.21534583099855809,
+   "wall_max_s": 0.2526841959988815,
+   "wall_p95_s": null,
+   "cpu_s": 0.004934658500000011,
+   "python_peak_bytes": 65832,
+   "process_peak_bytes": 663552,
+   "observed": {
+    "leaks_found": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "twice in one process",
+   "size": "medium",
+   "samples": 10,
+   "loops": 505,
+   "wall_median_s": 0.00020711405545220673,
+   "wall_min_s": 0.00019415912871355062,
+   "wall_max_s": 0.00021126128119096105,
+   "wall_p95_s": null,
+   "cpu_s": 0.00020536085366336629,
+   "python_peak_bytes": 138932,
+   "process_peak_bytes": 0,
+   "observed": {
+    "leaks_found": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fresh process each",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.23697966049803654,
+   "wall_min_s": 0.23060127700591693,
+   "wall_max_s": 0.2507256979952217,
+   "wall_p95_s": null,
+   "cpu_s": 0.008513522299999998,
+   "python_peak_bytes": 1536429,
+   "process_peak_bytes": 2498560,
+   "observed": {
+    "leaks_found": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "twice in one process",
+   "size": "large",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009475044500339374,
+   "wall_min_s": 0.009219624909085476,
+   "wall_max_s": 0.011820551909543363,
+   "wall_p95_s": null,
+   "cpu_s": 0.009969168118181812,
+   "python_peak_bytes": 6456116,
+   "process_peak_bytes": 5619712,
+   "observed": {
+    "leaks_found": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the planted cleaner remembers lines; the time of the first variant is process start",
+ "time_is_secondary": true
+}

@@ -1,0 +1,188 @@
+{
+ "technique": "caching.count_fingerprint",
+ "reference": "load each time",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6479999995766548e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "load each time",
+   "size": "small",
+   "samples": 10,
+   "loops": 46,
+   "wall_median_s": 0.0022104768043430777,
+   "wall_min_s": 0.0021698863260810513,
+   "wall_max_s": 0.002271247173904039,
+   "wall_p95_s": null,
+   "cpu_s": 0.002209276741304348,
+   "python_peak_bytes": 189135,
+   "process_peak_bytes": 180224,
+   "observed": {
+    "loads": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "count and latest",
+   "size": "small",
+   "samples": 10,
+   "loops": 182,
+   "wall_median_s": 0.0005471101840632379,
+   "wall_min_s": 0.0005432722747263052,
+   "wall_max_s": 0.0005583871043999462,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005486468494505494,
+   "python_peak_bytes": 373167,
+   "process_peak_bytes": 393216,
+   "observed": {
+    "loads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "change_stamp, for comparison",
+   "size": "small",
+   "samples": 10,
+   "loops": 81,
+   "wall_median_s": 0.0012301822716049905,
+   "wall_min_s": 0.0012209501111090188,
+   "wall_max_s": 0.0012712036913522572,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012378409851851854,
+   "python_peak_bytes": 373305,
+   "process_peak_bytes": 405504,
+   "observed": {
+    "loads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "load each time",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02678774300011355,
+   "wall_min_s": 0.021665508249952836,
+   "wall_max_s": 0.02780474550013423,
+   "wall_p95_s": null,
+   "cpu_s": 0.02639962735000003,
+   "python_peak_bytes": 1879697,
+   "process_peak_bytes": 1961984,
+   "observed": {
+    "loads": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "count and latest",
+   "size": "medium",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.006400269906208678,
+   "wall_min_s": 0.005670193500009191,
+   "wall_max_s": 0.006652149062460921,
+   "wall_p95_s": null,
+   "cpu_s": 0.006360054562500006,
+   "python_peak_bytes": 3754387,
+   "process_peak_bytes": 3768320,
+   "observed": {
+    "loads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "change_stamp, for comparison",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.013084398687510657,
+   "wall_min_s": 0.012781592250007634,
+   "wall_max_s": 0.013501448250053727,
+   "wall_p95_s": null,
+   "cpu_s": 0.0131033505,
+   "python_peak_bytes": 3754397,
+   "process_peak_bytes": 3796992,
+   "observed": {
+    "loads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "load each time",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06961156800025492,
+   "wall_min_s": 0.0658541470002092,
+   "wall_max_s": 0.07378476899975794,
+   "wall_p95_s": null,
+   "cpu_s": 0.06938814560000033,
+   "python_peak_bytes": 5686489,
+   "process_peak_bytes": 5611520,
+   "observed": {
+    "loads": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "count and latest",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.01932845700002872,
+   "wall_min_s": 0.017944569500059515,
+   "wall_max_s": 0.020565826750043925,
+   "wall_p95_s": null,
+   "cpu_s": 0.019340587349999973,
+   "python_peak_bytes": 11367971,
+   "process_peak_bytes": 11145216,
+   "observed": {
+    "loads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "change_stamp, for comparison",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.038640718166789156,
+   "wall_min_s": 0.03711658400000791,
+   "wall_max_s": 0.04171589433341675,
+   "wall_p95_s": null,
+   "cpu_s": 0.03876884106666676,
+   "python_peak_bytes": 11367981,
+   "process_peak_bytes": 11722752,
+   "observed": {
+    "loads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the one change here is of a kind that the fingerprint sees; with a delete and an insert its results would not be equal, so do not use it",
+ "time_is_secondary": false
+}

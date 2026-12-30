@@ -1,0 +1,266 @@
+{
+ "technique": "io.inline_operations",
+ "reference": "tool step",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4469999989330518e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "tool step",
+   "size": "small",
+   "samples": 10,
+   "loops": 352,
+   "wall_median_s": 0.00028693379261891425,
+   "wall_min_s": 0.0002735048409166748,
+   "wall_max_s": 0.00030711640340541635,
+   "wall_p95_s": null,
+   "cpu_s": 0.00028659301903409106,
+   "python_peak_bytes": 38937,
+   "process_peak_bytes": 450560,
+   "observed": {
+    "producer_runs": 10,
+    "tokens_read": 2005,
+    "tokens_written": 250
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "values put in",
+   "size": "small",
+   "samples": 10,
+   "loops": 222,
+   "wall_median_s": 0.00047197019144683456,
+   "wall_min_s": 0.00046011600450681826,
+   "wall_max_s": 0.0005692819684734966,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004842975959459459,
+   "python_peak_bytes": 40379,
+   "process_peak_bytes": 348160,
+   "observed": {
+    "producer_runs": 5,
+    "tokens_read": 1000,
+    "tokens_written": 125
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "put in and continued",
+   "size": "small",
+   "samples": 10,
+   "loops": 206,
+   "wall_median_s": 0.00048678072573803875,
+   "wall_min_s": 0.0004775042038867804,
+   "wall_max_s": 0.0005912216941758796,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005009685504854368,
+   "python_peak_bytes": 40507,
+   "process_peak_bytes": 380928,
+   "observed": {
+    "producer_runs": 10,
+    "tokens_read": 2065,
+    "tokens_written": 125
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "tool step",
+   "size": "medium",
+   "samples": 10,
+   "loops": 81,
+   "wall_median_s": 0.0012562622777755835,
+   "wall_min_s": 0.0012359442469145798,
+   "wall_max_s": 0.0013184422346113687,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012621467123456794,
+   "python_peak_bytes": 68712,
+   "process_peak_bytes": 368640,
+   "observed": {
+    "producer_runs": 40,
+    "tokens_read": 8040,
+    "tokens_written": 1520
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "values put in",
+   "size": "medium",
+   "samples": 10,
+   "loops": 40,
+   "wall_median_s": 0.002357686150025984,
+   "wall_min_s": 0.0022804762499617935,
+   "wall_max_s": 0.0028091052500712975,
+   "wall_p95_s": null,
+   "cpu_s": 0.002399397900000002,
+   "python_peak_bytes": 71447,
+   "process_peak_bytes": 413696,
+   "observed": {
+    "producer_runs": 20,
+    "tokens_read": 4000,
+    "tokens_written": 760
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "put in and continued",
+   "size": "medium",
+   "samples": 10,
+   "loops": 41,
+   "wall_median_s": 0.0025035492805128763,
+   "wall_min_s": 0.002462434073183941,
+   "wall_max_s": 0.0027453254146299825,
+   "wall_p95_s": null,
+   "cpu_s": 0.002525665746341464,
+   "python_peak_bytes": 72079,
+   "process_peak_bytes": 389120,
+   "observed": {
+    "producer_runs": 60,
+    "tokens_read": 12780,
+    "tokens_written": 760
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "tool step",
+   "size": "large",
+   "samples": 10,
+   "loops": 19,
+   "wall_median_s": 0.005133175947393235,
+   "wall_min_s": 0.005007200684064485,
+   "wall_max_s": 0.005263713421108581,
+   "wall_p95_s": null,
+   "cpu_s": 0.005131890778947382,
+   "python_peak_bytes": 118747,
+   "process_peak_bytes": 471040,
+   "observed": {
+    "producer_runs": 100,
+    "tokens_read": 20200,
+    "tokens_written": 6400
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "values put in",
+   "size": "large",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009585442318315141,
+   "wall_min_s": 0.009241254272637889,
+   "wall_max_s": 0.010984566636166577,
+   "wall_p95_s": null,
+   "cpu_s": 0.009685770009090917,
+   "python_peak_bytes": 120000,
+   "process_peak_bytes": 372736,
+   "observed": {
+    "producer_runs": 50,
+    "tokens_read": 10000,
+    "tokens_written": 3200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "put in and continued",
+   "size": "large",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.01065388077768148,
+   "wall_min_s": 0.010377855110871477,
+   "wall_max_s": 0.01346771066649429,
+   "wall_p95_s": null,
+   "cpu_s": 0.010990781044444396,
+   "python_peak_bytes": 121025,
+   "process_peak_bytes": 356352,
+   "observed": {
+    "producer_runs": 250,
+    "tokens_read": 56500,
+    "tokens_written": 3200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "tool step",
+   "size": "nothing to compute",
+   "samples": 10,
+   "loops": 471,
+   "wall_median_s": 0.00020155551273827693,
+   "wall_min_s": 0.0001924189766441969,
+   "wall_max_s": 0.0002172580509585716,
+   "wall_p95_s": null,
+   "cpu_s": 0.0002013945883227175,
+   "python_peak_bytes": 11717,
+   "process_peak_bytes": 339968,
+   "observed": {
+    "producer_runs": 20,
+    "tokens_read": 4000,
+    "tokens_written": 240
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "values put in",
+   "size": "nothing to compute",
+   "samples": 10,
+   "loops": 197,
+   "wall_median_s": 0.0005404154619312524,
+   "wall_min_s": 0.0005243905380772732,
+   "wall_max_s": 0.0005919009238495704,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005451574939086295,
+   "python_peak_bytes": 13296,
+   "process_peak_bytes": 471040,
+   "observed": {
+    "producer_runs": 20,
+    "tokens_read": 4000,
+    "tokens_written": 240
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "put in and continued",
+   "size": "nothing to compute",
+   "samples": 10,
+   "loops": 196,
+   "wall_median_s": 0.000559207709195144,
+   "wall_min_s": 0.0005314426122395719,
+   "wall_max_s": 0.0005766230816352988,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005557666086734701,
+   "python_peak_bytes": 13424,
+   "process_peak_bytes": 319488,
+   "observed": {
+    "producer_runs": 20,
+    "tokens_read": 4000,
+    "tokens_written": 240
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "runs and tokens; continuing costs one run for each value, more than a tool step",
+ "time_is_secondary": true
+}

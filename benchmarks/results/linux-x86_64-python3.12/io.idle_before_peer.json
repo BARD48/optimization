@@ -1,0 +1,140 @@
+{
+ "technique": "io.idle_before_peer",
+ "reference": "client waits longer",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.876000000677891e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "client waits longer",
+   "size": "small",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.004352272000015428,
+   "wall_min_s": 0.00426788282611992,
+   "wall_max_s": 0.004415352826111737,
+   "wall_p95_s": null,
+   "cpu_s": 0.004354245939130435,
+   "python_peak_bytes": 36473,
+   "process_peak_bytes": 720896,
+   "observed": {
+    "lost_requests": 2,
+    "connections": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "client waits less",
+   "size": "small",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.006697735366651613,
+   "wall_min_s": 0.006594637466696441,
+   "wall_max_s": 0.006771097599994391,
+   "wall_p95_s": null,
+   "cpu_s": 0.006865541613333337,
+   "python_peak_bytes": 35658,
+   "process_peak_bytes": 741376,
+   "observed": {
+    "lost_requests": 0,
+    "connections": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "client waits longer",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03315197033346824,
+   "wall_min_s": 0.0325792163330334,
+   "wall_max_s": 0.03398811666678133,
+   "wall_p95_s": null,
+   "cpu_s": 0.033055574433333325,
+   "python_peak_bytes": 60421,
+   "process_peak_bytes": 688128,
+   "observed": {
+    "lost_requests": 26,
+    "connections": 27
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "client waits less",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03918913799983178,
+   "wall_min_s": 0.038906518666408374,
+   "wall_max_s": 0.04057993366647376,
+   "wall_p95_s": null,
+   "cpu_s": 0.039652071133333376,
+   "python_peak_bytes": 59061,
+   "process_peak_bytes": 552960,
+   "observed": {
+    "lost_requests": 0,
+    "connections": 41
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "client waits longer",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08573799550049443,
+   "wall_min_s": 0.0837924480001675,
+   "wall_max_s": 0.09104109199870436,
+   "wall_p95_s": null,
+   "cpu_s": 0.08456119010000007,
+   "python_peak_bytes": 75084,
+   "process_peak_bytes": 753664,
+   "observed": {
+    "lost_requests": 70,
+    "connections": 71
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "client waits less",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09367485150050925,
+   "wall_min_s": 0.09220073200049228,
+   "wall_max_s": 0.09682397899996431,
+   "wall_p95_s": null,
+   "cpu_s": 0.09357538879999998,
+   "python_peak_bytes": 73660,
+   "process_peak_bytes": 724992,
+   "observed": {
+    "lost_requests": 0,
+    "connections": 94
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the first variant may repeat a lost request only because it is a GET",
+ "time_is_secondary": true
+}

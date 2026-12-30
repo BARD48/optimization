@@ -1,0 +1,146 @@
+{
+ "technique": "concurrency.in_flight_per_key",
+ "reference": "only a limit for all",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4200000002517754e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "only a limit for all",
+   "size": "small",
+   "samples": 10,
+   "loops": 28,
+   "wall_median_s": 0.0035120574107168068,
+   "wall_min_s": 0.0034584546071008454,
+   "wall_max_s": 0.0036866281071265155,
+   "wall_p95_s": null,
+   "cpu_s": 0.0035431659964285725,
+   "python_peak_bytes": 112422,
+   "process_peak_bytes": 294912,
+   "observed": {
+    "quiet_median": 131,
+    "quiet_worst": 140,
+    "refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "and 4 for each key",
+   "size": "small",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.0043762661458307175,
+   "wall_min_s": 0.004245642374977858,
+   "wall_max_s": 0.004580596750050366,
+   "wall_p95_s": null,
+   "cpu_s": 0.004388862879166665,
+   "python_peak_bytes": 48112,
+   "process_peak_bytes": 204800,
+   "observed": {
+    "quiet_median": 30,
+    "quiet_worst": 30,
+    "refused": 14
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "only a limit for all",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.016928862999823956,
+   "wall_min_s": 0.016792636166428565,
+   "wall_max_s": 0.01748137566664809,
+   "wall_p95_s": null,
+   "cpu_s": 0.01698016848333334,
+   "python_peak_bytes": 422894,
+   "process_peak_bytes": 847872,
+   "observed": {
+    "quiet_median": 386,
+    "quiet_worst": 634,
+    "refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "and 4 for each key",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.02083928759984701,
+   "wall_min_s": 0.02038595260019065,
+   "wall_max_s": 0.026455855400126894,
+   "wall_p95_s": null,
+   "cpu_s": 0.021509696280000004,
+   "python_peak_bytes": 123398,
+   "process_peak_bytes": 421888,
+   "observed": {
+    "quiet_median": 30,
+    "quiet_worst": 30,
+    "refused": 74
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "only a limit for all",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.054637002250274236,
+   "wall_min_s": 0.05367152049984725,
+   "wall_max_s": 0.05612181500055158,
+   "wall_p95_s": null,
+   "cpu_s": 0.054736855450000024,
+   "python_peak_bytes": 1314327,
+   "process_peak_bytes": 1691648,
+   "observed": {
+    "quiet_median": 776,
+    "quiet_worst": 1429,
+    "refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "and 4 for each key",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06664052875021298,
+   "wall_min_s": 0.06496363600035693,
+   "wall_max_s": 0.07092265850042168,
+   "wall_p95_s": null,
+   "cpu_s": 0.06691850830000012,
+   "python_peak_bytes": 275194,
+   "process_peak_bytes": 503808,
+   "observed": {
+    "quiet_median": 30,
+    "quiet_worst": 30,
+    "refused": 249
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "waits in turns of the event loop; the greedy client pays with refusals and patience",
+ "time_is_secondary": true
+}

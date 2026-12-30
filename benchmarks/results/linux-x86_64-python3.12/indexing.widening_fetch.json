@@ -1,0 +1,206 @@
+{
+ "technique": "indexing.widening_fetch",
+ "reference": "filter everything",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.970999999656442e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "filter everything",
+   "size": "small",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.003734841307680024,
+   "wall_min_s": 0.003692746923101927,
+   "wall_max_s": 0.003997501192316122,
+   "wall_p95_s": null,
+   "cpu_s": 0.003778141223076925,
+   "python_peak_bytes": 391435,
+   "process_peak_bytes": 442368,
+   "observed": {
+    "rows_fetched": 9000,
+    "fetches": 9,
+    "items_missing": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "three times k",
+   "size": "small",
+   "samples": 10,
+   "loops": 2854,
+   "wall_median_s": 3.461099106524452e-05,
+   "wall_min_s": 3.400864961428438e-05,
+   "wall_max_s": 3.5495766993882406e-05,
+   "wall_p95_s": null,
+   "cpu_s": 3.465496324456902e-05,
+   "python_peak_bytes": 7505,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "rows_fetched": 90,
+    "fetches": 3,
+    "items_missing": 17
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "widening",
+   "size": "small",
+   "samples": 10,
+   "loops": 91,
+   "wall_median_s": 0.0011022332637367072,
+   "wall_min_s": 0.0010830644175887126,
+   "wall_max_s": 0.0011144992857045689,
+   "wall_p95_s": null,
+   "cpu_s": 0.0011010654208791204,
+   "python_peak_bytes": 308229,
+   "process_peak_bytes": 323584,
+   "observed": {
+    "rows_fetched": 2730,
+    "fetches": 14,
+    "items_missing": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "filter everything",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.020881789375152948,
+   "wall_min_s": 0.020297829750234087,
+   "wall_max_s": 0.02181993100020918,
+   "wall_p95_s": null,
+   "cpu_s": 0.020948269575000046,
+   "python_peak_bytes": 1265890,
+   "process_peak_bytes": 1290240,
+   "observed": {
+    "rows_fetched": 45000,
+    "fetches": 45,
+    "items_missing": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "three times k",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2815,
+   "wall_median_s": 3.5543150266065455e-05,
+   "wall_min_s": 3.515384476027575e-05,
+   "wall_max_s": 3.7689959147623925e-05,
+   "wall_p95_s": null,
+   "cpu_s": 3.583100987566609e-05,
+   "python_peak_bytes": 7658,
+   "process_peak_bytes": 65536,
+   "observed": {
+    "rows_fetched": 90,
+    "fetches": 3,
+    "items_missing": 16
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "widening",
+   "size": "medium",
+   "samples": 10,
+   "loops": 82,
+   "wall_median_s": 0.0012286945304877896,
+   "wall_min_s": 0.0011930908414530966,
+   "wall_max_s": 0.0012872924634194068,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012288567646341472,
+   "python_peak_bytes": 309412,
+   "process_peak_bytes": 237568,
+   "observed": {
+    "rows_fetched": 2890,
+    "fetches": 15,
+    "items_missing": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "filter everything",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05894501900002069,
+   "wall_min_s": 0.05753714100046636,
+   "wall_max_s": 0.06162376000065706,
+   "wall_p95_s": null,
+   "cpu_s": 0.05929694645000003,
+   "python_peak_bytes": 3096236,
+   "process_peak_bytes": 3342336,
+   "observed": {
+    "rows_fetched": 120000,
+    "fetches": 120,
+    "items_missing": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "three times k",
+   "size": "large",
+   "samples": 10,
+   "loops": 2749,
+   "wall_median_s": 3.47155798470362e-05,
+   "wall_min_s": 3.416737941037928e-05,
+   "wall_max_s": 3.529953437580224e-05,
+   "wall_p95_s": null,
+   "cpu_s": 3.478302673699531e-05,
+   "python_peak_bytes": 7397,
+   "process_peak_bytes": 81920,
+   "observed": {
+    "rows_fetched": 90,
+    "fetches": 3,
+    "items_missing": 17
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "widening",
+   "size": "large",
+   "samples": 10,
+   "loops": 41,
+   "wall_median_s": 0.002515244097550039,
+   "wall_min_s": 0.0024460868292563403,
+   "wall_max_s": 0.0025629014634011207,
+   "wall_p95_s": null,
+   "cpu_s": 0.0025009645609756085,
+   "python_peak_bytes": 616669,
+   "process_peak_bytes": 712704,
+   "observed": {
+    "rows_fetched": 5450,
+    "fetches": 16,
+    "items_missing": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "ten items for each of three filters; look at the rows fetched and the items missing",
+ "time_is_secondary": true
+}

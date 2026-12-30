@@ -1,0 +1,176 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FORCE_COLOR: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade "pip>=25.1"
+      - run: python -m pip install -e ".[all]" --group dev
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: python scripts/render_catalog.py --check
+      - run: velopt check
+      - run: python scripts/audit_release.py
+
+  python:
+    needs: quality
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.14"]
+        include:
+          - { os: ubuntu-latest, python: "3.12" }
+          - { os: ubuntu-latest, python: "3.13" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade "pip>=25.1"
+      - run: python -m pip install -e ".[all]" --group dev
+      - run: python -m pytest -m "not slow and not postgres"
+
+  without-extras:
+    # The core must install and work with nothing but Python.
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade "pip>=25.1"
+      - run: python -m pip install -e . --group dev
+      - run: velopt list
+      - run: python -m pytest -m "not slow and not postgres"
+
+  benchmarks-run:
+    # Proves that every variant gives the same answer and that every benchmark runs.
+    # Speed is printed and never a condition: shared machines are too noisy for that.
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: python -m pip install -e ".[all]"
+      - run: velopt bench --all --quick --output quick.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: quick-benchmarks
+          path: quick.json
+
+  postgres:
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: velopt
+          POSTGRES_PASSWORD: velopt
+          POSTGRES_DB: velopt
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U velopt" --health-interval 2s
+          --health-timeout 5s --health-retries 30
+    env:
+      VELOPT_TEST_DSN: postgresql://velopt:velopt@127.0.0.1:5432/velopt
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade "pip>=25.1"
+      - run: python -m pip install -e ".[database]" --group dev
+      - run: python -m pytest -m postgres tests/database tests/experiments
+
+  rust:
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: rustup default stable
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --exclude velopt-python --locked
+      - run: python ../scripts/native_licenses.py --check
+      - run: cargo doc --workspace --exclude velopt-python --no-deps --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+
+  package-pure:
+    needs: python
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: python -m pip install build
+      - run: python scripts/check_package.py --extras all --keep dist
+      - run: python scripts/audit_release.py dist/*.whl dist/*.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: velopt-pure
+          path: dist/
+
+  package-native:
+    needs: [python, rust]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: rustup toolchain install stable --profile minimal
+      - run: rustup default stable
+      - run: python -m pip install build
+      - run: python scripts/check_package.py --native --tests --extras all --keep dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: velopt-native-${{ matrix.os }}
+          path: dist/*.whl

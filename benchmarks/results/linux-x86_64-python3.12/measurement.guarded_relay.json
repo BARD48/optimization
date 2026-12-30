@@ -1,0 +1,146 @@
+{
+ "technique": "measurement.guarded_relay",
+ "reference": "direct",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8820000002861548e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "direct",
+   "size": "small",
+   "samples": 10,
+   "loops": 314,
+   "wall_median_s": 0.0003469011815317931,
+   "wall_min_s": 0.00033082259236093443,
+   "wall_max_s": 0.00036584450318531805,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003431459815286625,
+   "python_peak_bytes": 11528,
+   "process_peak_bytes": 421888,
+   "observed": {
+    "calls_reached_service": 8,
+    "unmarked_requests_left": 0,
+    "calls_in_second_run": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guarded relay",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08640975349953806,
+   "wall_min_s": 0.07438518200069666,
+   "wall_max_s": 0.09632101899842382,
+   "wall_p95_s": null,
+   "cpu_s": 0.010632621500000017,
+   "python_peak_bytes": 28714,
+   "process_peak_bytes": 434176,
+   "observed": {
+    "calls_reached_service": 8,
+    "unmarked_requests_left": 0,
+    "calls_in_second_run": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "direct",
+   "size": "medium",
+   "samples": 10,
+   "loops": 121,
+   "wall_median_s": 0.0007772056900844178,
+   "wall_min_s": 0.0007326547685716675,
+   "wall_max_s": 0.0008836648594898322,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007854530876033057,
+   "python_peak_bytes": 19986,
+   "process_peak_bytes": 212992,
+   "observed": {
+    "calls_reached_service": 220,
+    "unmarked_requests_left": 10,
+    "calls_in_second_run": 220
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guarded relay",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.44218758799979696,
+   "wall_min_s": 0.43473560200072825,
+   "wall_max_s": 0.46431410699733533,
+   "wall_p95_s": null,
+   "cpu_s": 0.058768981400000045,
+   "python_peak_bytes": 75872,
+   "process_peak_bytes": 442368,
+   "observed": {
+    "calls_reached_service": 40,
+    "unmarked_requests_left": 0,
+    "calls_in_second_run": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "direct",
+   "size": "large",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.004339402869568996,
+   "wall_min_s": 0.004224085608692131,
+   "wall_max_s": 0.004929631739208201,
+   "wall_p95_s": null,
+   "cpu_s": 0.0044220714826086974,
+   "python_peak_bytes": 49038,
+   "process_peak_bytes": 331776,
+   "observed": {
+    "calls_reached_service": 2020,
+    "unmarked_requests_left": 10,
+    "calls_in_second_run": 2020
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "guarded relay",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.5047732590010128,
+   "wall_min_s": 0.48938086300040595,
+   "wall_max_s": 0.5312678159971256,
+   "wall_p95_s": null,
+   "cpu_s": 0.08127483339999993,
+   "python_peak_bytes": 75872,
+   "process_peak_bytes": 401408,
+   "observed": {
+    "calls_reached_service": 40,
+    "unmarked_requests_left": 0,
+    "calls_in_second_run": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "small is an honest short run: the relay saves nothing in the first run and only costs",
+ "time_is_secondary": true
+}

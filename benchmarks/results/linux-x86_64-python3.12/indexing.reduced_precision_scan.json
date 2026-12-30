@@ -1,0 +1,206 @@
+{
+ "technique": "indexing.reduced_precision_scan",
+ "reference": "exact scan of the store",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.687999999333556e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "exact scan of the store",
+   "size": "small",
+   "samples": 10,
+   "loops": 51,
+   "wall_median_s": 0.0019474167941231878,
+   "wall_min_s": 0.0019275226470520412,
+   "wall_max_s": 0.0019753060588282453,
+   "wall_p95_s": null,
+   "cpu_s": 0.001954055925490194,
+   "python_peak_bytes": 293969,
+   "process_peak_bytes": 0,
+   "observed": {
+    "recall": 1.0,
+    "vectors_read": 1200,
+    "bytes_held": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "narrow, pool of 20",
+   "size": "small",
+   "samples": 10,
+   "loops": 53,
+   "wall_median_s": 0.0018884624622636315,
+   "wall_min_s": 0.0018647668490508673,
+   "wall_max_s": 0.001924920320750559,
+   "wall_p95_s": null,
+   "cpu_s": 0.0018918068037735837,
+   "python_peak_bytes": 28864,
+   "process_peak_bytes": 0,
+   "observed": {
+    "recall": 1.0,
+    "vectors_read": 80,
+    "bytes_held": 28800
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "narrow, pool of 40",
+   "size": "small",
+   "samples": 10,
+   "loops": 43,
+   "wall_median_s": 0.0023240251511683603,
+   "wall_min_s": 0.002293016465109547,
+   "wall_max_s": 0.002390091930232471,
+   "wall_p95_s": null,
+   "cpu_s": 0.0023292043604651144,
+   "python_peak_bytes": 51232,
+   "process_peak_bytes": 0,
+   "observed": {
+    "recall": 1.0,
+    "vectors_read": 160,
+    "bytes_held": 28800
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "exact scan of the store",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03043062833330623,
+   "wall_min_s": 0.030013161666526383,
+   "wall_max_s": 0.03104179933325213,
+   "wall_p95_s": null,
+   "cpu_s": 0.030420898433333367,
+   "python_peak_bytes": 1239833,
+   "process_peak_bytes": 0,
+   "observed": {
+    "recall": 1.0,
+    "vectors_read": 8000,
+    "bytes_held": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "narrow, pool of 20",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.022597245374981867,
+   "wall_min_s": 0.022448487000019668,
+   "wall_max_s": 0.02348593399983656,
+   "wall_p95_s": null,
+   "cpu_s": 0.022788538025000048,
+   "python_peak_bytes": 81336,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "recall": 1.0,
+    "vectors_read": 80,
+    "bytes_held": 512000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "narrow, pool of 40",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.023731728125085283,
+   "wall_min_s": 0.023327891749886476,
+   "wall_max_s": 0.02417217974993946,
+   "wall_p95_s": null,
+   "cpu_s": 0.023780054824999987,
+   "python_peak_bytes": 108361,
+   "process_peak_bytes": 0,
+   "observed": {
+    "recall": 1.0,
+    "vectors_read": 160,
+    "bytes_held": 512000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "exact scan of the store",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09063493799976641,
+   "wall_min_s": 0.08968177399947308,
+   "wall_max_s": 0.09286254500057112,
+   "wall_p95_s": null,
+   "cpu_s": 0.0907008631,
+   "python_peak_bytes": 1379601,
+   "process_peak_bytes": 0,
+   "observed": {
+    "recall": 1.0,
+    "vectors_read": 24000,
+    "bytes_held": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "narrow, pool of 20",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06539026699988426,
+   "wall_min_s": 0.06441965899966817,
+   "wall_max_s": 0.06647199249982805,
+   "wall_p95_s": null,
+   "cpu_s": 0.06532762424999997,
+   "python_peak_bytes": 214832,
+   "process_peak_bytes": 106496,
+   "observed": {
+    "recall": 1.0,
+    "vectors_read": 80,
+    "bytes_held": 1536000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "narrow, pool of 40",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06669763875015633,
+   "wall_min_s": 0.06530573999998524,
+   "wall_max_s": 0.07100800800026263,
+   "wall_p95_s": null,
+   "cpu_s": 0.06714555210000021,
+   "python_peak_bytes": 219888,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "recall": 1.0,
+    "vectors_read": 160,
+    "bytes_held": 1536000
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the store is bytes in memory; from a file or a network each read costs more",
+ "time_is_secondary": false
+}

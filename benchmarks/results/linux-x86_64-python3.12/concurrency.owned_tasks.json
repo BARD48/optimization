@@ -1,0 +1,146 @@
+{
+ "technique": "concurrency.owned_tasks",
+ "reference": "create and forget",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.0589999998321673e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "create and forget",
+   "size": "small",
+   "samples": 10,
+   "loops": 49,
+   "wall_median_s": 0.001917911673556272,
+   "wall_min_s": 0.0017950528775572264,
+   "wall_max_s": 0.0020408667754666992,
+   "wall_p95_s": null,
+   "cpu_s": 0.0019101000795918362,
+   "python_peak_bytes": 273340,
+   "process_peak_bytes": 540672,
+   "observed": {
+    "finished": 160,
+    "errors_reported": 0,
+    "left_behind": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "task owner",
+   "size": "small",
+   "samples": 10,
+   "loops": 50,
+   "wall_median_s": 0.0018610790200182235,
+   "wall_min_s": 0.0016553949000081046,
+   "wall_max_s": 0.0019019084800675045,
+   "wall_p95_s": null,
+   "cpu_s": 0.0018325516659999995,
+   "python_peak_bytes": 307380,
+   "process_peak_bytes": 655360,
+   "observed": {
+    "finished": 160,
+    "errors_reported": 20,
+    "left_behind": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "create and forget",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.019331281999620843,
+   "wall_min_s": 0.01852986659941962,
+   "wall_max_s": 0.021597481600474568,
+   "wall_p95_s": null,
+   "cpu_s": 0.019496939979999982,
+   "python_peak_bytes": 2748856,
+   "process_peak_bytes": 3375104,
+   "observed": {
+    "finished": 1600,
+    "errors_reported": 0,
+    "left_behind": 200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "task owner",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.019568226299452363,
+   "wall_min_s": 0.019040881999535485,
+   "wall_max_s": 0.02083963559998665,
+   "wall_p95_s": null,
+   "cpu_s": 0.019800178419999988,
+   "python_peak_bytes": 3136144,
+   "process_peak_bytes": 3743744,
+   "observed": {
+    "finished": 1600,
+    "errors_reported": 200,
+    "left_behind": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "create and forget",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1058898435003357,
+   "wall_min_s": 0.09973960099887336,
+   "wall_max_s": 0.12538664900057483,
+   "wall_p95_s": null,
+   "cpu_s": 0.10704903900000007,
+   "python_peak_bytes": 13739536,
+   "process_peak_bytes": 16343040,
+   "observed": {
+    "finished": 8000,
+    "errors_reported": 0,
+    "left_behind": 1000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "task owner",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11071138150145998,
+   "wall_min_s": 0.10526193300029263,
+   "wall_max_s": 0.11851272200146923,
+   "wall_p95_s": null,
+   "cpu_s": 0.11139531959999989,
+   "python_peak_bytes": 15544040,
+   "process_peak_bytes": 18169856,
+   "observed": {
+    "finished": 8000,
+    "errors_reported": 1000,
+    "left_behind": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "one job in ten fails and one in ten never ends; the waiting is simulated",
+ "time_is_secondary": true
+}

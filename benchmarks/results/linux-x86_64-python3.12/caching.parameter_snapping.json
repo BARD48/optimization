@@ -1,0 +1,134 @@
+{
+ "technique": "caching.parameter_snapping",
+ "reference": "exact width",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5700000002283332e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "exact width",
+   "size": "small",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.006319031794084688,
+   "wall_min_s": 0.006160080823653569,
+   "wall_max_s": 0.0073196964115007125,
+   "wall_p95_s": null,
+   "cpu_s": 0.006503493829411766,
+   "python_peak_bytes": 44826,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rendered": 47
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "next of four widths",
+   "size": "small",
+   "samples": 10,
+   "loops": 191,
+   "wall_median_s": 0.0005748534345550156,
+   "wall_min_s": 0.0005412290052340746,
+   "wall_max_s": 0.0005993970366729989,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005735205691099478,
+   "python_peak_bytes": 15256,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rendered": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "exact width",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.0412279177489836,
+   "wall_min_s": 0.04020517349999864,
+   "wall_max_s": 0.0471846934997302,
+   "wall_p95_s": null,
+   "cpu_s": 0.04177610314999995,
+   "python_peak_bytes": 212862,
+   "process_peak_bytes": 151552,
+   "observed": {
+    "rendered": 265
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "next of four widths",
+   "size": "medium",
+   "samples": 10,
+   "loops": 128,
+   "wall_median_s": 0.000770654113296132,
+   "wall_min_s": 0.0006815859140374414,
+   "wall_max_s": 0.0008873230078165761,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007667553492187503,
+   "python_peak_bytes": 17297,
+   "process_peak_bytes": 172032,
+   "observed": {
+    "rendered": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "exact width",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13554580550044193,
+   "wall_min_s": 0.1284271750046173,
+   "wall_max_s": 0.14083243899949593,
+   "wall_p95_s": null,
+   "cpu_s": 0.13466939279999995,
+   "python_peak_bytes": 736708,
+   "process_peak_bytes": 114688,
+   "observed": {
+    "rendered": 881
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "next of four widths",
+   "size": "large",
+   "samples": 10,
+   "loops": 38,
+   "wall_median_s": 0.002593762000048484,
+   "wall_min_s": 0.002410485763232971,
+   "wall_max_s": 0.002796864921133659,
+   "wall_p95_s": null,
+   "cpu_s": 0.002587115315789472,
+   "python_peak_bytes": 103229,
+   "process_peak_bytes": 106496,
+   "observed": {
+    "rendered": 4
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "an approximation: the results are not equal. What is checked is that each client got the next larger one of the widths (128, 256, 512, 1024)",
+ "time_is_secondary": false
+}

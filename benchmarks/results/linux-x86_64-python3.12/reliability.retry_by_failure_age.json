@@ -1,0 +1,146 @@
+{
+ "technique": "reliability.retry_by_failure_age",
+ "reference": "repeat every failure",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6570000003213181e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "repeat every failure",
+   "size": "small",
+   "samples": 10,
+   "loops": 182,
+   "wall_median_s": 0.0005785517417549912,
+   "wall_min_s": 0.0005692420000031944,
+   "wall_max_s": 0.0005848654066010188,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005776553159340663,
+   "python_peak_bytes": 36220,
+   "process_peak_bytes": 172032,
+   "observed": {
+    "attempts": 1241,
+    "during_overload": 398,
+    "simulated_s": 2095.0399999999545
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "repeat quick ones",
+   "size": "small",
+   "samples": 10,
+   "loops": 61,
+   "wall_median_s": 0.0016896910409756306,
+   "wall_min_s": 0.0016805461311646542,
+   "wall_max_s": 0.001712552278671656,
+   "wall_p95_s": null,
+   "cpu_s": 0.0016915083016393446,
+   "python_peak_bytes": 36884,
+   "process_peak_bytes": 0,
+   "observed": {
+    "attempts": 1042,
+    "during_overload": 199,
+    "simulated_s": 1080.1399999999621
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "repeat every failure",
+   "size": "medium",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.0057400085000100425,
+   "wall_min_s": 0.005665510058807901,
+   "wall_max_s": 0.006335970882419668,
+   "wall_p95_s": null,
+   "cpu_s": 0.005810296435294117,
+   "python_peak_bytes": 342348,
+   "process_peak_bytes": 327680,
+   "observed": {
+    "attempts": 12414,
+    "during_overload": 3998,
+    "simulated_s": 21039.799999993793
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "repeat quick ones",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.017061416416709108,
+   "wall_min_s": 0.016743887666658946,
+   "wall_max_s": 0.017824104166720645,
+   "wall_p95_s": null,
+   "cpu_s": 0.017193125599999963,
+   "python_peak_bytes": 343380,
+   "process_peak_bytes": 217088,
+   "observed": {
+    "attempts": 10415,
+    "during_overload": 1999,
+    "simulated_s": 10844.900000001653
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "repeat every failure",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.028785762124925895,
+   "wall_min_s": 0.028498098500222113,
+   "wall_max_s": 0.029207776000021113,
+   "wall_p95_s": null,
+   "cpu_s": 0.028786332325000007,
+   "python_peak_bytes": 1725820,
+   "process_peak_bytes": 1519616,
+   "observed": {
+    "attempts": 62012,
+    "during_overload": 19998,
+    "simulated_s": 105231.56000014048
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "repeat quick ones",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08404020800026046,
+   "wall_min_s": 0.08294916399972863,
+   "wall_max_s": 0.08520248499917216,
+   "wall_p95_s": null,
+   "cpu_s": 0.08402551569999997,
+   "python_peak_bytes": 1726580,
+   "process_peak_bytes": 1720320,
+   "observed": {
+    "attempts": 52013,
+    "during_overload": 9999,
+    "simulated_s": 54236.659999965384
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a fifth of the calls meets an overloaded service and gets no answer in either variant",
+ "time_is_secondary": true
+}

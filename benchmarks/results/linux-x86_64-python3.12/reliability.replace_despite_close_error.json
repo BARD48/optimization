@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.replace_despite_close_error",
+ "reference": "close, then open",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5329999998314747e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "close, then open",
+   "size": "small",
+   "samples": 10,
+   "loops": 4264,
+   "wall_median_s": 2.3198328799344295e-05,
+   "wall_min_s": 2.281569230745379e-05,
+   "wall_max_s": 2.4287312617093406e-05,
+   "wall_p95_s": null,
+   "cpu_s": 2.3314259756097566e-05,
+   "python_peak_bytes": 9186,
+   "process_peak_bytes": 0,
+   "observed": {
+    "jobs_answered": 15,
+    "helpers_opened": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "detach first",
+   "size": "small",
+   "samples": 10,
+   "loops": 68,
+   "wall_median_s": 0.0014928591838270222,
+   "wall_min_s": 0.0014340655294183629,
+   "wall_max_s": 0.0015660482793945823,
+   "wall_p95_s": null,
+   "cpu_s": 0.000898530052941176,
+   "python_peak_bytes": 12988,
+   "process_peak_bytes": 0,
+   "observed": {
+    "jobs_answered": 60,
+    "helpers_opened": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "close, then open",
+   "size": "medium",
+   "samples": 10,
+   "loops": 561,
+   "wall_median_s": 0.0001768099705883537,
+   "wall_min_s": 0.0001737659732626362,
+   "wall_max_s": 0.00018565204099722126,
+   "wall_p95_s": null,
+   "cpu_s": 0.00017818285294117628,
+   "python_peak_bytes": 10081,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "jobs_answered": 15,
+    "helpers_opened": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "detach first",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012762147374928645,
+   "wall_min_s": 0.01223447362508523,
+   "wall_max_s": 0.013235440875178028,
+   "wall_p95_s": null,
+   "cpu_s": 0.007679322087499996,
+   "python_peak_bytes": 30217,
+   "process_peak_bytes": 0,
+   "observed": {
+    "jobs_answered": 500,
+    "helpers_opened": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "close, then open",
+   "size": "large",
+   "samples": 10,
+   "loops": 141,
+   "wall_median_s": 0.0006963625531925379,
+   "wall_min_s": 0.0006869368439669066,
+   "wall_max_s": 0.0007297214042603415,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006998408794326237,
+   "python_peak_bytes": 22049,
+   "process_peak_bytes": 0,
+   "observed": {
+    "jobs_answered": 15,
+    "helpers_opened": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "detach first",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05111040625024543,
+   "wall_min_s": 0.04902600100012933,
+   "wall_max_s": 0.0558649164995586,
+   "wall_p95_s": null,
+   "cpu_s": 0.030493839900000007,
+   "python_peak_bytes": 78025,
+   "process_peak_bytes": 0,
+   "observed": {
+    "jobs_answered": 2000,
+    "helpers_opened": 400
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "closing in a thread of its own costs a thread start per renewal",
+ "time_is_secondary": true
+}

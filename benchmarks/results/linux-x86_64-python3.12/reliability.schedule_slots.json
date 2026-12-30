@@ -1,0 +1,146 @@
+{
+ "technique": "reliability.schedule_slots",
+ "reference": "sleep for the interval",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.0230000004062276e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "sleep for the interval",
+   "size": "small",
+   "samples": 10,
+   "loops": 553,
+   "wall_median_s": 0.0001914298128388955,
+   "wall_min_s": 0.00018273100180897286,
+   "wall_max_s": 0.00021428477576702023,
+   "wall_p95_s": null,
+   "cpu_s": 0.0001926568452079566,
+   "python_peak_bytes": 5053,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "runs": 6,
+    "slots": 2,
+    "latest_start_s": 900.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "claim a slot",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0991815340003086,
+   "wall_min_s": 0.09224269099831872,
+   "wall_max_s": 0.10745262000091316,
+   "wall_p95_s": null,
+   "cpu_s": 0.011578927199999988,
+   "python_peak_bytes": 7398,
+   "process_peak_bytes": 1220608,
+   "observed": {
+    "runs": 2,
+    "slots": 2,
+    "latest_start_s": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "sleep for the interval",
+   "size": "medium",
+   "samples": 10,
+   "loops": 463,
+   "wall_median_s": 0.00022580498704331229,
+   "wall_min_s": 0.00021691406047788598,
+   "wall_max_s": 0.0002485949006499235,
+   "wall_p95_s": null,
+   "cpu_s": 0.0002281356578833693,
+   "python_peak_bytes": 8041,
+   "process_peak_bytes": 143360,
+   "observed": {
+    "runs": 24,
+    "slots": 8,
+    "latest_start_s": 2700.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "claim a slot",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.31176453350053634,
+   "wall_min_s": 0.2883397799996601,
+   "wall_max_s": 0.32602252200013027,
+   "wall_p95_s": null,
+   "cpu_s": 0.03616667149999999,
+   "python_peak_bytes": 8509,
+   "process_peak_bytes": 1277952,
+   "observed": {
+    "runs": 8,
+    "slots": 8,
+    "latest_start_s": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "sleep for the interval",
+   "size": "large",
+   "samples": 10,
+   "loops": 416,
+   "wall_median_s": 0.00023960249398905593,
+   "wall_min_s": 0.00023265735336945698,
+   "wall_max_s": 0.00025126885817336675,
+   "wall_p95_s": null,
+   "cpu_s": 0.00023870640817307714,
+   "python_peak_bytes": 10193,
+   "process_peak_bytes": 319488,
+   "observed": {
+    "runs": 36,
+    "slots": 12,
+    "latest_start_s": 2700.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "claim a slot",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.39274496250072843,
+   "wall_min_s": 0.36539126400020905,
+   "wall_max_s": 0.4076410310008214,
+   "wall_p95_s": null,
+   "cpu_s": 0.05120588979999976,
+   "python_peak_bytes": 9062,
+   "process_peak_bytes": 1392640,
+   "observed": {
+    "runs": 12,
+    "slots": 12,
+    "latest_start_s": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "both must cover every slot; the time is that of the bookkeeping, no work is done",
+ "time_is_secondary": true
+}

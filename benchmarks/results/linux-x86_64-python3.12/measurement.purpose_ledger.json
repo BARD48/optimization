@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.purpose_ledger",
+ "reference": "totals",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.967999999408221e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "totals",
+   "size": "small",
+   "samples": 10,
+   "loops": 127,
+   "wall_median_s": 0.000803308716538194,
+   "wall_min_s": 0.0007606232992134388,
+   "wall_max_s": 0.0008799110078752429,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008086085519685043,
+   "python_peak_bytes": 1504,
+   "process_peak_bytes": 0,
+   "observed": {
+    "volume_with_purpose_pct": 0.0,
+    "largest_purpose_named": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ledger by purpose",
+   "size": "small",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.005784894718772193,
+   "wall_min_s": 0.00567888906243752,
+   "wall_max_s": 0.006002419375022328,
+   "wall_p95_s": null,
+   "cpu_s": 0.0058388874812500035,
+   "python_peak_bytes": 161000,
+   "process_peak_bytes": 266240,
+   "observed": {
+    "volume_with_purpose_pct": 100.0,
+    "largest_purpose_named": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "totals",
+   "size": "medium",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.0063967788125296465,
+   "wall_min_s": 0.0062139176875462,
+   "wall_max_s": 0.0066056841250201614,
+   "wall_p95_s": null,
+   "cpu_s": 0.006405221931250002,
+   "python_peak_bytes": 1504,
+   "process_peak_bytes": 0,
+   "observed": {
+    "volume_with_purpose_pct": 0.0,
+    "largest_purpose_named": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ledger by purpose",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04679052649998994,
+   "wall_min_s": 0.04601205299968569,
+   "wall_max_s": 0.04824496449964499,
+   "wall_p95_s": null,
+   "cpu_s": 0.04694441245000007,
+   "python_peak_bytes": 212496,
+   "process_peak_bytes": 393216,
+   "observed": {
+    "volume_with_purpose_pct": 100.0,
+    "largest_purpose_named": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "totals",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04677385250033694,
+   "wall_min_s": 0.044129602000793966,
+   "wall_max_s": 0.047992253999836976,
+   "wall_p95_s": null,
+   "cpu_s": 0.04634372494999996,
+   "python_peak_bytes": 1504,
+   "process_peak_bytes": 0,
+   "observed": {
+    "volume_with_purpose_pct": 0.0,
+    "largest_purpose_named": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ledger by purpose",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3503585299995393,
+   "wall_min_s": 0.3384882109985483,
+   "wall_max_s": 0.3561835990003601,
+   "wall_p95_s": null,
+   "cpu_s": 0.34857314699999986,
+   "python_peak_bytes": 212496,
+   "process_peak_bytes": 380928,
+   "observed": {
+    "volume_with_purpose_pct": 100.0,
+    "largest_purpose_named": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the calls themselves cost nothing here, so the time is that of the bookkeeping alone",
+ "time_is_secondary": true
+}

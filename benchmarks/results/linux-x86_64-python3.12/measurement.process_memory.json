@@ -1,0 +1,134 @@
+{
+ "technique": "measurement.process_memory",
+ "reference": "add up RSS",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3970000001251037e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "add up RSS",
+   "size": "small",
+   "samples": 10,
+   "loops": 802,
+   "wall_median_s": 0.00012789251496245303,
+   "wall_min_s": 0.0001225656645888613,
+   "wall_max_s": 0.00014648057855228764,
+   "wall_p95_s": null,
+   "cpu_s": 0.00012931721446384035,
+   "python_peak_bytes": 6954,
+   "process_peak_bytes": 0,
+   "observed": {
+    "error_pct": 1650.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "add up PSS",
+   "size": "small",
+   "samples": 10,
+   "loops": 169,
+   "wall_median_s": 0.0005845675680430064,
+   "wall_min_s": 0.0005678309763322954,
+   "wall_max_s": 0.0006185612071059422,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005881428556213015,
+   "python_peak_bytes": 27144,
+   "process_peak_bytes": 114688,
+   "observed": {
+    "error_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "add up RSS",
+   "size": "medium",
+   "samples": 10,
+   "loops": 86,
+   "wall_median_s": 0.0011898209825652209,
+   "wall_min_s": 0.0011377460697859047,
+   "wall_max_s": 0.001222976476742059,
+   "wall_p95_s": null,
+   "cpu_s": 0.0011898374,
+   "python_peak_bytes": 50818,
+   "process_peak_bytes": 73728,
+   "observed": {
+    "error_pct": 1958.824
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "add up PSS",
+   "size": "medium",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.005761687441222688,
+   "wall_min_s": 0.005502633882368922,
+   "wall_max_s": 0.005859695117739166,
+   "wall_p95_s": null,
+   "cpu_s": 0.005719209935294127,
+   "python_peak_bytes": 259016,
+   "process_peak_bytes": 65536,
+   "observed": {
+    "error_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "add up RSS",
+   "size": "large",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.009807115900002827,
+   "wall_min_s": 0.009282970800086332,
+   "wall_max_s": 0.010162060100083182,
+   "wall_p95_s": null,
+   "cpu_s": 0.009769868479999992,
+   "python_peak_bytes": 404418,
+   "process_peak_bytes": 204800,
+   "observed": {
+    "error_pct": 7919.802
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "add up PSS",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04607633399973565,
+   "wall_min_s": 0.04452722000041831,
+   "wall_max_s": 0.047920948500177474,
+   "wall_p95_s": null,
+   "cpu_s": 0.04596249445000007,
+   "python_peak_bytes": 2055752,
+   "process_peak_bytes": 1593344,
+   "observed": {
+    "error_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "error_pct: how far the sum is from what the group really holds; reading PSS costs more",
+ "time_is_secondary": true
+}

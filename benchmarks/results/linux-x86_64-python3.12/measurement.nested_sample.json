@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.nested_sample",
+ "reference": "a random number each",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4359999997992645e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "a random number each",
+   "size": "small",
+   "samples": 10,
+   "loops": 119,
+   "wall_median_s": 0.000846707991597611,
+   "wall_min_s": 0.0008132227647044655,
+   "wall_max_s": 0.0009200359327682419,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008537429327731092,
+   "python_peak_bytes": 97840,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "small_in_large_pct": 28.6,
+    "same_next_day_pct": 20.2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the digest of the id",
+   "size": "small",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.006033271264694871,
+   "wall_min_s": 0.005865392588234767,
+   "wall_max_s": 0.006340850764686098,
+   "wall_p95_s": null,
+   "cpu_s": 0.00603795516470588,
+   "python_peak_bytes": 98268,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "small_in_large_pct": 100.0,
+    "same_next_day_pct": 100.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a random number each",
+   "size": "medium",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.0040895586250068545,
+   "wall_min_s": 0.003966840624949934,
+   "wall_max_s": 0.004167442083295707,
+   "wall_p95_s": null,
+   "cpu_s": 0.004082420112499996,
+   "python_peak_bytes": 383536,
+   "process_peak_bytes": 405504,
+   "observed": {
+    "small_in_large_pct": 27.2,
+    "same_next_day_pct": 19.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the digest of the id",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.029601017832950067,
+   "wall_min_s": 0.02859119533301661,
+   "wall_max_s": 0.0299893386666857,
+   "wall_p95_s": null,
+   "cpu_s": 0.029481621666666666,
+   "python_peak_bytes": 380892,
+   "process_peak_bytes": 102400,
+   "observed": {
+    "small_in_large_pct": 100.0,
+    "same_next_day_pct": 100.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a random number each",
+   "size": "large",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.016765402166583954,
+   "wall_min_s": 0.01626357816652065,
+   "wall_max_s": 0.01986541400007506,
+   "wall_p95_s": null,
+   "cpu_s": 0.01697159148333336,
+   "python_peak_bytes": 1514032,
+   "process_peak_bytes": 1142784,
+   "observed": {
+    "small_in_large_pct": 21.7,
+    "same_next_day_pct": 19.5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "the digest of the id",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11802599449947593,
+   "wall_min_s": 0.11625714600086212,
+   "wall_max_s": 0.12977960399985022,
+   "wall_p95_s": null,
+   "cpu_s": 0.11972842460000024,
+   "python_peak_bytes": 1511388,
+   "process_peak_bytes": 1335296,
+   "observed": {
+    "small_in_large_pct": 100.0,
+    "same_next_day_pct": 100.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a digest costs more than a random number; both are cheap next to what is sampled",
+ "time_is_secondary": true
+}

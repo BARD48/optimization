@@ -1,0 +1,206 @@
+{
+ "technique": "measurement.job_peak",
+ "reference": "process maximum",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5070000003447603e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "process maximum",
+   "size": "small",
+   "samples": 10,
+   "loops": 203,
+   "wall_median_s": 0.0004996063472869622,
+   "wall_min_s": 0.000495647290636088,
+   "wall_max_s": 0.0005069433054231564,
+   "wall_p95_s": null,
+   "cpu_s": 0.0004997365000000003,
+   "python_peak_bytes": 12824,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wrong": 195,
+    "unknown": 0,
+    "of": 200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "mark per job",
+   "size": "small",
+   "samples": 10,
+   "loops": 169,
+   "wall_median_s": 0.0006028602514798289,
+   "wall_min_s": 0.0005962997337298836,
+   "wall_max_s": 0.0006303370710102925,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006058101443786977,
+   "python_peak_bytes": 18992,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "wrong": 0,
+    "unknown": 0,
+    "of": 200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "no reset here",
+   "size": "small",
+   "samples": 10,
+   "loops": 178,
+   "wall_median_s": 0.0005774206769723953,
+   "wall_min_s": 0.0005723657134827652,
+   "wall_max_s": 0.0005893043202213653,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005781154573033703,
+   "python_peak_bytes": 12752,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wrong": 0,
+    "unknown": 195,
+    "of": 200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "process maximum",
+   "size": "medium",
+   "samples": 10,
+   "loops": 20,
+   "wall_median_s": 0.005010952950033243,
+   "wall_min_s": 0.004958457849988917,
+   "wall_max_s": 0.005160883400003513,
+   "wall_p95_s": null,
+   "cpu_s": 0.005019939075000006,
+   "python_peak_bytes": 113968,
+   "process_peak_bytes": 126976,
+   "observed": {
+    "wrong": 1989,
+    "unknown": 0,
+    "of": 2000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "mark per job",
+   "size": "medium",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.0061143897812030445,
+   "wall_min_s": 0.0060073500625321685,
+   "wall_max_s": 0.006394136187509503,
+   "wall_p95_s": null,
+   "cpu_s": 0.006143493256249993,
+   "python_peak_bytes": 177608,
+   "process_peak_bytes": 65536,
+   "observed": {
+    "wrong": 0,
+    "unknown": 0,
+    "of": 2000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "no reset here",
+   "size": "medium",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.005798305882361841,
+   "wall_min_s": 0.005738130470597432,
+   "wall_max_s": 0.005987495588295346,
+   "wall_p95_s": null,
+   "cpu_s": 0.005833716929411767,
+   "python_peak_bytes": 113896,
+   "process_peak_bytes": 0,
+   "observed": {
+    "wrong": 0,
+    "unknown": 1991,
+    "of": 2000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "process maximum",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05050562800033731,
+   "wall_min_s": 0.04922179450022668,
+   "wall_max_s": 0.05223704249965522,
+   "wall_p95_s": null,
+   "cpu_s": 0.05048367964999993,
+   "python_peak_bytes": 1168816,
+   "process_peak_bytes": 983040,
+   "observed": {
+    "wrong": 19974,
+    "unknown": 0,
+    "of": 20000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "mark per job",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06097870024996155,
+   "wall_min_s": 0.06005723050020606,
+   "wall_max_s": 0.06282124300014402,
+   "wall_p95_s": null,
+   "cpu_s": 0.06119413889999992,
+   "python_peak_bytes": 1808520,
+   "process_peak_bytes": 1540096,
+   "observed": {
+    "wrong": 0,
+    "unknown": 0,
+    "of": 20000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "no reset here",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.058149302499714395,
+   "wall_min_s": 0.057515095500093594,
+   "wall_max_s": 0.05983817899959831,
+   "wall_p95_s": null,
+   "cpu_s": 0.05832268125000004,
+   "python_peak_bytes": 1168744,
+   "process_peak_bytes": 868352,
+   "observed": {
+    "wrong": 0,
+    "unknown": 19993,
+    "of": 20000
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "wrong: jobs whose reported peak is not theirs; the process and its memory are simulated",
+ "time_is_secondary": true
+}

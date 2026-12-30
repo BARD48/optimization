@@ -1,0 +1,170 @@
+{
+ "technique": "indexing.bounded_mismatch",
+ "reference": "count all",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6980000001609596e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "count all",
+   "size": "small",
+   "samples": 10,
+   "loops": 75,
+   "wall_median_s": 0.0013250751666297827,
+   "wall_min_s": 0.0011729359332821332,
+   "wall_max_s": 0.0014585707066968705,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013171030720000002,
+   "python_peak_bytes": 1904,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "within_the_limit": 17
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop when decided",
+   "size": "small",
+   "samples": 10,
+   "loops": 368,
+   "wall_median_s": 0.0002332005027137316,
+   "wall_min_s": 0.00021864372555406274,
+   "wall_max_s": 0.00024278203260979828,
+   "wall_p95_s": null,
+   "cpu_s": 0.00023244263940217375,
+   "python_peak_bytes": 2088,
+   "process_peak_bytes": 0,
+   "observed": {
+    "within_the_limit": 17
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "count all",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.0327913011678902,
+   "wall_min_s": 0.031580710667185485,
+   "wall_max_s": 0.03413225833355682,
+   "wall_p95_s": null,
+   "cpu_s": 0.0328550412666667,
+   "python_peak_bytes": 42128,
+   "process_peak_bytes": 0,
+   "observed": {
+    "within_the_limit": 461
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop when decided",
+   "size": "medium",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005837867805490128,
+   "wall_min_s": 0.005532295277791693,
+   "wall_max_s": 0.0062645631110677235,
+   "wall_p95_s": null,
+   "cpu_s": 0.005857750466666668,
+   "python_peak_bytes": 42312,
+   "process_peak_bytes": 61440,
+   "observed": {
+    "within_the_limit": 461
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "count all",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.12656176299788058,
+   "wall_min_s": 0.11665033900499111,
+   "wall_max_s": 0.13298430499708047,
+   "wall_p95_s": null,
+   "cpu_s": 0.1261838749,
+   "python_peak_bytes": 173264,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "within_the_limit": 1778
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop when decided",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.022262857250098023,
+   "wall_min_s": 0.02075086775039381,
+   "wall_max_s": 0.02421478200085403,
+   "wall_p95_s": null,
+   "cpu_s": 0.022399344074999994,
+   "python_peak_bytes": 173448,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "within_the_limit": 1778
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "count all",
+   "size": "near_copies",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03272913483427449,
+   "wall_min_s": 0.031162005667283665,
+   "wall_max_s": 0.033716319000329044,
+   "wall_p95_s": null,
+   "cpu_s": 0.032495323033333294,
+   "python_peak_bytes": 42128,
+   "process_peak_bytes": 81920,
+   "observed": {
+    "within_the_limit": 4499
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop when decided",
+   "size": "near_copies",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.030436664250373724,
+   "wall_min_s": 0.02953230000093754,
+   "wall_max_s": 0.031239871501384187,
+   "wall_p95_s": null,
+   "cpu_s": 0.030387530875000034,
+   "python_peak_bytes": 42312,
+   "process_peak_bytes": 20480,
+   "observed": {
+    "within_the_limit": 4499
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "256 elements a pair, at most 8 mismatches; near_copies is the worst case",
+ "time_is_secondary": false
+}

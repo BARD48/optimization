@@ -1,0 +1,134 @@
+{
+ "technique": "memory.digest_not_payload",
+ "reference": "set of payloads",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.000000000279556e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "set of payloads",
+   "size": "small",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.0038411147692246368,
+   "wall_min_s": 0.0037867473461469323,
+   "wall_max_s": 0.004139479615367656,
+   "wall_p95_s": null,
+   "cpu_s": 0.003879573803846153,
+   "python_peak_bytes": 1632452,
+   "process_peak_bytes": 1409024,
+   "observed": {
+    "held_bytes": 1621760
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "set of digests",
+   "size": "small",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.006222094749972484,
+   "wall_min_s": 0.006069729500040921,
+   "wall_max_s": 0.00675568487503142,
+   "wall_p95_s": null,
+   "cpu_s": 0.006288308362499999,
+   "python_peak_bytes": 49670,
+   "process_peak_bytes": 40960,
+   "observed": {
+    "held_bytes": 37672
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "set of payloads",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.026937908250033615,
+   "wall_min_s": 0.025613843999963137,
+   "wall_max_s": 0.02753473074994872,
+   "wall_p95_s": null,
+   "cpu_s": 0.026728780525000016,
+   "python_peak_bytes": 11701984,
+   "process_peak_bytes": 11485184,
+   "observed": {
+    "held_bytes": 11674664
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "set of digests",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03499066700017768,
+   "wall_min_s": 0.03478475733330318,
+   "wall_max_s": 0.036641364000085254,
+   "wall_p95_s": null,
+   "cpu_s": 0.03533642483333336,
+   "python_peak_bytes": 195142,
+   "process_peak_bytes": 241664,
+   "observed": {
+    "held_bytes": 146231
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "set of payloads",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10840833900010693,
+   "wall_min_s": 0.10159466799996153,
+   "wall_max_s": 0.11142483599996922,
+   "wall_p95_s": null,
+   "cpu_s": 0.1078121090999999,
+   "python_peak_bytes": 43274110,
+   "process_peak_bytes": 43356160,
+   "observed": {
+    "held_bytes": 43216570
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "set of digests",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10107112699961363,
+   "wall_min_s": 0.09905774100025155,
+   "wall_max_s": 0.10294507199978398,
+   "wall_p95_s": null,
+   "cpu_s": 0.10088056590000001,
+   "python_peak_bytes": 392815,
+   "process_peak_bytes": 442368,
+   "observed": {
+    "held_bytes": 332128
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "held_bytes is what must be kept to recognise the next repeat",
+ "time_is_secondary": true
+}

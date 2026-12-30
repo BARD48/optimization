@@ -1,0 +1,170 @@
+{
+ "technique": "database.unpack_once",
+ "reference": "every term",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7180000000394102e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "every term",
+   "size": "small",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03880216499965172,
+   "wall_min_s": 0.03497048033265552,
+   "wall_max_s": 0.054645949998909295,
+   "wall_p95_s": null,
+   "cpu_s": 0.0014488727666666608,
+   "python_peak_bytes": 15670,
+   "process_peak_bytes": 12288,
+   "observed": {
+    "long_value_pages": 912
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one copy",
+   "size": "small",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013404808499866964,
+   "wall_min_s": 0.012634017714715031,
+   "wall_max_s": 0.014587942427689475,
+   "wall_p95_s": null,
+   "cpu_s": 0.0011297003714285706,
+   "python_peak_bytes": 15708,
+   "process_peak_bytes": 16384,
+   "observed": {
+    "long_value_pages": 114
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every term",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13116171849833336,
+   "wall_min_s": 0.11824011900171172,
+   "wall_max_s": 0.1497267200029455,
+   "wall_p95_s": null,
+   "cpu_s": 0.0017092314000000108,
+   "python_peak_bytes": 39586,
+   "process_peak_bytes": 319488,
+   "observed": {
+    "long_value_pages": 3016
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one copy",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.028516977250546915,
+   "wall_min_s": 0.02698781325307209,
+   "wall_max_s": 0.03968503350188257,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015419018000000229,
+   "python_peak_bytes": 39624,
+   "process_peak_bytes": 28672,
+   "observed": {
+    "long_value_pages": 377
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every term",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.33234854599868413,
+   "wall_min_s": 0.3090222090104362,
+   "wall_max_s": 0.37611142901005223,
+   "wall_p95_s": null,
+   "cpu_s": 0.0020482814999999823,
+   "python_peak_bytes": 63586,
+   "process_peak_bytes": 0,
+   "observed": {
+    "long_value_pages": 9584
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one copy",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06652666850277456,
+   "wall_min_s": 0.06127563900372479,
+   "wall_max_s": 0.07639890699647367,
+   "wall_p95_s": null,
+   "cpu_s": 0.0017923346999999755,
+   "python_peak_bytes": 63624,
+   "process_peak_bytes": 12288,
+   "observed": {
+    "long_value_pages": 1198
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "every term",
+   "size": "short values",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.010902487600105815,
+   "wall_min_s": 0.009869650402106345,
+   "wall_max_s": 0.014375743400887587,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015687966399999809,
+   "python_peak_bytes": 63558,
+   "process_peak_bytes": 0,
+   "observed": {
+    "long_value_pages": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one copy",
+   "size": "short values",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.010867028499238325,
+   "wall_min_s": 0.009898822428242835,
+   "wall_max_s": 0.014209034000357081,
+   "wall_p95_s": null,
+   "cpu_s": 0.0016390089999999992,
+   "python_peak_bytes": 63596,
+   "process_peak_bytes": 0,
+   "observed": {
+    "long_value_pages": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "8 terms from one object, for a quarter of the rows",
+ "time_is_secondary": false
+}

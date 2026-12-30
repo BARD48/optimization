@@ -1,0 +1,140 @@
+{
+ "technique": "concurrency.plateau_stop",
+ "reference": "40 rounds",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7949999993049914e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "40 rounds",
+   "size": "small",
+   "samples": 10,
+   "loops": 225,
+   "wall_median_s": 0.00044250453555933844,
+   "wall_min_s": 0.00043989579111641634,
+   "wall_max_s": 0.0004480882844493155,
+   "wall_p95_s": null,
+   "cpu_s": 0.00044314078044444444,
+   "python_peak_bytes": 5376,
+   "process_peak_bytes": 32768,
+   "observed": {
+    "rounds": 40,
+    "failures_left": 105
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop on a plateau",
+   "size": "small",
+   "samples": 10,
+   "loops": 480,
+   "wall_median_s": 0.00020581940937252816,
+   "wall_min_s": 0.00020348068125031205,
+   "wall_max_s": 0.00022835688333392075,
+   "wall_p95_s": null,
+   "cpu_s": 0.00020852986666666676,
+   "python_peak_bytes": 9424,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "rounds": 7,
+    "failures_left": 19
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "40 rounds",
+   "size": "medium",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004798284904782555,
+   "wall_min_s": 0.004722607619052204,
+   "wall_max_s": 0.005095235380958045,
+   "wall_p95_s": null,
+   "cpu_s": 0.004840073133333336,
+   "python_peak_bytes": 19804,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rounds": 40,
+    "failures_left": 1029
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop on a plateau",
+   "size": "medium",
+   "samples": 10,
+   "loops": 43,
+   "wall_median_s": 0.0023331955581577563,
+   "wall_min_s": 0.0023090419069989746,
+   "wall_max_s": 0.0023730961628072775,
+   "wall_p95_s": null,
+   "cpu_s": 0.0023362015953488353,
+   "python_peak_bytes": 52936,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rounds": 8,
+    "failures_left": 207
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "40 rounds",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04791390799982764,
+   "wall_min_s": 0.04763357800038648,
+   "wall_max_s": 0.04820102800022141,
+   "wall_p95_s": null,
+   "cpu_s": 0.04792697585000001,
+   "python_peak_bytes": 163804,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rounds": 40,
+    "failures_left": 9990
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop on a plateau",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.023090520124924296,
+   "wall_min_s": 0.022899885500009987,
+   "wall_max_s": 0.023436852249687945,
+   "wall_p95_s": null,
+   "cpu_s": 0.02316835739999996,
+   "python_peak_bytes": 510600,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rounds": 8,
+    "failures_left": 1991
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a made-up repair that gets worse; one that improves late would favour fixed rounds",
+ "time_is_secondary": false
+}

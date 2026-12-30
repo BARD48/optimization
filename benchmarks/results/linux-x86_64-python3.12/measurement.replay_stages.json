@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.replay_stages",
+ "reference": "whole pipeline",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4830000001353483e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "whole pipeline",
+   "size": "small",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009132287227327073,
+   "wall_min_s": 0.009019916181800496,
+   "wall_max_s": 0.009244954454598801,
+   "wall_p95_s": null,
+   "cpu_s": 0.009135238400000002,
+   "python_peak_bytes": 134350,
+   "process_peak_bytes": 90112,
+   "observed": {
+    "searches": 40,
+    "settings_compared": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "recorded search",
+   "size": "small",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.003917080384641079,
+   "wall_min_s": 0.003817175230743977,
+   "wall_max_s": 0.0040499320768783665,
+   "wall_p95_s": null,
+   "cpu_s": 0.0039120822076923085,
+   "python_peak_bytes": 163820,
+   "process_peak_bytes": 294912,
+   "observed": {
+    "searches": 10,
+    "settings_compared": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whole pipeline",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07677398500072741,
+   "wall_min_s": 0.07621538700004749,
+   "wall_max_s": 0.08195530800003326,
+   "wall_p95_s": null,
+   "cpu_s": 0.0772252855,
+   "python_peak_bytes": 494988,
+   "process_peak_bytes": 528384,
+   "observed": {
+    "searches": 320,
+    "settings_compared": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "recorded search",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.017883956416577956,
+   "wall_min_s": 0.017662422833382152,
+   "wall_max_s": 0.01891796583337661,
+   "wall_p95_s": null,
+   "cpu_s": 0.01803278778333334,
+   "python_peak_bytes": 646990,
+   "process_peak_bytes": 729088,
+   "observed": {
+    "searches": 40,
+    "settings_compared": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whole pipeline",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.23206810349984153,
+   "wall_min_s": 0.23039843300102802,
+   "wall_max_s": 0.2458469849989342,
+   "wall_p95_s": null,
+   "cpu_s": 0.23343467710000007,
+   "python_peak_bytes": 988321,
+   "process_peak_bytes": 888832,
+   "observed": {
+    "searches": 960,
+    "settings_compared": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "recorded search",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04127375699999902,
+   "wall_min_s": 0.040962393500194594,
+   "wall_max_s": 0.04629232100069203,
+   "wall_p95_s": null,
+   "cpu_s": 0.04182722434999997,
+   "python_peak_bytes": 1304836,
+   "process_peak_bytes": 1716224,
+   "observed": {
+    "searches": 80,
+    "settings_compared": 12
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "searches: how often the costly early stage ran for all settings together",
+ "time_is_secondary": false
+}

@@ -1,0 +1,146 @@
+{
+ "technique": "reliability.restore_rehearsal",
+ "reference": "finished and not empty",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.176000001379407e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "finished and not empty",
+   "size": "small",
+   "samples": 10,
+   "loops": 1085,
+   "wall_median_s": 0.00010736857281452204,
+   "wall_min_s": 9.779312442274644e-05,
+   "wall_max_s": 0.0001203923834077928,
+   "wall_p95_s": null,
+   "cpu_s": 0.0001084027881105991,
+   "python_peak_bytes": 3034,
+   "process_peak_bytes": 57344,
+   "observed": {
+    "damaged_backups": 5,
+    "damage_noticed": 0,
+    "good_backups_refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "restored and compared",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.01404780450002363,
+   "wall_min_s": 0.013305515250067401,
+   "wall_max_s": 0.01563126875043963,
+   "wall_p95_s": null,
+   "cpu_s": 0.0140842847625,
+   "python_peak_bytes": 281993,
+   "process_peak_bytes": 258048,
+   "observed": {
+    "damaged_backups": 5,
+    "damage_noticed": 5,
+    "good_backups_refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "finished and not empty",
+   "size": "medium",
+   "samples": 10,
+   "loops": 937,
+   "wall_median_s": 0.00010581121451139158,
+   "wall_min_s": 0.00010035378228568123,
+   "wall_max_s": 0.0001134654119512759,
+   "wall_p95_s": null,
+   "cpu_s": 0.00010580651771611501,
+   "python_peak_bytes": 3034,
+   "process_peak_bytes": 0,
+   "observed": {
+    "damaged_backups": 5,
+    "damage_noticed": 0,
+    "good_backups_refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "restored and compared",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11916182600180036,
+   "wall_min_s": 0.10950680800306145,
+   "wall_max_s": 0.13829768099822104,
+   "wall_p95_s": null,
+   "cpu_s": 0.11827809060000019,
+   "python_peak_bytes": 313463,
+   "process_peak_bytes": 139264,
+   "observed": {
+    "damaged_backups": 5,
+    "damage_noticed": 5,
+    "good_backups_refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "finished and not empty",
+   "size": "large",
+   "samples": 10,
+   "loops": 875,
+   "wall_median_s": 0.00010348824856919237,
+   "wall_min_s": 9.648638628589521e-05,
+   "wall_max_s": 0.00011483014057323869,
+   "wall_p95_s": null,
+   "cpu_s": 0.00010361454251428545,
+   "python_peak_bytes": 3034,
+   "process_peak_bytes": 45056,
+   "observed": {
+    "damaged_backups": 5,
+    "damage_noticed": 0,
+    "good_backups_refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "restored and compared",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.6827848635002738,
+   "wall_min_s": 0.6602404399964144,
+   "wall_max_s": 0.7173588730001939,
+   "wall_p95_s": null,
+   "cpu_s": 0.6792702744999998,
+   "python_peak_bytes": 473427,
+   "process_peak_bytes": 36864,
+   "observed": {
+    "damaged_backups": 5,
+    "damage_noticed": 5,
+    "good_backups_refused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "both must accept the good backup; the time is for six rehearsals",
+ "time_is_secondary": true
+}

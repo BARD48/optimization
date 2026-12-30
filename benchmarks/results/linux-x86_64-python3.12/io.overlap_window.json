@@ -1,0 +1,206 @@
+{
+ "technique": "io.overlap_window",
+ "reference": "since the last time",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5040000000965392e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "since the last time",
+   "size": "small",
+   "samples": 10,
+   "loops": 919,
+   "wall_median_s": 0.00010941545973907244,
+   "wall_min_s": 0.00010804015451566743,
+   "wall_max_s": 0.00012754812187178746,
+   "wall_p95_s": null,
+   "cpu_s": 0.000111218801632209,
+   "python_peak_bytes": 28984,
+   "process_peak_bytes": 0,
+   "observed": {
+    "missed": 41,
+    "rows_read": 384,
+    "ids_kept": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read all, keep all ids",
+   "size": "small",
+   "samples": 10,
+   "loops": 164,
+   "wall_median_s": 0.0006017543048806035,
+   "wall_min_s": 0.0005953168109754631,
+   "wall_max_s": 0.0006572364451219583,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006073895963414631,
+   "python_peak_bytes": 114256,
+   "process_peak_bytes": 0,
+   "observed": {
+    "missed": 0,
+    "rows_read": 6502,
+    "ids_kept": 400
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "overlap window",
+   "size": "small",
+   "samples": 10,
+   "loops": 65,
+   "wall_median_s": 0.001507082769225795,
+   "wall_min_s": 0.0014876593230907858,
+   "wall_max_s": 0.0015533673230842956,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015121796907692309,
+   "python_peak_bytes": 48736,
+   "process_peak_bytes": 0,
+   "observed": {
+    "missed": 0,
+    "rows_read": 2621,
+    "ids_kept": 101
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "since the last time",
+   "size": "medium",
+   "samples": 10,
+   "loops": 52,
+   "wall_median_s": 0.001985820298089563,
+   "wall_min_s": 0.0018881957115319471,
+   "wall_max_s": 0.0020890388076832797,
+   "wall_p95_s": null,
+   "cpu_s": 0.0019819556596153863,
+   "python_peak_bytes": 415480,
+   "process_peak_bytes": 331776,
+   "observed": {
+    "missed": 500,
+    "rows_read": 5565,
+    "ids_kept": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read all, keep all ids",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03274576033315195,
+   "wall_min_s": 0.029607531666745974,
+   "wall_max_s": 0.03352835799948176,
+   "wall_p95_s": null,
+   "cpu_s": 0.03233049713333337,
+   "python_peak_bytes": 1740848,
+   "process_peak_bytes": 1449984,
+   "observed": {
+    "missed": 0,
+    "rows_read": 217857,
+    "ids_kept": 6000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "overlap window",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.020862508699974566,
+   "wall_min_s": 0.020617407400277444,
+   "wall_max_s": 0.021024355400004423,
+   "wall_p95_s": null,
+   "cpu_s": 0.020863409080000003,
+   "python_peak_bytes": 522208,
+   "process_peak_bytes": 430080,
+   "observed": {
+    "missed": 0,
+    "rows_read": 36416,
+    "ids_kept": 501
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "since the last time",
+   "size": "large",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.0041839580416459885,
+   "wall_min_s": 0.004152302416666013,
+   "wall_max_s": 0.0043639574166718376,
+   "wall_p95_s": null,
+   "cpu_s": 0.004208529645833336,
+   "python_peak_bytes": 823632,
+   "process_peak_bytes": 659456,
+   "observed": {
+    "missed": 1083,
+    "rows_read": 11022,
+    "ids_kept": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read all, keep all ids",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09855586400044558,
+   "wall_min_s": 0.09621949999927892,
+   "wall_max_s": 0.11519720899923414,
+   "wall_p95_s": null,
+   "cpu_s": 0.10022722740000009,
+   "python_peak_bytes": 2961296,
+   "process_peak_bytes": 2879488,
+   "observed": {
+    "missed": 0,
+    "rows_read": 675602,
+    "ids_kept": 12000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "overlap window",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04179848875037351,
+   "wall_min_s": 0.04125820100034616,
+   "wall_max_s": 0.04602488999989873,
+   "wall_p95_s": null,
+   "cpu_s": 0.04224690739999985,
+   "python_peak_bytes": 993336,
+   "process_peak_bytes": 729088,
+   "observed": {
+    "missed": 0,
+    "rows_read": 71507,
+    "ids_kept": 601
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the first variant is fast because it does less: look at missed",
+ "time_is_secondary": true
+}

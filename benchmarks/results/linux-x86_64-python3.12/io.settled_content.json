@@ -1,0 +1,178 @@
+{
+ "technique": "io.settled_content",
+ "reference": "fixed pause",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7159999998739295e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "fixed pause",
+   "size": "small",
+   "samples": 10,
+   "loops": 348,
+   "wall_median_s": 0.0003161535316143398,
+   "wall_min_s": 0.00028441842241381995,
+   "wall_max_s": 0.0003265170373573522,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003127841772988505,
+   "python_peak_bytes": 10556,
+   "process_peak_bytes": 192512,
+   "observed": {
+    "waited_s": 160.0,
+    "readings": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "settled text",
+   "size": "small",
+   "samples": 10,
+   "loops": 40,
+   "wall_median_s": 0.0027542584624825396,
+   "wall_min_s": 0.002653565275068104,
+   "wall_max_s": 0.0030420180499277196,
+   "wall_p95_s": null,
+   "cpu_s": 0.0027743129224999997,
+   "python_peak_bytes": 11846,
+   "process_peak_bytes": 548864,
+   "observed": {
+    "waited_s": 39.2,
+    "readings": 177
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed pause",
+   "size": "medium",
+   "samples": 10,
+   "loops": 89,
+   "wall_median_s": 0.001141627398865648,
+   "wall_min_s": 0.0010912543033698332,
+   "wall_max_s": 0.0012419339774792564,
+   "wall_p95_s": null,
+   "cpu_s": 0.001149260691011238,
+   "python_peak_bytes": 11228,
+   "process_peak_bytes": 385024,
+   "observed": {
+    "waited_s": 800.0,
+    "readings": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "settled text",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.013167463125682843,
+   "wall_min_s": 0.01267492387432867,
+   "wall_max_s": 0.015004463124569156,
+   "wall_p95_s": null,
+   "cpu_s": 0.013318135924999992,
+   "python_peak_bytes": 12614,
+   "process_peak_bytes": 352256,
+   "observed": {
+    "waited_s": 197.8,
+    "readings": 891
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed pause",
+   "size": "large",
+   "samples": 10,
+   "loops": 25,
+   "wall_median_s": 0.004083433080086252,
+   "wall_min_s": 0.003856348959961906,
+   "wall_max_s": 0.004280073280096985,
+   "wall_p95_s": null,
+   "cpu_s": 0.004079668535999999,
+   "python_peak_bytes": 13596,
+   "process_peak_bytes": 299008,
+   "observed": {
+    "waited_s": 3200.0,
+    "readings": 400
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "settled text",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04975769699922239,
+   "wall_min_s": 0.04759326899875305,
+   "wall_max_s": 0.059071290499559836,
+   "wall_p95_s": null,
+   "cpu_s": 0.05023002739999995,
+   "python_peak_bytes": 14950,
+   "process_peak_bytes": 528384,
+   "observed": {
+    "waited_s": 807.2,
+    "readings": 3629
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed pause",
+   "size": "all_late",
+   "samples": 10,
+   "loops": 100,
+   "wall_median_s": 0.0011134278049939894,
+   "wall_min_s": 0.0010577493500022682,
+   "wall_max_s": 0.0011990737399901264,
+   "wall_p95_s": null,
+   "cpu_s": 0.0011204734880000018,
+   "python_peak_bytes": 11228,
+   "process_peak_bytes": 241664,
+   "observed": {
+    "waited_s": 800.0,
+    "readings": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "settled text",
+   "size": "all_late",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04486612224900455,
+   "wall_min_s": 0.043220492498221574,
+   "wall_max_s": 0.050344686500466196,
+   "wall_p95_s": null,
+   "cpu_s": 0.045505810449999816,
+   "python_peak_bytes": 12614,
+   "process_peak_bytes": 454656,
+   "observed": {
+    "waited_s": 837.0,
+    "readings": 3448
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "virtual time; in all_late every page needs nearly the whole pause, so nothing is gained",
+ "time_is_secondary": true
+}

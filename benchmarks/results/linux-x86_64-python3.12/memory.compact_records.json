@@ -1,0 +1,134 @@
+{
+ "technique": "memory.compact_records",
+ "reference": "list of dicts",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8029999999669144e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "list of dicts",
+   "size": "small",
+   "samples": 10,
+   "loops": 37,
+   "wall_median_s": 0.0026592840945955393,
+   "wall_min_s": 0.0026069161891870397,
+   "wall_max_s": 0.003090656216217384,
+   "wall_p95_s": null,
+   "cpu_s": 0.002705183478378378,
+   "python_peak_bytes": 1223122,
+   "process_peak_bytes": 630784,
+   "observed": {
+    "held_bytes": 863538
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "encoded",
+   "size": "small",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.0043445039166840616,
+   "wall_min_s": 0.004155017583343579,
+   "wall_max_s": 0.005067104208327085,
+   "wall_p95_s": null,
+   "cpu_s": 0.004401877712499999,
+   "python_peak_bytes": 191183,
+   "process_peak_bytes": 139264,
+   "observed": {
+    "held_bytes": 179789
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "list of dicts",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.028749695333317504,
+   "wall_min_s": 0.02717444100017019,
+   "wall_max_s": 0.03054869000000811,
+   "wall_p95_s": null,
+   "cpu_s": 0.028781888499999995,
+   "python_peak_bytes": 12294638,
+   "process_peak_bytes": 6688768,
+   "observed": {
+    "held_bytes": 8642780
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "encoded",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.042487482000069576,
+   "wall_min_s": 0.041640041500158986,
+   "wall_max_s": 0.04680481699961092,
+   "wall_p95_s": null,
+   "cpu_s": 0.0430640117,
+   "python_peak_bytes": 1977885,
+   "process_peak_bytes": 0,
+   "observed": {
+    "held_bytes": 1894262
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "list of dicts",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.14202640849998716,
+   "wall_min_s": 0.13881305900031293,
+   "wall_max_s": 0.15773754800011375,
+   "wall_p95_s": null,
+   "cpu_s": 0.14308697389999966,
+   "python_peak_bytes": 49200903,
+   "process_peak_bytes": 26099712,
+   "observed": {
+    "held_bytes": 34574853
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "encoded",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.16946031650013538,
+   "wall_min_s": 0.16817511099998228,
+   "wall_max_s": 0.17680896399997437,
+   "wall_p95_s": null,
+   "cpu_s": 0.17044607319999985,
+   "python_peak_bytes": 7277970,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "held_bytes": 6955353
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "held_bytes is what stays in memory; one record in ten is read once",
+ "time_is_secondary": true
+}

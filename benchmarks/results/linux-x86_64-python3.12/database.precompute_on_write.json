@@ -1,0 +1,134 @@
+{
+ "technique": "database.precompute_on_write",
+ "reference": "join per query",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6069999997370132e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "join per query",
+   "size": "small",
+   "samples": 10,
+   "loops": 43,
+   "wall_median_s": 0.002315407674401751,
+   "wall_min_s": 0.0022890775581313498,
+   "wall_max_s": 0.002441640279061556,
+   "wall_p95_s": null,
+   "cpu_s": 0.002327178393023257,
+   "python_peak_bytes": 45421,
+   "process_peak_bytes": 0,
+   "observed": {
+    "vm_steps": 136000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "links by triggers",
+   "size": "small",
+   "samples": 10,
+   "loops": 300,
+   "wall_median_s": 0.0003045126699998946,
+   "wall_min_s": 0.00030261610333885377,
+   "wall_max_s": 0.0003319359300015397,
+   "wall_p95_s": null,
+   "cpu_s": 0.000307954901,
+   "python_peak_bytes": 44859,
+   "process_peak_bytes": 49152,
+   "observed": {
+    "vm_steps": 3600
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "join per query",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.023778482625175457,
+   "wall_min_s": 0.023438506000275083,
+   "wall_max_s": 0.026664770000024873,
+   "wall_p95_s": null,
+   "cpu_s": 0.024027739950000005,
+   "python_peak_bytes": 330941,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "vm_steps": 1318600
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "links by triggers",
+   "size": "medium",
+   "samples": 10,
+   "loops": 84,
+   "wall_median_s": 0.0011028544999936414,
+   "wall_min_s": 0.0010934441904629196,
+   "wall_max_s": 0.001120093404768427,
+   "wall_p95_s": null,
+   "cpu_s": 0.0011046602952380945,
+   "python_peak_bytes": 330379,
+   "process_peak_bytes": 0,
+   "observed": {
+    "vm_steps": 16200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "join per query",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09962052900027629,
+   "wall_min_s": 0.09792323100009526,
+   "wall_max_s": 0.11158105499998783,
+   "wall_p95_s": null,
+   "cpu_s": 0.10151694569999999,
+   "python_peak_bytes": 1281981,
+   "process_peak_bytes": 172032,
+   "observed": {
+    "vm_steps": 5260600
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "links by triggers",
+   "size": "large",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.004156568958289123,
+   "wall_min_s": 0.004049094916657244,
+   "wall_max_s": 0.004501369000005677,
+   "wall_p95_s": null,
+   "cpu_s": 0.004180103208333333,
+   "python_peak_bytes": 1281451,
+   "process_peak_bytes": 1171456,
+   "observed": {
+    "vm_steps": 58200
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "ten writes, one list of all current versions, a hundred single questions",
+ "time_is_secondary": false
+}

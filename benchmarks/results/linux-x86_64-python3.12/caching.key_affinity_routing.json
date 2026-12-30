@@ -1,0 +1,140 @@
+{
+ "technique": "caching.key_affinity_routing",
+ "reference": "round robin",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.1180000011611355e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "round robin",
+   "size": "small",
+   "samples": 10,
+   "loops": 98,
+   "wall_median_s": 0.0010483480969664275,
+   "wall_min_s": 0.0009462454183857498,
+   "wall_max_s": 0.0011215029489718216,
+   "wall_p95_s": null,
+   "cpu_s": 0.001031803613265306,
+   "python_peak_bytes": 72818,
+   "process_peak_bytes": 0,
+   "observed": {
+    "hit_share": 0.356,
+    "most_open_on_one": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "by key, bounded",
+   "size": "small",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.005787944470605854,
+   "wall_min_s": 0.005395095588242197,
+   "wall_max_s": 0.006306604470677592,
+   "wall_p95_s": null,
+   "cpu_s": 0.00582510687647059,
+   "python_peak_bytes": 63978,
+   "process_peak_bytes": 0,
+   "observed": {
+    "hit_share": 0.536,
+    "most_open_on_one": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "round robin",
+   "size": "medium",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.006281743558621896,
+   "wall_min_s": 0.005660432941273458,
+   "wall_max_s": 0.006474679647105993,
+   "wall_p95_s": null,
+   "cpu_s": 0.0061836193352941245,
+   "python_peak_bytes": 240399,
+   "process_peak_bytes": 290816,
+   "observed": {
+    "hit_share": 0.5283333333333333,
+    "most_open_on_one": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "by key, bounded",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.0364083635007167,
+   "wall_min_s": 0.03383109866748176,
+   "wall_max_s": 0.03714383066593049,
+   "wall_p95_s": null,
+   "cpu_s": 0.03630444113333332,
+   "python_peak_bytes": 169709,
+   "process_peak_bytes": 241664,
+   "observed": {
+    "hit_share": 0.751,
+    "most_open_on_one": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "round robin",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03146381000018057,
+   "wall_min_s": 0.029260874332976528,
+   "wall_max_s": 0.03192910399957327,
+   "wall_p95_s": null,
+   "cpu_s": 0.03102758406666662,
+   "python_peak_bytes": 882898,
+   "process_peak_bytes": 831488,
+   "observed": {
+    "hit_share": 0.5582666666666667,
+    "most_open_on_one": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "by key, bounded",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.18280646050334326,
+   "wall_min_s": 0.17416091300401604,
+   "wall_max_s": 0.18644529399898602,
+   "wall_p95_s": null,
+   "cpu_s": 0.1820649105000003,
+   "python_peak_bytes": 525315,
+   "process_peak_bytes": 282624,
+   "observed": {
+    "hit_share": 0.7903333333333333,
+    "most_open_on_one": 3
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a miss costs a hash here; in a real service it is the work that the cache saves",
+ "time_is_secondary": true
+}

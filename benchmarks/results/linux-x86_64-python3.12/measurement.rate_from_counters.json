@@ -1,0 +1,134 @@
+{
+ "technique": "measurement.rate_from_counters",
+ "reference": "difference of the sum",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.279000001019881e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "difference of the sum",
+   "size": "small",
+   "samples": 10,
+   "loops": 235,
+   "wall_median_s": 0.0004270021659551198,
+   "wall_min_s": 0.0004121639191462817,
+   "wall_max_s": 0.00043694677021468377,
+   "wall_p95_s": null,
+   "cpu_s": 0.00042635912468085095,
+   "python_peak_bytes": 33308,
+   "process_peak_bytes": 176128,
+   "observed": {
+    "mean_error_percent": 1924.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "differences by replica",
+   "size": "small",
+   "samples": 10,
+   "loops": 31,
+   "wall_median_s": 0.003160841403241061,
+   "wall_min_s": 0.0030575055161241307,
+   "wall_max_s": 0.0033848172903573515,
+   "wall_p95_s": null,
+   "cpu_s": 0.0031689352387096787,
+   "python_peak_bytes": 35260,
+   "process_peak_bytes": 20480,
+   "observed": {
+    "mean_error_percent": 2.7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "difference of the sum",
+   "size": "medium",
+   "samples": 10,
+   "loops": 39,
+   "wall_median_s": 0.0024863380384629588,
+   "wall_min_s": 0.0023472249487475404,
+   "wall_max_s": 0.002593207897426999,
+   "wall_p95_s": null,
+   "cpu_s": 0.002476191048717948,
+   "python_peak_bytes": 196956,
+   "process_peak_bytes": 147456,
+   "observed": {
+    "mean_error_percent": 3545.6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "differences by replica",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.01551780841661336,
+   "wall_min_s": 0.015092409666673726,
+   "wall_max_s": 0.01609182349996748,
+   "wall_p95_s": null,
+   "cpu_s": 0.015553249333333323,
+   "python_peak_bytes": 198476,
+   "process_peak_bytes": 253952,
+   "observed": {
+    "mean_error_percent": 2.8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "difference of the sum",
+   "size": "large",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009105553590912183,
+   "wall_min_s": 0.008570648818270209,
+   "wall_max_s": 0.009380474727301837,
+   "wall_p95_s": null,
+   "cpu_s": 0.009061413545454545,
+   "python_peak_bytes": 651204,
+   "process_peak_bytes": 897024,
+   "observed": {
+    "mean_error_percent": 2109.2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "differences by replica",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07389924050039554,
+   "wall_min_s": 0.07032766599877505,
+   "wall_max_s": 0.0848127100016427,
+   "wall_p95_s": null,
+   "cpu_s": 0.07493348669999991,
+   "python_peak_bytes": 655612,
+   "process_peak_bytes": 921600,
+   "observed": {
+    "mean_error_percent": 2.5
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "mean_error_percent: distance from the true rate while replicas restart, join and leave",
+ "time_is_secondary": true
+}

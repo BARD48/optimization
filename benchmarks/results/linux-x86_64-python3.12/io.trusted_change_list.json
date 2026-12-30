@@ -1,0 +1,134 @@
+{
+ "technique": "io.trusted_change_list",
+ "reference": "fetch everything",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8280000002590668e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "fetch everything",
+   "size": "small",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004025150452348282,
+   "wall_min_s": 0.003870689000039073,
+   "wall_max_s": 0.004217560047566492,
+   "wall_p95_s": null,
+   "cpu_s": 0.004042818004761905,
+   "python_peak_bytes": 28108,
+   "process_peak_bytes": 0,
+   "observed": {
+    "fetches": 1600
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "trust proven dates",
+   "size": "small",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.010591683350139647,
+   "wall_min_s": 0.009995020300266333,
+   "wall_max_s": 0.012025852900114842,
+   "wall_p95_s": null,
+   "cpu_s": 0.010709632429999994,
+   "python_peak_bytes": 40010,
+   "process_peak_bytes": 69632,
+   "observed": {
+    "fetches": 1361
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fetch everything",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.042495894166980484,
+   "wall_min_s": 0.03992931099977189,
+   "wall_max_s": 0.04597930933232419,
+   "wall_p95_s": null,
+   "cpu_s": 0.04257746093333334,
+   "python_peak_bytes": 104180,
+   "process_peak_bytes": 20480,
+   "observed": {
+    "fetches": 16000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "trust proven dates",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0909707509999862,
+   "wall_min_s": 0.08403379499941366,
+   "wall_max_s": 0.10618001699913293,
+   "wall_p95_s": null,
+   "cpu_s": 0.0923944243999999,
+   "python_peak_bytes": 146452,
+   "process_peak_bytes": 40960,
+   "observed": {
+    "fetches": 9056
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fetch everything",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1286301500040281,
+   "wall_min_s": 0.1227979420000338,
+   "wall_max_s": 0.14347186899976805,
+   "wall_p95_s": null,
+   "cpu_s": 0.1300975127,
+   "python_peak_bytes": 193286,
+   "process_peak_bytes": 102400,
+   "observed": {
+    "fetches": 48000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "trust proven dates",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.29458482500194805,
+   "wall_min_s": 0.2776929539977573,
+   "wall_max_s": 0.32269435199850705,
+   "wall_p95_s": null,
+   "cpu_s": 0.295181314,
+   "python_peak_bytes": 262004,
+   "process_peak_bytes": 94208,
+   "observed": {
+    "fetches": 25646
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "fetching is a function call here; over a network each fetch is a request",
+ "time_is_secondary": true
+}

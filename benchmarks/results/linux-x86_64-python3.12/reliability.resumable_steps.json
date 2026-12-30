@@ -1,0 +1,134 @@
+{
+ "technique": "reliability.resumable_steps",
+ "reference": "from the top",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.584999999693082e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "from the top",
+   "size": "small",
+   "samples": 10,
+   "loops": 29,
+   "wall_median_s": 0.0032551745516057368,
+   "wall_min_s": 0.0030224747932716756,
+   "wall_max_s": 0.00420677410323245,
+   "wall_p95_s": null,
+   "cpu_s": 0.003397911131034483,
+   "python_peak_bytes": 4937,
+   "process_peak_bytes": 110592,
+   "observed": {
+    "steps_run": 21
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "step log",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1300833045024774,
+   "wall_min_s": 0.11881889600044815,
+   "wall_max_s": 0.14689211299992166,
+   "wall_p95_s": null,
+   "cpu_s": 0.010050466599999985,
+   "python_peak_bytes": 12850,
+   "process_peak_bytes": 1298432,
+   "observed": {
+    "steps_run": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "from the top",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02474109525064705,
+   "wall_min_s": 0.022708705750119407,
+   "wall_max_s": 0.02638998299880768,
+   "wall_p95_s": null,
+   "cpu_s": 0.02471977602500001,
+   "python_peak_bytes": 6599,
+   "process_peak_bytes": 110592,
+   "observed": {
+    "steps_run": 31
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "step log",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2056753229990136,
+   "wall_min_s": 0.16498257700004615,
+   "wall_max_s": 0.21895980599947507,
+   "wall_p95_s": null,
+   "cpu_s": 0.03136377789999987,
+   "python_peak_bytes": 15502,
+   "process_peak_bytes": 1187840,
+   "observed": {
+    "steps_run": 14
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "from the top",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.058031257749462384,
+   "wall_min_s": 0.050120211501052836,
+   "wall_max_s": 0.06182622550113592,
+   "wall_p95_s": null,
+   "cpu_s": 0.056392234200000016,
+   "python_peak_bytes": 8199,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "steps_run": 42
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "step log",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.26744253400102025,
+   "wall_min_s": 0.2051642059959704,
+   "wall_max_s": 0.28788741300377296,
+   "wall_p95_s": null,
+   "cpu_s": 0.05309604340000007,
+   "python_peak_bytes": 17874,
+   "process_peak_bytes": 1306624,
+   "observed": {
+    "steps_run": 18
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "each step of the step log also writes to the disk; short steps do not pay for that",
+ "time_is_secondary": false
+}

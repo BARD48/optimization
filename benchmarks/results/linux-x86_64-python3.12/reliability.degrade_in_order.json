@@ -1,0 +1,146 @@
+{
+ "technique": "reliability.degrade_in_order",
+ "reference": "cut the older half",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4669999988115023e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "cut the older half",
+   "size": "small",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.0043408217391159905,
+   "wall_min_s": 0.004268353130417223,
+   "wall_max_s": 0.004496135739116099,
+   "wall_p95_s": null,
+   "cpu_s": 0.004358716508695651,
+   "python_peak_bytes": 10900,
+   "process_peak_bytes": 0,
+   "observed": {
+    "refusals": 100,
+    "characters_sent": 164917,
+    "results_gone_without_a_trace": 279
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ordered steps",
+   "size": "small",
+   "samples": 10,
+   "loops": 47,
+   "wall_median_s": 0.0021314369999906393,
+   "wall_min_s": 0.0021120876808709,
+   "wall_max_s": 0.002153052595724845,
+   "wall_p95_s": null,
+   "cpu_s": 0.0021336933297872343,
+   "python_peak_bytes": 45181,
+   "process_peak_bytes": 143360,
+   "observed": {
+    "refusals": 1,
+    "characters_sent": 262243,
+    "results_gone_without_a_trace": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cut the older half",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.033021913833181316,
+   "wall_min_s": 0.03290723866666667,
+   "wall_max_s": 0.03336688166624905,
+   "wall_p95_s": null,
+   "cpu_s": 0.033061150666666664,
+   "python_peak_bytes": 63916,
+   "process_peak_bytes": 61440,
+   "observed": {
+    "refusals": 806,
+    "characters_sent": 1705787,
+    "results_gone_without_a_trace": 2215
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ordered steps",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.01838948424998913,
+   "wall_min_s": 0.018278690999977698,
+   "wall_max_s": 0.0189766594997612,
+   "wall_p95_s": null,
+   "cpu_s": 0.01846818940000001,
+   "python_peak_bytes": 48692,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "refusals": 1,
+    "characters_sent": 2651959,
+    "results_gone_without_a_trace": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cut the older half",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.20080025649986055,
+   "wall_min_s": 0.19782552200013015,
+   "wall_max_s": 0.20724300099936954,
+   "wall_p95_s": null,
+   "cpu_s": 0.2012124990000001,
+   "python_peak_bytes": 355428,
+   "process_peak_bytes": 491520,
+   "observed": {
+    "refusals": 4669,
+    "characters_sent": 10682662,
+    "results_gone_without_a_trace": 12890
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ordered steps",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1111209404989495,
+   "wall_min_s": 0.10843968500012124,
+   "wall_max_s": 0.12490173399964988,
+   "wall_p95_s": null,
+   "cpu_s": 0.11262504869999974,
+   "python_peak_bytes": 70730,
+   "process_peak_bytes": 0,
+   "observed": {
+    "refusals": 1,
+    "characters_sent": 16308737,
+    "results_gone_without_a_trace": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the essential part has to arrive with both; more characters sent means less was cut",
+ "time_is_secondary": true
+}

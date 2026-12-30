@@ -1,0 +1,152 @@
+{
+ "technique": "concurrency.gate_before_pool",
+ "reference": "wait in the pool",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.765000000375494e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "wait in the pool",
+   "size": "small",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.005938729470525525,
+   "wall_min_s": 0.0052189502354903035,
+   "wall_max_s": 0.0063037214704844005,
+   "wall_p95_s": null,
+   "cpu_s": 0.005848088264705882,
+   "python_peak_bytes": 316332,
+   "process_peak_bytes": 638976,
+   "observed": {
+    "gate_wait_s": 0.0,
+    "pool_wait_s": 79.56328979057844,
+    "total_wait_s": 79.56328979057844,
+    "simulated_s": 10.39664669694173
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "gate, then pool",
+   "size": "small",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.00604610578102438,
+   "wall_min_s": 0.005635572562823654,
+   "wall_max_s": 0.006682575749891839,
+   "wall_p95_s": null,
+   "cpu_s": 0.006149191068750002,
+   "python_peak_bytes": 321852,
+   "process_peak_bytes": 688128,
+   "observed": {
+    "gate_wait_s": 79.56328979057844,
+    "pool_wait_s": 0.0,
+    "total_wait_s": 79.56328979057844,
+    "simulated_s": 10.39664669694173
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait in the pool",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.02902304433276489,
+   "wall_min_s": 0.02600530699904387,
+   "wall_max_s": 0.030802365001970127,
+   "wall_p95_s": null,
+   "cpu_s": 0.028831195366666687,
+   "python_peak_bytes": 1527272,
+   "process_peak_bytes": 2048000,
+   "observed": {
+    "gate_wait_s": 0.0,
+    "pool_wait_s": 941.176153496637,
+    "total_wait_s": 941.176153496637,
+    "simulated_s": 50.972035475055236
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "gate, then pool",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.030119748667251162,
+   "wall_min_s": 0.02838386766476712,
+   "wall_max_s": 0.03402747633420707,
+   "wall_p95_s": null,
+   "cpu_s": 0.030431471099999996,
+   "python_peak_bytes": 1532792,
+   "process_peak_bytes": 1978368,
+   "observed": {
+    "gate_wait_s": 941.176153496637,
+    "pool_wait_s": 0.0,
+    "total_wait_s": 941.176153496637,
+    "simulated_s": 50.972035475055236
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait in the pool",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.12460963050034479,
+   "wall_min_s": 0.10991854700114345,
+   "wall_max_s": 0.15203280999412527,
+   "wall_p95_s": null,
+   "cpu_s": 0.12779027849999994,
+   "python_peak_bytes": 6051656,
+   "process_peak_bytes": 6524928,
+   "observed": {
+    "gate_wait_s": 0.0,
+    "pool_wait_s": 3407.778874658291,
+    "total_wait_s": 3407.778874658291,
+    "simulated_s": 200.5516303136776
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "gate, then pool",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.12793836249693413,
+   "wall_min_s": 0.11759936300222762,
+   "wall_max_s": 0.1337884159947862,
+   "wall_p95_s": null,
+   "cpu_s": 0.12631373910000007,
+   "python_peak_bytes": 6057176,
+   "process_peak_bytes": 6529024,
+   "observed": {
+    "gate_wait_s": 3407.778874658291,
+    "pool_wait_s": 0.0,
+    "total_wait_s": 3407.778874658291,
+    "simulated_s": 200.5516303136776
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the waits of all queries added up, in simulated time",
+ "time_is_secondary": true
+}

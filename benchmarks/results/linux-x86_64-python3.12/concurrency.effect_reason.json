@@ -1,0 +1,146 @@
+{
+ "technique": "concurrency.effect_reason",
+ "reference": "a counter here and there",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5400000030751926e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "a counter here and there",
+   "size": "small",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.008255791500005216,
+   "wall_min_s": 0.00799085741679543,
+   "wall_max_s": 0.008439320416679644,
+   "wall_p95_s": null,
+   "cpu_s": 0.008190305733333332,
+   "python_peak_bytes": 553948,
+   "process_peak_bytes": 1032192,
+   "observed": {
+    "jobs": 150,
+    "ends_counted": 166,
+    "off_by": 44
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one count at the exit",
+   "size": "small",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.007897546166683849,
+   "wall_min_s": 0.0078189383333059,
+   "wall_max_s": 0.008445413333295923,
+   "wall_p95_s": null,
+   "cpu_s": 0.007977020625000006,
+   "python_peak_bytes": 552504,
+   "process_peak_bytes": 946176,
+   "observed": {
+    "jobs": 150,
+    "ends_counted": 150,
+    "off_by": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a counter here and there",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08517136150021543,
+   "wall_min_s": 0.0839262890003738,
+   "wall_max_s": 0.086624869998559,
+   "wall_p95_s": null,
+   "cpu_s": 0.0851914574000002,
+   "python_peak_bytes": 5460848,
+   "process_peak_bytes": 6664192,
+   "observed": {
+    "jobs": 1500,
+    "ends_counted": 1586,
+    "off_by": 482
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one count at the exit",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08181726950078883,
+   "wall_min_s": 0.08103879699956451,
+   "wall_max_s": 0.08280708899837919,
+   "wall_p95_s": null,
+   "cpu_s": 0.08194085569999995,
+   "python_peak_bytes": 5454864,
+   "process_peak_bytes": 6488064,
+   "observed": {
+    "jobs": 1500,
+    "ends_counted": 1500,
+    "off_by": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a counter here and there",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.4184924220007815,
+   "wall_min_s": 0.40965490599955956,
+   "wall_max_s": 0.4351510509986838,
+   "wall_p95_s": null,
+   "cpu_s": 0.42147300050000025,
+   "python_peak_bytes": 21657776,
+   "process_peak_bytes": 24948736,
+   "observed": {
+    "jobs": 6000,
+    "ends_counted": 6338,
+    "off_by": 1932
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one count at the exit",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.395685679500275,
+   "wall_min_s": 0.3894315599991387,
+   "wall_max_s": 0.40856480799993733,
+   "wall_p95_s": null,
+   "cpu_s": 0.39761712759999995,
+   "python_peak_bytes": 21640868,
+   "process_peak_bytes": 24846336,
+   "observed": {
+    "jobs": 6000,
+    "ends_counted": 6000,
+    "off_by": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "off_by compares the counts with how the jobs really ended, added up over all reasons",
+ "time_is_secondary": true
+}

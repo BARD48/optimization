@@ -1,0 +1,140 @@
+{
+ "technique": "concurrency.group_verdict",
+ "reference": "judge all",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.527000000223211e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "judge all",
+   "size": "small",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.008312389791702419,
+   "wall_min_s": 0.00820109358346599,
+   "wall_max_s": 0.008432106249983917,
+   "wall_p95_s": null,
+   "cpu_s": 0.008319216291666669,
+   "python_peak_bytes": 21640,
+   "process_peak_bytes": 184320,
+   "observed": {
+    "judge_calls": 600,
+    "wrong_elsewhere": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "judge a sample",
+   "size": "small",
+   "samples": 10,
+   "loops": 14,
+   "wall_median_s": 0.0070830594285585646,
+   "wall_min_s": 0.006956338428608433,
+   "wall_max_s": 0.007240880642841928,
+   "wall_p95_s": null,
+   "cpu_s": 0.007080010035714283,
+   "python_peak_bytes": 24624,
+   "process_peak_bytes": 118784,
+   "observed": {
+    "judge_calls": 411,
+    "wrong_elsewhere": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "judge all",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.024558073375146705,
+   "wall_min_s": 0.024314378249982838,
+   "wall_max_s": 0.02520711474971904,
+   "wall_p95_s": null,
+   "cpu_s": 0.024628183474999954,
+   "python_peak_bytes": 45912,
+   "process_peak_bytes": 102400,
+   "observed": {
+    "judge_calls": 1800,
+    "wrong_elsewhere": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "judge a sample",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.015947911750117783,
+   "wall_min_s": 0.01576013033354684,
+   "wall_max_s": 0.01617285350008994,
+   "wall_p95_s": null,
+   "cpu_s": 0.01595962068333335,
+   "python_peak_bytes": 52456,
+   "process_peak_bytes": 167936,
+   "observed": {
+    "judge_calls": 868,
+    "wrong_elsewhere": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "judge all",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08220702499966137,
+   "wall_min_s": 0.0816411550003977,
+   "wall_max_s": 0.09159139000075811,
+   "wall_p95_s": null,
+   "cpu_s": 0.08317097180000008,
+   "python_peak_bytes": 170680,
+   "process_peak_bytes": 200704,
+   "observed": {
+    "judge_calls": 6000,
+    "wrong_elsewhere": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "judge a sample",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04572425200012731,
+   "wall_min_s": 0.045306100500056345,
+   "wall_max_s": 0.046868542000083835,
+   "wall_p95_s": null,
+   "cpu_s": 0.04587700600000004,
+   "python_peak_bytes": 170504,
+   "process_peak_bytes": 204800,
+   "observed": {
+    "judge_calls": 2352,
+    "wrong_elsewhere": 14
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "three uniform groups, where both must agree, and three others, where wrong_elsewhere counts the members whose verdict is not the judge's",
+ "time_is_secondary": false
+}

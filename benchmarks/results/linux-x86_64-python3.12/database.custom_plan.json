@@ -1,0 +1,134 @@
+{
+ "technique": "database.custom_plan",
+ "reference": "automatic",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7400000000833415e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "automatic",
+   "size": "small",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.015295804833385773,
+   "wall_min_s": 0.01520624683356194,
+   "wall_max_s": 0.016971771000195684,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010170585,
+   "python_peak_bytes": 10492,
+   "process_peak_bytes": 0,
+   "observed": {
+    "generic_plans": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "custom plan",
+   "size": "small",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.007554021115468528,
+   "wall_min_s": 0.0074730287692196164,
+   "wall_max_s": 0.007739103230750726,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015629261461538437,
+   "python_peak_bytes": 16233,
+   "process_peak_bytes": 114688,
+   "observed": {
+    "generic_plans": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "automatic",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.042946391250097804,
+   "wall_min_s": 0.0416969860007157,
+   "wall_max_s": 0.04552591149968066,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013448551999999947,
+   "python_peak_bytes": 10492,
+   "process_peak_bytes": 159744,
+   "observed": {
+    "generic_plans": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "custom plan",
+   "size": "medium",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.007300362692288988,
+   "wall_min_s": 0.007205399615346463,
+   "wall_max_s": 0.007569575846131416,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015425482153846144,
+   "python_peak_bytes": 16233,
+   "process_peak_bytes": 86016,
+   "observed": {
+    "generic_plans": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "automatic",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07243965999987267,
+   "wall_min_s": 0.07143468799949915,
+   "wall_max_s": 0.07420941600139486,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013930519999999723,
+   "python_peak_bytes": 10492,
+   "process_peak_bytes": 0,
+   "observed": {
+    "generic_plans": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "custom plan",
+   "size": "large",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.007697408653816988,
+   "wall_min_s": 0.007422087307601872,
+   "wall_max_s": 0.008180494615421944,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015599270461538468,
+   "python_peak_bytes": 16233,
+   "process_peak_bytes": 0,
+   "observed": {
+    "generic_plans": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "5 calls with the rare value, after a warm-up with the common one",
+ "time_is_secondary": false
+}

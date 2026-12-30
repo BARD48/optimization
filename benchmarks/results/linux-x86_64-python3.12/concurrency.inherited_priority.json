@@ -1,0 +1,140 @@
+{
+ "technique": "concurrency.inherited_priority",
+ "reference": "class named per call",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6160000004816766e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "class named per call",
+   "size": "small",
+   "samples": 10,
+   "loops": 27,
+   "wall_median_s": 0.0038622568333300513,
+   "wall_min_s": 0.003825002037046943,
+   "wall_max_s": 0.0039062242592788404,
+   "wall_p95_s": null,
+   "cpu_s": 0.003861955070370371,
+   "python_peak_bytes": 104263,
+   "process_peak_bytes": 0,
+   "observed": {
+    "urgent_mean_wait": 3.7872340425531914,
+    "jobs": 934
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "class inherited",
+   "size": "small",
+   "samples": 10,
+   "loops": 29,
+   "wall_median_s": 0.003710390913793476,
+   "wall_min_s": 0.003680086206917747,
+   "wall_max_s": 0.003771629758595172,
+   "wall_p95_s": null,
+   "cpu_s": 0.003714907831034482,
+   "python_peak_bytes": 119237,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "urgent_mean_wait": 2.117021276595745,
+    "jobs": 934
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "class named per call",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03871636416655141,
+   "wall_min_s": 0.038109488999907626,
+   "wall_max_s": 0.03926551233356198,
+   "wall_p95_s": null,
+   "cpu_s": 0.03869873506666661,
+   "python_peak_bytes": 1248347,
+   "process_peak_bytes": 733184,
+   "observed": {
+    "urgent_mean_wait": 3.684150513112885,
+    "jobs": 9006
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "class inherited",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03733196383321532,
+   "wall_min_s": 0.036889403000410916,
+   "wall_max_s": 0.03778539766669079,
+   "wall_p95_s": null,
+   "cpu_s": 0.037365278366666595,
+   "python_peak_bytes": 1248347,
+   "process_peak_bytes": 1060864,
+   "observed": {
+    "urgent_mean_wait": 2.171037628278221,
+    "jobs": 9006
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "class named per call",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.26596501549920504,
+   "wall_min_s": 0.26195763400028227,
+   "wall_max_s": 0.2699135870007012,
+   "wall_p95_s": null,
+   "cpu_s": 0.26587112500000015,
+   "python_peak_bytes": 5525031,
+   "process_peak_bytes": 7323648,
+   "observed": {
+    "urgent_mean_wait": 3.4764189971868276,
+    "jobs": 60362
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "class inherited",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2600489189990185,
+   "wall_min_s": 0.2581694399996195,
+   "wall_max_s": 0.26632056400012516,
+   "wall_p95_s": null,
+   "cpu_s": 0.2607356079999999,
+   "python_peak_bytes": 6603103,
+   "process_peak_bytes": 10301440,
+   "observed": {
+    "urgent_mean_wait": 2.085553533013404,
+    "jobs": 60362
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "ticks that urgent jobs and their follow-ups wait in the queue; lower is better",
+ "time_is_secondary": true
+}

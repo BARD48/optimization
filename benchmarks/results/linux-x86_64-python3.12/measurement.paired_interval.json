@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.paired_interval",
+ "reference": "ratio of means",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3929999997941422e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "ratio of means",
+   "size": "small",
+   "samples": 10,
+   "loops": 25449,
+   "wall_median_s": 4.46114397421831e-06,
+   "wall_min_s": 4.360559746954838e-06,
+   "wall_max_s": 4.853668317094918e-06,
+   "wall_p95_s": null,
+   "cpu_s": 4.4960881016935836e-06,
+   "python_peak_bytes": 904,
+   "process_peak_bytes": 102400,
+   "observed": {
+    "contains_truth": 0,
+    "of": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "paired bootstrap",
+   "size": "small",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.007534937615393853,
+   "wall_min_s": 0.007378036153918051,
+   "wall_max_s": 0.007916607692375411,
+   "wall_p95_s": null,
+   "cpu_s": 0.00753981013846154,
+   "python_peak_bytes": 42256,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "contains_truth": 4,
+    "of": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ratio of means",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4683,
+   "wall_median_s": 2.131279873994598e-05,
+   "wall_min_s": 2.0864333760515182e-05,
+   "wall_max_s": 2.283974268628234e-05,
+   "wall_p95_s": null,
+   "cpu_s": 2.1493155669442654e-05,
+   "python_peak_bytes": 3016,
+   "process_peak_bytes": 0,
+   "observed": {
+    "contains_truth": 0,
+    "of": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "paired bootstrap",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.0374676946667023,
+   "wall_min_s": 0.036770802999550746,
+   "wall_max_s": 0.04033417400023609,
+   "wall_p95_s": null,
+   "cpu_s": 0.037694236733333275,
+   "python_peak_bytes": 45224,
+   "process_peak_bytes": 0,
+   "observed": {
+    "contains_truth": 20,
+    "of": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "ratio of means",
+   "size": "large",
+   "samples": 10,
+   "loops": 912,
+   "wall_median_s": 0.00011426135306903649,
+   "wall_min_s": 0.00011231824451666048,
+   "wall_max_s": 0.00012237455153377882,
+   "wall_p95_s": null,
+   "cpu_s": 0.00011536143914473664,
+   "python_peak_bytes": 13320,
+   "process_peak_bytes": 20480,
+   "observed": {
+    "contains_truth": 0,
+    "of": 100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "paired bootstrap",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.18605036300050415,
+   "wall_min_s": 0.1820509770004719,
+   "wall_max_s": 0.21111144400128978,
+   "wall_p95_s": null,
+   "cpu_s": 0.18859883269999989,
+   "python_peak_bytes": 59992,
+   "process_peak_bytes": 0,
+   "observed": {
+    "contains_truth": 95,
+    "of": 100
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "contains_truth: statements that include the true ratio; a bare number never does",
+ "time_is_secondary": true
+}

@@ -1,0 +1,134 @@
+{
+ "technique": "database.capture_statements",
+ "reference": "pasted copies",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.777999999674762e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "pasted copies",
+   "size": "small",
+   "samples": 10,
+   "loops": 9957,
+   "wall_median_s": 9.73461941341082e-06,
+   "wall_min_s": 9.600344883044398e-06,
+   "wall_max_s": 9.9467223058895e-06,
+   "wall_p95_s": null,
+   "cpu_s": 9.763859997991362e-06,
+   "python_peak_bytes": 4088,
+   "process_peak_bytes": 0,
+   "observed": {
+    "explained_as_sent": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "captured",
+   "size": "small",
+   "samples": 10,
+   "loops": 404,
+   "wall_median_s": 0.00025064616831496276,
+   "wall_min_s": 0.00024745534901199736,
+   "wall_max_s": 0.00025205280445505303,
+   "wall_p95_s": null,
+   "cpu_s": 0.00025038890396039584,
+   "python_peak_bytes": 34662,
+   "process_peak_bytes": 16384,
+   "observed": {
+    "explained_as_sent": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pasted copies",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9390,
+   "wall_median_s": 1.0467200212960002e-05,
+   "wall_min_s": 1.0396962406822154e-05,
+   "wall_max_s": 1.0789364643256836e-05,
+   "wall_p95_s": null,
+   "cpu_s": 1.0539183610223653e-05,
+   "python_peak_bytes": 4088,
+   "process_peak_bytes": 204800,
+   "observed": {
+    "explained_as_sent": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "captured",
+   "size": "medium",
+   "samples": 10,
+   "loops": 56,
+   "wall_median_s": 0.00175959369641987,
+   "wall_min_s": 0.0017370841785902616,
+   "wall_max_s": 0.0018518332142645835,
+   "wall_p95_s": null,
+   "cpu_s": 0.00177052906607143,
+   "python_peak_bytes": 328093,
+   "process_peak_bytes": 249856,
+   "observed": {
+    "explained_as_sent": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pasted copies",
+   "size": "large",
+   "samples": 10,
+   "loops": 4887,
+   "wall_median_s": 2.0814011356618876e-05,
+   "wall_min_s": 2.0167388991257752e-05,
+   "wall_max_s": 2.1347635154563195e-05,
+   "wall_p95_s": null,
+   "cpu_s": 2.078617867812564e-05,
+   "python_peak_bytes": 4088,
+   "process_peak_bytes": 0,
+   "observed": {
+    "explained_as_sent": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "captured",
+   "size": "large",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.019406063899987204,
+   "wall_min_s": 0.018685430400000768,
+   "wall_max_s": 0.019973616599963863,
+   "wall_p95_s": null,
+   "cpu_s": 0.019419163500000048,
+   "python_peak_bytes": 3295652,
+   "process_peak_bytes": 3280896,
+   "observed": {
+    "explained_as_sent": 3
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "capturing runs the program's queries as well, a pasted copy is only planned",
+ "time_is_secondary": true
+}

@@ -1,0 +1,140 @@
+{
+ "technique": "database.bounded_lock_wait",
+ "reference": "wait for the lock",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6190000002858085e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "wait for the lock",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06747646700023324,
+   "wall_min_s": 0.06303280199972505,
+   "wall_max_s": 0.06979741599934641,
+   "wall_p95_s": null,
+   "cpu_s": 0.003099592299999987,
+   "python_peak_bytes": 20373,
+   "process_peak_bytes": 0,
+   "observed": {
+    "longest_read_ms": 55.91982399892004,
+    "reads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "short waits",
+   "size": "small",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06116335324941247,
+   "wall_min_s": 0.05948763149990555,
+   "wall_max_s": 0.07629937700039591,
+   "wall_p95_s": null,
+   "cpu_s": 0.011687289549999988,
+   "python_peak_bytes": 22646,
+   "process_peak_bytes": 0,
+   "observed": {
+    "longest_read_ms": 5.3060930003994144,
+    "reads": 44
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait for the lock",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.21911697150062537,
+   "wall_min_s": 0.2161239309989469,
+   "wall_max_s": 0.22393582000040624,
+   "wall_p95_s": null,
+   "cpu_s": 0.0034610057999999943,
+   "python_peak_bytes": 20503,
+   "process_peak_bytes": 98304,
+   "observed": {
+    "longest_read_ms": 206.4111049985513,
+    "reads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "short waits",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.22392405050050002,
+   "wall_min_s": 0.2112734830006957,
+   "wall_max_s": 0.2336987170001521,
+   "wall_p95_s": null,
+   "cpu_s": 0.036052448800000005,
+   "python_peak_bytes": 22520,
+   "process_peak_bytes": 0,
+   "observed": {
+    "longest_read_ms": 6.311097999059712,
+    "reads": 182
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait for the lock",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.6159433664997778,
+   "wall_min_s": 0.6095723389989871,
+   "wall_max_s": 0.6227208010004688,
+   "wall_p95_s": null,
+   "cpu_s": 0.0039059289999999526,
+   "python_peak_bytes": 20631,
+   "process_peak_bytes": 180224,
+   "observed": {
+    "longest_read_ms": 605.8300800013967,
+    "reads": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "short waits",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.6181114840001101,
+   "wall_min_s": 0.6110547090011096,
+   "wall_max_s": 0.6336048690009193,
+   "wall_p95_s": null,
+   "cpu_s": 0.09843196930000006,
+   "python_peak_bytes": 22744,
+   "process_peak_bytes": 0,
+   "observed": {
+    "longest_read_ms": 6.240375001652865,
+    "reads": 586
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the wall time is mostly the long query; what matters is how long other reads wait",
+ "time_is_secondary": true
+}

@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.atomic_swap",
+ "reference": "rebuild in place",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3880000002686188e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "rebuild in place",
+   "size": "small",
+   "samples": 10,
+   "loops": 71,
+   "wall_median_s": 0.001555507809877179,
+   "wall_min_s": 0.0013552654225503843,
+   "wall_max_s": 0.0017576788028031522,
+   "wall_p95_s": null,
+   "cpu_s": 0.0015234388197183097,
+   "python_peak_bytes": 21902,
+   "process_peak_bytes": 151552,
+   "observed": {
+    "files": 4,
+    "good_files_after_a_failed_rebuild": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "build and swap",
+   "size": "small",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04914001524957712,
+   "wall_min_s": 0.04212771150196204,
+   "wall_max_s": 0.05922372899658512,
+   "wall_p95_s": null,
+   "cpu_s": 0.005784512049999993,
+   "python_peak_bytes": 27212,
+   "process_peak_bytes": 327680,
+   "observed": {
+    "files": 4,
+    "good_files_after_a_failed_rebuild": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "rebuild in place",
+   "size": "medium",
+   "samples": 10,
+   "loops": 32,
+   "wall_median_s": 0.003072335328056397,
+   "wall_min_s": 0.0028551779062127025,
+   "wall_max_s": 0.0032217893437973544,
+   "wall_p95_s": null,
+   "cpu_s": 0.0029922056781250005,
+   "python_peak_bytes": 60138,
+   "process_peak_bytes": 192512,
+   "observed": {
+    "files": 15,
+    "good_files_after_a_failed_rebuild": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "build and swap",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.14640710499952547,
+   "wall_min_s": 0.13037955599429552,
+   "wall_max_s": 0.17951246300071944,
+   "wall_p95_s": null,
+   "cpu_s": 0.01321028200000005,
+   "python_peak_bytes": 81281,
+   "process_peak_bytes": 303104,
+   "observed": {
+    "files": 15,
+    "good_files_after_a_failed_rebuild": 15
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "rebuild in place",
+   "size": "large",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.008121577374974246,
+   "wall_min_s": 0.0073539214166279026,
+   "wall_max_s": 0.009144547000081124,
+   "wall_p95_s": null,
+   "cpu_s": 0.00802591340833334,
+   "python_peak_bytes": 183592,
+   "process_peak_bytes": 147456,
+   "observed": {
+    "files": 50,
+    "good_files_after_a_failed_rebuild": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "build and swap",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.5402337359992089,
+   "wall_min_s": 0.5000604500019108,
+   "wall_max_s": 0.5885311149977497,
+   "wall_p95_s": null,
+   "cpu_s": 0.038844560799999914,
+   "python_peak_bytes": 253678,
+   "process_peak_bytes": 360448,
+   "observed": {
+    "files": 50,
+    "good_files_after_a_failed_rebuild": 50
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the swap also flushes every file to the disk before it renames, and that takes time",
+ "time_is_secondary": true
+}

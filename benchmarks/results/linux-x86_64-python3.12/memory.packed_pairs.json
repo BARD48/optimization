@@ -1,0 +1,134 @@
+{
+ "technique": "memory.packed_pairs",
+ "reference": "list of tuples",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.852000000468479e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "list of tuples",
+   "size": "small",
+   "samples": 10,
+   "loops": 43,
+   "wall_median_s": 0.00211618147684846,
+   "wall_min_s": 0.0020851813255725322,
+   "wall_max_s": 0.0026301177209080736,
+   "wall_p95_s": null,
+   "cpu_s": 0.0021676595395348853,
+   "python_peak_bytes": 624176,
+   "process_peak_bytes": 471040,
+   "observed": {
+    "held_bytes": 533880
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "packed",
+   "size": "small",
+   "samples": 10,
+   "loops": 43,
+   "wall_median_s": 0.0022459913489001337,
+   "wall_min_s": 0.002069675604552897,
+   "wall_max_s": 0.0023531677908004197,
+   "wall_p95_s": null,
+   "cpu_s": 0.002229299941860464,
+   "python_peak_bytes": 266680,
+   "process_peak_bytes": 45056,
+   "observed": {
+    "held_bytes": 40192
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "list of tuples",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.01620597116622472,
+   "wall_min_s": 0.01588364200021412,
+   "wall_max_s": 0.016601312165827647,
+   "wall_p95_s": null,
+   "cpu_s": 0.016217242183333352,
+   "python_peak_bytes": 3752156,
+   "process_peak_bytes": 2850816,
+   "observed": {
+    "held_bytes": 3177636
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "packed",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.01687524408346993,
+   "wall_min_s": 0.01573351833333921,
+   "wall_max_s": 0.020330734999636963,
+   "wall_p95_s": null,
+   "cpu_s": 0.01706510905000002,
+   "python_peak_bytes": 1667724,
+   "process_peak_bytes": 544768,
+   "observed": {
+    "held_bytes": 240192
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "list of tuples",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09609517949866131,
+   "wall_min_s": 0.08995218599739019,
+   "wall_max_s": 0.13993251499778125,
+   "wall_p95_s": null,
+   "cpu_s": 0.10260403599999997,
+   "python_peak_bytes": 14981616,
+   "process_peak_bytes": 12615680,
+   "observed": {
+    "held_bytes": 12681488
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "packed",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06939176849846262,
+   "wall_min_s": 0.06659960499382578,
+   "wall_max_s": 0.07496924400038552,
+   "wall_p95_s": null,
+   "cpu_s": 0.06971950759999998,
+   "python_peak_bytes": 6725152,
+   "process_peak_bytes": 2465792,
+   "observed": {
+    "held_bytes": 960192
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "held_bytes is the postings alone; time is building plus one lookup for five pairs",
+ "time_is_secondary": true
+}

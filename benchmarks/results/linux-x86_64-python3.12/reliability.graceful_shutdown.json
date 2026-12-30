@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.graceful_shutdown",
+ "reference": "one close after the other",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.708000000100185e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one close after the other",
+   "size": "small",
+   "samples": 10,
+   "loops": 173,
+   "wall_median_s": 0.0005878270606923262,
+   "wall_min_s": 0.0005850814450872023,
+   "wall_max_s": 0.0006020214624223138,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005898541306358384,
+   "python_peak_bytes": 14972,
+   "process_peak_bytes": 135168,
+   "observed": {
+    "closed_in_time": 35,
+    "steps": 72
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "phases with a budget",
+   "size": "small",
+   "samples": 10,
+   "loops": 33,
+   "wall_median_s": 0.0029961747878780552,
+   "wall_min_s": 0.002946087212132459,
+   "wall_max_s": 0.003070057696966229,
+   "wall_p95_s": null,
+   "cpu_s": 0.003004379115151515,
+   "python_peak_bytes": 26120,
+   "process_peak_bytes": 294912,
+   "observed": {
+    "closed_in_time": 66,
+    "steps": 72
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one close after the other",
+   "size": "medium",
+   "samples": 10,
+   "loops": 28,
+   "wall_median_s": 0.0036279400000174588,
+   "wall_min_s": 0.0035084103928966215,
+   "wall_max_s": 0.0036733511785444406,
+   "wall_p95_s": null,
+   "cpu_s": 0.003615380785714287,
+   "python_peak_bytes": 20484,
+   "process_peak_bytes": 278528,
+   "observed": {
+    "closed_in_time": 257,
+    "steps": 480
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "phases with a budget",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.018986837199918227,
+   "wall_min_s": 0.018742824199944153,
+   "wall_max_s": 0.01938722080012667,
+   "wall_p95_s": null,
+   "cpu_s": 0.01902193895999999,
+   "python_peak_bytes": 32688,
+   "process_peak_bytes": 389120,
+   "observed": {
+    "closed_in_time": 440,
+    "steps": 480
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one close after the other",
+   "size": "large",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.01752137808337769,
+   "wall_min_s": 0.01730370916660225,
+   "wall_max_s": 0.017893182833480143,
+   "wall_p95_s": null,
+   "cpu_s": 0.01754441246666665,
+   "python_peak_bytes": 46276,
+   "process_peak_bytes": 311296,
+   "observed": {
+    "closed_in_time": 1282,
+    "steps": 2400
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "phases with a budget",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09396200450009928,
+   "wall_min_s": 0.09278109099977883,
+   "wall_max_s": 0.0964036750010564,
+   "wall_p95_s": null,
+   "cpu_s": 0.09401980890000017,
+   "python_peak_bytes": 63440,
+   "process_peak_bytes": 425984,
+   "observed": {
+    "closed_in_time": 2200,
+    "steps": 2400
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "virtual clock: the wall time is only the work of the bookkeeping",
+ "time_is_secondary": true
+}

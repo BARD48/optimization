@@ -1,0 +1,188 @@
+{
+ "technique": "caching.content_store",
+ "reference": "start over",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.317999998917685e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "start over",
+   "size": "small",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.011827467562454785,
+   "wall_min_s": 0.011718529250060783,
+   "wall_max_s": 0.011956544875033615,
+   "wall_p95_s": null,
+   "cpu_s": 0.01181550718750001,
+   "python_peak_bytes": 332736,
+   "process_peak_bytes": 0,
+   "observed": {
+    "computed": 10
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "plain files",
+   "size": "small",
+   "samples": 10,
+   "loops": 521,
+   "wall_median_s": 0.00018924376103656142,
+   "wall_min_s": 0.00018556087140117136,
+   "wall_max_s": 0.00019907785604546233,
+   "wall_p95_s": null,
+   "cpu_s": 0.00018762335124760076,
+   "python_peak_bytes": 31299,
+   "process_peak_bytes": 0,
+   "observed": {
+    "computed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "content store",
+   "size": "small",
+   "samples": 10,
+   "loops": 350,
+   "wall_median_s": 0.00029350511571335253,
+   "wall_min_s": 0.0002877304228578786,
+   "wall_max_s": 0.000299833062856903,
+   "wall_p95_s": null,
+   "cpu_s": 0.00029146542828571427,
+   "python_peak_bytes": 32640,
+   "process_peak_bytes": 0,
+   "observed": {
+    "computed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "start over",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06628504825016535,
+   "wall_min_s": 0.06546336550036358,
+   "wall_max_s": 0.06852810899999895,
+   "wall_p95_s": null,
+   "cpu_s": 0.06652951750000002,
+   "python_peak_bytes": 406030,
+   "process_peak_bytes": 8192,
+   "observed": {
+    "computed": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "plain files",
+   "size": "medium",
+   "samples": 10,
+   "loops": 210,
+   "wall_median_s": 0.00048081452619044287,
+   "wall_min_s": 0.00047214704285406266,
+   "wall_max_s": 0.0004912030047610946,
+   "wall_p95_s": null,
+   "cpu_s": 0.00047739747238095164,
+   "python_peak_bytes": 97537,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "computed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "content store",
+   "size": "medium",
+   "samples": 10,
+   "loops": 136,
+   "wall_median_s": 0.0007385596801474789,
+   "wall_min_s": 0.0007222211176453772,
+   "wall_max_s": 0.000771693360293819,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007394964198529422,
+   "python_peak_bytes": 99185,
+   "process_peak_bytes": 0,
+   "observed": {
+    "computed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "start over",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1909963125003742,
+   "wall_min_s": 0.18795967000005476,
+   "wall_max_s": 0.19615516000067146,
+   "wall_p95_s": null,
+   "cpu_s": 0.19133551739999993,
+   "python_peak_bytes": 538112,
+   "process_peak_bytes": 36864,
+   "observed": {
+    "computed": 40
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "plain files",
+   "size": "large",
+   "samples": 10,
+   "loops": 98,
+   "wall_median_s": 0.0010533479234700095,
+   "wall_min_s": 0.001039651744892525,
+   "wall_max_s": 0.0010826735408175278,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010502155785714294,
+   "python_peak_bytes": 225689,
+   "process_peak_bytes": 28672,
+   "observed": {
+    "computed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "content store",
+   "size": "large",
+   "samples": 10,
+   "loops": 65,
+   "wall_median_s": 0.0015811265999988021,
+   "wall_min_s": 0.00155953540000225,
+   "wall_max_s": 0.0016545080615357549,
+   "wall_p95_s": null,
+   "cpu_s": 0.001581418986153846,
+   "python_peak_bytes": 228403,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "computed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the timed part is the second run; the first one, which fills the stores, is not timed",
+ "time_is_secondary": false
+}

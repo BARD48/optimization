@@ -1,0 +1,188 @@
+{
+ "technique": "database.delta_counter",
+ "reference": "recount",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5050000001792796e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "recount",
+   "size": "small",
+   "samples": 10,
+   "loops": 51,
+   "wall_median_s": 0.0019258070882214643,
+   "wall_min_s": 0.001898756294145178,
+   "wall_max_s": 0.00195930858824474,
+   "wall_p95_s": null,
+   "cpu_s": 0.0019267068705882348,
+   "python_peak_bytes": 23829,
+   "process_peak_bytes": 73728,
+   "observed": {
+    "vm_steps": 130300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one row per key",
+   "size": "small",
+   "samples": 10,
+   "loops": 170,
+   "wall_median_s": 0.0005909802617679815,
+   "wall_min_s": 0.0005872331588226884,
+   "wall_max_s": 0.0006075996117621852,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005924982429411764,
+   "python_peak_bytes": 23810,
+   "process_peak_bytes": 0,
+   "observed": {
+    "vm_steps": 8400
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "total and deltas",
+   "size": "small",
+   "samples": 10,
+   "loops": 142,
+   "wall_median_s": 0.0007101093133827254,
+   "wall_min_s": 0.000703617690139164,
+   "wall_max_s": 0.0007239650281584365,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007112663415492955,
+   "python_peak_bytes": 24422,
+   "process_peak_bytes": 0,
+   "observed": {
+    "vm_steps": 12800
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "recount",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.01238887900001373,
+   "wall_min_s": 0.01223233100017751,
+   "wall_max_s": 0.012671715624946955,
+   "wall_p95_s": null,
+   "cpu_s": 0.012394181837500007,
+   "python_peak_bytes": 24053,
+   "process_peak_bytes": 376832,
+   "observed": {
+    "vm_steps": 1210300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one row per key",
+   "size": "medium",
+   "samples": 10,
+   "loops": 168,
+   "wall_median_s": 0.0005849340119051963,
+   "wall_min_s": 0.0005829527380921631,
+   "wall_max_s": 0.0005959504761839136,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005863734053571423,
+   "python_peak_bytes": 24034,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "vm_steps": 8400
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "total and deltas",
+   "size": "medium",
+   "samples": 10,
+   "loops": 141,
+   "wall_median_s": 0.0007182444716289356,
+   "wall_min_s": 0.0007080395673823763,
+   "wall_max_s": 0.000857942695028156,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007363886539007098,
+   "python_peak_bytes": 24550,
+   "process_peak_bytes": 86016,
+   "observed": {
+    "vm_steps": 12800
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "recount",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.0465290370002549,
+   "wall_min_s": 0.04608446000020194,
+   "wall_max_s": 0.04818042700026126,
+   "wall_p95_s": null,
+   "cpu_s": 0.046825018250000204,
+   "python_peak_bytes": 22965,
+   "process_peak_bytes": 0,
+   "observed": {
+    "vm_steps": 4810300
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one row per key",
+   "size": "large",
+   "samples": 10,
+   "loops": 169,
+   "wall_median_s": 0.0005924678047363454,
+   "wall_min_s": 0.0005812142130196544,
+   "wall_max_s": 0.0006126261479367665,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005938964627218929,
+   "python_peak_bytes": 23026,
+   "process_peak_bytes": 98304,
+   "observed": {
+    "vm_steps": 8400
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "total and deltas",
+   "size": "large",
+   "samples": 10,
+   "loops": 141,
+   "wall_median_s": 0.000706629641843018,
+   "wall_min_s": 0.0007023678226945493,
+   "wall_max_s": 0.0007414706312071454,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007129144312056758,
+   "python_peak_bytes": 23312,
+   "process_peak_bytes": 0,
+   "observed": {
+    "vm_steps": 12800
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "one writer: the waiting on a shared row, which deltas avoid, does not show here",
+ "time_is_secondary": false
+}

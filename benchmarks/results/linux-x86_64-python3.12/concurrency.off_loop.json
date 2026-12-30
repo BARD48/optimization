@@ -1,0 +1,188 @@
+{
+ "technique": "concurrency.off_loop",
+ "reference": "on the loop",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4230000004999965e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "on the loop",
+   "size": "small",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004492178690487067,
+   "wall_min_s": 0.004408964904758336,
+   "wall_max_s": 0.004554040666681388,
+   "wall_p95_s": null,
+   "cpu_s": 0.004487548761904772,
+   "python_peak_bytes": 11888,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "longest_gap_ms": 4.67
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all in threads",
+   "size": "small",
+   "samples": 10,
+   "loops": 22,
+   "wall_median_s": 0.004584954295461846,
+   "wall_min_s": 0.004338217727226121,
+   "wall_max_s": 0.0047628879090718165,
+   "wall_p95_s": null,
+   "cpu_s": 0.00743712886363637,
+   "python_peak_bytes": 32856,
+   "process_peak_bytes": 442368,
+   "observed": {
+    "longest_gap_ms": 0.964
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "threads + processes",
+   "size": "small",
+   "samples": 10,
+   "loops": 31,
+   "wall_median_s": 0.0033875047419344136,
+   "wall_min_s": 0.0033007842903316487,
+   "wall_max_s": 0.003892192290286109,
+   "wall_p95_s": null,
+   "cpu_s": 0.006695509835483872,
+   "python_peak_bytes": 42813,
+   "process_peak_bytes": 12288,
+   "observed": {
+    "longest_gap_ms": 0.593
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "on the loop",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04079603575019064,
+   "wall_min_s": 0.040464824000082444,
+   "wall_max_s": 0.04274569649987825,
+   "wall_p95_s": null,
+   "cpu_s": 0.04105660499999977,
+   "python_peak_bytes": 16009,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "longest_gap_ms": 40.202
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all in threads",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03281298933355477,
+   "wall_min_s": 0.0322214203333715,
+   "wall_max_s": 0.03429673700035588,
+   "wall_p95_s": null,
+   "cpu_s": 0.05495584100000004,
+   "python_peak_bytes": 40719,
+   "process_peak_bytes": 524288,
+   "observed": {
+    "longest_gap_ms": 5.207
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "threads + processes",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013072866000064616,
+   "wall_min_s": 0.012757897428465574,
+   "wall_max_s": 0.013755560999925365,
+   "wall_p95_s": null,
+   "cpu_s": 0.03510463667142857,
+   "python_peak_bytes": 51016,
+   "process_peak_bytes": 20480,
+   "observed": {
+    "longest_gap_ms": 1.477
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "on the loop",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13247850850075338,
+   "wall_min_s": 0.13179402700006904,
+   "wall_max_s": 0.13391065300129412,
+   "wall_p95_s": null,
+   "cpu_s": 0.1326566270999999,
+   "python_peak_bytes": 16009,
+   "process_peak_bytes": 147456,
+   "observed": {
+    "longest_gap_ms": 130.674
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all in threads",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11037598899929435,
+   "wall_min_s": 0.10848208599963982,
+   "wall_max_s": 0.11312864300089132,
+   "wall_p95_s": null,
+   "cpu_s": 0.16530848850000038,
+   "python_peak_bytes": 40303,
+   "process_peak_bytes": 430080,
+   "observed": {
+    "longest_gap_ms": 40.098
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "threads + processes",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04419731150028383,
+   "wall_min_s": 0.04288963850012806,
+   "wall_max_s": 0.04691982900021685,
+   "wall_p95_s": null,
+   "cpu_s": 0.09840973635000001,
+   "python_peak_bytes": 52031,
+   "process_peak_bytes": 180224,
+   "observed": {
+    "longest_gap_ms": 1.468
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "longest_gap_ms is how long the event loop could run nothing else, in one run",
+ "time_is_secondary": true
+}

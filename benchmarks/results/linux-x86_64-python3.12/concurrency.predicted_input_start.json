@@ -1,0 +1,140 @@
+{
+ "technique": "concurrency.predicted_input_start",
+ "reference": "wait, then start",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5449999999361808e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "wait, then start",
+   "size": "small",
+   "samples": 10,
+   "loops": 103,
+   "wall_median_s": 0.001016711917472297,
+   "wall_min_s": 0.000989768252411611,
+   "wall_max_s": 0.0011049231359243758,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010345412728155338,
+   "python_peak_bytes": 17789,
+   "process_peak_bytes": 323584,
+   "observed": {
+    "mean_wait_s": 1.0000000000000022,
+    "runs": 50
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "start on the guess",
+   "size": "small",
+   "samples": 10,
+   "loops": 50,
+   "wall_median_s": 0.0020927523699901937,
+   "wall_min_s": 0.0020541718400272657,
+   "wall_max_s": 0.002235383120023471,
+   "wall_p95_s": null,
+   "cpu_s": 0.0021234309100000006,
+   "python_peak_bytes": 22811,
+   "process_peak_bytes": 446464,
+   "observed": {
+    "mean_wait_s": 0.43600000000003775,
+    "runs": 53
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait, then start",
+   "size": "medium",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.00906455472737765,
+   "wall_min_s": 0.008989203545338982,
+   "wall_max_s": 0.00958231881817152,
+   "wall_p95_s": null,
+   "cpu_s": 0.009147007109090903,
+   "python_peak_bytes": 83359,
+   "process_peak_bytes": 450560,
+   "observed": {
+    "mean_wait_s": 1.0000000000000002,
+    "runs": 500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "start on the guess",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.020849814800021703,
+   "wall_min_s": 0.02060547940018296,
+   "wall_max_s": 0.021029184000144596,
+   "wall_p95_s": null,
+   "cpu_s": 0.020839349479999977,
+   "python_peak_bytes": 90553,
+   "process_peak_bytes": 495616,
+   "observed": {
+    "mean_wait_s": 0.4720000000000757,
+    "runs": 560
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait, then start",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.054806177749924245,
+   "wall_min_s": 0.053751340999951935,
+   "wall_max_s": 0.061353827500170155,
+   "wall_p95_s": null,
+   "cpu_s": 0.05522780530000011,
+   "python_peak_bytes": 449507,
+   "process_peak_bytes": 671744,
+   "observed": {
+    "mean_wait_s": 1.0,
+    "runs": 3000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "start on the guess",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1222128525005246,
+   "wall_min_s": 0.12048374900041381,
+   "wall_max_s": 0.12858555700040597,
+   "wall_p95_s": null,
+   "cpu_s": 0.12274214420000015,
+   "python_peak_bytes": 455572,
+   "process_peak_bytes": 790528,
+   "observed": {
+    "mean_wait_s": 0.4710000000000661,
+    "runs": 3355
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "virtual seconds waited after the input is confirmed, and runs of the work paid for",
+ "time_is_secondary": true
+}

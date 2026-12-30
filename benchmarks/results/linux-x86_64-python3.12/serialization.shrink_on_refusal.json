@@ -1,0 +1,152 @@
+{
+ "technique": "serialization.shrink_on_refusal",
+ "reference": "send once",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.534000000053993e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "send once",
+   "size": "small",
+   "samples": 10,
+   "loops": 743,
+   "wall_median_s": 0.00013200451413219327,
+   "wall_min_s": 0.00013147581157339254,
+   "wall_max_s": 0.00013434410228865273,
+   "wall_p95_s": null,
+   "cpu_s": 0.0001324332921938089,
+   "python_peak_bytes": 32959,
+   "process_peak_bytes": 200704,
+   "observed": {
+    "requests": 12,
+    "answered": 7,
+    "sent": 12,
+    "cut": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "shrink on refusal",
+   "size": "small",
+   "samples": 10,
+   "loops": 413,
+   "wall_median_s": 0.0002484244975806048,
+   "wall_min_s": 0.00024476873850003567,
+   "wall_max_s": 0.00025551026150419744,
+   "wall_p95_s": null,
+   "cpu_s": 0.0002486507944309929,
+   "python_peak_bytes": 36623,
+   "process_peak_bytes": 139264,
+   "observed": {
+    "requests": 12,
+    "answered": 12,
+    "sent": 13,
+    "cut": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "send once",
+   "size": "medium",
+   "samples": 10,
+   "loops": 79,
+   "wall_median_s": 0.0012816000063381417,
+   "wall_min_s": 0.0012671658734021388,
+   "wall_max_s": 0.001393272620255549,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012942168367088614,
+   "python_peak_bytes": 44846,
+   "process_peak_bytes": 167936,
+   "observed": {
+    "requests": 100,
+    "answered": 51,
+    "sent": 100,
+    "cut": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "shrink on refusal",
+   "size": "medium",
+   "samples": 10,
+   "loops": 40,
+   "wall_median_s": 0.0023921302374901644,
+   "wall_min_s": 0.002350942275006673,
+   "wall_max_s": 0.0024594980999609107,
+   "wall_p95_s": null,
+   "cpu_s": 0.0023944863500000003,
+   "python_peak_bytes": 53855,
+   "process_peak_bytes": 147456,
+   "observed": {
+    "requests": 100,
+    "answered": 100,
+    "sent": 104,
+    "cut": 59
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "send once",
+   "size": "large",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.006700134933331962,
+   "wall_min_s": 0.006544561533276768,
+   "wall_max_s": 0.008205159333253201,
+   "wall_p95_s": null,
+   "cpu_s": 0.006887562706666639,
+   "python_peak_bytes": 73322,
+   "process_peak_bytes": 20480,
+   "observed": {
+    "requests": 500,
+    "answered": 288,
+    "sent": 500,
+    "cut": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "shrink on refusal",
+   "size": "large",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012217989062492052,
+   "wall_min_s": 0.012061646125175685,
+   "wall_max_s": 0.012523770124971634,
+   "wall_p95_s": null,
+   "cpu_s": 0.01223850282500002,
+   "python_peak_bytes": 99461,
+   "process_peak_bytes": 176128,
+   "observed": {
+    "requests": 500,
+    "answered": 500,
+    "sent": 519,
+    "cut": 281
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a refused request is lost in the first variant; the second pays with cuts and repeats",
+ "time_is_secondary": true
+}

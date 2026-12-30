@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.leased_jobs",
+ "reference": "queue in memory",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.476999999638906e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "queue in memory",
+   "size": "small",
+   "samples": 10,
+   "loops": 8670,
+   "wall_median_s": 1.2526758881187767e-05,
+   "wall_min_s": 1.1609082237517648e-05,
+   "wall_max_s": 1.274120784302539e-05,
+   "wall_p95_s": null,
+   "cpu_s": 1.224727495963091e-05,
+   "python_peak_bytes": 6528,
+   "process_peak_bytes": 8192,
+   "observed": {
+    "finished": 3,
+    "jobs": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "leased rows",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1997162314992238,
+   "wall_min_s": 0.1864261129994702,
+   "wall_max_s": 0.20680351000009978,
+   "wall_p95_s": null,
+   "cpu_s": 0.01514197220000001,
+   "python_peak_bytes": 16910,
+   "process_peak_bytes": 1236992,
+   "observed": {
+    "finished": 8,
+    "jobs": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "queue in memory",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5542,
+   "wall_median_s": 1.866840526898458e-05,
+   "wall_min_s": 1.758506874769822e-05,
+   "wall_max_s": 1.9646309274718684e-05,
+   "wall_p95_s": null,
+   "cpu_s": 1.859001766510287e-05,
+   "python_peak_bytes": 7376,
+   "process_peak_bytes": 12288,
+   "observed": {
+    "finished": 10,
+    "jobs": 25
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "leased rows",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.4817435770000884,
+   "wall_min_s": 0.4209236080005212,
+   "wall_max_s": 0.5109393239999918,
+   "wall_p95_s": null,
+   "cpu_s": 0.03287891199999993,
+   "python_peak_bytes": 29914,
+   "process_peak_bytes": 1331200,
+   "observed": {
+    "finished": 25,
+    "jobs": 25
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "queue in memory",
+   "size": "large",
+   "samples": 10,
+   "loops": 2680,
+   "wall_median_s": 3.892261231341302e-05,
+   "wall_min_s": 3.715929850732752e-05,
+   "wall_max_s": 4.013360708900584e-05,
+   "wall_p95_s": null,
+   "cpu_s": 3.85125747761194e-05,
+   "python_peak_bytes": 11616,
+   "process_peak_bytes": 0,
+   "observed": {
+    "finished": 34,
+    "jobs": 80
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "leased rows",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.4627793059999021,
+   "wall_min_s": 1.3433011719989736,
+   "wall_max_s": 1.6028792100005376,
+   "wall_p95_s": null,
+   "cpu_s": 0.09634810719999987,
+   "python_peak_bytes": 32070,
+   "process_peak_bytes": 1511424,
+   "observed": {
+    "finished": 80,
+    "jobs": 80
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "every step of a leased job is a transaction on the disk; that is what it costs",
+ "time_is_secondary": true
+}

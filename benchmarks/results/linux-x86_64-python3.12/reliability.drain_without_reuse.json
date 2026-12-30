@@ -1,0 +1,146 @@
+{
+ "technique": "reliability.drain_without_reuse",
+ "reference": "stop and retry",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.992000008499417e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "stop and retry",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.12614242400104558,
+   "wall_min_s": 0.11941280499922868,
+   "wall_max_s": 0.1330034450002131,
+   "wall_p95_s": null,
+   "cpu_s": 0.13397550279999998,
+   "python_peak_bytes": 305881,
+   "process_peak_bytes": 1474560,
+   "observed": {
+    "orders": 200,
+    "ran_twice": 3,
+    "unanswered": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "drain",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.27754658499998186,
+   "wall_min_s": 0.23882217699974717,
+   "wall_max_s": 0.30822589400122524,
+   "wall_p95_s": null,
+   "cpu_s": 0.23047382479999987,
+   "python_peak_bytes": 422377,
+   "process_peak_bytes": 1642496,
+   "observed": {
+    "orders": 200,
+    "ran_twice": 0,
+    "unanswered": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop and retry",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.4065977999998722,
+   "wall_min_s": 0.369759941000666,
+   "wall_max_s": 0.43785196499993617,
+   "wall_p95_s": null,
+   "cpu_s": 0.48093179620000015,
+   "python_peak_bytes": 441707,
+   "process_peak_bytes": 1638400,
+   "observed": {
+    "orders": 800,
+    "ran_twice": 4,
+    "unanswered": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "drain",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.6903213130008226,
+   "wall_min_s": 0.6719670689999475,
+   "wall_max_s": 0.725934017000327,
+   "wall_p95_s": null,
+   "cpu_s": 0.8327136493000001,
+   "python_peak_bytes": 505209,
+   "process_peak_bytes": 1748992,
+   "observed": {
+    "orders": 800,
+    "ran_twice": 0,
+    "unanswered": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stop and retry",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.9337535289996595,
+   "wall_min_s": 0.9305161090014735,
+   "wall_max_s": 1.1862565819992597,
+   "wall_p95_s": null,
+   "cpu_s": 1.2163918600999988,
+   "python_peak_bytes": 672714,
+   "process_peak_bytes": 1961984,
+   "observed": {
+    "orders": 2000,
+    "ran_twice": 4,
+    "unanswered": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "drain",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.5483553180001763,
+   "wall_min_s": 1.535977051998998,
+   "wall_max_s": 1.5517212609993294,
+   "wall_p95_s": null,
+   "cpu_s": 2.05078997,
+   "python_peak_bytes": 704947,
+   "process_peak_bytes": 2179072,
+   "observed": {
+    "orders": 2000,
+    "ran_twice": 0,
+    "unanswered": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the drain waits on purpose, also when the second server is stopped at the end",
+ "time_is_secondary": true
+}

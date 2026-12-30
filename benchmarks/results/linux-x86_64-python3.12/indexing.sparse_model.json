@@ -1,0 +1,242 @@
+{
+ "technique": "indexing.sparse_model",
+ "reference": "dict from JSON, load and score",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4099999994243717e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "dict from JSON, load and score",
+   "size": "small",
+   "samples": 10,
+   "loops": 40,
+   "wall_median_s": 0.0025538776375015008,
+   "wall_min_s": 0.0025210289749793445,
+   "wall_max_s": 0.0026089466749908753,
+   "wall_p95_s": null,
+   "cpu_s": 0.002559213462499999,
+   "python_peak_bytes": 853929,
+   "process_peak_bytes": 618496,
+   "observed": {
+    "file_bytes": 204461
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "typed arrays, load and score",
+   "size": "small",
+   "samples": 10,
+   "loops": 317,
+   "wall_median_s": 0.00031914182334283293,
+   "wall_min_s": 0.00031594714195944394,
+   "wall_max_s": 0.00035512488328049156,
+   "wall_p95_s": null,
+   "cpu_s": 0.00032359590283911665,
+   "python_peak_bytes": 87277,
+   "process_peak_bytes": 0,
+   "observed": {
+    "file_bytes": 80028
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "dict, score only",
+   "size": "small",
+   "samples": 10,
+   "loops": 3364,
+   "wall_median_s": 2.931123692030359e-05,
+   "wall_min_s": 2.9022383472093917e-05,
+   "wall_max_s": 3.0363982461319547e-05,
+   "wall_p95_s": null,
+   "cpu_s": 2.9521912871581445e-05,
+   "python_peak_bytes": 960,
+   "process_peak_bytes": 65536,
+   "observed": {
+    "file_bytes": 204461
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "typed arrays, score only",
+   "size": "small",
+   "samples": 10,
+   "loops": 344,
+   "wall_median_s": 0.00029302788517418586,
+   "wall_min_s": 0.0002911329302309622,
+   "wall_max_s": 0.00029860020057915175,
+   "wall_p95_s": null,
+   "cpu_s": 0.00029384654418604633,
+   "python_peak_bytes": 1861,
+   "process_peak_bytes": 0,
+   "observed": {
+    "file_bytes": 80028
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "dict from JSON, load and score",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.029180771666688088,
+   "wall_min_s": 0.02897136300028554,
+   "wall_max_s": 0.030448105999918578,
+   "wall_p95_s": null,
+   "cpu_s": 0.029452685066666658,
+   "python_peak_bytes": 11122349,
+   "process_peak_bytes": 8699904,
+   "observed": {
+    "file_bytes": 2091809
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "typed arrays, load and score",
+   "size": "medium",
+   "samples": 10,
+   "loops": 188,
+   "wall_median_s": 0.000523321917548759,
+   "wall_min_s": 0.0005082886329759315,
+   "wall_max_s": 0.0005581519787212644,
+   "wall_p95_s": null,
+   "cpu_s": 0.000526019852659574,
+   "python_peak_bytes": 752222,
+   "process_peak_bytes": 0,
+   "observed": {
+    "file_bytes": 705852
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "dict, score only",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3360,
+   "wall_median_s": 2.9944334077180474e-05,
+   "wall_min_s": 2.9662348214558386e-05,
+   "wall_max_s": 3.147639583370879e-05,
+   "wall_p95_s": null,
+   "cpu_s": 3.012559258928571e-05,
+   "python_peak_bytes": 960,
+   "process_peak_bytes": 0,
+   "observed": {
+    "file_bytes": 2091809
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "typed arrays, score only",
+   "size": "medium",
+   "samples": 10,
+   "loops": 300,
+   "wall_median_s": 0.00032317056500081286,
+   "wall_min_s": 0.00032179755999701834,
+   "wall_max_s": 0.0003250427333356735,
+   "wall_p95_s": null,
+   "cpu_s": 0.00032337250066666545,
+   "python_peak_bytes": 1862,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "file_bytes": 705852
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "dict from JSON, load and score",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.07357755399971211,
+   "wall_min_s": 0.07170531500014476,
+   "wall_max_s": 0.08544746199913789,
+   "wall_p95_s": null,
+   "cpu_s": 0.07537169230000025,
+   "python_peak_bytes": 23283389,
+   "process_peak_bytes": 18546688,
+   "observed": {
+    "file_bytes": 5056904
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "typed arrays, load and score",
+   "size": "large",
+   "samples": 10,
+   "loops": 119,
+   "wall_median_s": 0.0008202014831862043,
+   "wall_min_s": 0.0008075335462147932,
+   "wall_max_s": 0.0008375808571420313,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008202659117647042,
+   "python_peak_bytes": 1895591,
+   "process_peak_bytes": 0,
+   "observed": {
+    "file_bytes": 1781980
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "dict, score only",
+   "size": "large",
+   "samples": 10,
+   "loops": 3190,
+   "wall_median_s": 3.140110517239825e-05,
+   "wall_min_s": 3.103589247659905e-05,
+   "wall_max_s": 3.1979883072190174e-05,
+   "wall_p95_s": null,
+   "cpu_s": 3.150143536050159e-05,
+   "python_peak_bytes": 960,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "file_bytes": 5056904
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "typed arrays, score only",
+   "size": "large",
+   "samples": 10,
+   "loops": 299,
+   "wall_median_s": 0.0003323227458173905,
+   "wall_min_s": 0.0003292802775892496,
+   "wall_max_s": 0.00033697681271061875,
+   "wall_p95_s": null,
+   "cpu_s": 0.00033244028193979885,
+   "python_peak_bytes": 1855,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "file_bytes": 1781980
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "compare the two loading variants, and the two that only score; ten texts a run",
+ "time_is_secondary": false
+}

@@ -1,0 +1,188 @@
+{
+ "technique": "concurrency.fan_out_limit",
+ "reference": "gather",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.304999999618417e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "gather",
+   "size": "small",
+   "samples": 10,
+   "loops": 27,
+   "wall_median_s": 0.003593567722216701,
+   "wall_min_s": 0.0035262896666676236,
+   "wall_max_s": 0.003825181296296823,
+   "wall_p95_s": null,
+   "cpu_s": 0.0036115205333333354,
+   "python_peak_bytes": 1171148,
+   "process_peak_bytes": 1466368,
+   "observed": {
+    "most_open": 500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "gather + semaphore",
+   "size": "small",
+   "samples": 10,
+   "loops": 19,
+   "wall_median_s": 0.005104926868434154,
+   "wall_min_s": 0.005023499157878656,
+   "wall_max_s": 0.005457648947412963,
+   "wall_p95_s": null,
+   "cpu_s": 0.005157053084210526,
+   "python_peak_bytes": 1229492,
+   "process_peak_bytes": 1347584,
+   "observed": {
+    "most_open": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "gather_limited",
+   "size": "small",
+   "samples": 10,
+   "loops": 47,
+   "wall_median_s": 0.0021095451808658718,
+   "wall_min_s": 0.0020803405957539847,
+   "wall_max_s": 0.002150184638284895,
+   "wall_p95_s": null,
+   "cpu_s": 0.002113090506382981,
+   "python_peak_bytes": 81902,
+   "process_peak_bytes": 360448,
+   "observed": {
+    "most_open": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "gather",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03752143616657122,
+   "wall_min_s": 0.03703576333343032,
+   "wall_max_s": 0.04624134000005142,
+   "wall_p95_s": null,
+   "cpu_s": 0.03829569059999995,
+   "python_peak_bytes": 11636800,
+   "process_peak_bytes": 12558336,
+   "observed": {
+    "most_open": 5000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "gather + semaphore",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05440181574977032,
+   "wall_min_s": 0.05369131200041011,
+   "wall_max_s": 0.058804288499231916,
+   "wall_p95_s": null,
+   "cpu_s": 0.055011999550000065,
+   "python_peak_bytes": 12239368,
+   "process_peak_bytes": 13402112,
+   "observed": {
+    "most_open": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "gather_limited",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.019691324299856205,
+   "wall_min_s": 0.01943428619997576,
+   "wall_max_s": 0.021031951400073013,
+   "wall_p95_s": null,
+   "cpu_s": 0.019903432939999986,
+   "python_peak_bytes": 263566,
+   "process_peak_bytes": 544768,
+   "observed": {
+    "most_open": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "gather",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1009532885009321,
+   "wall_min_s": 0.09955593599988788,
+   "wall_max_s": 0.10527022399946873,
+   "wall_p95_s": null,
+   "cpu_s": 0.10144456410000018,
+   "python_peak_bytes": 27922840,
+   "process_peak_bytes": 29487104,
+   "observed": {
+    "most_open": 12000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "gather + semaphore",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13659625600030267,
+   "wall_min_s": 0.13380681099988578,
+   "wall_max_s": 0.13994931299930613,
+   "wall_p95_s": null,
+   "cpu_s": 0.13661305959999978,
+   "python_peak_bytes": 29365540,
+   "process_peak_bytes": 30748672,
+   "observed": {
+    "most_open": 20
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "gather_limited",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.046574285999668064,
+   "wall_min_s": 0.04594492350042856,
+   "wall_max_s": 0.04728244800026005,
+   "wall_p95_s": null,
+   "cpu_s": 0.04657170839999995,
+   "python_peak_bytes": 553582,
+   "process_peak_bytes": 765952,
+   "observed": {
+    "most_open": 20
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "most_open is how many calls the service saw at once; compare Python's peak memory too",
+ "time_is_secondary": false
+}

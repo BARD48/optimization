@@ -1,0 +1,186 @@
+{
+ "technique": "concurrency.learned_judge",
+ "reference": "always expensive",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.4990000007107938e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "always expensive",
+   "size": "small",
+   "samples": 10,
+   "loops": 152,
+   "wall_median_s": 0.00065054989475979,
+   "wall_min_s": 0.0006227225130714942,
+   "wall_max_s": 0.0007576363881717521,
+   "wall_p95_s": null,
+   "cpu_s": 0.0006673750434210521,
+   "python_peak_bytes": 15644,
+   "process_peak_bytes": 192512,
+   "observed": {
+    "expensive_calls": 500,
+    "saved_share": 0.0,
+    "errors": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "learned on the log",
+   "size": "small",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.029509583999849077,
+   "wall_min_s": 0.026804509000309434,
+   "wall_max_s": 0.031343753997740954,
+   "wall_p95_s": null,
+   "cpu_s": 0.029235128400000008,
+   "python_peak_bytes": 634792,
+   "process_peak_bytes": 356352,
+   "observed": {
+    "expensive_calls": 500,
+    "saved_share": 0.0,
+    "errors": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always expensive",
+   "size": "medium",
+   "samples": 10,
+   "loops": 27,
+   "wall_median_s": 0.003066957981597322,
+   "wall_min_s": 0.002824261037016253,
+   "wall_max_s": 0.003378337407614001,
+   "wall_p95_s": null,
+   "cpu_s": 0.0031002036777777802,
+   "python_peak_bytes": 59132,
+   "process_peak_bytes": 188416,
+   "observed": {
+    "expensive_calls": 3000,
+    "saved_share": 0.0,
+    "errors": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "learned on the log",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1479460080008721,
+   "wall_min_s": 0.1376495820004493,
+   "wall_max_s": 0.1536132390028797,
+   "wall_p95_s": null,
+   "cpu_s": 0.14670121639999983,
+   "python_peak_bytes": 2128620,
+   "process_peak_bytes": 2342912,
+   "observed": {
+    "expensive_calls": 193,
+    "saved_share": 0.936,
+    "errors": 37
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always expensive",
+   "size": "large",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.008857154333478928,
+   "wall_min_s": 0.008219828499325862,
+   "wall_max_s": 0.010681541584441826,
+   "wall_p95_s": null,
+   "cpu_s": 0.00900136305833333,
+   "python_peak_bytes": 141660,
+   "process_peak_bytes": 0,
+   "observed": {
+    "expensive_calls": 8000,
+    "saved_share": 0.0,
+    "errors": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "learned on the log",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.40935339549469063,
+   "wall_min_s": 0.36192003199539613,
+   "wall_max_s": 0.484411352997995,
+   "wall_p95_s": null,
+   "cpu_s": 0.40983639750000017,
+   "python_peak_bytes": 5292724,
+   "process_peak_bytes": 5017600,
+   "observed": {
+    "expensive_calls": 448,
+    "saved_share": 0.944,
+    "errors": 67
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always expensive",
+   "size": "no_rule",
+   "samples": 10,
+   "loops": 30,
+   "wall_median_s": 0.003237776133270624,
+   "wall_min_s": 0.002983889833558351,
+   "wall_max_s": 0.003512859000087095,
+   "wall_p95_s": null,
+   "cpu_s": 0.003250783566666655,
+   "python_peak_bytes": 59292,
+   "process_peak_bytes": 196608,
+   "observed": {
+    "expensive_calls": 3000,
+    "saved_share": 0.0,
+    "errors": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "learned on the log",
+   "size": "no_rule",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.17596489299467066,
+   "wall_min_s": 0.16086870500294026,
+   "wall_max_s": 0.18352625699480996,
+   "wall_p95_s": null,
+   "cpu_s": 0.1737822589999997,
+   "python_peak_bytes": 3595844,
+   "process_peak_bytes": 3833856,
+   "observed": {
+    "expensive_calls": 3000,
+    "saved_share": 0.0,
+    "errors": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the time includes training and none of the expensive judge's; errors are verdicts that differ from it. 'small' has too few verdicts and 'no_rule' nothing to learn",
+ "time_is_secondary": true
+}

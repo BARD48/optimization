@@ -1,0 +1,134 @@
+{
+ "technique": "caching.batch_reuse",
+ "reference": "whole batch",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.6460000011875309e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "whole batch",
+   "size": "small",
+   "samples": 10,
+   "loops": 83,
+   "wall_median_s": 0.0012155993192801001,
+   "wall_min_s": 0.0012055462530152438,
+   "wall_max_s": 0.0012289573493933813,
+   "wall_p95_s": null,
+   "cpu_s": 0.0012159917542168674,
+   "python_peak_bytes": 15599,
+   "process_peak_bytes": 172032,
+   "observed": {
+    "items_computed": 120
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "missing items",
+   "size": "small",
+   "samples": 10,
+   "loops": 269,
+   "wall_median_s": 0.0003703787881046103,
+   "wall_min_s": 0.00036432443494219,
+   "wall_max_s": 0.0003824354275094032,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003710549806691449,
+   "python_peak_bytes": 10896,
+   "process_peak_bytes": 217088,
+   "observed": {
+    "items_computed": 24
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whole batch",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.011121615333346805,
+   "wall_min_s": 0.011047034333387273,
+   "wall_max_s": 0.011243382777744651,
+   "wall_p95_s": null,
+   "cpu_s": 0.01111980883333334,
+   "python_peak_bytes": 127884,
+   "process_peak_bytes": 241664,
+   "observed": {
+    "items_computed": 1100
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "missing items",
+   "size": "medium",
+   "samples": 10,
+   "loops": 45,
+   "wall_median_s": 0.0022361105555521337,
+   "wall_min_s": 0.0022063154222147813,
+   "wall_max_s": 0.0022897716888918593,
+   "wall_p95_s": null,
+   "cpu_s": 0.002242316682222218,
+   "python_peak_bytes": 46879,
+   "process_peak_bytes": 0,
+   "observed": {
+    "items_computed": 101
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "whole batch",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08571837499994217,
+   "wall_min_s": 0.08526069700019434,
+   "wall_max_s": 0.08752571100012574,
+   "wall_p95_s": null,
+   "cpu_s": 0.0858606678000001,
+   "python_peak_bytes": 958704,
+   "process_peak_bytes": 1073152,
+   "observed": {
+    "items_computed": 8400
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "missing items",
+   "size": "large",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013927784999980628,
+   "wall_min_s": 0.013822608857221244,
+   "wall_max_s": 0.01427536457140377,
+   "wall_p95_s": null,
+   "cpu_s": 0.01396329464285716,
+   "python_peak_bytes": 206264,
+   "process_peak_bytes": 249856,
+   "observed": {
+    "items_computed": 381
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the store starts empty in each run",
+ "time_is_secondary": false
+}

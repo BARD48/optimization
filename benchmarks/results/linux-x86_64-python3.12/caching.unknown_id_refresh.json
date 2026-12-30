@@ -1,0 +1,140 @@
+{
+ "technique": "caching.unknown_id_refresh",
+ "reference": "reload for each unknown id",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.7589999998790518e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "reload for each unknown id",
+   "size": "small",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004445062523808744,
+   "wall_min_s": 0.004343631476157974,
+   "wall_max_s": 0.004548976285713295,
+   "wall_p95_s": null,
+   "cpu_s": 0.004443909514285716,
+   "python_peak_bytes": 36398,
+   "process_peak_bytes": 319488,
+   "observed": {
+    "loads": 168,
+    "accepted_share": 0.8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "reload with a pause",
+   "size": "small",
+   "samples": 10,
+   "loops": 28,
+   "wall_median_s": 0.0037421266250053774,
+   "wall_min_s": 0.0036941697142732926,
+   "wall_max_s": 0.0038762085356925774,
+   "wall_p95_s": null,
+   "cpu_s": 0.0037595802785714274,
+   "python_peak_bytes": 36414,
+   "process_peak_bytes": 274432,
+   "observed": {
+    "loads": 6,
+    "accepted_share": 0.8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "reload for each unknown id",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.022018011199998,
+   "wall_min_s": 0.021438442599901464,
+   "wall_max_s": 0.022612572199977875,
+   "wall_p95_s": null,
+   "cpu_s": 0.02206691187999998,
+   "python_peak_bytes": 83931,
+   "process_peak_bytes": 335872,
+   "observed": {
+    "loads": 808,
+    "accepted_share": 0.8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "reload with a pause",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.01832065041662645,
+   "wall_min_s": 0.01782763816663646,
+   "wall_max_s": 0.018887734333323653,
+   "wall_p95_s": null,
+   "cpu_s": 0.018321973266666663,
+   "python_peak_bytes": 69830,
+   "process_peak_bytes": 368640,
+   "observed": {
+    "loads": 27,
+    "accepted_share": 0.8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "reload for each unknown id",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08146298249994288,
+   "wall_min_s": 0.08018272500066814,
+   "wall_max_s": 0.0837634089994026,
+   "wall_p95_s": null,
+   "cpu_s": 0.08164428319999999,
+   "python_peak_bytes": 243550,
+   "process_peak_bytes": 389120,
+   "observed": {
+    "loads": 3008,
+    "accepted_share": 0.8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "reload with a pause",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06664674000057857,
+   "wall_min_s": 0.06585796699982893,
+   "wall_max_s": 0.06757690300037211,
+   "wall_p95_s": null,
+   "cpu_s": 0.06670840330000019,
+   "python_peak_bytes": 181765,
+   "process_peak_bytes": 507904,
+   "observed": {
+    "loads": 100,
+    "accepted_share": 0.8
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "a new key is published longer ahead of its use than the pause, so that both variants accept the same requests",
+ "time_is_secondary": true
+}

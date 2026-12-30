@@ -1,0 +1,140 @@
+{
+ "technique": "caching.weighted_cache",
+ "reference": "last 64 values",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4259999998600392e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "last 64 values",
+   "size": "small",
+   "samples": 10,
+   "loops": 90,
+   "wall_median_s": 0.0011275320499963628,
+   "wall_min_s": 0.0011214777666686535,
+   "wall_max_s": 0.0012130690444488816,
+   "wall_p95_s": null,
+   "cpu_s": 0.001136391521111111,
+   "python_peak_bytes": 1132385,
+   "process_peak_bytes": 495616,
+   "observed": {
+    "most_bytes_held": 845300,
+    "unpacked": 48
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "budget of 512 KiB",
+   "size": "small",
+   "samples": 10,
+   "loops": 76,
+   "wall_median_s": 0.0013409496578955632,
+   "wall_min_s": 0.0013185395263055973,
+   "wall_max_s": 0.0013538874736815686,
+   "wall_p95_s": null,
+   "cpu_s": 0.0013393018460526318,
+   "python_peak_bytes": 1134133,
+   "process_peak_bytes": 487424,
+   "observed": {
+    "most_bytes_held": 523950,
+    "unpacked": 61
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "last 64 values",
+   "size": "medium",
+   "samples": 10,
+   "loops": 14,
+   "wall_median_s": 0.007179326285722709,
+   "wall_min_s": 0.007035363285727466,
+   "wall_max_s": 0.007386997071405078,
+   "wall_p95_s": null,
+   "cpu_s": 0.007205480678571433,
+   "python_peak_bytes": 2710186,
+   "process_peak_bytes": 2150400,
+   "observed": {
+    "most_bytes_held": 2173400,
+    "unpacked": 274
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "budget of 512 KiB",
+   "size": "medium",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012650568250080596,
+   "wall_min_s": 0.012534974375057573,
+   "wall_max_s": 0.013023564375089336,
+   "wall_p95_s": null,
+   "cpu_s": 0.012708244487499982,
+   "python_peak_bytes": 1227457,
+   "process_peak_bytes": 1007616,
+   "observed": {
+    "most_bytes_held": 524250,
+    "unpacked": 579
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "last 64 values",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05616610025003865,
+   "wall_min_s": 0.055358004000026995,
+   "wall_max_s": 0.05943237399969803,
+   "wall_p95_s": null,
+   "cpu_s": 0.05634190544999993,
+   "python_peak_bytes": 3645410,
+   "process_peak_bytes": 3690496,
+   "observed": {
+    "most_bytes_held": 2869650,
+    "unpacked": 2038
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "budget of 512 KiB",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09103802799972982,
+   "wall_min_s": 0.08955428799981746,
+   "wall_max_s": 0.09587283000018942,
+   "wall_p95_s": null,
+   "cpu_s": 0.09186842090000003,
+   "python_peak_bytes": 1974613,
+   "process_peak_bytes": 2023424,
+   "observed": {
+    "most_bytes_held": 524250,
+    "unpacked": 4376
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the point is most_bytes_held; a smaller cache unpacks more often, and that takes time",
+ "time_is_secondary": true
+}

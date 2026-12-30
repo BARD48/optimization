@@ -1,0 +1,140 @@
+{
+ "technique": "caching.due_transitions",
+ "reference": "look at all dates",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.2780000009371406e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "look at all dates",
+   "size": "small",
+   "samples": 10,
+   "loops": 27,
+   "wall_median_s": 0.0034821150185153885,
+   "wall_min_s": 0.003443129777763345,
+   "wall_max_s": 0.0035918632592492265,
+   "wall_p95_s": null,
+   "cpu_s": 0.00350569441111111,
+   "python_peak_bytes": 69752,
+   "process_peak_bytes": 0,
+   "observed": {
+    "dates_reached": 27,
+    "events": 26
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait for the next date",
+   "size": "small",
+   "samples": 10,
+   "loops": 180,
+   "wall_median_s": 0.0005668298916665056,
+   "wall_min_s": 0.0005607078388897612,
+   "wall_max_s": 0.0005791243111111221,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005678991666666669,
+   "python_peak_bytes": 102864,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "dates_reached": 27,
+    "events": 26
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "look at all dates",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0826974120000159,
+   "wall_min_s": 0.08067756400032522,
+   "wall_max_s": 0.08667272599996068,
+   "wall_p95_s": null,
+   "cpu_s": 0.08303822889999993,
+   "python_peak_bytes": 601596,
+   "process_peak_bytes": 454656,
+   "observed": {
+    "dates_reached": 211,
+    "events": 163
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait for the next date",
+   "size": "medium",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.0052222880277794405,
+   "wall_min_s": 0.005191559666652918,
+   "wall_max_s": 0.00528229788890005,
+   "wall_p95_s": null,
+   "cpu_s": 0.005227628305555553,
+   "python_peak_bytes": 1006004,
+   "process_peak_bytes": 872448,
+   "observed": {
+    "dates_reached": 211,
+    "events": 163
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "look at all dates",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.28664502650008217,
+   "wall_min_s": 0.2828183330002503,
+   "wall_max_s": 0.29276036499959446,
+   "wall_p95_s": null,
+   "cpu_s": 0.2871053959,
+   "python_peak_bytes": 962588,
+   "process_peak_bytes": 995328,
+   "observed": {
+    "dates_reached": 326,
+    "events": 294
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "wait for the next date",
+   "size": "large",
+   "samples": 10,
+   "loops": 12,
+   "wall_median_s": 0.008710187541699572,
+   "wall_min_s": 0.008498187166651405,
+   "wall_max_s": 0.01090814341667586,
+   "wall_p95_s": null,
+   "cpu_s": 0.008943701349999984,
+   "python_peak_bytes": 1576428,
+   "process_peak_bytes": 1478656,
+   "observed": {
+    "dates_reached": 326,
+    "events": 294
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "loading the dates, changing some of them, and one tick a minute",
+ "time_is_secondary": false
+}

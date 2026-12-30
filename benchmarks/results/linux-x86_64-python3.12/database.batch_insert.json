@@ -1,0 +1,134 @@
+{
+ "technique": "database.batch_insert",
+ "reference": "commit per row",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.539000000327917e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "commit per row",
+   "size": "small",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.006537563566719958,
+   "wall_min_s": 0.005509085066538925,
+   "wall_max_s": 0.00869436286642061,
+   "wall_p95_s": null,
+   "cpu_s": 0.0030487597666666692,
+   "python_peak_bytes": 77722,
+   "process_peak_bytes": 77824,
+   "observed": {
+    "commits": 200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one transaction",
+   "size": "small",
+   "samples": 10,
+   "loops": 115,
+   "wall_median_s": 0.0009036259260977639,
+   "wall_min_s": 0.0008218369826310031,
+   "wall_max_s": 0.0010467359391243562,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007393202408695651,
+   "python_peak_bytes": 78186,
+   "process_peak_bytes": 126976,
+   "observed": {
+    "commits": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "commit per row",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05258853324994561,
+   "wall_min_s": 0.04048864099968341,
+   "wall_max_s": 0.05868256900066626,
+   "wall_p95_s": null,
+   "cpu_s": 0.023824433800000034,
+   "python_peak_bytes": 612230,
+   "process_peak_bytes": 770048,
+   "observed": {
+    "commits": 1500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one transaction",
+   "size": "medium",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.005970122333383188,
+   "wall_min_s": 0.005169401000118038,
+   "wall_max_s": 0.0064834521336403364,
+   "wall_p95_s": null,
+   "cpu_s": 0.005133084793333331,
+   "python_peak_bytes": 604342,
+   "process_peak_bytes": 729088,
+   "observed": {
+    "commits": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "commit per row",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.671903090998967,
+   "wall_min_s": 0.48275992200069595,
+   "wall_max_s": 0.8154631310026161,
+   "wall_p95_s": null,
+   "cpu_s": 0.1256412489999999,
+   "python_peak_bytes": 2445590,
+   "process_peak_bytes": 3141632,
+   "observed": {
+    "commits": 6000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one transaction",
+   "size": "large",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.04241229240069515,
+   "wall_min_s": 0.026669429799949285,
+   "wall_max_s": 0.05847043359972304,
+   "wall_p95_s": null,
+   "cpu_s": 0.02305016123999998,
+   "python_peak_bytes": 2430726,
+   "process_peak_bytes": 3117056,
+   "observed": {
+    "commits": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "file database, WAL, synchronous = NORMAL; emptying and reading back are included",
+ "time_is_secondary": false
+}

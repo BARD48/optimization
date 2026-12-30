@@ -1,0 +1,188 @@
+{
+ "technique": "imaging.encode_pool",
+ "reference": "inline",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5070000003447603e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "inline",
+   "size": "small",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.016561041583220987,
+   "wall_min_s": 0.016442299666778126,
+   "wall_max_s": 0.016700034000071657,
+   "wall_p95_s": null,
+   "cpu_s": 0.016569434299999984,
+   "python_peak_bytes": 190495,
+   "process_peak_bytes": 1097728,
+   "observed": {
+    "peak_raw_images": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pool without a limit",
+   "size": "small",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.006597788900035084,
+   "wall_min_s": 0.006406345866707852,
+   "wall_max_s": 0.006810159200055447,
+   "wall_p95_s": null,
+   "cpu_s": 0.018649379219999995,
+   "python_peak_bytes": 568954,
+   "process_peak_bytes": 6381568,
+   "observed": {
+    "peak_raw_images": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "bounded pool",
+   "size": "small",
+   "samples": 10,
+   "loops": 15,
+   "wall_median_s": 0.006649259733421786,
+   "wall_min_s": 0.006598538000010497,
+   "wall_max_s": 0.006709507733345769,
+   "wall_p95_s": null,
+   "cpu_s": 0.018616773099999998,
+   "python_peak_bytes": 503076,
+   "process_peak_bytes": 6455296,
+   "observed": {
+    "peak_raw_images": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "inline",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.4177499275001537,
+   "wall_min_s": 0.41456190399912884,
+   "wall_max_s": 0.42053887600013695,
+   "wall_p95_s": null,
+   "cpu_s": 0.41748826020000057,
+   "python_peak_bytes": 2234914,
+   "process_peak_bytes": 1437696,
+   "observed": {
+    "peak_raw_images": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pool without a limit",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11339029899954767,
+   "wall_min_s": 0.11112701099955302,
+   "wall_max_s": 0.1189795359987329,
+   "wall_p95_s": null,
+   "cpu_s": 0.4230487038999998,
+   "python_peak_bytes": 5875571,
+   "process_peak_bytes": 12230656,
+   "observed": {
+    "peak_raw_images": 24
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "bounded pool",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11175041850037815,
+   "wall_min_s": 0.11107360900132335,
+   "wall_max_s": 0.11844587800078443,
+   "wall_p95_s": null,
+   "cpu_s": 0.42154647949999974,
+   "python_peak_bytes": 3153345,
+   "process_peak_bytes": 8654848,
+   "observed": {
+    "peak_raw_images": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "inline",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.7264655970002423,
+   "wall_min_s": 0.7248212109989254,
+   "wall_max_s": 0.7325683499984734,
+   "wall_p95_s": null,
+   "cpu_s": 0.7271903915999982,
+   "python_peak_bytes": 3945126,
+   "process_peak_bytes": 4812800,
+   "observed": {
+    "peak_raw_images": 2
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pool without a limit",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.19982884950059088,
+   "wall_min_s": 0.19799159799913468,
+   "wall_max_s": 0.2018095599996741,
+   "wall_p95_s": null,
+   "cpu_s": 0.7383715824000003,
+   "python_peak_bytes": 9663421,
+   "process_peak_bytes": 17272832,
+   "observed": {
+    "peak_raw_images": 18
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "bounded pool",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.19821214049989067,
+   "wall_min_s": 0.19673384400084615,
+   "wall_max_s": 0.199804628999118,
+   "wall_p95_s": null,
+   "cpu_s": 0.736462998100001,
+   "python_peak_bytes": 5446871,
+   "process_peak_bytes": 13901824,
+   "observed": {
+    "peak_raw_images": 6
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "4 encoder threads, limit 6; starting the threads is part of the time",
+ "time_is_secondary": false
+}

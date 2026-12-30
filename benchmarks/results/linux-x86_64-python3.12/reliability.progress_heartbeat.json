@@ -1,0 +1,197 @@
+{
+ "technique": "reliability.progress_heartbeat",
+ "reference": "fixed timeout, short",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3039999995356766e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "fixed timeout, short",
+   "size": "small",
+   "samples": 10,
+   "loops": 1209,
+   "wall_median_s": 8.213830810546652e-05,
+   "wall_min_s": 8.154489495330503e-05,
+   "wall_max_s": 8.264814971078024e-05,
+   "wall_p95_s": null,
+   "cpu_s": 8.213974822167076e-05,
+   "python_peak_bytes": 1776,
+   "process_peak_bytes": 0,
+   "observed": {
+    "living_stopped": 2,
+    "hanging_noticed_after_s": 143
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed timeout, long",
+   "size": "small",
+   "samples": 10,
+   "loops": 409,
+   "wall_median_s": 0.00024292694254149854,
+   "wall_min_s": 0.000240459533004175,
+   "wall_max_s": 0.0002485596992667909,
+   "wall_p95_s": null,
+   "cpu_s": 0.00024381391149144255,
+   "python_peak_bytes": 1792,
+   "process_peak_bytes": 0,
+   "observed": {
+    "living_stopped": 0,
+    "hanging_noticed_after_s": 1643
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pulse of the work",
+   "size": "small",
+   "samples": 10,
+   "loops": 40,
+   "wall_median_s": 0.002512097137514502,
+   "wall_min_s": 0.0024906336000185547,
+   "wall_max_s": 0.0026613622000240867,
+   "wall_p95_s": null,
+   "cpu_s": 0.002535464287500001,
+   "python_peak_bytes": 23577,
+   "process_peak_bytes": 0,
+   "observed": {
+    "living_stopped": 0,
+    "hanging_noticed_after_s": 33
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed timeout, short",
+   "size": "medium",
+   "samples": 10,
+   "loops": 117,
+   "wall_median_s": 0.0008594442393182868,
+   "wall_min_s": 0.0008536918119669934,
+   "wall_max_s": 0.0008729212820467999,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008599132658119667,
+   "python_peak_bytes": 3776,
+   "process_peak_bytes": 4096,
+   "observed": {
+    "living_stopped": 20,
+    "hanging_noticed_after_s": 231
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed timeout, long",
+   "size": "medium",
+   "samples": 10,
+   "loops": 38,
+   "wall_median_s": 0.0026634743420991553,
+   "wall_min_s": 0.002640193657929271,
+   "wall_max_s": 0.0026708760000187077,
+   "wall_p95_s": null,
+   "cpu_s": 0.002659367600000002,
+   "python_peak_bytes": 11744,
+   "process_peak_bytes": 0,
+   "observed": {
+    "living_stopped": 0,
+    "hanging_noticed_after_s": 1731
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pulse of the work",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.028515027250023195,
+   "wall_min_s": 0.02829939374987589,
+   "wall_max_s": 0.028667683999628935,
+   "wall_p95_s": null,
+   "cpu_s": 0.028492110300000005,
+   "python_peak_bytes": 38745,
+   "process_peak_bytes": 0,
+   "observed": {
+    "living_stopped": 0,
+    "hanging_noticed_after_s": 37
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed timeout, short",
+   "size": "large",
+   "samples": 10,
+   "loops": 29,
+   "wall_median_s": 0.0035257433103432615,
+   "wall_min_s": 0.0035085674138325227,
+   "wall_max_s": 0.0036243333448384937,
+   "wall_p95_s": null,
+   "cpu_s": 0.003539255586206901,
+   "python_peak_bytes": 11552,
+   "process_peak_bytes": 0,
+   "observed": {
+    "living_stopped": 80,
+    "hanging_noticed_after_s": 280
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "fixed timeout, long",
+   "size": "large",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.010841964111225226,
+   "wall_min_s": 0.01080557699990297,
+   "wall_max_s": 0.011069700777726312,
+   "wall_p95_s": null,
+   "cpu_s": 0.010863826955555567,
+   "python_peak_bytes": 43552,
+   "process_peak_bytes": 0,
+   "observed": {
+    "living_stopped": 0,
+    "hanging_noticed_after_s": 1780
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "pulse of the work",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11695137300011993,
+   "wall_min_s": 0.11433671200029494,
+   "wall_max_s": 0.12496250000003783,
+   "wall_p95_s": null,
+   "cpu_s": 0.11723204569999997,
+   "python_peak_bytes": 64153,
+   "process_peak_bytes": 0,
+   "observed": {
+    "living_stopped": 0,
+    "hanging_noticed_after_s": 38
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "simulated seconds; all must finish the short jobs and notice every one that hangs",
+ "time_is_secondary": true
+}

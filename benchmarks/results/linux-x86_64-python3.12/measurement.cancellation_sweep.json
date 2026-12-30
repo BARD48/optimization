@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.cancellation_sweep",
+ "reference": "one cancellation",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 3.267999998612936e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "one cancellation",
+   "size": "small",
+   "samples": 10,
+   "loops": 29,
+   "wall_median_s": 0.003173384551763743,
+   "wall_min_s": 0.002980437793102565,
+   "wall_max_s": 0.003453679758641901,
+   "wall_p95_s": null,
+   "cpu_s": 0.00319328292413793,
+   "python_peak_bytes": 13984,
+   "process_peak_bytes": 40960,
+   "observed": {
+    "places_found_faulty": 0,
+    "places_found_sound": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "sweep",
+   "size": "small",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.004735032437565678,
+   "wall_min_s": 0.004433998583408538,
+   "wall_max_s": 0.00618534966633888,
+   "wall_p95_s": null,
+   "cpu_s": 0.0049712516125,
+   "python_peak_bytes": 72658,
+   "process_peak_bytes": 139264,
+   "observed": {
+    "places_found_faulty": 2,
+    "places_found_sound": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one cancellation",
+   "size": "medium",
+   "samples": 10,
+   "loops": 29,
+   "wall_median_s": 0.0032171136722197466,
+   "wall_min_s": 0.003022429137892122,
+   "wall_max_s": 0.006060687689600384,
+   "wall_p95_s": null,
+   "cpu_s": 0.003486065906896557,
+   "python_peak_bytes": 13984,
+   "process_peak_bytes": 131072,
+   "observed": {
+    "places_found_faulty": 0,
+    "places_found_sound": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "sweep",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.016970163899532053,
+   "wall_min_s": 0.015507277401047759,
+   "wall_max_s": 0.022255687398137526,
+   "wall_p95_s": null,
+   "cpu_s": 0.01741272052000003,
+   "python_peak_bytes": 151640,
+   "process_peak_bytes": 217088,
+   "observed": {
+    "places_found_faulty": 2,
+    "places_found_sound": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one cancellation",
+   "size": "large",
+   "samples": 10,
+   "loops": 30,
+   "wall_median_s": 0.0033228484331630174,
+   "wall_min_s": 0.0029315155334188603,
+   "wall_max_s": 0.005429940866694475,
+   "wall_p95_s": null,
+   "cpu_s": 0.003493374996666668,
+   "python_peak_bytes": 13984,
+   "process_peak_bytes": 208896,
+   "observed": {
+    "places_found_faulty": 0,
+    "places_found_sound": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "sweep",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3094021625001915,
+   "wall_min_s": 0.2828950989933219,
+   "wall_max_s": 0.3394843230053084,
+   "wall_p95_s": null,
+   "cpu_s": 0.3106314867,
+   "python_peak_bytes": 260023,
+   "process_peak_bytes": 364544,
+   "observed": {
+    "places_found_faulty": 2,
+    "places_found_sound": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "places_found_faulty: places at which the faulty pool was seen to lose a connection; a sweep runs the operation once for each turn",
+ "time_is_secondary": true
+}

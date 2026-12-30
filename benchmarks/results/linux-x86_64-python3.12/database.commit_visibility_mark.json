@@ -1,0 +1,134 @@
+{
+ "technique": "database.commit_visibility_mark",
+ "reference": "highest number",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.9540000000262125e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "highest number",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10473670049759676,
+   "wall_min_s": 0.08911171300132992,
+   "wall_max_s": 0.11936731799505651,
+   "wall_p95_s": null,
+   "cpu_s": 0.0145082675,
+   "python_peak_bytes": 157687,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rows_missed": 15
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "snapshot mark",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11946554300084244,
+   "wall_min_s": 0.11297972399916034,
+   "wall_max_s": 0.164357822999591,
+   "wall_p95_s": null,
+   "cpu_s": 0.017057033299999986,
+   "python_peak_bytes": 157978,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rows_missed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "highest number",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.36369104600453284,
+   "wall_min_s": 0.35207890900346683,
+   "wall_max_s": 0.4450998660031473,
+   "wall_p95_s": null,
+   "cpu_s": 0.04687889920000001,
+   "python_peak_bytes": 157655,
+   "process_peak_bytes": 245760,
+   "observed": {
+    "rows_missed": 38
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "snapshot mark",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.48362179000105243,
+   "wall_min_s": 0.4708204190028482,
+   "wall_max_s": 0.5327304349993938,
+   "wall_p95_s": null,
+   "cpu_s": 0.06257456640000003,
+   "python_peak_bytes": 157946,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rows_missed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "highest number",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.1978473515009682,
+   "wall_min_s": 1.1036972240035539,
+   "wall_max_s": 1.370353858001181,
+   "wall_p95_s": null,
+   "cpu_s": 0.15444109869999983,
+   "python_peak_bytes": 168003,
+   "process_peak_bytes": 196608,
+   "observed": {
+    "rows_missed": 135
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "snapshot mark",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.5302270960019086,
+   "wall_min_s": 1.484088751996751,
+   "wall_max_s": 1.5873096819996135,
+   "wall_p95_s": null,
+   "cpu_s": 0.19813074159999994,
+   "python_peak_bytes": 170360,
+   "process_peak_bytes": 12288,
+   "observed": {
+    "rows_missed": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "rows_missed counts the rows of the reader's copy that are wrong at the end",
+ "time_is_secondary": true
+}

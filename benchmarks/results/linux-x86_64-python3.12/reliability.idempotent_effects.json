@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.idempotent_effects",
+ "reference": "run every time",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.449000000126489e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "run every time",
+   "size": "small",
+   "samples": 10,
+   "loops": 69,
+   "wall_median_s": 0.001467101369559279,
+   "wall_min_s": 0.0012379015507589877,
+   "wall_max_s": 0.0015235136376324353,
+   "wall_p95_s": null,
+   "cpu_s": 0.001445713671014493,
+   "python_peak_bytes": 72288,
+   "process_peak_bytes": 1269760,
+   "observed": {
+    "payments": 200,
+    "booked": 240
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "effect log",
+   "size": "small",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005517923833394889,
+   "wall_min_s": 0.0051578373333743205,
+   "wall_max_s": 0.00682082588900812,
+   "wall_p95_s": null,
+   "cpu_s": 0.005649330655555556,
+   "python_peak_bytes": 99316,
+   "process_peak_bytes": 1302528,
+   "observed": {
+    "payments": 200,
+    "booked": 200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "run every time",
+   "size": "medium",
+   "samples": 10,
+   "loops": 14,
+   "wall_median_s": 0.006598809714237827,
+   "wall_min_s": 0.0058916325002168635,
+   "wall_max_s": 0.0070954466427792795,
+   "wall_p95_s": null,
+   "cpu_s": 0.006554262657142857,
+   "python_peak_bytes": 289392,
+   "process_peak_bytes": 1331200,
+   "observed": {
+    "payments": 1000,
+    "booked": 1200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "effect log",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.025669983625448367,
+   "wall_min_s": 0.023847983500672854,
+   "wall_max_s": 0.02755930949933827,
+   "wall_p95_s": null,
+   "cpu_s": 0.02573626337499999,
+   "python_peak_bytes": 436416,
+   "process_peak_bytes": 1478656,
+   "observed": {
+    "payments": 1000,
+    "booked": 1000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "run every time",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.025770753125470947,
+   "wall_min_s": 0.025341495749671594,
+   "wall_max_s": 0.027553269999771146,
+   "wall_p95_s": null,
+   "cpu_s": 0.026181277375,
+   "python_peak_bytes": 1100208,
+   "process_peak_bytes": 2068480,
+   "observed": {
+    "payments": 4000,
+    "booked": 4800
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "effect log",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10542738349977299,
+   "wall_min_s": 0.08693387899984373,
+   "wall_max_s": 0.1127034859964624,
+   "wall_p95_s": null,
+   "cpu_s": 0.10332377850000007,
+   "python_peak_bytes": 1683232,
+   "process_peak_bytes": 2355200,
+   "observed": {
+    "payments": 4000,
+    "booked": 4000
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "in memory, to show the log's own cost; on a disk the commit outweighs it",
+ "time_is_secondary": true
+}

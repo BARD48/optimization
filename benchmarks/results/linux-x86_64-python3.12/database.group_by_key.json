@@ -1,0 +1,170 @@
+{
+ "technique": "database.group_by_key",
+ "reference": "group by everything",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.4849999995524286e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "group by everything",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1085159680005745,
+   "wall_min_s": 0.09487805599928834,
+   "wall_max_s": 0.12888683599885553,
+   "wall_p95_s": null,
+   "cpu_s": 0.025055490400000012,
+   "python_peak_bytes": 1715482,
+   "process_peak_bytes": 1925120,
+   "observed": {
+    "grouping_key_columns": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "children first",
+   "size": "small",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.06651482349843718,
+   "wall_min_s": 0.05077210601302795,
+   "wall_max_s": 0.09043758999905549,
+   "wall_p95_s": null,
+   "cpu_s": 0.02343058050000002,
+   "python_peak_bytes": 1716726,
+   "process_peak_bytes": 1814528,
+   "observed": {
+    "grouping_key_columns": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "group by everything",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3987900569991325,
+   "wall_min_s": 0.3864590270095505,
+   "wall_max_s": 0.5127621949941386,
+   "wall_p95_s": null,
+   "cpu_s": 0.10740608069999986,
+   "python_peak_bytes": 6868026,
+   "process_peak_bytes": 11960320,
+   "observed": {
+    "grouping_key_columns": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "children first",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2933478855047724,
+   "wall_min_s": 0.271309937001206,
+   "wall_max_s": 0.3648259799956577,
+   "wall_p95_s": null,
+   "cpu_s": 0.11678418019999999,
+   "python_peak_bytes": 6869270,
+   "process_peak_bytes": 11915264,
+   "observed": {
+    "grouping_key_columns": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "group by everything",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.724423518506228,
+   "wall_min_s": 1.5485082439990947,
+   "wall_max_s": 1.9424720550014172,
+   "wall_p95_s": null,
+   "cpu_s": 0.44775533,
+   "python_peak_bytes": 27479658,
+   "process_peak_bytes": 52211712,
+   "observed": {
+    "grouping_key_columns": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "children first",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.2313814564986387,
+   "wall_min_s": 1.1132646730111446,
+   "wall_max_s": 1.4087347280001268,
+   "wall_p95_s": null,
+   "cpu_s": 0.45667322859999987,
+   "python_peak_bytes": 27480902,
+   "process_peak_bytes": 52539392,
+   "observed": {
+    "grouping_key_columns": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "group by everything",
+   "size": "declared key",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.3096528224996291,
+   "wall_min_s": 0.2890096379996976,
+   "wall_max_s": 0.3663570350036025,
+   "wall_p95_s": null,
+   "cpu_s": 0.10968242100000011,
+   "python_peak_bytes": 6868429,
+   "process_peak_bytes": 11485184,
+   "observed": {
+    "grouping_key_columns": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "children first",
+   "size": "declared key",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.2857576034948579,
+   "wall_min_s": 0.2623149740102235,
+   "wall_max_s": 0.34535047299868893,
+   "wall_p95_s": null,
+   "cpu_s": 0.10006772900000058,
+   "python_peak_bytes": 6869686,
+   "process_peak_bytes": 11673600,
+   "observed": {
+    "grouping_key_columns": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "ten parts for each document, a text of some kilobytes each",
+ "time_is_secondary": false
+}

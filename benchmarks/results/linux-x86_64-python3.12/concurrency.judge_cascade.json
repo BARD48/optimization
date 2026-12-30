@@ -1,0 +1,152 @@
+{
+ "technique": "concurrency.judge_cascade",
+ "reference": "always expensive",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5129999990648457e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "always expensive",
+   "size": "small",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.0041992710833180045,
+   "wall_min_s": 0.004169728624977627,
+   "wall_max_s": 0.004465835833267799,
+   "wall_p95_s": null,
+   "cpu_s": 0.004232106724999996,
+   "python_peak_bytes": 18208,
+   "process_peak_bytes": 462848,
+   "observed": {
+    "agreement": 1.0,
+    "expensive_calls": 500,
+    "cheap_verdicts": 0,
+    "simulated_s": 1000.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cascade",
+   "size": "small",
+   "samples": 10,
+   "loops": 25,
+   "wall_median_s": 0.004001163719985925,
+   "wall_min_s": 0.003976784559999942,
+   "wall_max_s": 0.004074879600011627,
+   "wall_p95_s": null,
+   "cpu_s": 0.0040090284040000005,
+   "python_peak_bytes": 41780,
+   "process_peak_bytes": 323584,
+   "observed": {
+    "agreement": 1.0,
+    "expensive_calls": 119,
+    "cheap_verdicts": 209,
+    "simulated_s": 254.39999999998508
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always expensive",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.024720137874965076,
+   "wall_min_s": 0.024285838499963575,
+   "wall_max_s": 0.025200160750046052,
+   "wall_p95_s": null,
+   "cpu_s": 0.02475968585000001,
+   "python_peak_bytes": 61856,
+   "process_peak_bytes": 270336,
+   "observed": {
+    "agreement": 1.0,
+    "expensive_calls": 3000,
+    "cheap_verdicts": 0,
+    "simulated_s": 6000.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cascade",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02462306262509628,
+   "wall_min_s": 0.024405829499755782,
+   "wall_max_s": 0.025456391249917942,
+   "wall_p95_s": null,
+   "cpu_s": 0.024735172399999984,
+   "python_peak_bytes": 233452,
+   "process_peak_bytes": 462848,
+   "observed": {
+    "agreement": 0.9996666666666667,
+    "expensive_calls": 795,
+    "cheap_verdicts": 1244,
+    "simulated_s": 1691.9500000000812
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always expensive",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.0828551825006798,
+   "wall_min_s": 0.08165059499879135,
+   "wall_max_s": 0.08391858999857504,
+   "wall_p95_s": null,
+   "cpu_s": 0.08291312330000018,
+   "python_peak_bytes": 180128,
+   "process_peak_bytes": 430080,
+   "observed": {
+    "agreement": 1.0,
+    "expensive_calls": 10000,
+    "cheap_verdicts": 0,
+    "simulated_s": 20000.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "cascade",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08279316449988983,
+   "wall_min_s": 0.08206701900053304,
+   "wall_max_s": 0.08505276399955619,
+   "wall_p95_s": null,
+   "cpu_s": 0.08303753550000001,
+   "python_peak_bytes": 820076,
+   "process_peak_bytes": 1019904,
+   "observed": {
+    "agreement": 0.9986,
+    "expensive_calls": 2674,
+    "cheap_verdicts": 4016,
+    "simulated_s": 5682.500000000941
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "agreement is the share of verdicts equal to those of the expensive judge; the comparison fails below 0.98",
+ "time_is_secondary": true
+}

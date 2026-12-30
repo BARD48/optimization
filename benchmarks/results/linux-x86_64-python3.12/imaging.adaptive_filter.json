@@ -1,0 +1,215 @@
+{
+ "technique": "imaging.adaptive_filter",
+ "reference": "always none",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5320000006369128e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "always none",
+   "size": "small",
+   "samples": 10,
+   "loops": 24,
+   "wall_median_s": 0.004220649291672393,
+   "wall_min_s": 0.004189465083375883,
+   "wall_max_s": 0.0043169727083144,
+   "wall_p95_s": null,
+   "cpu_s": 0.00423146620833333,
+   "python_peak_bytes": 342413,
+   "process_peak_bytes": 135168,
+   "observed": {
+    "text_bytes": 2077,
+    "photo_bytes": 37504,
+    "gradient_bytes": 656,
+    "total_bytes": 40237
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always up",
+   "size": "small",
+   "samples": 10,
+   "loops": 20,
+   "wall_median_s": 0.004956931925016761,
+   "wall_min_s": 0.004897549100041943,
+   "wall_max_s": 0.005077499500021077,
+   "wall_p95_s": null,
+   "cpu_s": 0.004978609330000006,
+   "python_peak_bytes": 339714,
+   "process_peak_bytes": 147456,
+   "observed": {
+    "text_bytes": 2935,
+    "photo_bytes": 32838,
+    "gradient_bytes": 444,
+    "total_bytes": 36217
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "chosen",
+   "size": "small",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009061844681871828,
+   "wall_min_s": 0.00888935981823703,
+   "wall_max_s": 0.01107179354552169,
+   "wall_p95_s": null,
+   "cpu_s": 0.009249435890909097,
+   "python_peak_bytes": 613724,
+   "process_peak_bytes": 405504,
+   "observed": {
+    "text_bytes": 2077,
+    "photo_bytes": 32838,
+    "gradient_bytes": 444,
+    "total_bytes": 35359
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always none",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03161692066654116,
+   "wall_min_s": 0.031094915999953326,
+   "wall_max_s": 0.03197033066680888,
+   "wall_p95_s": null,
+   "cpu_s": 0.031585153466666654,
+   "python_peak_bytes": 777305,
+   "process_peak_bytes": 528384,
+   "observed": {
+    "text_bytes": 14331,
+    "photo_bytes": 253541,
+    "gradient_bytes": 2256,
+    "total_bytes": 270128
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always up",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04052773224975681,
+   "wall_min_s": 0.04033473849995062,
+   "wall_max_s": 0.04205632450066332,
+   "wall_p95_s": null,
+   "cpu_s": 0.040764389650000024,
+   "python_peak_bytes": 708160,
+   "process_peak_bytes": 323584,
+   "observed": {
+    "text_bytes": 20640,
+    "photo_bytes": 228091,
+    "gradient_bytes": 1629,
+    "total_bytes": 250360
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "chosen",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04647656574979919,
+   "wall_min_s": 0.04616141299993615,
+   "wall_max_s": 0.047439648999898054,
+   "wall_p95_s": null,
+   "cpu_s": 0.046650116799999974,
+   "python_peak_bytes": 829462,
+   "process_peak_bytes": 512000,
+   "observed": {
+    "text_bytes": 14331,
+    "photo_bytes": 228091,
+    "gradient_bytes": 1629,
+    "total_bytes": 244051
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always none",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.11299487500036776,
+   "wall_min_s": 0.11242372299966519,
+   "wall_max_s": 0.11418139499983226,
+   "wall_p95_s": null,
+   "cpu_s": 0.11305660329999992,
+   "python_peak_bytes": 2102635,
+   "process_peak_bytes": 1372160,
+   "observed": {
+    "text_bytes": 52900,
+    "photo_bytes": 952653,
+    "gradient_bytes": 5851,
+    "total_bytes": 1011404
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "always up",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.15667926799960696,
+   "wall_min_s": 0.15538106299936771,
+   "wall_max_s": 0.1614164399998117,
+   "wall_p95_s": null,
+   "cpu_s": 0.1570620872000001,
+   "python_peak_bytes": 1879909,
+   "process_peak_bytes": 1097728,
+   "observed": {
+    "text_bytes": 74613,
+    "photo_bytes": 870726,
+    "gradient_bytes": 8340,
+    "total_bytes": 953679
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "chosen",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1623066704996745,
+   "wall_min_s": 0.16120442200008256,
+   "wall_max_s": 0.1974545749999379,
+   "wall_p95_s": null,
+   "cpu_s": 0.16602164780000023,
+   "python_peak_bytes": 1858060,
+   "process_peak_bytes": 1327104,
+   "observed": {
+    "text_bytes": 52900,
+    "photo_bytes": 870726,
+    "gradient_bytes": 8340,
+    "total_bytes": 931966
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the point is the file size of a mixed set; time includes the trial",
+ "time_is_secondary": true
+}

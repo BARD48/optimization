@@ -1,0 +1,178 @@
+{
+ "technique": "caching.stable_fingerprint",
+ "reference": "digest of all settings",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 5.724999999401348e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "digest of all settings",
+   "size": "small",
+   "samples": 10,
+   "loops": 181,
+   "wall_median_s": 0.0005444010055132882,
+   "wall_min_s": 0.000535575049723986,
+   "wall_max_s": 0.0005611735580197037,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005460524651933703,
+   "python_peak_bytes": 32627,
+   "process_peak_bytes": 61440,
+   "observed": {
+    "computed": 140,
+    "reused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stable fingerprint",
+   "size": "small",
+   "samples": 10,
+   "loops": 292,
+   "wall_median_s": 0.00034932615924795034,
+   "wall_min_s": 0.0003296356746606562,
+   "wall_max_s": 0.00039611780136996683,
+   "wall_p95_s": null,
+   "cpu_s": 0.00035475192328767124,
+   "python_peak_bytes": 16439,
+   "process_peak_bytes": 0,
+   "observed": {
+    "computed": 60,
+    "reused": 80
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "digest of all settings",
+   "size": "medium",
+   "samples": 10,
+   "loops": 19,
+   "wall_median_s": 0.005236767526328453,
+   "wall_min_s": 0.005078991947429083,
+   "wall_max_s": 0.006299077052589334,
+   "wall_p95_s": null,
+   "cpu_s": 0.005324719457894735,
+   "python_peak_bytes": 344813,
+   "process_peak_bytes": 81920,
+   "observed": {
+    "computed": 1400,
+    "reused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stable fingerprint",
+   "size": "medium",
+   "samples": 10,
+   "loops": 42,
+   "wall_median_s": 0.0024305774405071305,
+   "wall_min_s": 0.0023518653571435216,
+   "wall_max_s": 0.0028143624523571426,
+   "wall_p95_s": null,
+   "cpu_s": 0.0024721643738095235,
+   "python_peak_bytes": 139819,
+   "process_peak_bytes": 172032,
+   "observed": {
+    "computed": 600,
+    "reused": 800
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "digest of all settings",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05318211025041819,
+   "wall_min_s": 0.051875791999918874,
+   "wall_max_s": 0.05676746599965554,
+   "wall_p95_s": null,
+   "cpu_s": 0.053600895900000015,
+   "python_peak_bytes": 3470847,
+   "process_peak_bytes": 3121152,
+   "observed": {
+    "computed": 14000,
+    "reused": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stable fingerprint",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.02336482712507859,
+   "wall_min_s": 0.022888246749971586,
+   "wall_max_s": 0.028047318250173703,
+   "wall_p95_s": null,
+   "cpu_s": 0.023954745599999973,
+   "python_peak_bytes": 1663971,
+   "process_peak_bytes": 974848,
+   "observed": {
+    "computed": 6000,
+    "reused": 8000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "digest of all settings",
+   "size": "new-options-used",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.004529497456488847,
+   "wall_min_s": 0.004349820608774241,
+   "wall_max_s": 0.005417037304299732,
+   "wall_p95_s": null,
+   "cpu_s": 0.004652239778260868,
+   "python_peak_bytes": 255606,
+   "process_peak_bytes": 139264,
+   "observed": {
+    "computed": 1200,
+    "reused": 200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "stable fingerprint",
+   "size": "new-options-used",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.003909288365391079,
+   "wall_min_s": 0.0038299949229929973,
+   "wall_max_s": 0.004572372961634896,
+   "wall_p95_s": null,
+   "cpu_s": 0.004013203003846153,
+   "python_peak_bytes": 223037,
+   "process_peak_bytes": 192512,
+   "observed": {
+    "computed": 1000,
+    "reused": 400
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "seven releases; compare computed. When every new option is used, only the unrelated one still helps",
+ "time_is_secondary": true
+}

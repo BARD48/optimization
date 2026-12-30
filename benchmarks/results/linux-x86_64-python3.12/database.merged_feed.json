@@ -1,0 +1,170 @@
+{
+ "technique": "database.merged_feed",
+ "reference": "offset",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.9379999969260098e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "offset",
+   "size": "small",
+   "samples": 10,
+   "loops": 85,
+   "wall_median_s": 0.0011284601117093939,
+   "wall_min_s": 0.0009606757881770404,
+   "wall_max_s": 0.0011942079529570252,
+   "wall_p95_s": null,
+   "cpu_s": 0.001119639516470588,
+   "python_peak_bytes": 102292,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "rows_read": 900
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a place per source",
+   "size": "small",
+   "samples": 10,
+   "loops": 93,
+   "wall_median_s": 0.0010132163386965317,
+   "wall_min_s": 0.0009144337634087831,
+   "wall_max_s": 0.0010943394946059592,
+   "wall_p95_s": null,
+   "cpu_s": 0.001008258182795699,
+   "python_peak_bytes": 47830,
+   "process_peak_bytes": 159744,
+   "observed": {
+    "rows_read": 315
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "offset",
+   "size": "medium",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.09329120850088657,
+   "wall_min_s": 0.08461159499711357,
+   "wall_max_s": 0.09696090299985372,
+   "wall_p95_s": null,
+   "cpu_s": 0.09188094779999992,
+   "python_peak_bytes": 1030015,
+   "process_peak_bytes": 1236992,
+   "observed": {
+    "rows_read": 76500
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a place per source",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.010315955222419385,
+   "wall_min_s": 0.008642103000763908,
+   "wall_max_s": 0.011171843999666939,
+   "wall_p95_s": null,
+   "cpu_s": 0.01013420314444444,
+   "python_peak_bytes": 240536,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rows_read": 3150
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "offset",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 1.476163915998768,
+   "wall_min_s": 1.4105584510034532,
+   "wall_max_s": 1.4993403460030095,
+   "wall_p95_s": null,
+   "cpu_s": 1.4685197445000004,
+   "python_peak_bytes": 4059819,
+   "process_peak_bytes": 4472832,
+   "observed": {
+    "rows_read": 1206000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a place per source",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.04026375416530452,
+   "wall_min_s": 0.033917624665870484,
+   "wall_max_s": 0.042411264999827836,
+   "wall_p95_s": null,
+   "cpu_s": 0.039398175733333395,
+   "python_peak_bytes": 821195,
+   "process_peak_bytes": 1163264,
+   "observed": {
+    "rows_read": 12600
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "offset",
+   "size": "first_page",
+   "samples": 10,
+   "loops": 1405,
+   "wall_median_s": 7.054246228001432e-05,
+   "wall_min_s": 6.3339063345274e-05,
+   "wall_max_s": 7.848079074787314e-05,
+   "wall_p95_s": null,
+   "cpu_s": 7.029923793594358e-05,
+   "python_peak_bytes": 20203,
+   "process_peak_bytes": 0,
+   "observed": {
+    "rows_read": 60
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "a place per source",
+   "size": "first_page",
+   "samples": 10,
+   "loops": 591,
+   "wall_median_s": 0.0001637325397645444,
+   "wall_min_s": 0.0001476669424703359,
+   "wall_max_s": 0.00017454188662810037,
+   "wall_p95_s": null,
+   "cpu_s": 0.00016368297275803792,
+   "python_peak_bytes": 25298,
+   "process_peak_bytes": 167936,
+   "observed": {
+    "rows_read": 63
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "pages of 20 from three tables; for the first page alone both read the same",
+ "time_is_secondary": false
+}

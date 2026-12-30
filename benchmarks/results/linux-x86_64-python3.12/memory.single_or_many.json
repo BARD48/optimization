@@ -1,0 +1,134 @@
+{
+ "technique": "memory.single_or_many",
+ "reference": "dict of lists",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.4910000007972712e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "dict of lists",
+   "size": "small",
+   "samples": 10,
+   "loops": 119,
+   "wall_median_s": 0.0008453532773120908,
+   "wall_min_s": 0.0008043912521239659,
+   "wall_max_s": 0.0008910576386882007,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008448745462184873,
+   "python_peak_bytes": 458048,
+   "process_peak_bytes": 311296,
+   "observed": {
+    "held_bytes": 494988
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one or many",
+   "size": "small",
+   "samples": 10,
+   "loops": 124,
+   "wall_median_s": 0.0008019909314645056,
+   "wall_min_s": 0.0007751173629179491,
+   "wall_max_s": 0.0008885179354805469,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008095129830645166,
+   "python_peak_bytes": 219848,
+   "process_peak_bytes": 20480,
+   "observed": {
+    "held_bytes": 256812
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "dict of lists",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.014754998249676039,
+   "wall_min_s": 0.014266608833471158,
+   "wall_max_s": 0.02119800449994121,
+   "wall_p95_s": null,
+   "cpu_s": 0.01589153495000001,
+   "python_peak_bytes": 4517216,
+   "process_peak_bytes": 4415488,
+   "observed": {
+    "held_bytes": 4909224
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one or many",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.01411751728561025,
+   "wall_min_s": 0.013206547714487118,
+   "wall_max_s": 0.019855777570878023,
+   "wall_p95_s": null,
+   "cpu_s": 0.015404281914285717,
+   "python_peak_bytes": 2163352,
+   "process_peak_bytes": 1753088,
+   "observed": {
+    "held_bytes": 2555384
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "dict of lists",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.13907676600138075,
+   "wall_min_s": 0.13210688999970444,
+   "wall_max_s": 0.1547649479980464,
+   "wall_p95_s": null,
+   "cpu_s": 0.14125556600000005,
+   "python_peak_bytes": 18058168,
+   "process_peak_bytes": 18608128,
+   "observed": {
+    "held_bytes": 19599780
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one or many",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10693827599970973,
+   "wall_min_s": 0.096831036004005,
+   "wall_max_s": 0.11449428399646422,
+   "wall_p95_s": null,
+   "cpu_s": 0.10677481770000022,
+   "python_peak_bytes": 8613792,
+   "process_peak_bytes": 8114176,
+   "observed": {
+    "held_bytes": 10155308
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "held_bytes includes the keys and the values themselves, which both variants share",
+ "time_is_secondary": true
+}

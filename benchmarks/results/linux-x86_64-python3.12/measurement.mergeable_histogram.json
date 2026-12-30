@@ -1,0 +1,188 @@
+{
+ "technique": "measurement.mergeable_histogram",
+ "reference": "mean of p95",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5580000010118056e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "mean of p95",
+   "size": "small",
+   "samples": 10,
+   "loops": 114,
+   "wall_median_s": 0.0008859516140291179,
+   "wall_min_s": 0.0008806283157945584,
+   "wall_max_s": 0.0009266079385972198,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008924226166666665,
+   "python_peak_bytes": 13596,
+   "process_peak_bytes": 77824,
+   "observed": {
+    "error_pct": 527.56
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "merged histograms",
+   "size": "small",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.004832539880962508,
+   "wall_min_s": 0.004806333333406309,
+   "wall_max_s": 0.004945629190496263,
+   "wall_p95_s": null,
+   "cpu_s": 0.0048439500619047605,
+   "python_peak_bytes": 151104,
+   "process_peak_bytes": 86016,
+   "observed": {
+    "error_pct": 0.48
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all values in one place",
+   "size": "small",
+   "samples": 10,
+   "loops": 85,
+   "wall_median_s": 0.0011755830941183377,
+   "wall_min_s": 0.0011676430000079562,
+   "wall_max_s": 0.0013640564823564252,
+   "wall_p95_s": null,
+   "cpu_s": 0.0011980778988235302,
+   "python_peak_bytes": 184468,
+   "process_peak_bytes": 0,
+   "observed": {
+    "error_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "mean of p95",
+   "size": "medium",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005639084305534602,
+   "wall_min_s": 0.005495644611073658,
+   "wall_max_s": 0.005723536777723994,
+   "wall_p95_s": null,
+   "cpu_s": 0.005632117327777792,
+   "python_peak_bytes": 61468,
+   "process_peak_bytes": 0,
+   "observed": {
+    "error_pct": 501.8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "merged histograms",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.021791953700085288,
+   "wall_min_s": 0.021593485999983387,
+   "wall_max_s": 0.022154474000126358,
+   "wall_p95_s": null,
+   "cpu_s": 0.02180959982000001,
+   "python_peak_bytes": 151584,
+   "process_peak_bytes": 0,
+   "observed": {
+    "error_pct": 0.15
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all values in one place",
+   "size": "medium",
+   "samples": 10,
+   "loops": 13,
+   "wall_median_s": 0.007966433461521004,
+   "wall_min_s": 0.007662357461623077,
+   "wall_max_s": 0.008818215461640367,
+   "wall_p95_s": null,
+   "cpu_s": 0.00800698440769231,
+   "python_peak_bytes": 937092,
+   "process_peak_bytes": 0,
+   "observed": {
+    "error_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "mean of p95",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.026266393125069953,
+   "wall_min_s": 0.025850623999758682,
+   "wall_max_s": 0.027527725500021916,
+   "wall_p95_s": null,
+   "cpu_s": 0.026317107725,
+   "python_peak_bytes": 241628,
+   "process_peak_bytes": 159744,
+   "observed": {
+    "error_pct": 491.66
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "merged histograms",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.08594643649939826,
+   "wall_min_s": 0.08529666799950064,
+   "wall_max_s": 0.09490220499901625,
+   "wall_p95_s": null,
+   "cpu_s": 0.08757468119999992,
+   "python_peak_bytes": 151968,
+   "process_peak_bytes": 0,
+   "observed": {
+    "error_pct": 0.67
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all values in one place",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03664804816677739,
+   "wall_min_s": 0.0359655203337752,
+   "wall_max_s": 0.04042513766701935,
+   "wall_p95_s": null,
+   "cpu_s": 0.037172883400000065,
+   "python_peak_bytes": 3792428,
+   "process_peak_bytes": 237568,
+   "observed": {
+    "error_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "error_pct: distance to the p95 of all values; keeping all values is exact but not small",
+ "time_is_secondary": true
+}

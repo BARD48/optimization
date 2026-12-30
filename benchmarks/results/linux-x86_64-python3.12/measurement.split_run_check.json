@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.split_run_check",
+ "reference": "patterns and exit codes",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3350000003242712e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "patterns and exit codes",
+   "size": "small",
+   "samples": 10,
+   "loops": 1721,
+   "wall_median_s": 4.695654416139974e-05,
+   "wall_min_s": 4.316808541522771e-05,
+   "wall_max_s": 5.137477803557033e-05,
+   "wall_p95_s": null,
+   "cpu_s": 4.722434921557233e-05,
+   "python_peak_bytes": 2462,
+   "process_peak_bytes": 163840,
+   "observed": {
+    "not_run_although_green": 6,
+    "longest_part_s": 254.8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "checked split",
+   "size": "small",
+   "samples": 10,
+   "loops": 935,
+   "wall_median_s": 0.00011108936577752721,
+   "wall_min_s": 0.00010381443636120859,
+   "wall_max_s": 0.00011441017433199134,
+   "wall_p95_s": null,
+   "cpu_s": 0.0001101881203208556,
+   "python_peak_bytes": 18525,
+   "process_peak_bytes": 20480,
+   "observed": {
+    "not_run_although_green": 0,
+    "longest_part_s": 111.9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "patterns and exit codes",
+   "size": "medium",
+   "samples": 10,
+   "loops": 214,
+   "wall_median_s": 0.00044208867989807435,
+   "wall_min_s": 0.00039895679440624603,
+   "wall_max_s": 0.0004578188130937769,
+   "wall_p95_s": null,
+   "cpu_s": 0.00043399861915887776,
+   "python_peak_bytes": 6686,
+   "process_peak_bytes": 28672,
+   "observed": {
+    "not_run_although_green": 60,
+    "longest_part_s": 2289.6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "checked split",
+   "size": "medium",
+   "samples": 10,
+   "loops": 91,
+   "wall_median_s": 0.0011270784505161297,
+   "wall_min_s": 0.0011013776484005676,
+   "wall_max_s": 0.0011541090989139974,
+   "wall_p95_s": null,
+   "cpu_s": 0.0011263094956043944,
+   "python_peak_bytes": 170653,
+   "process_peak_bytes": 0,
+   "observed": {
+    "not_run_although_green": 0,
+    "longest_part_s": 1108.7
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "patterns and exit codes",
+   "size": "large",
+   "samples": 10,
+   "loops": 26,
+   "wall_median_s": 0.00426761713466616,
+   "wall_min_s": 0.0038096229615733205,
+   "wall_max_s": 0.004442273461441241,
+   "wall_p95_s": null,
+   "cpu_s": 0.004218109519230762,
+   "python_peak_bytes": 50270,
+   "process_peak_bytes": 24576,
+   "observed": {
+    "not_run_although_green": 600,
+    "longest_part_s": 19412.4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "checked split",
+   "size": "large",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012656293500185711,
+   "wall_min_s": 0.0123946471248928,
+   "wall_max_s": 0.013251845374725235,
+   "wall_p95_s": null,
+   "cpu_s": 0.012697202349999992,
+   "python_peak_bytes": 1908157,
+   "process_peak_bytes": 1998848,
+   "observed": {
+    "not_run_although_green": 0,
+    "longest_part_s": 10353.8
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "not_run_although_green: tests that no part ran, in a run that looked successful",
+ "time_is_secondary": true
+}

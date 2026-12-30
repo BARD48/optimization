@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.fail_first_guard",
+ "reference": "requests find out",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3159999996403826e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "requests find out",
+   "size": "small",
+   "samples": 10,
+   "loops": 130,
+   "wall_median_s": 0.0007697494192283417,
+   "wall_min_s": 0.0007634406230723611,
+   "wall_max_s": 0.0007913765923009263,
+   "wall_p95_s": null,
+   "cpu_s": 0.0007720658246153844,
+   "python_peak_bytes": 1304,
+   "process_peak_bytes": 57344,
+   "observed": {
+    "problems": 2,
+    "failed_requests": 237
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "checks at start",
+   "size": "small",
+   "samples": 10,
+   "loops": 104,
+   "wall_median_s": 0.0010044948750017003,
+   "wall_min_s": 0.0009813688749930477,
+   "wall_max_s": 0.0010469645961410816,
+   "wall_p95_s": null,
+   "cpu_s": 0.0005603837201923078,
+   "python_peak_bytes": 5812,
+   "process_peak_bytes": 135168,
+   "observed": {
+    "problems": 2,
+    "failed_requests": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "requests find out",
+   "size": "medium",
+   "samples": 10,
+   "loops": 11,
+   "wall_median_s": 0.009036932590954,
+   "wall_min_s": 0.00896617881831348,
+   "wall_max_s": 0.009083299000022553,
+   "wall_p95_s": null,
+   "cpu_s": 0.009030287172727275,
+   "python_peak_bytes": 1560,
+   "process_peak_bytes": 0,
+   "observed": {
+    "problems": 3,
+    "failed_requests": 1440
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "checks at start",
+   "size": "medium",
+   "samples": 10,
+   "loops": 40,
+   "wall_median_s": 0.0025201478625149322,
+   "wall_min_s": 0.002423855349979931,
+   "wall_max_s": 0.002683724125017761,
+   "wall_p95_s": null,
+   "cpu_s": 0.00145192938,
+   "python_peak_bytes": 7317,
+   "process_peak_bytes": 0,
+   "observed": {
+    "problems": 3,
+    "failed_requests": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "requests find out",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.10011021749960491,
+   "wall_min_s": 0.09778141700007836,
+   "wall_max_s": 0.10247645199888211,
+   "wall_p95_s": null,
+   "cpu_s": 0.10013400730000015,
+   "python_peak_bytes": 1928,
+   "process_peak_bytes": 0,
+   "observed": {
+    "problems": 4,
+    "failed_requests": 9635
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "checks at start",
+   "size": "large",
+   "samples": 10,
+   "loops": 21,
+   "wall_median_s": 0.005006287166647131,
+   "wall_min_s": 0.004839101571460127,
+   "wall_max_s": 0.005788464476219295,
+   "wall_p95_s": null,
+   "cpu_s": 0.0028898297047619003,
+   "python_peak_bytes": 9669,
+   "process_peak_bytes": 0,
+   "observed": {
+    "problems": 4,
+    "failed_requests": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "both must find the same missing components",
+ "time_is_secondary": true
+}

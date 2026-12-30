@@ -1,0 +1,134 @@
+{
+ "technique": "reliability.template_copy",
+ "reference": "initialise each time",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.39100000051684e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "initialise each time",
+   "size": "small",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005248332944473886,
+   "wall_min_s": 0.004961257277803573,
+   "wall_max_s": 0.005469712166713079,
+   "wall_p95_s": null,
+   "cpu_s": 0.00492192057777778,
+   "python_peak_bytes": 12542,
+   "process_peak_bytes": 319488,
+   "observed": {
+    "initialised": 3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "copy a template",
+   "size": "small",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.01091380694449779,
+   "wall_min_s": 0.01042646055551207,
+   "wall_max_s": 0.011259531222094665,
+   "wall_p95_s": null,
+   "cpu_s": 0.010418428755555556,
+   "python_peak_bytes": 34179,
+   "process_peak_bytes": 458752,
+   "observed": {
+    "initialised": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "initialise each time",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.023187984749711177,
+   "wall_min_s": 0.022585962249650038,
+   "wall_max_s": 0.02436258674970304,
+   "wall_p95_s": null,
+   "cpu_s": 0.02300417357500003,
+   "python_peak_bytes": 13486,
+   "process_peak_bytes": 258048,
+   "observed": {
+    "initialised": 5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "copy a template",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03883544800009986,
+   "wall_min_s": 0.03815898266657314,
+   "wall_max_s": 0.048885858333354314,
+   "wall_p95_s": null,
+   "cpu_s": 0.040109817199999974,
+   "python_peak_bytes": 50591,
+   "process_peak_bytes": 573440,
+   "observed": {
+    "initialised": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "initialise each time",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.036489212666917105,
+   "wall_min_s": 0.03612833100002414,
+   "wall_max_s": 0.037934195333339936,
+   "wall_p95_s": null,
+   "cpu_s": 0.03623123456666667,
+   "python_peak_bytes": 15077,
+   "process_peak_bytes": 274432,
+   "observed": {
+    "initialised": 8
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "copy a template",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05557498224970914,
+   "wall_min_s": 0.05443120400013868,
+   "wall_max_s": 0.05656390649983223,
+   "wall_p95_s": null,
+   "cpu_s": 0.05488365950000005,
+   "python_peak_bytes": 51174,
+   "process_peak_bytes": 507904,
+   "observed": {
+    "initialised": 1
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "many small files: writing them again is most of the work, in both variants",
+ "time_is_secondary": false
+}

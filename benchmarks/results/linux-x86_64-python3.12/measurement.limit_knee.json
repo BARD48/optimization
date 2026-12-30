@@ -1,0 +1,140 @@
+{
+ "technique": "measurement.limit_knee",
+ "reference": "nothing was killed",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.431999999468303e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "nothing was killed",
+   "size": "small",
+   "samples": 10,
+   "loops": 497,
+   "wall_median_s": 0.00020825096277842252,
+   "wall_min_s": 0.0002073331790736954,
+   "wall_max_s": 0.00025341479074124666,
+   "wall_p95_s": null,
+   "cpu_s": 0.00021275803782696182,
+   "python_peak_bytes": 5328,
+   "process_peak_bytes": 106496,
+   "observed": {
+    "limits_below_working_set": 30,
+    "programs": 60
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "knee of the costs",
+   "size": "small",
+   "samples": 10,
+   "loops": 35,
+   "wall_median_s": 0.0028593903000000863,
+   "wall_min_s": 0.0028227191999966247,
+   "wall_max_s": 0.003342683657163954,
+   "wall_p95_s": null,
+   "cpu_s": 0.002905952260000001,
+   "python_peak_bytes": 13640,
+   "process_peak_bytes": 77824,
+   "observed": {
+    "limits_below_working_set": 0,
+    "programs": 60
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "nothing was killed",
+   "size": "medium",
+   "samples": 10,
+   "loops": 49,
+   "wall_median_s": 0.002019243479592159,
+   "wall_min_s": 0.002006186938754637,
+   "wall_max_s": 0.0020645254081704924,
+   "wall_p95_s": null,
+   "cpu_s": 0.002030365155102041,
+   "python_peak_bytes": 42256,
+   "process_peak_bytes": 24576,
+   "observed": {
+    "limits_below_working_set": 300,
+    "programs": 600
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "knee of the costs",
+   "size": "medium",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.028616605625074953,
+   "wall_min_s": 0.02831515275011043,
+   "wall_max_s": 0.02970853700026055,
+   "wall_p95_s": null,
+   "cpu_s": 0.028842584599999978,
+   "python_peak_bytes": 48744,
+   "process_peak_bytes": 106496,
+   "observed": {
+    "limits_below_working_set": 0,
+    "programs": 600
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "nothing was killed",
+   "size": "large",
+   "samples": 10,
+   "loops": 4,
+   "wall_median_s": 0.022339494625157386,
+   "wall_min_s": 0.021230933250080852,
+   "wall_max_s": 0.02477892349998001,
+   "wall_p95_s": null,
+   "cpu_s": 0.022601064175000095,
+   "python_peak_bytes": 415592,
+   "process_peak_bytes": 397312,
+   "observed": {
+    "limits_below_working_set": 3000,
+    "programs": 6000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "knee of the costs",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.28970577500058425,
+   "wall_min_s": 0.28516541499993764,
+   "wall_max_s": 0.30271626000103424,
+   "wall_p95_s": null,
+   "cpu_s": 0.2912503707000001,
+   "python_peak_bytes": 421712,
+   "process_peak_bytes": 372736,
+   "observed": {
+    "limits_below_working_set": 0,
+    "programs": 6000
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "half of the programs live from cached files; for the others both must agree",
+ "time_is_secondary": true
+}

@@ -1,0 +1,134 @@
+{
+ "technique": "io.flat_middleware",
+ "reference": "task and queue per layer",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.099999999671809e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "task and queue per layer",
+   "size": "small",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.004563066086911536,
+   "wall_min_s": 0.003927069869583331,
+   "wall_max_s": 0.00481123817387371,
+   "wall_p95_s": null,
+   "cpu_s": 0.004493016743478262,
+   "python_peak_bytes": 575931,
+   "process_peak_bytes": 704512,
+   "observed": {
+    "tasks_created": 80
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "receive and send wrapped",
+   "size": "small",
+   "samples": 10,
+   "loops": 259,
+   "wall_median_s": 0.0004233629131205577,
+   "wall_min_s": 0.0004037922393988178,
+   "wall_max_s": 0.00047607135520838956,
+   "wall_p95_s": null,
+   "cpu_s": 0.000425935403861004,
+   "python_peak_bytes": 66219,
+   "process_peak_bytes": 282624,
+   "observed": {
+    "tasks_created": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "task and queue per layer",
+   "size": "medium",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.03518332749930172,
+   "wall_min_s": 0.033407161667128094,
+   "wall_max_s": 0.03709878099956162,
+   "wall_p95_s": null,
+   "cpu_s": 0.035403266933333365,
+   "python_peak_bytes": 824899,
+   "process_peak_bytes": 1024000,
+   "observed": {
+    "tasks_created": 240
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "receive and send wrapped",
+   "size": "medium",
+   "samples": 10,
+   "loops": 57,
+   "wall_median_s": 0.0016599142192653587,
+   "wall_min_s": 0.0016160289298185442,
+   "wall_max_s": 0.0018480460175053675,
+   "wall_p95_s": null,
+   "cpu_s": 0.0016760896228070173,
+   "python_peak_bytes": 313059,
+   "process_peak_bytes": 704512,
+   "observed": {
+    "tasks_created": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "task and queue per layer",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.1553410594970046,
+   "wall_min_s": 0.15073055600078078,
+   "wall_max_s": 0.16278647299623117,
+   "wall_p95_s": null,
+   "cpu_s": 0.15528985079999993,
+   "python_peak_bytes": 1781019,
+   "process_peak_bytes": 2129920,
+   "observed": {
+    "tasks_created": 400
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "receive and send wrapped",
+   "size": "large",
+   "samples": 10,
+   "loops": 16,
+   "wall_median_s": 0.006142267250197619,
+   "wall_min_s": 0.0057426364378443395,
+   "wall_max_s": 0.00691329700021015,
+   "wall_p95_s": null,
+   "cpu_s": 0.006222160956249995,
+   "python_peak_bytes": 1270523,
+   "process_peak_bytes": 1507328,
+   "observed": {
+    "tasks_created": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "only the layers are measured: application and server do no work of their own",
+ "time_is_secondary": false
+}

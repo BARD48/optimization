@@ -1,0 +1,140 @@
+{
+ "technique": "reliability.outcome_window",
+ "reference": "totals since the start",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.5030000000137989e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "totals since the start",
+   "size": "small",
+   "samples": 10,
+   "loops": 35,
+   "wall_median_s": 0.0028469825857038297,
+   "wall_min_s": 0.002826953514314872,
+   "wall_max_s": 0.002943335742851819,
+   "wall_p95_s": null,
+   "cpu_s": 0.0028566428942857136,
+   "python_peak_bytes": 780,
+   "process_peak_bytes": 126976,
+   "observed": {
+    "false_alarms": 1,
+    "outcomes_until_noticed": 1000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "last 50 outcomes",
+   "size": "small",
+   "samples": 10,
+   "loops": 22,
+   "wall_median_s": 0.004511706113631093,
+   "wall_min_s": 0.004484094545411856,
+   "wall_max_s": 0.004700657545485724,
+   "wall_p95_s": null,
+   "cpu_s": 0.004529831363636366,
+   "python_peak_bytes": 1011,
+   "process_peak_bytes": 122880,
+   "observed": {
+    "false_alarms": 0,
+    "outcomes_until_noticed": 27
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "totals since the start",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.011371566722219641,
+   "wall_min_s": 0.011274529222242159,
+   "wall_max_s": 0.011992694444415974,
+   "wall_p95_s": null,
+   "cpu_s": 0.011448609477777774,
+   "python_peak_bytes": 780,
+   "process_peak_bytes": 20480,
+   "observed": {
+    "false_alarms": 1,
+    "outcomes_until_noticed": 4000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "last 50 outcomes",
+   "size": "medium",
+   "samples": 10,
+   "loops": 6,
+   "wall_median_s": 0.018046507416784152,
+   "wall_min_s": 0.017756092999964796,
+   "wall_max_s": 0.02104408250003568,
+   "wall_p95_s": null,
+   "cpu_s": 0.018430379350000012,
+   "python_peak_bytes": 1011,
+   "process_peak_bytes": 0,
+   "observed": {
+    "false_alarms": 0,
+    "outcomes_until_noticed": 25
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "totals since the start",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.04220701075018951,
+   "wall_min_s": 0.04189550400042208,
+   "wall_max_s": 0.04350121900006343,
+   "wall_p95_s": null,
+   "cpu_s": 0.04241578779999999,
+   "python_peak_bytes": 780,
+   "process_peak_bytes": 0,
+   "observed": {
+    "false_alarms": 1,
+    "outcomes_until_noticed": 15000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "last 50 outcomes",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.06631693349982015,
+   "wall_min_s": 0.065958787999989,
+   "wall_max_s": 0.06774834499992721,
+   "wall_p95_s": null,
+   "cpu_s": 0.06648945775000001,
+   "python_peak_bytes": 1011,
+   "process_peak_bytes": 65536,
+   "observed": {
+    "false_alarms": 0,
+    "outcomes_until_noticed": 23
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "outcomes_until_noticed equal to the length of the outage means: never noticed",
+ "time_is_secondary": true
+}

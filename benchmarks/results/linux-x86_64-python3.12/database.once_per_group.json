@@ -1,0 +1,134 @@
+{
+ "technique": "database.once_per_group",
+ "reference": "once per row",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.3220000001368248e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "once per row",
+   "size": "small",
+   "samples": 10,
+   "loops": 37,
+   "wall_median_s": 0.0027374376216087242,
+   "wall_min_s": 0.0027239624864828452,
+   "wall_max_s": 0.0030080962162075493,
+   "wall_p95_s": null,
+   "cpu_s": 0.0027747295297297285,
+   "python_peak_bytes": 66682,
+   "process_peak_bytes": 49152,
+   "observed": {
+    "function_calls": 480
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "once per parent",
+   "size": "small",
+   "samples": 10,
+   "loops": 331,
+   "wall_median_s": 0.00030473026586384365,
+   "wall_min_s": 0.00029958817824872393,
+   "wall_max_s": 0.0003257366676770539,
+   "wall_p95_s": null,
+   "cpu_s": 0.00030584751480362533,
+   "python_peak_bytes": 63114,
+   "process_peak_bytes": 143360,
+   "observed": {
+    "function_calls": 12
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "once per row",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.02078076559992041,
+   "wall_min_s": 0.019549865800217957,
+   "wall_max_s": 0.021213536399955046,
+   "wall_p95_s": null,
+   "cpu_s": 0.020746490780000036,
+   "python_peak_bytes": 493850,
+   "process_peak_bytes": 520192,
+   "observed": {
+    "function_calls": 3200
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "once per parent",
+   "size": "medium",
+   "samples": 10,
+   "loops": 45,
+   "wall_median_s": 0.002249894866670527,
+   "wall_min_s": 0.0022377758444539118,
+   "wall_max_s": 0.0023269985110851445,
+   "wall_p95_s": null,
+   "cpu_s": 0.0022634289266666645,
+   "python_peak_bytes": 469066,
+   "process_peak_bytes": 352256,
+   "observed": {
+    "function_calls": 80
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "once per row",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.074567305000528,
+   "wall_min_s": 0.07398902099885163,
+   "wall_max_s": 0.07534184399992228,
+   "wall_p95_s": null,
+   "cpu_s": 0.07460184120000006,
+   "python_peak_bytes": 1898394,
+   "process_peak_bytes": 2048000,
+   "observed": {
+    "function_calls": 12000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "once per parent",
+   "size": "large",
+   "samples": 10,
+   "loops": 10,
+   "wall_median_s": 0.009334580250015278,
+   "wall_min_s": 0.009116176400129915,
+   "wall_max_s": 0.009433831999922404,
+   "wall_p95_s": null,
+   "cpu_s": 0.009310413069999966,
+   "python_peak_bytes": 1793450,
+   "process_peak_bytes": 2211840,
+   "observed": {
+    "function_calls": 300
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "40 documents in each folder; the gain depends on the cost of the function",
+ "time_is_secondary": false
+}

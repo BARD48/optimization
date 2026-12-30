@@ -1,0 +1,140 @@
+{
+ "technique": "caching.redo_within_budget",
+ "reference": "drop and remake",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.042000000201938e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "drop and remake",
+   "size": "small",
+   "samples": 10,
+   "loops": 107,
+   "wall_median_s": 0.000873737607477532,
+   "wall_min_s": 0.0008616788971895938,
+   "wall_max_s": 0.0008956109906614635,
+   "wall_p95_s": null,
+   "cpu_s": 0.0008767659411214949,
+   "python_peak_bytes": 14744,
+   "process_peak_bytes": 0,
+   "observed": {
+    "most_decisions_in_a_tick": 81,
+    "answers_under_old_rules": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "redo by budget",
+   "size": "small",
+   "samples": 10,
+   "loops": 61,
+   "wall_median_s": 0.0016066306311586231,
+   "wall_min_s": 0.0015720411967150973,
+   "wall_max_s": 0.0018333911803281688,
+   "wall_p95_s": null,
+   "cpu_s": 0.001628438185245902,
+   "python_peak_bytes": 44520,
+   "process_peak_bytes": 159744,
+   "observed": {
+    "most_decisions_in_a_tick": 20,
+    "answers_under_old_rules": 537
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "drop and remake",
+   "size": "medium",
+   "samples": 10,
+   "loops": 22,
+   "wall_median_s": 0.004519320999985543,
+   "wall_min_s": 0.004450308999986935,
+   "wall_max_s": 0.004599995636371287,
+   "wall_p95_s": null,
+   "cpu_s": 0.004521190727272734,
+   "python_peak_bytes": 69712,
+   "process_peak_bytes": 143360,
+   "observed": {
+    "most_decisions_in_a_tick": 96,
+    "answers_under_old_rules": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "redo by budget",
+   "size": "medium",
+   "samples": 10,
+   "loops": 9,
+   "wall_median_s": 0.011481405555564886,
+   "wall_min_s": 0.01129115333333175,
+   "wall_max_s": 0.011878778111066721,
+   "wall_p95_s": null,
+   "cpu_s": 0.011501867866666654,
+   "python_peak_bytes": 256392,
+   "process_peak_bytes": 176128,
+   "observed": {
+    "most_decisions_in_a_tick": 20,
+    "answers_under_old_rules": 2551
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "drop and remake",
+   "size": "large",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.013557478071431563,
+   "wall_min_s": 0.013395429571443986,
+   "wall_max_s": 0.01410193542856827,
+   "wall_p95_s": null,
+   "cpu_s": 0.01364760205714284,
+   "python_peak_bytes": 301136,
+   "process_peak_bytes": 442368,
+   "observed": {
+    "most_decisions_in_a_tick": 98,
+    "answers_under_old_rules": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "redo by budget",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.0589953372502805,
+   "wall_min_s": 0.05846678650004833,
+   "wall_max_s": 0.06048131800025658,
+   "wall_p95_s": null,
+   "cpu_s": 0.059290694450000056,
+   "python_peak_bytes": 753096,
+   "process_peak_bytes": 729088,
+   "observed": {
+    "most_decisions_in_a_tick": 20,
+    "answers_under_old_rules": 7506
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "the price of the flat load is answers under old rules for a while",
+ "time_is_secondary": true
+}

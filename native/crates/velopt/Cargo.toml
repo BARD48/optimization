@@ -1,0 +1,17 @@
+[package]
+name = "velopt"
+description = "Optimization techniques as small, dependency-light functions: selective JSON, vector text, word scans, PNG."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["performance", "optimization", "json", "png", "vectors"]
+categories = ["algorithms", "encoding"]
+
+[dependencies]
+velopt-core.workspace = true
+
+[lints]
+workspace = true
