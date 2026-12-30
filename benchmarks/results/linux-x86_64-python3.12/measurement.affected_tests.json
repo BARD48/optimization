@@ -1,0 +1,158 @@
+{
+ "technique": "measurement.affected_tests",
+ "reference": "all tests",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.485000000300829e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "all tests",
+   "size": "small",
+   "samples": 10,
+   "loops": 1482,
+   "wall_median_s": 6.773701855587519e-05,
+   "wall_min_s": 6.569676383232098e-05,
+   "wall_max_s": 7.135489001353198e-05,
+   "wall_p95_s": null,
+   "cpu_s": 6.78426437246964e-05,
+   "python_peak_bytes": 3504,
+   "process_peak_bytes": 36864,
+   "observed": {
+    "share_top_layer": 1.0,
+    "share_middle": 1.0,
+    "share_bottom": 1.0,
+    "share_hub": 1.0,
+    "share_unknown_file": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "selected by imports",
+   "size": "small",
+   "samples": 10,
+   "loops": 33,
+   "wall_median_s": 0.0031250850150889055,
+   "wall_min_s": 0.0030505457878903007,
+   "wall_max_s": 0.0032409816666393344,
+   "wall_p95_s": null,
+   "cpu_s": 0.003130403366666664,
+   "python_peak_bytes": 62790,
+   "process_peak_bytes": 167936,
+   "observed": {
+    "share_top_layer": 0.02,
+    "share_middle": 0.12,
+    "share_bottom": 0.59,
+    "share_hub": 1.0,
+    "share_unknown_file": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all tests",
+   "size": "medium",
+   "samples": 10,
+   "loops": 297,
+   "wall_median_s": 0.00033413110101507916,
+   "wall_min_s": 0.0003216486599345132,
+   "wall_max_s": 0.0003359830875417315,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003327073999999997,
+   "python_peak_bytes": 12624,
+   "process_peak_bytes": 16384,
+   "observed": {
+    "share_top_layer": 1.0,
+    "share_middle": 1.0,
+    "share_bottom": 1.0,
+    "share_hub": 1.0,
+    "share_unknown_file": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "selected by imports",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.015048741643113317,
+   "wall_min_s": 0.014696655428581704,
+   "wall_max_s": 0.01755120585689188,
+   "wall_p95_s": null,
+   "cpu_s": 0.01528927484285714,
+   "python_peak_bytes": 252003,
+   "process_peak_bytes": 0,
+   "observed": {
+    "share_top_layer": 0.0,
+    "share_middle": 0.03,
+    "share_bottom": 0.07,
+    "share_hub": 1.0,
+    "share_unknown_file": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "all tests",
+   "size": "large",
+   "samples": 10,
+   "loops": 77,
+   "wall_median_s": 0.0013081309740277016,
+   "wall_min_s": 0.0012788396493483383,
+   "wall_max_s": 0.0015979672207794902,
+   "wall_p95_s": null,
+   "cpu_s": 0.00135792495064935,
+   "python_peak_bytes": 48368,
+   "process_peak_bytes": 139264,
+   "observed": {
+    "share_top_layer": 1.0,
+    "share_middle": 1.0,
+    "share_bottom": 1.0,
+    "share_hub": 1.0,
+    "share_unknown_file": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "selected by imports",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05958851649938879,
+   "wall_min_s": 0.05779871800041292,
+   "wall_max_s": 0.06052078900029301,
+   "wall_p95_s": null,
+   "cpu_s": 0.0592381139,
+   "python_peak_bytes": 961646,
+   "process_peak_bytes": 0,
+   "observed": {
+    "share_top_layer": 0.0,
+    "share_middle": 0.0,
+    "share_bottom": 0.01,
+    "share_hub": 1.0,
+    "share_unknown_file": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "share_*: selected part of the test files per kind of change; the hub does not pay. The time is that of reading the graph, not of running tests",
+ "time_is_secondary": true
+}

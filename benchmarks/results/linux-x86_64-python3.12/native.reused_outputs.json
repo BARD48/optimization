@@ -1,0 +1,134 @@
+{
+ "technique": "native.reused_outputs",
+ "reference": "new holders for each item",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 2.153000000504335e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "new holders for each item",
+   "size": "small",
+   "samples": 10,
+   "loops": 26132,
+   "wall_median_s": 3.896074028001844e-06,
+   "wall_min_s": 3.8462236721383264e-06,
+   "wall_max_s": 3.971771314769556e-06,
+   "wall_p95_s": null,
+   "cpu_s": 3.90535364686974e-06,
+   "python_peak_bytes": 1560,
+   "process_peak_bytes": 12288,
+   "observed": {
+    "items": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one set of holders",
+   "size": "small",
+   "samples": 10,
+   "loops": 23852,
+   "wall_median_s": 4.1499387473426815e-06,
+   "wall_min_s": 4.011456104208711e-06,
+   "wall_max_s": 4.87638168693465e-06,
+   "wall_p95_s": null,
+   "cpu_s": 4.21199292302532e-06,
+   "python_peak_bytes": 1480,
+   "process_peak_bytes": 81920,
+   "observed": {
+    "items": 4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "new holders for each item",
+   "size": "medium",
+   "samples": 10,
+   "loops": 5,
+   "wall_median_s": 0.018259383799886564,
+   "wall_min_s": 0.018046840800525387,
+   "wall_max_s": 0.019066005400236462,
+   "wall_p95_s": null,
+   "cpu_s": 0.01836247312000001,
+   "python_peak_bytes": 1774196,
+   "process_peak_bytes": 1617920,
+   "observed": {
+    "items": 20000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one set of holders",
+   "size": "medium",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.015334036500072605,
+   "wall_min_s": 0.015024825571474918,
+   "wall_max_s": 0.01581131957157465,
+   "wall_p95_s": null,
+   "cpu_s": 0.015372103457142839,
+   "python_peak_bytes": 1774116,
+   "process_peak_bytes": 1658880,
+   "observed": {
+    "items": 20000
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "new holders for each item",
+   "size": "large",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005670427222159762,
+   "wall_min_s": 0.005518746333311558,
+   "wall_max_s": 0.006716621666580775,
+   "wall_p95_s": null,
+   "cpu_s": 0.005789541716666685,
+   "python_peak_bytes": 417252,
+   "process_peak_bytes": 0,
+   "observed": {
+    "items": 2350
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "one set of holders",
+   "size": "large",
+   "samples": 10,
+   "loops": 23,
+   "wall_median_s": 0.0038505755651978848,
+   "wall_min_s": 0.003810496347875375,
+   "wall_max_s": 0.004483586608725803,
+   "wall_p95_s": null,
+   "cpu_s": 0.003944289430434769,
+   "python_peak_bytes": 417388,
+   "process_peak_bytes": 16384,
+   "observed": {
+    "items": 2350
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "four items do not pay: making one set of holders is then most of the work; large is the character boxes of a page, or more numbers without pypdfium2",
+ "time_is_secondary": false
+}

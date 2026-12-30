@@ -1,0 +1,178 @@
+{
+ "technique": "concurrency.own_echo",
+ "reference": "judge every time",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.896999998862725e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "judge every time",
+   "size": "small",
+   "samples": 10,
+   "loops": 27509,
+   "wall_median_s": 2.98890341342762e-06,
+   "wall_min_s": 2.964003380751914e-06,
+   "wall_max_s": 3.681916645507189e-06,
+   "wall_p95_s": null,
+   "cpu_s": 3.0586123814024475e-06,
+   "python_peak_bytes": 896,
+   "process_peak_bytes": 0,
+   "observed": {
+    "judge_calls": 24,
+    "real_inputs_dropped": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "echo check first",
+   "size": "small",
+   "samples": 10,
+   "loops": 7,
+   "wall_median_s": 0.014045843999805845,
+   "wall_min_s": 0.013640264714402812,
+   "wall_max_s": 0.01504230157141657,
+   "wall_p95_s": null,
+   "cpu_s": 0.014180831985714279,
+   "python_peak_bytes": 29904,
+   "process_peak_bytes": 16384,
+   "observed": {
+    "judge_calls": 12,
+    "real_inputs_dropped": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "judge every time",
+   "size": "medium",
+   "samples": 10,
+   "loops": 10244,
+   "wall_median_s": 1.0038517473564988e-05,
+   "wall_min_s": 9.815822725576964e-06,
+   "wall_max_s": 1.0283819699332722e-05,
+   "wall_p95_s": null,
+   "cpu_s": 1.0046330857087074e-05,
+   "python_peak_bytes": 2240,
+   "process_peak_bytes": 61440,
+   "observed": {
+    "judge_calls": 96,
+    "real_inputs_dropped": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "echo check first",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.056109196000761585,
+   "wall_min_s": 0.055072119499527616,
+   "wall_max_s": 0.07861114749903209,
+   "wall_p95_s": null,
+   "cpu_s": 0.05820849209999994,
+   "python_peak_bytes": 30648,
+   "process_peak_bytes": 0,
+   "observed": {
+    "judge_calls": 47,
+    "real_inputs_dropped": 1
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "judge every time",
+   "size": "large",
+   "samples": 10,
+   "loops": 2662,
+   "wall_median_s": 3.870908997024808e-05,
+   "wall_min_s": 3.8267296769010406e-05,
+   "wall_max_s": 4.155696656645988e-05,
+   "wall_p95_s": null,
+   "cpu_s": 3.9174717505634816e-05,
+   "python_peak_bytes": 6944,
+   "process_peak_bytes": 53248,
+   "observed": {
+    "judge_calls": 384,
+    "real_inputs_dropped": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "echo check first",
+   "size": "large",
+   "samples": 10,
+   "loops": 1,
+   "wall_median_s": 0.22079797449805483,
+   "wall_min_s": 0.21887659999993048,
+   "wall_max_s": 0.23706864599807886,
+   "wall_p95_s": null,
+   "cpu_s": 0.22244090259999982,
+   "python_peak_bytes": 33472,
+   "process_peak_bytes": 0,
+   "observed": {
+    "judge_calls": 186,
+    "real_inputs_dropped": 6
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "judge every time",
+   "size": "no echo at all",
+   "samples": 10,
+   "loops": 10539,
+   "wall_median_s": 9.543213777451306e-06,
+   "wall_min_s": 9.448682987078599e-06,
+   "wall_max_s": 1.0631915077251666e-05,
+   "wall_p95_s": null,
+   "cpu_s": 9.665531464085783e-06,
+   "python_peak_bytes": 2240,
+   "process_peak_bytes": 32768,
+   "observed": {
+    "judge_calls": 96,
+    "real_inputs_dropped": 0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "echo check first",
+   "size": "no echo at all",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.05715688899908855,
+   "wall_min_s": 0.05677986199953011,
+   "wall_max_s": 0.058783218499229406,
+   "wall_p95_s": null,
+   "cpu_s": 0.057449153499999905,
+   "python_peak_bytes": 30648,
+   "process_peak_bytes": 0,
+   "observed": {
+    "judge_calls": 96,
+    "real_inputs_dropped": 0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "judge calls spared and real input lost; without an echo the check only costs",
+ "time_is_secondary": true
+}

@@ -1,0 +1,134 @@
+{
+ "technique": "measurement.backlog_drain",
+ "reference": "jobs over total time",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8869999998116782e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "jobs over total time",
+   "size": "small",
+   "samples": 10,
+   "loops": 13950,
+   "wall_median_s": 7.1600204659438125e-06,
+   "wall_min_s": 6.965656702372906e-06,
+   "wall_max_s": 7.334068315529254e-06,
+   "wall_p95_s": null,
+   "cpu_s": 7.166285046594978e-06,
+   "python_peak_bytes": 3052,
+   "process_peak_bytes": 0,
+   "observed": {
+    "error_pct": 60.5
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "window of the drain",
+   "size": "small",
+   "samples": 10,
+   "loops": 30,
+   "wall_median_s": 0.003379082800044368,
+   "wall_min_s": 0.0032883541332315263,
+   "wall_max_s": 0.0036126945333914287,
+   "wall_p95_s": null,
+   "cpu_s": 0.003387798993333333,
+   "python_peak_bytes": 114860,
+   "process_peak_bytes": 0,
+   "observed": {
+    "error_pct": 1.0
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "jobs over total time",
+   "size": "medium",
+   "samples": 10,
+   "loops": 2160,
+   "wall_median_s": 3.9142405786926114e-05,
+   "wall_min_s": 3.7797723610276954e-05,
+   "wall_max_s": 4.1668416667595956e-05,
+   "wall_p95_s": null,
+   "cpu_s": 3.91885664814815e-05,
+   "python_peak_bytes": 16364,
+   "process_peak_bytes": 0,
+   "observed": {
+    "error_pct": 37.3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "window of the drain",
+   "size": "medium",
+   "samples": 10,
+   "loops": 17,
+   "wall_median_s": 0.0058450424411977805,
+   "wall_min_s": 0.005777708411829628,
+   "wall_max_s": 0.005906795823487782,
+   "wall_p95_s": null,
+   "cpu_s": 0.005851601511764717,
+   "python_peak_bytes": 241196,
+   "process_peak_bytes": 12288,
+   "observed": {
+    "error_pct": 2.4
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "jobs over total time",
+   "size": "large",
+   "samples": 10,
+   "loops": 100,
+   "wall_median_s": 0.0010386189100063349,
+   "wall_min_s": 0.0009180326400019112,
+   "wall_max_s": 0.001273546529992018,
+   "wall_p95_s": null,
+   "cpu_s": 0.0010667472960000017,
+   "python_peak_bytes": 351244,
+   "process_peak_bytes": 0,
+   "observed": {
+    "error_pct": 0.3
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "window of the drain",
+   "size": "large",
+   "samples": 10,
+   "loops": 8,
+   "wall_median_s": 0.012103552812504859,
+   "wall_min_s": 0.011681036374739051,
+   "wall_max_s": 0.013324553374786774,
+   "wall_p95_s": null,
+   "cpu_s": 0.01220924225000002,
+   "python_peak_bytes": 3114832,
+   "process_peak_bytes": 2572288,
+   "observed": {
+    "error_pct": 0.0
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "error_pct: distance from the capacity of the simulated workers; in the very long run both are close and the simple division is enough",
+ "time_is_secondary": true
+}

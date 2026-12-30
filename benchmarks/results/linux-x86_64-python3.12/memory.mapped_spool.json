@@ -1,0 +1,170 @@
+{
+ "technique": "memory.mapped_spool",
+ "reference": "read the body",
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "system": "Linux",
+  "release": "6.6.114.1",
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "cpu_clock_step_s": 1.8600000011304019e-06,
+  "gil": true,
+  "compiled_extension": true
+ },
+ "settings": {
+  "order": "mirrored (A B B A)",
+  "rounds": 5,
+  "sample_seconds": 0.1,
+  "python_memory": "tracemalloc, one separate untimed run",
+  "process_memory": "fresh process, minus the same process without the run"
+ },
+ "results": [
+  {
+   "variant": "read the body",
+   "size": "small",
+   "samples": 10,
+   "loops": 299,
+   "wall_median_s": 0.0003266281220754554,
+   "wall_min_s": 0.00030089065886724017,
+   "wall_max_s": 0.0003433755585237758,
+   "wall_p95_s": null,
+   "cpu_s": 0.0003242905458193981,
+   "python_peak_bytes": 136201,
+   "process_peak_bytes": 61440,
+   "observed": {
+    "markers": 9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "map the file",
+   "size": "small",
+   "samples": 10,
+   "loops": 281,
+   "wall_median_s": 0.0003589556636984768,
+   "wall_min_s": 0.00034788346974859826,
+   "wall_max_s": 0.0003829662384428258,
+   "wall_p95_s": null,
+   "cpu_s": 0.00035957744590747336,
+   "python_peak_bytes": 137335,
+   "process_peak_bytes": 49152,
+   "observed": {
+    "markers": 9
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read the body",
+   "size": "medium",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005915989388894458,
+   "wall_min_s": 0.005587363388864712,
+   "wall_max_s": 0.0069388967224060455,
+   "wall_p95_s": null,
+   "cpu_s": 0.006039936055555555,
+   "python_peak_bytes": 4305436,
+   "process_peak_bytes": 3088384,
+   "observed": {
+    "markers": 316
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "map the file",
+   "size": "medium",
+   "samples": 10,
+   "loops": 19,
+   "wall_median_s": 0.005494428868443816,
+   "wall_min_s": 0.005343463052620217,
+   "wall_max_s": 0.0057671926316336455,
+   "wall_p95_s": null,
+   "cpu_s": 0.0055378500526315775,
+   "python_peak_bytes": 172950,
+   "process_peak_bytes": 3260416,
+   "observed": {
+    "markers": 316
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read the body",
+   "size": "large",
+   "samples": 10,
+   "loops": 2,
+   "wall_median_s": 0.03329723949991603,
+   "wall_min_s": 0.03232994099926145,
+   "wall_max_s": 0.03552327850047732,
+   "wall_p95_s": null,
+   "cpu_s": 0.03332403684999998,
+   "python_peak_bytes": 25488280,
+   "process_peak_bytes": 24330240,
+   "observed": {
+    "markers": 1908
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "map the file",
+   "size": "large",
+   "samples": 10,
+   "loops": 3,
+   "wall_median_s": 0.030126424999859104,
+   "wall_min_s": 0.02955602266592905,
+   "wall_max_s": 0.03420770866675108,
+   "wall_p95_s": null,
+   "cpu_s": 0.030631036499999986,
+   "python_peak_bytes": 354906,
+   "process_peak_bytes": 24494080,
+   "observed": {
+    "markers": 1908
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "read the body",
+   "size": "needs-bytes",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.005592218416697708,
+   "wall_min_s": 0.005476963055722687,
+   "wall_max_s": 0.00634474527780387,
+   "wall_p95_s": null,
+   "cpu_s": 0.0056683103166667,
+   "python_peak_bytes": 4305436,
+   "process_peak_bytes": 3031040,
+   "observed": {
+    "markers": 316
+   },
+   "errors": 0,
+   "skipped": null
+  },
+  {
+   "variant": "map the file",
+   "size": "needs-bytes",
+   "samples": 10,
+   "loops": 18,
+   "wall_median_s": 0.0055656706666316795,
+   "wall_min_s": 0.005418847888803511,
+   "wall_max_s": 0.007155802388903491,
+   "wall_p95_s": null,
+   "cpu_s": 0.005747172311111104,
+   "python_peak_bytes": 4307304,
+   "process_peak_bytes": 7614464,
+   "observed": {
+    "markers": 316
+   },
+   "errors": 0,
+   "skipped": null
+  }
+ ],
+ "notes": "compare the python peak; mapped pages are not Python allocations. small stays in memory and needs-bytes copies after all",
+ "time_is_secondary": true
+}

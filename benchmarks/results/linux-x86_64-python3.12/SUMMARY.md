@@ -269,6 +269,14 @@ technique is not its speed but the observed facts.
 | `caching.source_checked_hits` | medium | shared, checked | 32.1 ms | 0.77 | 36.6 ms | 447.7 KiB | 412.0 KiB | computed 122 |
 | `caching.source_checked_hits` | large | one cache for each caller | 314 ms | reference | 334 ms | 9.3 MiB | 9.8 MiB | computed 18491 |
 | `caching.source_checked_hits` | large | shared, checked | 155 ms | 0.49 | 155 ms | 747.4 KiB | 732.0 KiB | computed 139 |
+| `caching.stable_fingerprint` | small | digest of all settings | 544 us | reference | 546 us | 31.9 KiB | 60.0 KiB | computed 140, reused 0 |
+| `caching.stable_fingerprint` | small | stable fingerprint | 349 us | 0.64 (see facts) | 355 us | 16.1 KiB | 0 B | computed 60, reused 80 |
+| `caching.stable_fingerprint` | medium | digest of all settings | 5.24 ms | reference | 5.32 ms | 336.7 KiB | 80.0 KiB | computed 1400, reused 0 |
+| `caching.stable_fingerprint` | medium | stable fingerprint | 2.43 ms | 0.46 (see facts) | 2.47 ms | 136.5 KiB | 168.0 KiB | computed 600, reused 800 |
+| `caching.stable_fingerprint` | large | digest of all settings | 53.2 ms | reference | 53.6 ms | 3.3 MiB | 3.0 MiB | computed 14000, reused 0 |
+| `caching.stable_fingerprint` | large | stable fingerprint | 23.4 ms | 0.44 (see facts) | 24 ms | 1.6 MiB | 952.0 KiB | computed 6000, reused 8000 |
+| `caching.stable_fingerprint` | new-options-used | digest of all settings | 4.53 ms | reference | 4.65 ms | 249.6 KiB | 136.0 KiB | computed 1200, reused 200 |
+| `caching.stable_fingerprint` | new-options-used | stable fingerprint | 3.91 ms | 0.86 (see facts) | 4.01 ms | 217.8 KiB | 188.0 KiB | computed 1000, reused 400 |
 | `caching.stable_part_cache` | small | whole result, 30 s | 2.73 ms | reference | 2.75 ms | 31.4 KiB | 68.0 KiB | old_answers 0.22, decisions 79 |
 | `caching.stable_part_cache` | small | decision only | 973 us | 0.36 (see facts) | 977 us | 37.6 KiB | 196.0 KiB | old_answers 0, decisions 20 |
 | `caching.stable_part_cache` | medium | whole result, 30 s | 21.7 ms | reference | 21.8 ms | 327.4 KiB | 388.0 KiB | old_answers 0.164667, decisions 623 |
@@ -662,6 +670,21 @@ technique is not its speed but the observed facts.
 | `concurrency.learned_judge` | large | learned on the log | 409 ms | 46.22 (see facts) | 410 ms | 5.0 MiB | 4.8 MiB | expensive_calls 448, saved_share 0.944, errors 67 |
 | `concurrency.learned_judge` | no_rule | always expensive | 3.24 ms | reference | 3.25 ms | 57.9 KiB | 192.0 KiB | expensive_calls 3000, saved_share 0, errors 0 |
 | `concurrency.learned_judge` | no_rule | learned on the log | 176 ms | 54.35 (see facts) | 174 ms | 3.4 MiB | 3.7 MiB | expensive_calls 3000, saved_share 0, errors 0 |
+| `concurrency.learned_level_gate` | small | fixed, low | 323 us | reference | 325 us | 75.8 KiB | 56.0 KiB | lost_first_frames 0, lost_frames 0, background_starts 10, delay_frames 0 |
+| `concurrency.learned_level_gate` | small | fixed, high | 287 us | 0.89 (see facts) | 288 us | 74.8 KiB | 68.0 KiB | lost_first_frames 0, lost_frames 0, background_starts 0, delay_frames 0 |
+| `concurrency.learned_level_gate` | small | learned level | 1.62 ms | 5.01 (see facts) | 1.65 ms | 75.5 KiB | 28.0 KiB | lost_first_frames 0, lost_frames 0, background_starts 0, delay_frames 3 |
+| `concurrency.learned_level_gate` | medium | fixed, low | 1.81 ms | reference | 1.83 ms | 623.5 KiB | 88.0 KiB | lost_first_frames 0, lost_frames 0, background_starts 65, delay_frames 0 |
+| `concurrency.learned_level_gate` | medium | fixed, high | 1.56 ms | 0.86 (see facts) | 1.56 ms | 309.4 KiB | 196.0 KiB | lost_first_frames 9, lost_frames 9, background_starts 0, delay_frames 0 |
+| `concurrency.learned_level_gate` | medium | learned level | 9.12 ms | 5.05 (see facts) | 9.17 ms | 310.5 KiB | 144.0 KiB | lost_first_frames 0, lost_frames 0, background_starts 0, delay_frames 3 |
+| `concurrency.learned_level_gate` | large | fixed, low | 9.52 ms | reference | 9.72 ms | 2.6 MiB | 2.3 MiB | lost_first_frames 0, lost_frames 0, background_starts 337, delay_frames 0 |
+| `concurrency.learned_level_gate` | large | fixed, high | 8.32 ms | 0.87 (see facts) | 8.33 ms | 2.6 MiB | 1.8 MiB | lost_first_frames 41, lost_frames 41, background_starts 0, delay_frames 0 |
+| `concurrency.learned_level_gate` | large | learned level | 47.5 ms | 4.99 (see facts) | 48.3 ms | 2.6 MiB | 1.9 MiB | lost_first_frames 0, lost_frames 0, background_starts 0, delay_frames 3 |
+| `concurrency.learned_level_gate` | the source gets weaker | fixed, low | 1.87 ms | reference | 1.88 ms | 623.5 KiB | 240.0 KiB | lost_first_frames 0, lost_frames 0, background_starts 65, delay_frames 0 |
+| `concurrency.learned_level_gate` | the source gets weaker | fixed, high | 1.35 ms | 0.72 (see facts) | 1.34 ms | 152.5 KiB | 12.0 KiB | lost_first_frames 1513, lost_frames 1513, background_starts 0, delay_frames 0 |
+| `concurrency.learned_level_gate` | the source gets weaker | learned level | 9.65 ms | 5.15 (see facts) | 9.85 ms | 624.9 KiB | 244.0 KiB | lost_first_frames 89, lost_frames 89, background_starts 35, delay_frames 7 |
+| `concurrency.learned_level_gate` | one source, no background | fixed, low | 1.24 ms | reference | 1.26 ms | 309.4 KiB | 100.0 KiB | lost_first_frames 0, lost_frames 0, background_starts 0, delay_frames 0 |
+| `concurrency.learned_level_gate` | one source, no background | fixed, high | 1.25 ms | 1.00 (see facts) | 1.26 ms | 309.4 KiB | 108.0 KiB | lost_first_frames 5, lost_frames 5, background_starts 0, delay_frames 0 |
+| `concurrency.learned_level_gate` | one source, no background | learned level | 6.47 ms | 5.20 (see facts) | 6.49 ms | 310.4 KiB | 152.0 KiB | lost_first_frames 0, lost_frames 0, background_starts 0, delay_frames 3 |
 | `concurrency.learned_quota` | small | guess 30 | 4.53 ms | reference | 4.55 ms | 48.9 KiB | 392.0 KiB | sent 401, refused 2, simulated_min 11.3485 |
 | `concurrency.learned_quota` | small | learn | 4.54 ms | 1.00 (see facts) | 4.55 ms | 49.3 KiB | 464.0 KiB | sent 406, refused 7, simulated_min 3.40444 |
 | `concurrency.learned_quota` | medium | guess 30 | 22 ms | reference | 22.2 ms | 123.0 KiB | 412.0 KiB | sent 2018, refused 19, simulated_min 60.3487 |
@@ -722,6 +745,14 @@ technique is not its speed but the observed facts.
 | `concurrency.overflow_route` | medium | overflow | 29.3 ms | 0.79 (see facts) | 29.3 ms | 2.9 MiB | 3.4 MiB | longest_call_s 5.2, simulated_s 100.2, failed 28, by_preferred 370 |
 | `concurrency.overflow_route` | large | wait for the preferred | 94.2 ms | reference | 94.5 ms | 7.3 MiB | 8.8 MiB | longest_call_s 586, simulated_s 835, failed 560, by_preferred 5000 |
 | `concurrency.overflow_route` | large | overflow | 75.5 ms | 0.80 (see facts) | 75.6 ms | 7.1 MiB | 8.3 MiB | longest_call_s 5.2, simulated_s 250.2, failed 63, by_preferred 946 |
+| `concurrency.own_echo` | small | judge every time | 2.99 us | reference | 3.06 us | 896 B | 0 B | judge_calls 24, real_inputs_dropped 0 |
+| `concurrency.own_echo` | small | echo check first | 14 ms | 4699.33 (see facts) | 14.2 ms | 29.2 KiB | 16.0 KiB | judge_calls 12, real_inputs_dropped 0 |
+| `concurrency.own_echo` | medium | judge every time | 10 us | reference | 10 us | 2.2 KiB | 60.0 KiB | judge_calls 96, real_inputs_dropped 0 |
+| `concurrency.own_echo` | medium | echo check first | 56.1 ms | 5589.39 (see facts) | 58.2 ms | 29.9 KiB | 0 B | judge_calls 47, real_inputs_dropped 1 |
+| `concurrency.own_echo` | large | judge every time | 38.7 us | reference | 39.2 us | 6.8 KiB | 52.0 KiB | judge_calls 384, real_inputs_dropped 0 |
+| `concurrency.own_echo` | large | echo check first | 221 ms | 5704.03 (see facts) | 222 ms | 32.7 KiB | 0 B | judge_calls 186, real_inputs_dropped 6 |
+| `concurrency.own_echo` | no echo at all | judge every time | 9.54 us | reference | 9.67 us | 2.2 KiB | 32.0 KiB | judge_calls 96, real_inputs_dropped 0 |
+| `concurrency.own_echo` | no echo at all | echo check first | 57.2 ms | 5989.27 (see facts) | 57.4 ms | 29.9 KiB | 0 B | judge_calls 96, real_inputs_dropped 0 |
 | `concurrency.owned_tasks` | small | create and forget | 1.92 ms | reference | 1.91 ms | 266.9 KiB | 528.0 KiB | finished 160, errors_reported 0, left_behind 20 |
 | `concurrency.owned_tasks` | small | task owner | 1.86 ms | 0.97 (see facts) | 1.83 ms | 300.2 KiB | 640.0 KiB | finished 160, errors_reported 20, left_behind 0 |
 | `concurrency.owned_tasks` | medium | create and forget | 19.3 ms | reference | 19.5 ms | 2.6 MiB | 3.2 MiB | finished 1600, errors_reported 0, left_behind 200 |
@@ -1210,6 +1241,14 @@ technique is not its speed but the observed facts.
 | `database.online_index` | medium | ensure_index | 51.8 ms | 1.23 (see facts) | 7.84 ms | 18.8 KiB | 84.0 KiB | longest_write_ms 2.46932, writes 49 |
 | `database.online_index` | large | create if not exists | 110 ms | reference | 1.79 ms | 14.7 KiB | 76.0 KiB | longest_write_ms 95.7117, writes 3 |
 | `database.online_index` | large | ensure_index | 130 ms | 1.18 (see facts) | 17.1 ms | 19.2 KiB | 232.0 KiB | longest_write_ms 2.281, writes 122 |
+| `database.ordered_writes` | small | order of the input | 225 ms | reference | 40.9 ms | 51.7 KiB | 164.0 KiB | deadlocks 1, batches_sent 17 |
+| `database.ordered_writes` | small | one order for all | 50 ms | 0.22 | 22.8 ms | 50.4 KiB | 364.0 KiB | deadlocks 0, batches_sent 16 |
+| `database.ordered_writes` | medium | order of the input | 561 ms | reference | 361 ms | 108.8 KiB | 56.0 KiB | deadlocks 7, batches_sent 23 |
+| `database.ordered_writes` | medium | one order for all | 224 ms | 0.40 | 189 ms | 105.8 KiB | 12.0 KiB | deadlocks 0, batches_sent 16 |
+| `database.ordered_writes` | large | order of the input | 1.44 s | reference | 1.35 s | 661.2 KiB | 3.9 MiB | deadlocks 9, batches_sent 25 |
+| `database.ordered_writes` | large | one order for all | 902 ms | 0.62 | 792 ms | 371.7 KiB | 772.0 KiB | deadlocks 0, batches_sent 16 |
+| `database.ordered_writes` | apart | order of the input | 190 ms | reference | 200 ms | 125.0 KiB | 272.0 KiB | deadlocks 0, batches_sent 16 |
+| `database.ordered_writes` | apart | one order for all | 189 ms | 0.99 | 206 ms | 123.9 KiB | 0 B | deadlocks 0, batches_sent 16 |
 | `database.out_of_line_values` | small | server decides | 9.15 ms | reference | 636 us | 17.4 KiB | 56.0 KiB | narrow_pages 9, wide_pages 131 |
 | `database.out_of_line_values` | small | apart | 7.38 ms | 0.81 (see facts) | 626 us | 17.3 KiB | 0 B | narrow_pages 4, wide_pages 235 |
 | `database.out_of_line_values` | small | apart, compressed | 10.1 ms | 1.11 (see facts) | 642 us | 17.3 KiB | 64.0 KiB | narrow_pages 4, wide_pages 186 |
@@ -2101,6 +2140,18 @@ technique is not its speed but the observed facts.
 | `io.immutable_assets` | medium | digest in the name | 10.3 ms | 0.34 (see facts) | 10.4 ms | 2.6 MiB | 0 B | requests 26, sent_by_server 385955 |
 | `io.immutable_assets` | large | ask about every file | 114 ms | reference | 124 ms | 10.1 MiB | 8.6 MiB | requests 460, sent_by_server 971502 |
 | `io.immutable_assets` | large | digest in the name | 28.8 ms | 0.25 (see facts) | 30.5 ms | 10.1 MiB | 8.7 MiB | requests 57, sent_by_server 943636 |
+| `io.inline_operations` | small | tool step | 287 us | reference | 287 us | 38.0 KiB | 440.0 KiB | producer_runs 10, tokens_read 2005, tokens_written 250 |
+| `io.inline_operations` | small | values put in | 472 us | 1.64 (see facts) | 484 us | 39.4 KiB | 340.0 KiB | producer_runs 5, tokens_read 1000, tokens_written 125 |
+| `io.inline_operations` | small | put in and continued | 487 us | 1.70 (see facts) | 501 us | 39.6 KiB | 372.0 KiB | producer_runs 10, tokens_read 2065, tokens_written 125 |
+| `io.inline_operations` | medium | tool step | 1.26 ms | reference | 1.26 ms | 67.1 KiB | 360.0 KiB | producer_runs 40, tokens_read 8040, tokens_written 1520 |
+| `io.inline_operations` | medium | values put in | 2.36 ms | 1.88 (see facts) | 2.4 ms | 69.8 KiB | 404.0 KiB | producer_runs 20, tokens_read 4000, tokens_written 760 |
+| `io.inline_operations` | medium | put in and continued | 2.5 ms | 1.99 (see facts) | 2.53 ms | 70.4 KiB | 380.0 KiB | producer_runs 60, tokens_read 12780, tokens_written 760 |
+| `io.inline_operations` | large | tool step | 5.13 ms | reference | 5.13 ms | 116.0 KiB | 460.0 KiB | producer_runs 100, tokens_read 20200, tokens_written 6400 |
+| `io.inline_operations` | large | values put in | 9.59 ms | 1.87 (see facts) | 9.69 ms | 117.2 KiB | 364.0 KiB | producer_runs 50, tokens_read 10000, tokens_written 3200 |
+| `io.inline_operations` | large | put in and continued | 10.7 ms | 2.08 (see facts) | 11 ms | 118.2 KiB | 348.0 KiB | producer_runs 250, tokens_read 56500, tokens_written 3200 |
+| `io.inline_operations` | nothing to compute | tool step | 202 us | reference | 201 us | 11.4 KiB | 332.0 KiB | producer_runs 20, tokens_read 4000, tokens_written 240 |
+| `io.inline_operations` | nothing to compute | values put in | 540 us | 2.68 (see facts) | 545 us | 13.0 KiB | 460.0 KiB | producer_runs 20, tokens_read 4000, tokens_written 240 |
+| `io.inline_operations` | nothing to compute | put in and continued | 559 us | 2.77 (see facts) | 556 us | 13.1 KiB | 312.0 KiB | producer_runs 20, tokens_read 4000, tokens_written 240 |
 | `io.layer_order` | small | one copy, then install | 949 us | reference | 962 us | 147.9 KiB | 264.0 KiB | rebuilt_steps 107, shipped_mb 3791.5 |
 | `io.layer_order` | small | dependencies first | 1.03 ms | 1.08 (see facts) | 1.03 ms | 142.3 KiB | 376.0 KiB | rebuilt_steps 88, shipped_mb 191.5 |
 | `io.layer_order` | medium | one copy, then install | 10.6 ms | reference | 10.6 ms | 1.7 MiB | 1.6 MiB | rebuilt_steps 507, shipped_mb 18270.6 |
@@ -2204,6 +2255,16 @@ technique is not its speed but the observed facts.
 | `io.skip_recompress` | medium | pass through | 3.16 ms | 0.03 | 3.17 ms | 2.4 MiB | 152.0 KiB | times_unpacked 1, bytes_sent 1.485e+06 |
 | `io.skip_recompress` | large | unpack and pack | 363 ms | reference | 364 ms | 12.3 MiB | 4.0 KiB | times_unpacked 4, bytes_sent 5.94652e+06 |
 | `io.skip_recompress` | large | pass through | 13.2 ms | 0.04 | 13.3 ms | 9.4 MiB | 240.0 KiB | times_unpacked 1, bytes_sent 5.94652e+06 |
+| `io.staged_tree` | small | a request per file | 6.12 ms | reference | 6.5 ms | 43.9 KiB | 0 B | round_trips 20, bytes_sent 5850 |
+| `io.staged_tree` | small | one stream | 5.76 ms | 0.94 (see facts) | 5.91 ms | 140.5 KiB | 0 B | round_trips 1, bytes_sent 19516 |
+| `io.staged_tree` | medium | a request per file | 63.3 ms | reference | 66.5 ms | 192.7 KiB | 160.0 KiB | round_trips 212, bytes_sent 132688 |
+| `io.staged_tree` | medium | one stream | 58 ms | 0.92 (see facts) | 64.3 ms | 408.6 KiB | 0 B | round_trips 1, bytes_sent 314976 |
+| `io.staged_tree` | large | a request per file | 296 ms | reference | 309 ms | 784.8 KiB | 0 B | round_trips 1022, bytes_sent 661868 |
+| `io.staged_tree` | large | one stream | 295 ms | 0.99 (see facts) | 330 ms | 1.2 MiB | 0 B | round_trips 1, bytes_sent 1.54907e+06 |
+| `io.staged_tree` | few-large-files | a request per file | 5.43 ms | reference | 5.73 ms | 4.1 MiB | 0 B | round_trips 5, bytes_sent 2.80091e+06 |
+| `io.staged_tree` | few-large-files | one stream | 10.6 ms | 1.95 (see facts) | 12.4 ms | 2.7 MiB | 4.0 KiB | round_trips 1, bytes_sent 2.80517e+06 |
+| `io.staged_tree` | two-of-many | a request per file | 562 us | reference | 577 us | 32.3 KiB | 0 B | round_trips 2, bytes_sent 1282 |
+| `io.staged_tree` | two-of-many | one stream | 48.4 ms | 86.10 (see facts) | 54.5 ms | 381.1 KiB | 0 B | round_trips 1, bytes_sent 314976 |
 | `io.stream_heartbeat` | small | silent | 121 ms | reference | 991 us | 8.7 KiB | 336.0 KiB | longest_silence_ms 120.7, beats 0 |
 | `io.stream_heartbeat` | small | heartbeat | 123 ms | 1.02 (see facts) | 2.92 ms | 11.2 KiB | 312.0 KiB | longest_silence_ms 21, beats 5 |
 | `io.stream_heartbeat` | medium | silent | 242 ms | reference | 1.48 ms | 18.4 KiB | 348.0 KiB | longest_silence_ms 120.7, beats 0 |
@@ -2245,6 +2306,12 @@ technique is not its speed but the observed facts.
 | `measurement.abandoned_resources` | medium | lease watch | 77.1 ms | 1.54 (see facts) | 78.9 ms | 382.2 KiB | 320.0 KiB | lost 106, false_alarms 0, lines_to_read 2 |
 | `measurement.abandoned_resources` | large | held too long | 247 ms | reference | 249 ms | 182.2 KiB | 256.0 KiB | lost 493, false_alarms 3, lines_to_read 496 |
 | `measurement.abandoned_resources` | large | lease watch | 367 ms | 1.48 (see facts) | 368 ms | 1.5 MiB | 452.0 KiB | lost 493, false_alarms 0, lines_to_read 2 |
+| `measurement.affected_tests` | small | all tests | 67.7 us | reference | 67.8 us | 3.4 KiB | 36.0 KiB | share_top_layer 1, share_middle 1, share_bottom 1, share_hub 1, share_unknown_file 1 |
+| `measurement.affected_tests` | small | selected by imports | 3.13 ms | 46.14 (see facts) | 3.13 ms | 61.3 KiB | 164.0 KiB | share_top_layer 0.02, share_middle 0.12, share_bottom 0.59, share_hub 1, share_unknown_file 1 |
+| `measurement.affected_tests` | medium | all tests | 334 us | reference | 333 us | 12.3 KiB | 16.0 KiB | share_top_layer 1, share_middle 1, share_bottom 1, share_hub 1, share_unknown_file 1 |
+| `measurement.affected_tests` | medium | selected by imports | 15 ms | 45.04 (see facts) | 15.3 ms | 246.1 KiB | 0 B | share_top_layer 0, share_middle 0.03, share_bottom 0.07, share_hub 1, share_unknown_file 1 |
+| `measurement.affected_tests` | large | all tests | 1.31 ms | reference | 1.36 ms | 47.2 KiB | 136.0 KiB | share_top_layer 1, share_middle 1, share_bottom 1, share_hub 1, share_unknown_file 1 |
+| `measurement.affected_tests` | large | selected by imports | 59.6 ms | 45.55 (see facts) | 59.2 ms | 939.1 KiB | 0 B | share_top_layer 0, share_middle 0, share_bottom 0.01, share_hub 1, share_unknown_file 1 |
 | `measurement.aged_session_check` | small | fresh sessions only | 327 us | reference | 327 us | 3.8 KiB | 0 B | slow_states_planted 13, found 0 |
 | `measurement.aged_session_check` | small | fresh and aged | 1.8 ms | 5.50 (see facts) | 1.8 ms | 18.8 KiB | 0 B | slow_states_planted 13, found 13 |
 | `measurement.aged_session_check` | medium | fresh sessions only | 2.66 ms | reference | 2.73 ms | 17.2 KiB | 0 B | slow_states_planted 107, found 0 |
@@ -2275,6 +2342,12 @@ technique is not its speed but the observed facts.
 | `measurement.at_risk_slice` | medium | average and slice | 12.3 ms | 9.28 (see facts) | 12.3 ms | 497.0 KiB | 468.0 KiB | losses_passed 0, harmless_refused 0, changes 6 |
 | `measurement.at_risk_slice` | large | average only | 9.42 ms | reference | 9.36 ms | 1.3 MiB | 1.4 MiB | losses_passed 3, harmless_refused 0, changes 6 |
 | `measurement.at_risk_slice` | large | average and slice | 65.7 ms | 6.98 (see facts) | 64.6 ms | 2.2 MiB | 1.9 MiB | losses_passed 0, harmless_refused 0, changes 6 |
+| `measurement.backlog_drain` | small | jobs over total time | 7.16 us | reference | 7.17 us | 3.0 KiB | 0 B | error_pct 60.5 |
+| `measurement.backlog_drain` | small | window of the drain | 3.38 ms | 471.94 (see facts) | 3.39 ms | 112.2 KiB | 0 B | error_pct 1 |
+| `measurement.backlog_drain` | medium | jobs over total time | 39.1 us | reference | 39.2 us | 16.0 KiB | 0 B | error_pct 37.3 |
+| `measurement.backlog_drain` | medium | window of the drain | 5.85 ms | 149.33 (see facts) | 5.85 ms | 235.5 KiB | 12.0 KiB | error_pct 2.4 |
+| `measurement.backlog_drain` | large | jobs over total time | 1.04 ms | reference | 1.07 ms | 343.0 KiB | 0 B | error_pct 0.3 |
+| `measurement.backlog_drain` | large | window of the drain | 12.1 ms | 11.65 (see facts) | 12.2 ms | 3.0 MiB | 2.5 MiB | error_pct 0 |
 | `measurement.balanced_order` | small | rotation | 469 us | reference | 469 us | 37.0 KiB | 4.0 KiB | false_difference_pct 39.33 |
 | `measurement.balanced_order` | small | balanced | 503 us | 1.07 (see facts) | 504 us | 66.1 KiB | 160.0 KiB | false_difference_pct 0 |
 | `measurement.balanced_order` | medium | rotation | 2.81 ms | reference | 2.8 ms | 196.9 KiB | 0 B | false_difference_pct 39.73 |
@@ -2398,6 +2471,12 @@ technique is not its speed but the observed facts.
 | `measurement.fresh_process_run` | medium | new process | 282 ms | 3.85 (see facts) | 2.8 ms | 62.5 KiB | 48.0 KiB | last_job_mib 31.8 |
 | `measurement.fresh_process_run` | large | same process | 146 ms | reference | 158 ms | 256.0 MiB | 255.8 MiB | last_job_mib 0 |
 | `measurement.fresh_process_run` | large | new process | 383 ms | 2.62 (see facts) | 3.41 ms | 62.3 KiB | 152.0 KiB | last_job_mib 63.7 |
+| `measurement.guarded_relay` | small | direct | 347 us | reference | 343 us | 11.3 KiB | 412.0 KiB | calls_reached_service 8, unmarked_requests_left 0, calls_in_second_run 8 |
+| `measurement.guarded_relay` | small | guarded relay | 86.4 ms | 249.09 (see facts) | 10.6 ms | 28.0 KiB | 424.0 KiB | calls_reached_service 8, unmarked_requests_left 0, calls_in_second_run 0 |
+| `measurement.guarded_relay` | medium | direct | 777 us | reference | 785 us | 19.5 KiB | 208.0 KiB | calls_reached_service 220, unmarked_requests_left 10, calls_in_second_run 220 |
+| `measurement.guarded_relay` | medium | guarded relay | 442 ms | 568.95 (see facts) | 58.8 ms | 74.1 KiB | 432.0 KiB | calls_reached_service 40, unmarked_requests_left 0, calls_in_second_run 0 |
+| `measurement.guarded_relay` | large | direct | 4.34 ms | reference | 4.42 ms | 47.9 KiB | 324.0 KiB | calls_reached_service 2020, unmarked_requests_left 10, calls_in_second_run 2020 |
+| `measurement.guarded_relay` | large | guarded relay | 505 ms | 116.32 (see facts) | 81.3 ms | 74.1 KiB | 392.0 KiB | calls_reached_service 40, unmarked_requests_left 0, calls_in_second_run 0 |
 | `measurement.idle_attribution` | small | one total | 581 us | reference | 581 us | 13.7 KiB | 0 B | explained_pct 0, health_checks_priced 0 |
 | `measurement.idle_attribution` | small | by owner | 3.07 ms | 5.27 (see facts) | 3.08 ms | 22.3 KiB | 60.0 KiB | explained_pct 97, health_checks_priced 200 |
 | `measurement.idle_attribution` | medium | one total | 2.88 ms | reference | 2.89 ms | 64.4 KiB | 56.0 KiB | explained_pct 0, health_checks_priced 0 |
@@ -2958,6 +3037,14 @@ technique is not its speed but the observed facts.
 | `memory.light_registry` | medium | registry of references | 1.33 ms | 0.10 | 1.34 ms | 776.1 KiB | 948.0 KiB | plugins_loaded 1 |
 | `memory.light_registry` | large | registry of classes | 182 ms | reference | 185 ms | 60.2 MiB | 64.5 MiB | plugins_loaded 20 |
 | `memory.light_registry` | large | registry of references | 7.19 ms | 0.04 | 7.13 ms | 3.0 MiB | 3.2 MiB | plugins_loaded 1 |
+| `memory.mapped_spool` | small | read the body | 327 us | reference | 324 us | 133.0 KiB | 60.0 KiB | markers 9 |
+| `memory.mapped_spool` | small | map the file | 359 us | 1.10 (see facts) | 360 us | 134.1 KiB | 48.0 KiB | markers 9 |
+| `memory.mapped_spool` | medium | read the body | 5.92 ms | reference | 6.04 ms | 4.1 MiB | 2.9 MiB | markers 316 |
+| `memory.mapped_spool` | medium | map the file | 5.49 ms | 0.93 (see facts) | 5.54 ms | 168.9 KiB | 3.1 MiB | markers 316 |
+| `memory.mapped_spool` | large | read the body | 33.3 ms | reference | 33.3 ms | 24.3 MiB | 23.2 MiB | markers 1908 |
+| `memory.mapped_spool` | large | map the file | 30.1 ms | 0.90 (see facts) | 30.6 ms | 346.6 KiB | 23.4 MiB | markers 1908 |
+| `memory.mapped_spool` | needs-bytes | read the body | 5.59 ms | reference | 5.67 ms | 4.1 MiB | 2.9 MiB | markers 316 |
+| `memory.mapped_spool` | needs-bytes | map the file | 5.57 ms | 1.00 (see facts) | 5.75 ms | 4.1 MiB | 7.3 MiB | markers 316 |
 | `memory.mapped_table` | small | load the table | 277 us | reference | 277 us | 1.4 MiB | 948.0 KiB | - |
 | `memory.mapped_table` | small | map the file | 151 us | 0.54 | 152 us | 117.6 KiB | 1.0 MiB | - |
 | `memory.mapped_table` | medium | load the table | 3.66 ms | reference | 3.72 ms | 13.2 MiB | 12.8 MiB | - |
@@ -3075,6 +3162,22 @@ technique is not its speed but the observed facts.
 | `native.decline_to_python` | medium | same bytes, counted | 17.2 ms | 1.26 (see facts) | 17.2 ms | 355.4 KiB | 400.0 KiB | reads_per_body 1 |
 | `native.decline_to_python` | large | whole operation again | 85 ms | reference | 85.2 ms | 2.1 MiB | 2.2 MiB | reads_per_body 1.25 |
 | `native.decline_to_python` | large | same bytes, counted | 105 ms | 1.24 (see facts) | 106 ms | 2.1 MiB | 2.0 MiB | reads_per_body 1 |
+| `native.digit_runs` | small | split and regex | 290 us | reference | 302 us | 60.2 KiB | 0 B | numbers 1000 |
+| `native.digit_runs` | small | one regex, no objects | 131 us | 0.45 | 131 us | 1.6 KiB | 0 B | numbers 1000 |
+| `native.digit_runs` | small | compiled, byte by byte | 15.6 us | 0.05 | 16.1 us | 84 B | 24.0 KiB | numbers 1000 |
+| `native.digit_runs` | small | compiled, eight at a time | 16.8 us | 0.06 | 16.9 us | 294 B | 24.0 KiB | numbers 1000 |
+| `native.digit_runs` | medium | split and regex | 8.89 ms | reference | 8.87 ms | 1.7 MiB | 164.0 KiB | numbers 30000 |
+| `native.digit_runs` | medium | one regex, no objects | 3.88 ms | 0.44 | 3.93 ms | 1.6 KiB | 152.0 KiB | numbers 30000 |
+| `native.digit_runs` | medium | compiled, byte by byte | 506 us | 0.06 | 516 us | 84 B | 0 B | numbers 30000 |
+| `native.digit_runs` | medium | compiled, eight at a time | 492 us | 0.06 | 504 us | 294 B | 0 B | numbers 30000 |
+| `native.digit_runs` | large | split and regex | 96.5 ms | reference | 98 ms | 17.2 MiB | 0 B | numbers 300000 |
+| `native.digit_runs` | large | one regex, no objects | 39.3 ms | 0.41 | 39.2 ms | 1.6 KiB | 0 B | numbers 300000 |
+| `native.digit_runs` | large | compiled, byte by byte | 5.04 ms | 0.05 | 5.1 ms | 84 B | 8.0 KiB | numbers 300000 |
+| `native.digit_runs` | large | compiled, eight at a time | 4.95 ms | 0.05 | 5 ms | 294 B | 0 B | numbers 300000 |
+| `native.digit_runs` | short_numbers | split and regex | 77 ms | reference | 77.9 ms | 11.5 MiB | 0 B | numbers 300000 |
+| `native.digit_runs` | short_numbers | one regex, no objects | 25.1 ms | 0.33 | 25.1 ms | 1.6 KiB | 0 B | numbers 300000 |
+| `native.digit_runs` | short_numbers | compiled, byte by byte | 1.65 ms | 0.02 | 1.67 ms | 84 B | 0 B | numbers 300000 |
+| `native.digit_runs` | short_numbers | compiled, eight at a time | 3.06 ms | 0.04 | 3.04 ms | 294 B | 4.0 KiB | numbers 300000 |
 | `native.direct_png` | small | python and zlib, level 1 | 3.12 ms | reference | 3.12 ms | 399.4 KiB | 368.0 KiB | text_bytes 5613, scan_bytes 46457, photo_bytes 57159 |
 | `native.direct_png` | small | pillow, level 1 | 6.98 ms | 2.23 | 6.98 ms | 165.5 KiB | 9.4 MiB | text_bytes 6433, scan_bytes 50927, photo_bytes 50913 |
 | `native.direct_png` | small | native, level 1 | 1.45 ms | 0.46 | 1.45 ms | 157.3 KiB | 632.0 KiB | text_bytes 8635, scan_bytes 70809, photo_bytes 80298 |
@@ -3102,21 +3205,21 @@ technique is not its speed but the observed facts.
 | `native.fixed_decimals` | large | python, one by one | 259 ms | reference | 260 ms | 51.4 MiB | 31.5 MiB | - |
 | `native.fixed_decimals` | large | python, one template | 145 ms | 0.56 | 145 ms | 35.7 MiB | 17.2 MiB | - |
 | `native.fixed_decimals` | large | native, one call | 35.9 ms | 0.14 | 35.9 ms | 7.2 MiB | 0 B | - |
-| `native.fused_vectors` | small | python, step by step | 1.3 ms | reference | 1.31 ms | 133.4 KiB | 12.0 KiB | - |
-| `native.fused_vectors` | small | python, one pass | 905 us | 0.70 | 907 us | 113.3 KiB | 32.0 KiB | - |
-| `native.fused_vectors` | small | native, one call | 195 us | 0.15 | 195 us | 19.5 KiB | 68.0 KiB | - |
-| `native.fused_vectors` | single | python, step by step | 635 us | reference | 636 us | 104.6 KiB | 0 B | - |
-| `native.fused_vectors` | single | python, one pass | 430 us | 0.68 | 434 us | 84.8 KiB | 8.0 KiB | - |
-| `native.fused_vectors` | single | native, one call | 86.3 us | 0.14 | 88.2 us | 9.7 KiB | 104.0 KiB | - |
-| `native.fused_vectors` | medium | python, step by step | 30.7 ms | reference | 30.7 ms | 3.1 MiB | 1.4 MiB | - |
-| `native.fused_vectors` | medium | python, one pass | 20.7 ms | 0.67 | 20.8 ms | 2.6 MiB | 4.0 KiB | - |
-| `native.fused_vectors` | medium | native, one call | 4.98 ms | 0.16 | 5.01 ms | 459.2 KiB | 164.0 KiB | - |
-| `native.fused_vectors` | cut | python, step by step | 23.4 ms | reference | 23.5 ms | 3.4 MiB | 64.0 KiB | - |
-| `native.fused_vectors` | cut | python, one pass | 13.6 ms | 0.58 | 13.6 ms | 5.3 MiB | 1.7 MiB | - |
-| `native.fused_vectors` | cut | native, one call | 3.24 ms | 0.14 | 3.24 ms | 155.3 KiB | 40.0 KiB | - |
-| `native.fused_vectors` | large | python, step by step | 168 ms | reference | 168 ms | 16.3 MiB | 7.8 MiB | - |
-| `native.fused_vectors` | large | python, one pass | 113 ms | 0.67 | 113 ms | 13.7 MiB | 0 B | - |
-| `native.fused_vectors` | large | native, one call | 27.2 ms | 0.16 | 27.2 ms | 2.4 MiB | 0 B | - |
+| `native.fused_vectors` | small | python, step by step | 1.37 ms | reference | 1.38 ms | 133.5 KiB | 0 B | - |
+| `native.fused_vectors` | small | python, one pass | 941 us | 0.69 | 941 us | 113.3 KiB | 0 B | - |
+| `native.fused_vectors` | small | native, one call | 188 us | 0.14 | 190 us | 19.5 KiB | 0 B | - |
+| `native.fused_vectors` | single | python, step by step | 670 us | reference | 682 us | 104.5 KiB | 0 B | - |
+| `native.fused_vectors` | single | python, one pass | 444 us | 0.66 | 445 us | 84.8 KiB | 132.0 KiB | - |
+| `native.fused_vectors` | single | native, one call | 79.2 us | 0.12 | 81.6 us | 9.7 KiB | 4.0 KiB | - |
+| `native.fused_vectors` | medium | python, step by step | 31.8 ms | reference | 32 ms | 3.1 MiB | 1.4 MiB | - |
+| `native.fused_vectors` | medium | python, one pass | 21.5 ms | 0.68 | 21.6 ms | 2.6 MiB | 160.0 KiB | - |
+| `native.fused_vectors` | medium | native, one call | 4.94 ms | 0.16 | 4.98 ms | 459.2 KiB | 0 B | - |
+| `native.fused_vectors` | cut | python, step by step | 24.5 ms | reference | 24.7 ms | 3.4 MiB | 160.0 KiB | - |
+| `native.fused_vectors` | cut | python, one pass | 13.7 ms | 0.56 | 13.7 ms | 5.3 MiB | 1.8 MiB | - |
+| `native.fused_vectors` | cut | native, one call | 3.11 ms | 0.13 | 3.15 ms | 155.3 KiB | 0 B | - |
+| `native.fused_vectors` | large | python, step by step | 177 ms | reference | 178 ms | 16.3 MiB | 7.9 MiB | - |
+| `native.fused_vectors` | large | python, one pass | 117 ms | 0.66 | 117 ms | 13.7 MiB | 0 B | - |
+| `native.fused_vectors` | large | native, one call | 26.4 ms | 0.15 | 26.4 ms | 2.4 MiB | 0 B | - |
 | `native.inner_threads` | small | one thread per request | 34.7 us | reference | 34.9 us | 16.3 KiB | 0 B | - |
 | `native.inner_threads` | small | caller splits the rows | 681 us | 19.61 | 701 us | 32.0 KiB | 168.0 KiB | - |
 | `native.inner_threads` | small | threads inside the call | 150 us | 4.33 | 131 us | 16.3 KiB | 32.0 KiB | - |
@@ -3129,6 +3232,14 @@ technique is not its speed but the observed facts.
 | `native.inner_threads` | busy | one thread per request | 3.16 ms | reference | 8.81 ms | 1.2 MiB | 4.0 KiB | - |
 | `native.inner_threads` | busy | caller splits the rows | 12.2 ms | 3.86 | 18.7 ms | 1.3 MiB | 32.0 KiB | - |
 | `native.inner_threads` | busy | threads inside the call | 3.3 ms | 1.04 | 6.97 ms | 1.2 MiB | 0 B | - |
+| `native.kept_lock` | small | lock released around each call | 534 us | reference | 540 us | 6.6 KiB | 0 B | other_thread_steps 0 |
+| `native.kept_lock` | small | lock kept | 441 us | 0.83 | 442 us | 8.9 KiB | 0 B | other_thread_steps 0 |
+| `native.kept_lock` | medium | lock released around each call | 25.8 ms | reference | 25.9 ms | 6.0 KiB | 0 B | other_thread_steps 0 |
+| `native.kept_lock` | medium | lock kept | 21.2 ms | 0.82 | 21.5 ms | 9.4 KiB | 0 B | other_thread_steps 0 |
+| `native.kept_lock` | large | lock released around each call | 20.7 ms | reference | 21.2 ms | 8.8 KiB | 196.0 KiB | other_thread_steps 553568 |
+| `native.kept_lock` | large | lock kept | 5.57 ms | 0.27 | 5.59 ms | 12.0 KiB | 268.0 KiB | other_thread_steps 0 |
+| `native.kept_lock` | blocking | lock released around each call | 41.3 ms | reference | 41.3 ms | 9.1 KiB | 184.0 KiB | other_thread_steps 430744 |
+| `native.kept_lock` | blocking | lock kept | 41.9 ms | 1.01 | 11.7 ms | 12.1 KiB | 216.0 KiB | other_thread_steps 92145 |
 | `native.parallel_batches` | small | threads over python | 2.77 ms | reference | 2.76 ms | 101.3 KiB | 284.0 KiB | - |
 | `native.parallel_batches` | small | python, in a row | 2.23 ms | 0.81 | 2.2 ms | 89.9 KiB | 116.0 KiB | - |
 | `native.parallel_batches` | small | native, in a row | 503 us | 0.18 | 502 us | 40.1 KiB | 0 B | - |
@@ -3141,27 +3252,33 @@ technique is not its speed but the observed facts.
 | `native.parallel_batches` | large | python, in a row | 409 ms | 1.07 | 407 ms | 9.3 MiB | 6.0 MiB | - |
 | `native.parallel_batches` | large | native, in a row | 96 ms | 0.25 | 97.5 ms | 7.2 MiB | 4.2 MiB | - |
 | `native.parallel_batches` | large | threads over native | 28.9 ms | 0.08 | 108 ms | 7.2 MiB | 6.9 MiB | - |
-| `native.per_step_calls` | small | fused | 193 us | reference | 193 us | 19.5 KiB | 0 B | - |
-| `native.per_step_calls` | small | python, three steps | 1.15 ms | 5.94 | 1.15 ms | 133.4 KiB | 64.0 KiB | - |
-| `native.per_step_calls` | small | native, three calls | 278 us | 1.44 | 280 us | 129.2 KiB | 24.0 KiB | - |
-| `native.per_step_calls` | medium | fused | 4.99 ms | reference | 5.02 ms | 459.2 KiB | 160.0 KiB | - |
-| `native.per_step_calls` | medium | python, three steps | 26.3 ms | 5.27 | 26.3 ms | 3.1 MiB | 1016.0 KiB | - |
-| `native.per_step_calls` | medium | native, three calls | 6.83 ms | 1.37 | 6.87 ms | 3.0 MiB | 1.1 MiB | - |
-| `native.per_step_calls` | large | fused | 27 ms | reference | 27.1 ms | 2.4 MiB | 0 B | - |
-| `native.per_step_calls` | large | python, three steps | 146 ms | 5.42 | 147 ms | 16.3 MiB | 7.6 MiB | - |
-| `native.per_step_calls` | large | native, three calls | 41.4 ms | 1.53 | 41.5 ms | 16.0 MiB | 3.9 MiB | - |
-| `native.selective_json` | small | json.loads | 911 us | reference | 914 us | 224.4 KiB | 0 B | - |
-| `native.selective_json` | small | python, numbers skipped | 351 us | 0.39 | 353 us | 128.5 KiB | 24.0 KiB | - |
-| `native.selective_json` | small | native scan | 150 us | 0.17 | 150 us | 1.9 KiB | 0 B | - |
-| `native.selective_json` | medium | json.loads | 14.7 ms | reference | 15 ms | 3.4 MiB | 32.0 KiB | - |
-| `native.selective_json` | medium | python, numbers skipped | 5.44 ms | 0.37 | 5.46 ms | 1.9 MiB | 0 B | - |
-| `native.selective_json` | medium | native scan | 2.36 ms | 0.16 | 2.37 ms | 1.9 KiB | 0 B | - |
-| `native.selective_json` | large | json.loads | 90.8 ms | reference | 90.3 ms | 20.4 MiB | 0 B | - |
-| `native.selective_json` | large | python, numbers skipped | 32.8 ms | 0.36 | 32.8 ms | 11.4 MiB | 0 B | - |
-| `native.selective_json` | large | native scan | 14.3 ms | 0.16 | 14.4 ms | 1.9 KiB | 0 B | - |
-| `native.selective_json` | text | json.loads | 3.26 ms | reference | 3.38 ms | 1.7 MiB | 0 B | - |
-| `native.selective_json` | text | python, numbers skipped | 3.19 ms | 0.98 | 3.2 ms | 1.6 MiB | 0 B | - |
-| `native.selective_json` | text | native scan | 766 us | 0.23 | 771 us | 1.9 KiB | 8.0 KiB | - |
+| `native.per_step_calls` | small | fused | 183 us | reference | 182 us | 19.5 KiB | 32.0 KiB | - |
+| `native.per_step_calls` | small | python, three steps | 1.18 ms | 6.45 | 1.18 ms | 133.3 KiB | 108.0 KiB | - |
+| `native.per_step_calls` | small | native, three calls | 272 us | 1.49 | 272 us | 129.2 KiB | 0 B | - |
+| `native.per_step_calls` | medium | fused | 4.71 ms | reference | 4.72 ms | 459.2 KiB | 164.0 KiB | - |
+| `native.per_step_calls` | medium | python, three steps | 28 ms | 5.95 | 28.2 ms | 3.1 MiB | 1.4 MiB | - |
+| `native.per_step_calls` | medium | native, three calls | 7.25 ms | 1.54 | 7.25 ms | 3.0 MiB | 472.0 KiB | - |
+| `native.per_step_calls` | large | fused | 26.5 ms | reference | 27.6 ms | 2.4 MiB | 0 B | - |
+| `native.per_step_calls` | large | python, three steps | 155 ms | 5.85 | 155 ms | 16.3 MiB | 7.7 MiB | - |
+| `native.per_step_calls` | large | native, three calls | 41.9 ms | 1.58 | 41.5 ms | 16.0 MiB | 3.2 MiB | - |
+| `native.reused_outputs` | small | new holders for each item | 3.9 us | reference | 3.91 us | 1.5 KiB | 12.0 KiB | items 4 |
+| `native.reused_outputs` | small | one set of holders | 4.15 us | 1.07 | 4.21 us | 1.4 KiB | 80.0 KiB | items 4 |
+| `native.reused_outputs` | medium | new holders for each item | 18.3 ms | reference | 18.4 ms | 1.7 MiB | 1.5 MiB | items 20000 |
+| `native.reused_outputs` | medium | one set of holders | 15.3 ms | 0.84 | 15.4 ms | 1.7 MiB | 1.6 MiB | items 20000 |
+| `native.reused_outputs` | large | new holders for each item | 5.67 ms | reference | 5.79 ms | 407.5 KiB | 0 B | items 2350 |
+| `native.reused_outputs` | large | one set of holders | 3.85 ms | 0.68 | 3.94 ms | 407.6 KiB | 16.0 KiB | items 2350 |
+| `native.selective_json` | small | json.loads | 946 us | reference | 949 us | 224.4 KiB | 0 B | - |
+| `native.selective_json` | small | python, numbers skipped | 360 us | 0.38 | 373 us | 128.5 KiB | 52.0 KiB | - |
+| `native.selective_json` | small | native scan | 147 us | 0.16 | 147 us | 1.9 KiB | 76.0 KiB | - |
+| `native.selective_json` | medium | json.loads | 15 ms | reference | 15.5 ms | 3.4 MiB | 128.0 KiB | - |
+| `native.selective_json` | medium | python, numbers skipped | 5.6 ms | 0.37 | 5.61 ms | 1.9 MiB | 0 B | - |
+| `native.selective_json` | medium | native scan | 2.34 ms | 0.16 | 2.34 ms | 1.9 KiB | 0 B | - |
+| `native.selective_json` | large | json.loads | 93.3 ms | reference | 94.6 ms | 20.4 MiB | 0 B | - |
+| `native.selective_json` | large | python, numbers skipped | 33.4 ms | 0.36 | 33.4 ms | 11.4 MiB | 0 B | - |
+| `native.selective_json` | large | native scan | 14.2 ms | 0.15 | 14.3 ms | 1.9 KiB | 0 B | - |
+| `native.selective_json` | text | json.loads | 3.46 ms | reference | 3.53 ms | 1.7 MiB | 232.0 KiB | - |
+| `native.selective_json` | text | python, numbers skipped | 3.43 ms | 0.99 | 3.48 ms | 1.6 MiB | 0 B | - |
+| `native.selective_json` | text | native scan | 821 us | 0.24 | 825 us | 1.9 KiB | 160.0 KiB | - |
 | `native.word_scan` | small | regex and dictionary | 3.26 ms | reference | 3.25 ms | 271.6 KiB | 132.0 KiB | finds 2154 |
 | `native.word_scan` | small | scanner | 395 us | 0.12 | 399 us | 269.0 KiB | 140.0 KiB | finds 2154 |
 | `native.word_scan` | medium | regex and dictionary | 31.9 ms | reference | 31.8 ms | 1.3 MiB | 100.0 KiB | finds 10942 |
