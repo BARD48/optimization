@@ -432,7 +432,7 @@ mod tests {
                     text[place] = byte;
                     let expected = if byte.is_ascii_digit() { 24 } else { place };
                     assert_eq!(digit_run(&text), expected, "byte {byte} at {place}");
-                    assert_eq!(digit_run_wordwise(&text), expected, "byte {byte} at {place}");
+                    assert_eq!(digit_run_wordwise(&text), expected);
                     assert_eq!(digit_run_bytewise(&text), expected);
                 }
             }

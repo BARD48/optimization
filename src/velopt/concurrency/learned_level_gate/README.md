@@ -77,6 +77,7 @@ O(hold + measure + history), fixed.
 
 - Every accepted onset is late by a few frames. With one source and no background, a fixed low
   threshold does the same job without delay.
+- Each frame takes several times the work of the one comparison that a fixed threshold needs.
 - A source that becomes much weaker loses its first runs, until the level has fallen.
 - A lower `keep` and a quicker `fall` shut out less and let more background through.
 

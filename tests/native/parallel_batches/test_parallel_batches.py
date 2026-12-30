@@ -147,7 +147,9 @@ def test_after_a_failure_waiting_batches_are_dropped(monkeypatch):
     monkeypatch.setattr(optimized, "ThreadPoolExecutor", Pool)
     with pytest.raises(BatchError, match="batch 0"):
         map_batches(native, negative, range(1000), workers=2)
-    assert set(started) <= {0, 1, 2}  # two threads, and one of them was free again after batch 0
+    # Two threads, and the one that ran batch 0 was free again. It may take one more batch, namely
+    # the first that has not been dropped yet, whichever that is.
+    assert started.count(0) == 1 and len(started) <= 3
 
 
 def test_an_interruption_passes_through_as_it_is():
