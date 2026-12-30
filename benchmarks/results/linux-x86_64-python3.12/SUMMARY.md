@@ -3162,22 +3162,36 @@ technique is not its speed but the observed facts.
 | `native.decline_to_python` | medium | same bytes, counted | 17.2 ms | 1.26 (see facts) | 17.2 ms | 355.4 KiB | 400.0 KiB | reads_per_body 1 |
 | `native.decline_to_python` | large | whole operation again | 85 ms | reference | 85.2 ms | 2.1 MiB | 2.2 MiB | reads_per_body 1.25 |
 | `native.decline_to_python` | large | same bytes, counted | 105 ms | 1.24 (see facts) | 106 ms | 2.1 MiB | 2.0 MiB | reads_per_body 1 |
-| `native.digit_runs` | small | split and regex | 290 us | reference | 302 us | 60.2 KiB | 0 B | numbers 1000 |
-| `native.digit_runs` | small | one regex, no objects | 131 us | 0.45 | 131 us | 1.6 KiB | 0 B | numbers 1000 |
-| `native.digit_runs` | small | compiled, byte by byte | 15.6 us | 0.05 | 16.1 us | 84 B | 24.0 KiB | numbers 1000 |
-| `native.digit_runs` | small | compiled, eight at a time | 16.8 us | 0.06 | 16.9 us | 294 B | 24.0 KiB | numbers 1000 |
-| `native.digit_runs` | medium | split and regex | 8.89 ms | reference | 8.87 ms | 1.7 MiB | 164.0 KiB | numbers 30000 |
-| `native.digit_runs` | medium | one regex, no objects | 3.88 ms | 0.44 | 3.93 ms | 1.6 KiB | 152.0 KiB | numbers 30000 |
-| `native.digit_runs` | medium | compiled, byte by byte | 506 us | 0.06 | 516 us | 84 B | 0 B | numbers 30000 |
-| `native.digit_runs` | medium | compiled, eight at a time | 492 us | 0.06 | 504 us | 294 B | 0 B | numbers 30000 |
-| `native.digit_runs` | large | split and regex | 96.5 ms | reference | 98 ms | 17.2 MiB | 0 B | numbers 300000 |
-| `native.digit_runs` | large | one regex, no objects | 39.3 ms | 0.41 | 39.2 ms | 1.6 KiB | 0 B | numbers 300000 |
-| `native.digit_runs` | large | compiled, byte by byte | 5.04 ms | 0.05 | 5.1 ms | 84 B | 8.0 KiB | numbers 300000 |
-| `native.digit_runs` | large | compiled, eight at a time | 4.95 ms | 0.05 | 5 ms | 294 B | 0 B | numbers 300000 |
-| `native.digit_runs` | short_numbers | split and regex | 77 ms | reference | 77.9 ms | 11.5 MiB | 0 B | numbers 300000 |
-| `native.digit_runs` | short_numbers | one regex, no objects | 25.1 ms | 0.33 | 25.1 ms | 1.6 KiB | 0 B | numbers 300000 |
-| `native.digit_runs` | short_numbers | compiled, byte by byte | 1.65 ms | 0.02 | 1.67 ms | 84 B | 0 B | numbers 300000 |
-| `native.digit_runs` | short_numbers | compiled, eight at a time | 3.06 ms | 0.04 | 3.04 ms | 294 B | 4.0 KiB | numbers 300000 |
+| `native.digit_runs` | small | split and regex | 298 us | reference | 314 us | 60.2 KiB | 0 B | numbers 1000 |
+| `native.digit_runs` | small | one regex, no objects | 133 us | 0.45 | 136 us | 1.6 KiB | 160.0 KiB | numbers 1000 |
+| `native.digit_runs` | small | compiled, byte by byte | 16.8 us | 0.06 | 16.9 us | 84 B | 0 B | numbers 1000 |
+| `native.digit_runs` | small | compiled, only words | 15.9 us | 0.05 | 16.1 us | 84 B | 124.0 KiB | numbers 1000 |
+| `native.digit_runs` | small | compiled, bytes then words | 12.2 us | 0.04 | 12.3 us | 294 B | 148.0 KiB | numbers 1000 |
+| `native.digit_runs` | medium | split and regex | 9.07 ms | reference | 9.09 ms | 1.7 MiB | 0 B | numbers 30000 |
+| `native.digit_runs` | medium | one regex, no objects | 3.98 ms | 0.44 | 4.12 ms | 1.6 KiB | 4.0 KiB | numbers 30000 |
+| `native.digit_runs` | medium | compiled, byte by byte | 536 us | 0.06 | 564 us | 84 B | 0 B | numbers 30000 |
+| `native.digit_runs` | medium | compiled, only words | 497 us | 0.05 | 498 us | 84 B | 4.0 KiB | numbers 30000 |
+| `native.digit_runs` | medium | compiled, bytes then words | 370 us | 0.04 | 373 us | 294 B | 0 B | numbers 30000 |
+| `native.digit_runs` | large | split and regex | 108 ms | reference | 109 ms | 17.2 MiB | 0 B | numbers 300000 |
+| `native.digit_runs` | large | one regex, no objects | 39.9 ms | 0.37 | 40.1 ms | 1.6 KiB | 316.0 KiB | numbers 300000 |
+| `native.digit_runs` | large | compiled, byte by byte | 5.45 ms | 0.05 | 5.53 ms | 84 B | 0 B | numbers 300000 |
+| `native.digit_runs` | large | compiled, only words | 5.11 ms | 0.05 | 5.12 ms | 84 B | 0 B | numbers 300000 |
+| `native.digit_runs` | large | compiled, bytes then words | 3.88 ms | 0.04 | 3.83 ms | 294 B | 164.0 KiB | numbers 300000 |
+| `native.digit_runs` | identifiers | split and regex | 34.2 ms | reference | 34.3 ms | 7.0 MiB | 264.0 KiB | numbers 100000 |
+| `native.digit_runs` | identifiers | one regex, no objects | 15.9 ms | 0.46 | 15.9 ms | 1.6 KiB | 0 B | numbers 100000 |
+| `native.digit_runs` | identifiers | compiled, byte by byte | 1.47 ms | 0.04 | 1.48 ms | 84 B | 0 B | numbers 100000 |
+| `native.digit_runs` | identifiers | compiled, only words | 1.13 ms | 0.03 | 1.13 ms | 84 B | 24.0 KiB | numbers 100000 |
+| `native.digit_runs` | identifiers | compiled, bytes then words | 1.29 ms | 0.04 | 1.29 ms | 294 B | 0 B | numbers 100000 |
+| `native.digit_runs` | six_decimals | split and regex | 86.7 ms | reference | 86.7 ms | 14.4 MiB | 160.0 KiB | numbers 300000 |
+| `native.digit_runs` | six_decimals | one regex, no objects | 30.7 ms | 0.35 | 30.8 ms | 1.6 KiB | 0 B | numbers 300000 |
+| `native.digit_runs` | six_decimals | compiled, byte by byte | 1.76 ms | 0.02 | 1.79 ms | 84 B | 4.0 KiB | numbers 300000 |
+| `native.digit_runs` | six_decimals | compiled, only words | 4.6 ms | 0.05 | 4.77 ms | 84 B | 8.0 KiB | numbers 300000 |
+| `native.digit_runs` | six_decimals | compiled, bytes then words | 1.72 ms | 0.02 | 1.74 ms | 294 B | 0 B | numbers 300000 |
+| `native.digit_runs` | short_numbers | split and regex | 78.9 ms | reference | 82.9 ms | 11.5 MiB | 0 B | numbers 300000 |
+| `native.digit_runs` | short_numbers | one regex, no objects | 24.8 ms | 0.31 | 25.2 ms | 1.6 KiB | 48.0 KiB | numbers 300000 |
+| `native.digit_runs` | short_numbers | compiled, byte by byte | 1.71 ms | 0.02 | 1.73 ms | 84 B | 4.0 KiB | numbers 300000 |
+| `native.digit_runs` | short_numbers | compiled, only words | 3.1 ms | 0.04 | 3.12 ms | 84 B | 0 B | numbers 300000 |
+| `native.digit_runs` | short_numbers | compiled, bytes then words | 1.69 ms | 0.02 | 1.69 ms | 294 B | 168.0 KiB | numbers 300000 |
 | `native.direct_png` | small | python and zlib, level 1 | 3.12 ms | reference | 3.12 ms | 399.4 KiB | 368.0 KiB | text_bytes 5613, scan_bytes 46457, photo_bytes 57159 |
 | `native.direct_png` | small | pillow, level 1 | 6.98 ms | 2.23 | 6.98 ms | 165.5 KiB | 9.4 MiB | text_bytes 6433, scan_bytes 50927, photo_bytes 50913 |
 | `native.direct_png` | small | native, level 1 | 1.45 ms | 0.46 | 1.45 ms | 157.3 KiB | 632.0 KiB | text_bytes 8635, scan_bytes 70809, photo_bytes 80298 |
@@ -3205,21 +3219,21 @@ technique is not its speed but the observed facts.
 | `native.fixed_decimals` | large | python, one by one | 259 ms | reference | 260 ms | 51.4 MiB | 31.5 MiB | - |
 | `native.fixed_decimals` | large | python, one template | 145 ms | 0.56 | 145 ms | 35.7 MiB | 17.2 MiB | - |
 | `native.fixed_decimals` | large | native, one call | 35.9 ms | 0.14 | 35.9 ms | 7.2 MiB | 0 B | - |
-| `native.fused_vectors` | small | python, step by step | 1.37 ms | reference | 1.38 ms | 133.5 KiB | 0 B | - |
-| `native.fused_vectors` | small | python, one pass | 941 us | 0.69 | 941 us | 113.3 KiB | 0 B | - |
-| `native.fused_vectors` | small | native, one call | 188 us | 0.14 | 190 us | 19.5 KiB | 0 B | - |
-| `native.fused_vectors` | single | python, step by step | 670 us | reference | 682 us | 104.5 KiB | 0 B | - |
-| `native.fused_vectors` | single | python, one pass | 444 us | 0.66 | 445 us | 84.8 KiB | 132.0 KiB | - |
-| `native.fused_vectors` | single | native, one call | 79.2 us | 0.12 | 81.6 us | 9.7 KiB | 4.0 KiB | - |
-| `native.fused_vectors` | medium | python, step by step | 31.8 ms | reference | 32 ms | 3.1 MiB | 1.4 MiB | - |
-| `native.fused_vectors` | medium | python, one pass | 21.5 ms | 0.68 | 21.6 ms | 2.6 MiB | 160.0 KiB | - |
-| `native.fused_vectors` | medium | native, one call | 4.94 ms | 0.16 | 4.98 ms | 459.2 KiB | 0 B | - |
-| `native.fused_vectors` | cut | python, step by step | 24.5 ms | reference | 24.7 ms | 3.4 MiB | 160.0 KiB | - |
-| `native.fused_vectors` | cut | python, one pass | 13.7 ms | 0.56 | 13.7 ms | 5.3 MiB | 1.8 MiB | - |
-| `native.fused_vectors` | cut | native, one call | 3.11 ms | 0.13 | 3.15 ms | 155.3 KiB | 0 B | - |
-| `native.fused_vectors` | large | python, step by step | 177 ms | reference | 178 ms | 16.3 MiB | 7.9 MiB | - |
-| `native.fused_vectors` | large | python, one pass | 117 ms | 0.66 | 117 ms | 13.7 MiB | 0 B | - |
-| `native.fused_vectors` | large | native, one call | 26.4 ms | 0.15 | 26.4 ms | 2.4 MiB | 0 B | - |
+| `native.fused_vectors` | small | python, step by step | 1.41 ms | reference | 1.55 ms | 133.2 KiB | 0 B | - |
+| `native.fused_vectors` | small | python, one pass | 961 us | 0.68 | 1.01 ms | 113.3 KiB | 0 B | - |
+| `native.fused_vectors` | small | native, one call | 185 us | 0.13 | 204 us | 19.5 KiB | 32.0 KiB | - |
+| `native.fused_vectors` | single | python, step by step | 677 us | reference | 691 us | 104.5 KiB | 0 B | - |
+| `native.fused_vectors` | single | python, one pass | 455 us | 0.67 | 468 us | 84.8 KiB | 4.0 KiB | - |
+| `native.fused_vectors` | single | native, one call | 80.3 us | 0.12 | 81.4 us | 9.7 KiB | 0 B | - |
+| `native.fused_vectors` | medium | python, step by step | 32.6 ms | reference | 33.1 ms | 3.1 MiB | 1.4 MiB | - |
+| `native.fused_vectors` | medium | python, one pass | 22.1 ms | 0.68 | 22.5 ms | 2.6 MiB | 0 B | - |
+| `native.fused_vectors` | medium | native, one call | 4.81 ms | 0.15 | 4.84 ms | 459.2 KiB | 0 B | - |
+| `native.fused_vectors` | cut | python, step by step | 25 ms | reference | 26 ms | 3.4 MiB | 64.0 KiB | - |
+| `native.fused_vectors` | cut | python, one pass | 14.3 ms | 0.57 | 14.4 ms | 5.3 MiB | 1.9 MiB | - |
+| `native.fused_vectors` | cut | native, one call | 3.01 ms | 0.12 | 3.02 ms | 155.3 KiB | 0 B | - |
+| `native.fused_vectors` | large | python, step by step | 180 ms | reference | 180 ms | 16.3 MiB | 7.9 MiB | - |
+| `native.fused_vectors` | large | python, one pass | 118 ms | 0.65 | 118 ms | 13.7 MiB | 160.0 KiB | - |
+| `native.fused_vectors` | large | native, one call | 25.9 ms | 0.14 | 26.1 ms | 2.4 MiB | 48.0 KiB | - |
 | `native.inner_threads` | small | one thread per request | 34.7 us | reference | 34.9 us | 16.3 KiB | 0 B | - |
 | `native.inner_threads` | small | caller splits the rows | 681 us | 19.61 | 701 us | 32.0 KiB | 168.0 KiB | - |
 | `native.inner_threads` | small | threads inside the call | 150 us | 4.33 | 131 us | 16.3 KiB | 32.0 KiB | - |
@@ -3252,33 +3266,33 @@ technique is not its speed but the observed facts.
 | `native.parallel_batches` | large | python, in a row | 409 ms | 1.07 | 407 ms | 9.3 MiB | 6.0 MiB | - |
 | `native.parallel_batches` | large | native, in a row | 96 ms | 0.25 | 97.5 ms | 7.2 MiB | 4.2 MiB | - |
 | `native.parallel_batches` | large | threads over native | 28.9 ms | 0.08 | 108 ms | 7.2 MiB | 6.9 MiB | - |
-| `native.per_step_calls` | small | fused | 183 us | reference | 182 us | 19.5 KiB | 32.0 KiB | - |
-| `native.per_step_calls` | small | python, three steps | 1.18 ms | 6.45 | 1.18 ms | 133.3 KiB | 108.0 KiB | - |
-| `native.per_step_calls` | small | native, three calls | 272 us | 1.49 | 272 us | 129.2 KiB | 0 B | - |
-| `native.per_step_calls` | medium | fused | 4.71 ms | reference | 4.72 ms | 459.2 KiB | 164.0 KiB | - |
-| `native.per_step_calls` | medium | python, three steps | 28 ms | 5.95 | 28.2 ms | 3.1 MiB | 1.4 MiB | - |
-| `native.per_step_calls` | medium | native, three calls | 7.25 ms | 1.54 | 7.25 ms | 3.0 MiB | 472.0 KiB | - |
-| `native.per_step_calls` | large | fused | 26.5 ms | reference | 27.6 ms | 2.4 MiB | 0 B | - |
-| `native.per_step_calls` | large | python, three steps | 155 ms | 5.85 | 155 ms | 16.3 MiB | 7.7 MiB | - |
-| `native.per_step_calls` | large | native, three calls | 41.9 ms | 1.58 | 41.5 ms | 16.0 MiB | 3.2 MiB | - |
+| `native.per_step_calls` | small | fused | 183 us | reference | 185 us | 19.5 KiB | 100.0 KiB | - |
+| `native.per_step_calls` | small | python, three steps | 1.21 ms | 6.61 | 1.22 ms | 133.4 KiB | 164.0 KiB | - |
+| `native.per_step_calls` | small | native, three calls | 288 us | 1.57 | 297 us | 129.2 KiB | 0 B | - |
+| `native.per_step_calls` | medium | fused | 4.79 ms | reference | 4.97 ms | 459.2 KiB | 0 B | - |
+| `native.per_step_calls` | medium | python, three steps | 28.5 ms | 5.95 | 29.1 ms | 3.1 MiB | 1.2 MiB | - |
+| `native.per_step_calls` | medium | native, three calls | 7.29 ms | 1.52 | 7.53 ms | 3.0 MiB | 468.0 KiB | - |
+| `native.per_step_calls` | large | fused | 26 ms | reference | 26.2 ms | 2.4 MiB | 224.0 KiB | - |
+| `native.per_step_calls` | large | python, three steps | 158 ms | 6.08 | 162 ms | 16.3 MiB | 7.8 MiB | - |
+| `native.per_step_calls` | large | native, three calls | 41.3 ms | 1.59 | 41.8 ms | 16.0 MiB | 2.6 MiB | - |
 | `native.reused_outputs` | small | new holders for each item | 3.9 us | reference | 3.91 us | 1.5 KiB | 12.0 KiB | items 4 |
 | `native.reused_outputs` | small | one set of holders | 4.15 us | 1.07 | 4.21 us | 1.4 KiB | 80.0 KiB | items 4 |
 | `native.reused_outputs` | medium | new holders for each item | 18.3 ms | reference | 18.4 ms | 1.7 MiB | 1.5 MiB | items 20000 |
 | `native.reused_outputs` | medium | one set of holders | 15.3 ms | 0.84 | 15.4 ms | 1.7 MiB | 1.6 MiB | items 20000 |
 | `native.reused_outputs` | large | new holders for each item | 5.67 ms | reference | 5.79 ms | 407.5 KiB | 0 B | items 2350 |
 | `native.reused_outputs` | large | one set of holders | 3.85 ms | 0.68 | 3.94 ms | 407.6 KiB | 16.0 KiB | items 2350 |
-| `native.selective_json` | small | json.loads | 946 us | reference | 949 us | 224.4 KiB | 0 B | - |
-| `native.selective_json` | small | python, numbers skipped | 360 us | 0.38 | 373 us | 128.5 KiB | 52.0 KiB | - |
-| `native.selective_json` | small | native scan | 147 us | 0.16 | 147 us | 1.9 KiB | 76.0 KiB | - |
-| `native.selective_json` | medium | json.loads | 15 ms | reference | 15.5 ms | 3.4 MiB | 128.0 KiB | - |
-| `native.selective_json` | medium | python, numbers skipped | 5.6 ms | 0.37 | 5.61 ms | 1.9 MiB | 0 B | - |
-| `native.selective_json` | medium | native scan | 2.34 ms | 0.16 | 2.34 ms | 1.9 KiB | 0 B | - |
-| `native.selective_json` | large | json.loads | 93.3 ms | reference | 94.6 ms | 20.4 MiB | 0 B | - |
-| `native.selective_json` | large | python, numbers skipped | 33.4 ms | 0.36 | 33.4 ms | 11.4 MiB | 0 B | - |
-| `native.selective_json` | large | native scan | 14.2 ms | 0.15 | 14.3 ms | 1.9 KiB | 0 B | - |
-| `native.selective_json` | text | json.loads | 3.46 ms | reference | 3.53 ms | 1.7 MiB | 232.0 KiB | - |
-| `native.selective_json` | text | python, numbers skipped | 3.43 ms | 0.99 | 3.48 ms | 1.6 MiB | 0 B | - |
-| `native.selective_json` | text | native scan | 821 us | 0.24 | 825 us | 1.9 KiB | 160.0 KiB | - |
+| `native.selective_json` | small | json.loads | 949 us | reference | 988 us | 224.4 KiB | 0 B | - |
+| `native.selective_json` | small | python, numbers skipped | 366 us | 0.39 | 366 us | 128.5 KiB | 88.0 KiB | - |
+| `native.selective_json` | small | native scan | 147 us | 0.16 | 148 us | 1.9 KiB | 0 B | - |
+| `native.selective_json` | medium | json.loads | 15.2 ms | reference | 15.4 ms | 3.4 MiB | 0 B | - |
+| `native.selective_json` | medium | python, numbers skipped | 5.7 ms | 0.37 | 5.71 ms | 1.9 MiB | 0 B | - |
+| `native.selective_json` | medium | native scan | 2.33 ms | 0.15 | 2.41 ms | 1.9 KiB | 176.0 KiB | - |
+| `native.selective_json` | large | json.loads | 92.9 ms | reference | 96 ms | 20.4 MiB | 0 B | - |
+| `native.selective_json` | large | python, numbers skipped | 33.7 ms | 0.36 | 33.6 ms | 11.4 MiB | 108.0 KiB | - |
+| `native.selective_json` | large | native scan | 14 ms | 0.15 | 14.1 ms | 1.9 KiB | 24.0 KiB | - |
+| `native.selective_json` | text | json.loads | 3.56 ms | reference | 3.6 ms | 1.7 MiB | 36.0 KiB | - |
+| `native.selective_json` | text | python, numbers skipped | 3.5 ms | 0.98 | 3.56 ms | 1.6 MiB | 72.0 KiB | - |
+| `native.selective_json` | text | native scan | 796 us | 0.22 | 802 us | 1.9 KiB | 44.0 KiB | - |
 | `native.word_scan` | small | regex and dictionary | 3.26 ms | reference | 3.25 ms | 271.6 KiB | 132.0 KiB | finds 2154 |
 | `native.word_scan` | small | scanner | 395 us | 0.12 | 399 us | 269.0 KiB | 140.0 KiB | finds 2154 |
 | `native.word_scan` | medium | regex and dictionary | 31.9 ms | reference | 31.8 ms | 1.3 MiB | 100.0 KiB | finds 10942 |
