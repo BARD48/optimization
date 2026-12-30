@@ -1492,10 +1492,10 @@ tags = ["rust", "text", "search", "regex"]
 
 [[technique]]
 id = "native.digit_runs"
-title = "Digits eight at a time"
-problem = "Text full of numbers is checked by asking of every single byte whether it is a digit"
-use_when = "long lists of numbers with many digits are checked or skipped without converting them"
-avoid_when = "the numbers have one or two digits, or are converted anyway"
+title = "Wide steps for long runs of digits"
+problem = "Text full of numbers is checked with an object for each, or eight bytes at a time even where the numbers are short"
+use_when = "long lists of numbers are checked or skipped without converting them"
+avoid_when = "the numbers are converted anyway"
 limits = "ASCII digits and numbers as in JSON; the wide step needs the extension"
 tags = ["rust", "numbers", "validation", "parsing", "bits"]
 

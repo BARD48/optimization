@@ -90,8 +90,8 @@ def test_a_long_wrong_entry_is_shown_shortened():
 
 def test_every_byte_at_every_place_of_a_long_number():
     for byte in range(256):
-        for place in range(18):
-            data = bytearray(b"5" * 18 + b",7")
+        for place in range(26):
+            data = bytearray(b"5" * 26 + b",7")
             data[place] = byte
             assert outcome(bytes(data)) == expected(bytes(data)), (byte, place)
 
@@ -152,10 +152,13 @@ def test_threads_work_side_by_side():
     assert results == [20_000] * 20
 
 
-def test_both_ways_of_the_extension_agree(route):
+def test_all_ways_of_the_extension_agree(route):
     if route == "python":
         pytest.skip("about the extension")
     native = optimized._native.count_numbers
-    for data in (b"", b"1", b"1,", b"12345678", b"123456789,1", b"1234567x", b"-,1", b"0.5,1e5"):
-        assert native(data, ord(","), True) == native(data, ord(","), False)
-    assert native(b"1,2", ord("."), True) is None
+    long = [b"7" * length + end for length in range(1, 40) for end in (b"", b",1", b"x", b".5,2")]
+    for data in (b"", b"1,", b"-,1", b"0.5,1e5", b"0." + b"3" * 17 + b",-1", *long):
+        ways = {native(data, ord(","), way) for way in ("mixed", "words", "bytes")}
+        assert len(ways) == 1
+    assert native(b"1,2", ord("."), "mixed") is None
+    assert native(b"1,2", ord(","), "no such way") is None

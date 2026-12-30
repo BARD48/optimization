@@ -5,8 +5,8 @@
 //! even neighbour when both are equally near. That is what C's `printf("%.6f")` and Python's
 //! `format(x, ".6f")` print, digit for digit.
 //!
-//! Numbers that are text already are checked without converting them, eight digits at a time: see
-//! [`digit_run`].
+//! Numbers that are text already are checked without converting them, and long ones in steps of
+//! eight digits: see [`digit_run`].
 
 use std::error::Error;
 use std::fmt;
@@ -96,7 +96,17 @@ const fn not_digits(word: u64) -> u64 {
     (((value & repeated(0x7F)) + repeated(0x76)) | value) & repeated(0x80)
 }
 
-/// How many of the first bytes are ASCII digits. Looks at eight bytes together.
+/// So many digits are looked at one by one before [`digit_run`] turns to words.
+///
+/// Whole numbers, dates, seconds since 1970 and six decimals stay below it, so they never pay for a
+/// word. The digits of a float printed in full go beyond it.
+const SINGLE_DIGITS: usize = 12;
+
+/// How many of the first bytes are ASCII digits.
+///
+/// The first twelve are looked at one by one, and only what is longer in words of eight. The
+/// processor guesses where a short run ends and works ahead; an end that comes out of a word has to
+/// be computed before anything behind it can start.
 ///
 /// ```
 /// use velopt_core::numbers::digit_run;
@@ -106,6 +116,20 @@ const fn not_digits(word: u64) -> u64 {
 /// ```
 #[inline]
 pub fn digit_run(bytes: &[u8]) -> usize {
+    let mut at = 0;
+    while at < bytes.len() && bytes[at].is_ascii_digit() {
+        at += 1;
+        if at == SINGLE_DIGITS {
+            return at + digit_run_wordwise(&bytes[at..]);
+        }
+    }
+    at
+}
+
+/// The same as [`digit_run`], in words of eight bytes from the start. For comparison, and for texts
+/// in which nearly all runs are longer than 20 digits.
+#[inline]
+pub fn digit_run_wordwise(bytes: &[u8]) -> usize {
     let mut rest = bytes;
     while let Some((eight, behind)) = rest.split_first_chunk::<8>() {
         // Little-endian, so the first byte of the text is the lowest one of the word.
@@ -118,7 +142,7 @@ pub fn digit_run(bytes: &[u8]) -> usize {
     bytes.len() - rest.len() + digit_run_bytewise(rest)
 }
 
-/// The same as [`digit_run`], one byte after another. For comparison, and for very short texts.
+/// The same as [`digit_run`], one byte after another. For comparison.
 #[inline]
 pub fn digit_run_bytewise(bytes: &[u8]) -> usize {
     let other = bytes.iter().position(|byte| !byte.is_ascii_digit());
@@ -408,6 +432,7 @@ mod tests {
                     text[place] = byte;
                     let expected = if byte.is_ascii_digit() { 24 } else { place };
                     assert_eq!(digit_run(&text), expected, "byte {byte} at {place}");
+                    assert_eq!(digit_run_wordwise(&text), expected, "byte {byte} at {place}");
                     assert_eq!(digit_run_bytewise(&text), expected);
                 }
             }
@@ -421,7 +446,11 @@ mod tests {
                 for two in one + 1..8 {
                     let mut text = *b"01234567";
                     (text[one], text[two]) = (first, second);
-                    assert_eq!(digit_run(&text), one);
+                    assert_eq!(digit_run_wordwise(&text), one);
+                    // The same word behind the digits that are looked at one by one.
+                    let mut behind = [b'1'; SINGLE_DIGITS + 8];
+                    behind[SINGLE_DIGITS..].copy_from_slice(&text);
+                    assert_eq!(digit_run(&behind), SINGLE_DIGITS + one);
                 }
             }
         }
@@ -429,13 +458,14 @@ mod tests {
         for start in 0..40 {
             for end in start..40 {
                 assert_eq!(digit_run(&long[start..end]), end - start);
+                assert_eq!(digit_run_wordwise(&long[start..end]), end - start);
             }
         }
     }
 
     #[test]
     fn lists_of_numbers() {
-        for run in [digit_run, digit_run_bytewise] {
+        for run in [digit_run, digit_run_wordwise, digit_run_bytewise] {
             let count = |text: &str| count_numbers_by(text.as_bytes(), b',', run);
             assert_eq!(count(""), Ok(0));
             assert_eq!(count("0"), Ok(1));

@@ -176,16 +176,16 @@ fn join_fixed(
 }
 
 /// How many numbers a list has, written as in JSON with one byte in between; None if it is no such
-/// list. With `wide`, digits are looked at eight at a time, else one by one. Lock released.
+/// list. `way` is "mixed", or for comparison "words" (digits eight at a time from the start) or
+/// "bytes" (one by one). Lock released.
 #[pyfunction]
-fn count_numbers(data: &Bound<'_, PyBytes>, separator: u8, wide: bool) -> Option<usize> {
+fn count_numbers(data: &Bound<'_, PyBytes>, separator: u8, way: &str) -> Option<usize> {
     let text = data.as_bytes();
-    released(data.py(), || {
-        if wide {
-            numbers::count_numbers(text, separator).ok()
-        } else {
-            numbers::count_numbers_by(text, separator, numbers::digit_run_bytewise).ok()
-        }
+    released(data.py(), || match way {
+        "mixed" => numbers::count_numbers(text, separator).ok(),
+        "words" => numbers::count_numbers_by(text, separator, numbers::digit_run_wordwise).ok(),
+        "bytes" => numbers::count_numbers_by(text, separator, numbers::digit_run_bytewise).ok(),
+        _ => None,
     })
 }
 

@@ -128,7 +128,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let listed: Vec<String> = values.iter().map(|value| value.to_string()).collect();
     let listed = listed.join(",");
     compare(
-        "a list of numbers checked: by bytes | by eight",
+        "a list of numbers checked: by bytes | by bytes, then by eight",
         || count_numbers_by(listed.as_bytes(), b',', digit_run_bytewise).unwrap_or(0),
         || count_numbers(listed.as_bytes(), b',').unwrap_or(0),
     );

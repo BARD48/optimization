@@ -1,9 +1,10 @@
-"""Lists of numbers checked by compiled code that steps over eight digits at a time.
+"""Lists of numbers checked by compiled code that takes long runs of digits eight at a time.
 
-The text is read as words of eight bytes. An exclusive or turns the digits into the values from 0 to
-9, one addition sets the top bit of every byte that is no digit, and the lowest of these bits says
-where the run of digits ends. All of that is ordinary integer arithmetic; it needs no special
-instructions of a processor.
+The first twelve digits of a run are looked at one by one, because most runs end there and a
+processor is good at guessing the end of a short loop. What is longer is read as words of eight
+bytes. An exclusive or turns the digits into the values from 0 to 9, one addition sets the top bit
+of every byte that is no digit, and the lowest of these bits says where the run ends. All of that is
+ordinary integer arithmetic; it needs no special instructions of a processor.
 """
 
 from __future__ import annotations
@@ -62,7 +63,7 @@ def count_numbers(data: bytes, separator: bytes = b",") -> int:
     if len(separator) != 1 or separator in _IN_NUMBERS:
         raise ValueError(f"not a separator of one byte that no number holds: {separator!r}")
     if _native is not None:
-        count = _native.count_numbers(data, separator[0], True)
+        count = _native.count_numbers(data, separator[0], "mixed")
         if count is not None:
             return count
     return _by_regex(data, separator)
